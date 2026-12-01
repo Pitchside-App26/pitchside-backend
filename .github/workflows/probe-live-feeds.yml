@@ -1,0 +1,29 @@
+name: TEMP probe live feeds
+on:
+  push:
+    branches: [ccr-c752a3e8-uikena]
+    paths: [.github/workflows/probe-live-feeds.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Live tracker script
+        run: |
+          curl -sSI https://pitchside-app26.github.io/pitchside-backend/tracker-core.js | grep -iE "^(cache-control|last-modified|age|etag)"
+          curl -sS https://pitchside-app26.github.io/pitchside-backend/tracker-core.js | grep -oE "esp.copa_del_rey|sheff wed" | sort -u
+      - name: ESPN boards for 1 Dec
+        run: |
+          for s in eng.2 eng.3 eng.4 esp.copa_del_rey ita.coppa_italia all; do
+            echo "== $s"
+            curl -sS "https://site.api.espn.com/apis/site/v2/sports/soccer/$s/scoreboard?dates=20261201" \
+              | python3 -c "import json,sys
+          d=json.load(sys.stdin)
+          for e in d.get('events',[]):
+              c=e['competitions'][0]; t={x['homeAway']:x['team']['displayName'] for x in c['competitors']}
+              n=t.get('home','')+' v '+t.get('away','')
+              if any(k in n for k in ('Oxford','Sheffield','Europa','Cartagena','Numancia','Genoa','Rayo','Elche','Athletic','Internazionale','Inter')):
+                  print(' ', n, '|', e.get('status',{}).get('type',{}).get('shortDetail'), '|', (e.get('season',{}) or {}).get('slug',''), c.get('id'))
+          print('  events:', len(d.get('events',[])))" || echo "  (no JSON)"
+          done
