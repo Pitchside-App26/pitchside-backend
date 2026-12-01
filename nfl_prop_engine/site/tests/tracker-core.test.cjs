@@ -220,3 +220,22 @@ test("groupLegs: undecided legs first, then lost, won and void, slip order kept 
   assert.deepEqual(g.won.map(l => l.i), [0, 6]);
   assert.deepEqual(g.void.map(l => l.i), [5]);
 });
+
+test("bookmaker short names match ESPN's full ones (1 Dec 2026 slip)", () => {
+  for (const [slip, espn] of [["Sheff Wed", "Sheffield Wednesday"], ["Sheff Utd", "Sheffield United"],
+    ["Inter Milan", "Internazionale"], ["Athletic Bilbao", "Athletic Club"], ["Oxford Utd", "Oxford United"]]) {
+    assert.ok(T.clubScore(slip, espn) >= 0.9, `${slip} v ${espn}`);
+  }
+  assert.ok(T.clubScore("Inter Milan", "AC Milan") < 0.72);
+  // Both Sheffield clubs on one board: the leg finds its own match, never the other.
+  const board = [{ id: "a", home: { name: "Oxford United" }, away: { name: "Sheffield Wednesday" } },
+                 { id: "b", home: { name: "Sheffield United" }, away: { name: "Oxford City" } }];
+  assert.equal(T.findMatch(board, "Oxford Utd", "Sheff Wed").id, "a");
+  assert.equal(T.findMatch(board, "Sheff Utd", "Oxford City").id, "b");
+});
+
+test("slips without a league are also looked for in the domestic cups", () => {
+  for (const slug of ["esp.copa_del_rey", "ita.coppa_italia", "sco.tennents", "eng.trophy"]) {
+    assert.ok(T.SEARCH_LEAGUES.includes(slug), slug);
+  }
+});
