@@ -213,8 +213,13 @@
     "Premier League": "eng.1", "Championship": "eng.2", "League One": "eng.3", "League Two": "eng.4",
     "National League": "eng.5", "Scottish Premiership": "sco.1", "Scottish Championship": "sco.2",
   };
+  // Domestic cups too: midweek slips mix them in (1 Dec 2026: three Copa del Rey
+  // ties and Inter v Genoa in the Coppa Italia). A slug ESPN doesn't know just
+  // returns nothing for that league; the others are unaffected.
   const SEARCH_LEAGUES = ["eng.1", "eng.2", "eng.3", "eng.4", "eng.5", "sco.1", "sco.2", "esp.1", "ger.1", "ita.1",
-    "fra.1", "ned.1", "por.1", "uefa.champions", "uefa.europa", "uefa.europa.conf", "eng.fa", "eng.league_cup"];
+    "fra.1", "ned.1", "por.1", "uefa.champions", "uefa.europa", "uefa.europa.conf", "eng.fa", "eng.league_cup",
+    "eng.trophy", "sco.tennents", "sco.cis", "esp.copa_del_rey", "ita.coppa_italia", "ger.dfb_pokal",
+    "fra.coupe_de_france"];
   const OFF = /POSTPONED|CANCEL|ABANDON|SUSPENDED|FORFEIT/;
 
   // Club names differ between sources ("Man Utd" / "Manchester United"); a
@@ -225,7 +230,9 @@
     ["peterboro", "peterborough"], ["inverness c", "inverness caledonian thistle"], ["mk dons", "milton keynes dons"],
     ["wolves", "wolverhampton"], ["spurs", "tottenham"], ["qpr", "queens park rangers"], ["west brom", "west bromwich"],
     ["bristol rvs", "bristol rovers"], ["hearts", "heart of midlothian"], ["st johnstone", "saint johnstone"],
-    ["st mirren", "saint mirren"], ["raith rvs", "raith rovers"], ["airdrie", "airdrieonians"]];
+    ["st mirren", "saint mirren"], ["raith rvs", "raith rovers"], ["airdrie", "airdrieonians"],
+    ["sheff wed", "sheffield wednesday"], ["sheff utd", "sheffield united"], ["inter milan", "internazionale"],
+    ["athletic bilbao", "athletic club"]];
 
   function clubKey(name) {
     let s = String(name || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase()
