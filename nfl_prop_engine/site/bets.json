@@ -2,33 +2,158 @@
   "note": "Bets shown on tracker.html. Each leg's game is ESPN's AWAY@HOME abbreviations; stat names are in tracker-core.js.",
   "bets": [
     {
-      "id": "2026-11-15-ladbrokes-sf-dal-bb",
-      "book": "Ladbrokes",
-      "kind": "Bet Builder",
-      "odds": "20/1",
-      "date": "20261115",
-      "legs": [
-        {"type": "player", "game": "SF@DAL", "player": "Brock Purdy", "stat": "passingYards", "side": "over", "line": 260.5},
-        {"type": "player", "game": "SF@DAL", "player": "Kaelon Black", "stat": "rushingYards", "side": "over", "line": 36.5},
-        {"type": "player", "game": "SF@DAL", "player": "George Kittle", "stat": "receivingYards", "side": "over", "line": 62.5},
-        {"type": "anytime_td", "game": "SF@DAL", "player": "Christian McCaffrey"},
-        {"type": "player", "game": "SF@DAL", "player": "Javonte Williams", "stat": "rushingYards", "side": "over", "line": 61.5},
-        {"type": "player", "game": "SF@DAL", "player": "Ryan Flournoy", "stat": "receivingYards", "side": "over", "line": 36.5}
-      ]
-    },
-    {
-      "id": "2026-11-15-ladbrokes-early-acca",
-      "book": "Ladbrokes",
-      "kind": "Accumulator",
+      "id": "issue-62-slip-1",
+      "book": "Spreadex",
+      "kind": "Football Accumulator",
       "odds": "",
-      "date": "20261115",
+      "dates": [
+        "20261201"
+      ],
       "legs": [
-        {"type": "moneyline", "game": "KC@ATL", "team": "KC"},
-        {"type": "total", "game": "HOU@CLE", "side": "over", "line": 41},
-        {"type": "total", "game": "MIN@GB", "side": "over", "line": 42},
-        {"type": "total", "game": "BUF@NYJ", "side": "over", "line": 51},
-        {"type": "total", "game": "MIA@IND", "side": "under", "line": 37.5},
-        {"type": "total", "game": "JAX@TEN", "side": "over", "line": 45.5}
+        {
+          "sport": "soccer",
+          "date": "20261201",
+          "home": "Accrington",
+          "away": "Crewe",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261201",
+          "home": "Barnet",
+          "away": "Rotherham",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261201",
+          "home": "Burton",
+          "away": "Wigan",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261201",
+          "home": "Dunfermline",
+          "away": "Arbroath",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261201",
+          "home": "Gillingham",
+          "away": "Swindon",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261201",
+          "home": "Harborough Town",
+          "away": "Radcliffe",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261201",
+          "home": "Huddersfield",
+          "away": "Stevenage",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261201",
+          "home": "Marine",
+          "away": "Bedford Town",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261201",
+          "home": "Notts County",
+          "away": "Wimbledon",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261201",
+          "home": "Oldham",
+          "away": "Bristol Rovers",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261201",
+          "home": "Oxford Utd",
+          "away": "Sheff Wed",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261201",
+          "home": "CE Europa",
+          "away": "Rayo Vallecano",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261201",
+          "home": "Coventry",
+          "away": "Ipswich",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261201",
+          "home": "FC Cartagena",
+          "away": "Elche",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261201",
+          "home": "Inter Milan",
+          "away": "Genoa",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261201",
+          "home": "Numancia",
+          "away": "Athletic Bilbao",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        }
       ]
     }
   ]
