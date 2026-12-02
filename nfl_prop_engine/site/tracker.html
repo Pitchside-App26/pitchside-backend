@@ -136,7 +136,9 @@
   </footer>
 </div>
 
-<script src="tracker-core.js"></script>
+<!-- A fresh copy of the script on every load: GitHub Pages lets browsers keep files for
+     10 minutes, which held back fixes during live games (1 Dec 2026). -->
+<script>document.write('<script src="tracker-core.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 (function () {
   "use strict";
