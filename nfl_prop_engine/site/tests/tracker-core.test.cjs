@@ -239,3 +239,10 @@ test("slips without a league are also looked for in the domestic cups", () => {
     assert.ok(T.SEARCH_LEAGUES.includes(slug), slug);
   }
 });
+
+test("'Dep.' on a slip is Deportivo (Portugalete v Deportivo, 2 Dec 2026)", () => {
+  const board = [{ id: "a", home: { name: "Portugalete" }, away: { name: "Deportivo" } },
+                 { id: "b", home: { name: "Deportivo Madryn" }, away: { name: "Atlanta" } }];
+  assert.equal(T.findMatch(board, "Portugalete", "Dep.La Coruna").id, "a");
+  assert.equal(T.findMatch(board, "Dep. Madryn", "Atlanta").id, "b");
+});

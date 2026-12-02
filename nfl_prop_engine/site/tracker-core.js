@@ -232,7 +232,7 @@
     ["bristol rvs", "bristol rovers"], ["hearts", "heart of midlothian"], ["st johnstone", "saint johnstone"],
     ["st mirren", "saint mirren"], ["raith rvs", "raith rovers"], ["airdrie", "airdrieonians"],
     ["sheff wed", "sheffield wednesday"], ["sheff utd", "sheffield united"], ["inter milan", "internazionale"],
-    ["athletic bilbao", "athletic club"]];
+    ["athletic bilbao", "athletic club"], ["dep", "deportivo"]];
 
   function clubKey(name) {
     let s = String(name || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase()
