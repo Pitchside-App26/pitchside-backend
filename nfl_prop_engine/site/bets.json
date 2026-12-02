@@ -2,6 +2,170 @@
   "note": "Bets shown on tracker.html. Each leg's game is ESPN's AWAY@HOME abbreviations; stat names are in tracker-core.js.",
   "bets": [
     {
+      "id": "issue-65-slip-1",
+      "book": "Spreadex",
+      "kind": "Football Accumulator",
+      "odds": "",
+      "dates": [
+        "20261202"
+      ],
+      "legs": [
+        {
+          "sport": "soccer",
+          "date": "20261202",
+          "home": "Kaiserslautern",
+          "away": "Freiburg",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261202",
+          "home": "Ceuta",
+          "away": "Cadiz",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261202",
+          "home": "Portugalete",
+          "away": "Dep.La Coruna",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261202",
+          "home": "UE Sant Andreu",
+          "away": "Eibar",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261202",
+          "home": "Almeria",
+          "away": "Granada",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261202",
+          "home": "CD Eldense",
+          "away": "Tenerife",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261202",
+          "home": "Leonesa",
+          "away": "CD Castellon",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261202",
+          "home": "Mirandes",
+          "away": "Leganes",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261202",
+          "home": "Sabadell",
+          "away": "Gijon",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261202",
+          "home": "Zamora",
+          "away": "Valladolid",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261202",
+          "home": "Hull",
+          "away": "Nottingham Forest",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261202",
+          "home": "Falkirk",
+          "away": "Motherwell",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261202",
+          "home": "St Johnstone",
+          "away": "St Mirren",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261202",
+          "home": "Rayo Majadahonda",
+          "away": "Mallorca",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261202",
+          "home": "Aston Villa",
+          "away": "Everton",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261202",
+          "home": "Bournemouth",
+          "away": "Brighton",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261202",
+          "home": "Brentford",
+          "away": "Arsenal",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        }
+      ]
+    },
+    {
       "id": "issue-61-slip-1",
       "book": "Spreadex",
       "kind": "Football Accumulator",
