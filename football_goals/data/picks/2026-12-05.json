@@ -1,0 +1,177 @@
+{
+ "locked_at": "2026-12-05T00:47+00:00",
+ "o15": {
+  "legs": [
+   [
+    "ENG5",
+    "Southend",
+    "Harrogate"
+   ],
+   [
+    "SCO1",
+    "Dundee",
+    "Falkirk"
+   ],
+   [
+    "ENG5",
+    "Solihull",
+    "Eastleigh"
+   ],
+   [
+    "SCO4",
+    "Forfar",
+    "Clyde"
+   ],
+   [
+    "ENG5",
+    "Tamworth",
+    "Altrincham"
+   ],
+   [
+    "ENG3",
+    "Peterboro",
+    "Oxford"
+   ],
+   [
+    "SCO3",
+    "Queen of Sth",
+    "Montrose"
+   ],
+   [
+    "SCO1",
+    "Aberdeen",
+    "Dundee United"
+   ],
+   [
+    "ENG5",
+    "Worthing",
+    "Boston Utd"
+   ],
+   [
+    "ENG5",
+    "Yeovil",
+    "Hartlepool"
+   ],
+   [
+    "SCO4",
+    "Stirling",
+    "Edinburgh City"
+   ],
+   [
+    "SCO4",
+    "Kelty Hearts",
+    "Spartans"
+   ],
+   [
+    "SCO3",
+    "Ross County",
+    "East Fife"
+   ],
+   [
+    "ENG6N",
+    "Macclesfield FC",
+    "Chorley"
+   ],
+   [
+    "ENG6S",
+    "Hampton & Richmond",
+    "Farnham Town"
+   ],
+   [
+    "ENG6S",
+    "Ebbsfleet United",
+    "Torquay United"
+   ],
+   [
+    "ENG6S",
+    "Walton and Hersham",
+    "Billericay"
+   ],
+   [
+    "ENG6N",
+    "Hereford FC",
+    "Hebburn Town"
+   ]
+  ],
+  "reserves": [
+   [
+    "SCO4",
+    "Elgin",
+    "Annan Athletic"
+   ],
+   [
+    "ENG5",
+    "Aldershot",
+    "Forest Green"
+   ],
+   [
+    "SCO1",
+    "Celtic",
+    "St Johnstone"
+   ],
+   [
+    "SCO1",
+    "Motherwell",
+    "Kilmarnock"
+   ],
+   [
+    "ENG6S",
+    "Maidenhead United",
+    "Braintree Town"
+   ],
+   [
+    "SCO3",
+    "Hamilton",
+    "East Kilbride"
+   ]
+  ],
+  "below_line": []
+ },
+ "gibh": {
+  "legs": [
+   [
+    "SCO4",
+    "Kelty Hearts",
+    "Spartans"
+   ],
+   [
+    "SCO1",
+    "Dundee",
+    "Falkirk"
+   ],
+   [
+    "ENG5",
+    "Southend",
+    "Harrogate"
+   ],
+   [
+    "SCO1",
+    "Aberdeen",
+    "Dundee United"
+   ],
+   [
+    "ENG5",
+    "Worthing",
+    "Boston Utd"
+   ],
+   [
+    "SCO4",
+    "Stirling",
+    "Edinburgh City"
+   ]
+  ],
+  "reserves": [
+   [
+    "SCO4",
+    "Forfar",
+    "Clyde"
+   ],
+   [
+    "SCO1",
+    "Motherwell",
+    "Kilmarnock"
+   ]
+  ],
+  "below_line": []
+ }
+}

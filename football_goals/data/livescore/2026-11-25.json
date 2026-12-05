@@ -1,0 +1,41 @@
+{
+"north": [],
+"south": [],
+"national": [
+{
+"home": "Boreham Wood",
+"away": "Aldershot Town",
+"status": "FT",
+"date": "2026-11-25",
+"kickoff": "19:00",
+"fthg": 4,
+"ftag": 1,
+"hthg": 2,
+"htag": 1
+},
+{
+"home": "Harrogate Town",
+"away": "Kidderminster Harriers",
+"status": "FT",
+"date": "2026-11-25",
+"kickoff": "19:45",
+"fthg": 3,
+"ftag": 1,
+"hthg": 0,
+"htag": 1
+},
+{
+"home": "Hartlepool United",
+"away": "Solihull Moors",
+"status": "FT",
+"date": "2026-11-25",
+"kickoff": "19:45",
+"fthg": 2,
+"ftag": 0,
+"hthg": 1,
+"htag": 0
+}
+],
+"sco3": [],
+"sco4": []
+}

@@ -1,0 +1,41 @@
+{
+"north": [
+{
+"home": "Harborough Town FC",
+"away": "Radcliffe",
+"status": "FT",
+"date": "2026-12-01",
+"kickoff": "19:45",
+"fthg": 3,
+"ftag": 0,
+"hthg": 2,
+"htag": 0
+},
+{
+"home": "Marine",
+"away": "Bedford Town",
+"status": "FT",
+"date": "2026-12-01",
+"kickoff": "19:45",
+"fthg": 2,
+"ftag": 1,
+"hthg": 0,
+"htag": 0
+},
+{
+"home": "Southport",
+"away": "Macclesfield FC",
+"status": "Postp.",
+"date": "2026-12-01",
+"kickoff": "19:45",
+"fthg": null,
+"ftag": null,
+"hthg": null,
+"htag": null
+}
+],
+"south": [],
+"national": [],
+"sco3": [],
+"sco4": []
+}
