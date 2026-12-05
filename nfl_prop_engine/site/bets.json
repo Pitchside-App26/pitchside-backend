@@ -2,6 +2,197 @@
   "note": "Bets shown on tracker.html. Each leg's game is ESPN's AWAY@HOME abbreviations; stat names are in tracker-core.js.",
   "bets": [
     {
+      "id": "issue-67-slip-1",
+      "book": "Spreadex",
+      "kind": "Football Accumulator",
+      "odds": "",
+      "dates": [
+        "20261205"
+      ],
+      "legs": [
+        {
+          "sport": "soccer",
+          "date": "20261205",
+          "home": "Aldershot",
+          "away": "Forest Green",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261205",
+          "home": "Dundee",
+          "away": "Falkirk",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261205",
+          "home": "Ebbsfleet",
+          "away": "Torquay",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261205",
+          "home": "Elgin",
+          "away": "Annan",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261205",
+          "home": "Forfar",
+          "away": "Clyde",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261205",
+          "home": "Hampton & Richmond",
+          "away": "Farnham Town",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261205",
+          "home": "Hereford",
+          "away": "Hebburn Town",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261205",
+          "home": "Kelty Hearts",
+          "away": "Spartans",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261205",
+          "home": "Macclesfield",
+          "away": "Chorley",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261205",
+          "home": "Maidenhead",
+          "away": "Braintree",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261205",
+          "home": "Motherwell",
+          "away": "Kilmarnock",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261205",
+          "home": "Peterborough",
+          "away": "Oxford Utd",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261205",
+          "home": "Queen of South",
+          "away": "Montrose",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261205",
+          "home": "Solihull",
+          "away": "Eastleigh",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261205",
+          "home": "Southend",
+          "away": "Harrogate",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261205",
+          "home": "Stirling",
+          "away": "Edinburgh City",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261205",
+          "home": "Tamworth",
+          "away": "Altrincham",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261205",
+          "home": "Walton & Horsham",
+          "away": "Billericay",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261205",
+          "home": "Worthing",
+          "away": "Boston United",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261205",
+          "home": "Yeovil",
+          "away": "Hartlepool",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        }
+      ]
+    },
+    {
       "id": "issue-65-slip-1",
       "book": "Spreadex",
       "kind": "Football Accumulator",
