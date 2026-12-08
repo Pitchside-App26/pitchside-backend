@@ -1,0 +1,167 @@
+{
+ "locked_at": "2026-12-08T18:35+00:00",
+ "o15": {
+  "legs": [
+   [
+    "ENG5",
+    "Solihull",
+    "Worthing"
+   ],
+   [
+    "ENG5",
+    "Boreham Wood",
+    "Sutton"
+   ],
+   [
+    "ENG6S",
+    "Walton and Hersham",
+    "Folkestone Invicta"
+   ],
+   [
+    "ENG5",
+    "Southend",
+    "Boston Utd"
+   ],
+   [
+    "ENG6S",
+    "Chesham United",
+    "Weston Super Mare"
+   ],
+   [
+    "ENG5",
+    "Hartlepool",
+    "Forest Green"
+   ],
+   [
+    "ENG5",
+    "Harrogate",
+    "Woking"
+   ],
+   [
+    "ENG6N",
+    "Spennymoor Town",
+    "Morecambe"
+   ],
+   [
+    "ENG6N",
+    "Hereford FC",
+    "Buxton"
+   ],
+   [
+    "ENG5",
+    "Kidderminster",
+    "Carlisle"
+   ],
+   [
+    "ENG6S",
+    "Tonbridge Angels",
+    "Braintree Town"
+   ],
+   [
+    "ENG6S",
+    "Ebbsfleet United",
+    "Slough Town"
+   ],
+   [
+    "ENG5",
+    "Eastleigh",
+    "Hornchurch"
+   ],
+   [
+    "ENG2",
+    "West Ham",
+    "Middlesbrough"
+   ],
+   [
+    "ENG6N",
+    "Worksop Town",
+    "Darlington"
+   ],
+   [
+    "ENG6S",
+    "Horsham",
+    "Torquay United"
+   ]
+  ],
+  "reserves": [
+   [
+    "ENG2",
+    "Blackburn",
+    "Norwich"
+   ],
+   [
+    "ENG2",
+    "West Brom",
+    "Cardiff"
+   ],
+   [
+    "ENG6N",
+    "South Shields",
+    "Scarborough Athletic"
+   ],
+   [
+    "ENG5",
+    "Aldershot",
+    "Altrincham"
+   ],
+   [
+    "ENG6N",
+    "Hednesford",
+    "Merthyr Town"
+   ],
+   [
+    "ENG6N",
+    "Spalding United",
+    "Radcliffe"
+   ]
+  ],
+  "below_line": []
+ },
+ "gibh": {
+  "legs": [
+   [
+    "ENG5",
+    "Solihull",
+    "Worthing"
+   ],
+   [
+    "ENG5",
+    "Southend",
+    "Boston Utd"
+   ],
+   [
+    "ENG5",
+    "Harrogate",
+    "Woking"
+   ],
+   [
+    "ENG2",
+    "West Ham",
+    "Middlesbrough"
+   ],
+   [
+    "ENG2",
+    "Swansea",
+    "Bolton"
+   ],
+   [
+    "ENG5",
+    "Boreham Wood",
+    "Sutton"
+   ]
+  ],
+  "reserves": [
+   [
+    "ENG2",
+    "Blackburn",
+    "Norwich"
+   ],
+   [
+    "ENG2",
+    "Millwall",
+    "Sheffield United"
+   ]
+  ],
+  "below_line": []
+ }
+}
