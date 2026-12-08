@@ -21,7 +21,8 @@ shrink_games:
 
 markets:                        # which fixtures each tab (table, accumulator, track record) covers
   over_1_5:
-    kickoffs: ["15:00"]         # UK kick-off times to include; [] = every kick-off time
+    kickoffs: ["15:00"]         # UK kick-off times to include on Saturdays; [] = every kick-off time.
+                                # A midweek run (any other day) always covers every kick-off time.
     exclude_leagues: []         # league names to leave out
   gibh:
     kickoffs: ["15:00"]

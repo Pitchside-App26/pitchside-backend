@@ -284,3 +284,14 @@ def test_livescore_fills_scottish_fixtures(monkeypatch):
     fx, _ = run_report._livescore_crosscheck(lg, date(2026, 10, 24), [{"home": "Hamilton", "away": "Alloa",
                                              "kickoff": "15:00"}], clubs, notes, problems)
     assert any(f.get("note", "").startswith("not on LiveScore") for f in fx)
+
+
+# Midweek (e.g. Tuesday evening) runs cover every kick-off; Saturdays stay 3pm only.
+def test_kickoff_rule_is_for_saturdays_only():
+    from football_goals import scope
+    cfg = run_report.load_config()
+    sat, tue = run_report.for_date(date(2026, 12, 5), cfg), run_report.for_date(date(2026, 12, 8), cfg)
+    assert sat is cfg and not scope.in_scope(sat, "o15", "League One", "19:45")
+    assert scope.in_scope(tue, "o15", "League One", "19:45")
+    assert not scope.in_scope(tue, "gibh", "National League North", "19:45")   # exclusions stay
+    assert cfg["markets"]["over_1_5"]["kickoffs"] == ["15:00"]                 # the original is untouched

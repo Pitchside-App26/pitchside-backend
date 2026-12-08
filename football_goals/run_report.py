@@ -8,6 +8,7 @@ fixtures to data/history.csv, and prints a summary for the Actions page."""
 from __future__ import annotations
 
 import argparse
+import copy
 import logging
 import os
 import sys
@@ -331,7 +332,20 @@ def acca_chance(a: dict, df, cfg: dict, mk: str) -> dict | None:
     return out
 
 
+def for_date(on: date, cfg: dict) -> dict:
+    """The kick-off rule (3pm only) is for Saturdays. Midweek, the evening games
+    are the card, so every kick-off time is in scope; league exclusions stay."""
+    if on.weekday() == 5:
+        return cfg
+    cfg = copy.deepcopy(cfg)
+    for m in (cfg.get("markets") or {}).values():
+        if isinstance(m, dict):
+            m["kickoffs"] = []
+    return cfg
+
+
 def run(on: date, cfg: dict, repick: bool = False) -> dict:
+    cfg = for_date(on, cfg)
     log.info("Report for %s", on.isoformat())
     loaded, failed = [], []
     try:
