@@ -2,6 +2,152 @@
   "note": "Bets shown on tracker.html. Each leg's game is ESPN's AWAY@HOME abbreviations; stat names are in tracker-core.js.",
   "bets": [
     {
+      "id": "issue-69-slip-1",
+      "book": "Spreadex",
+      "kind": "Football Accumulator",
+      "odds": "",
+      "dates": [
+        "20261208"
+      ],
+      "legs": [
+        {
+          "sport": "soccer",
+          "date": "20261208",
+          "home": "Accrington",
+          "away": "Tranmere",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261208",
+          "home": "Cambridge",
+          "away": "Exeter",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261208",
+          "home": "Stevenage",
+          "away": "Gillingham",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261208",
+          "home": "Wigan",
+          "away": "Doncaster",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261208",
+          "home": "Blackburn",
+          "away": "Norwich",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261208",
+          "home": "Brackley",
+          "away": "AFC Telford",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261208",
+          "home": "Eastleigh",
+          "away": "Hornchurch",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261208",
+          "home": "Harborough Town",
+          "away": "Kings Lynn",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261208",
+          "home": "Horsham",
+          "away": "Torquay",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261208",
+          "home": "Kidderminster",
+          "away": "Carlisle",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261208",
+          "home": "Millwall",
+          "away": "Sheff Utd",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261208",
+          "home": "QPR",
+          "away": "Wolves",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261208",
+          "home": "Wrexham",
+          "away": "Charlton",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261208",
+          "home": "AEK Athens",
+          "away": "Galatasaray",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261208",
+          "home": "West Ham",
+          "away": "Middlesbrough",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        }
+      ]
+    },
+    {
       "id": "issue-67-slip-1",
       "book": "Spreadex",
       "kind": "Football Accumulator",
