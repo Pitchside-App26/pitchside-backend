@@ -2,6 +2,73 @@
   "note": "Bets shown on tracker.html. Each leg's game is ESPN's AWAY@HOME abbreviations; stat names are in tracker-core.js.",
   "bets": [
     {
+      "id": "issue-70-slip-1",
+      "book": "Spreadex",
+      "kind": "Football Accumulator",
+      "odds": "",
+      "dates": [
+        "20261209"
+      ],
+      "legs": [
+        {
+          "sport": "soccer",
+          "date": "20261209",
+          "home": "Lincoln",
+          "away": "Stoke",
+          "type": "result",
+          "pick": "away"
+        },
+        {
+          "sport": "soccer",
+          "date": "20261209",
+          "home": "Preston",
+          "away": "Portsmouth",
+          "type": "result",
+          "pick": "away"
+        },
+        {
+          "sport": "soccer",
+          "date": "20261209",
+          "home": "LASK",
+          "away": "Fenerbahce",
+          "type": "result",
+          "pick": "away"
+        },
+        {
+          "sport": "soccer",
+          "date": "20261209",
+          "home": "Liverpool",
+          "away": "Porto",
+          "type": "result",
+          "pick": "home"
+        },
+        {
+          "sport": "soccer",
+          "date": "20261209",
+          "home": "PSV",
+          "away": "Atletico Madrid",
+          "type": "result",
+          "pick": "away"
+        },
+        {
+          "sport": "soccer",
+          "date": "20261209",
+          "home": "Southampton",
+          "away": "Burnley",
+          "type": "result",
+          "pick": "home"
+        },
+        {
+          "sport": "soccer",
+          "date": "20261209",
+          "home": "Stuttgart",
+          "away": "Lille",
+          "type": "result",
+          "pick": "home"
+        }
+      ]
+    },
+    {
       "id": "issue-69-slip-1",
       "book": "Spreadex",
       "kind": "Football Accumulator",
