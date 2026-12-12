@@ -706,36 +706,97 @@ report_date,league,home,away,league_name,kickoff,o15_combined,o15_venue,o15_leag
 2026-12-05,SCO4,Forfar,Clyde,Scottish League Two,15:00,84.5,78.9,82.4,67.2,65.3,67.6,leg,reserve,,,graded,1.0,4.0,1.0,3.0,True,True,2026-12-07T01:00:25+00:00,LiveScore
 2026-12-05,SCO4,Kelty Hearts,Spartans,Scottish League Two,15:00,82.7,81.2,82.4,71.9,70.0,67.6,leg,leg,,,graded,2.0,1.0,0.0,0.0,True,False,2026-12-07T01:00:25+00:00,LiveScore
 2026-12-05,SCO4,Stirling,Edinburgh City,Scottish League Two,15:00,82.9,83.5,82.4,67.2,66.8,67.6,leg,leg,,,graded,1.0,2.0,1.0,2.0,True,False,2026-12-07T01:00:25+00:00,LiveScore
-2026-12-08,ENG2,Blackburn,Norwich,Championship,19:45,79.5,81.3,76.8,62.4,63.1,61.8,reserve,reserve,,,pending,,,,,,,,
-2026-12-08,ENG2,Millwall,Sheffield United,Championship,19:45,76.5,75.1,76.8,62.4,60.2,61.8,,reserve,,,pending,,,,,,,,
-2026-12-08,ENG2,QPR,Wolves,Championship,19:45,75.0,75.1,76.8,59.0,61.6,61.8,,,,,pending,,,,,,,,
-2026-12-08,ENG2,Swansea,Bolton,Championship,19:45,76.5,73.0,76.8,64.7,60.2,61.8,,leg,,,pending,,,,,,,,
-2026-12-08,ENG2,West Brom,Cardiff,Championship,19:45,79.5,77.1,76.8,59.0,60.2,61.8,reserve,,,,pending,,,,,,,,
-2026-12-08,ENG2,Wrexham,Charlton,Championship,19:45,76.5,81.3,76.8,56.7,57.2,61.8,,,,,pending,,,,,,,,
-2026-12-08,ENG2,Birmingham,Watford,Championship,20:00,73.6,77.1,76.8,59.0,60.2,61.8,,,,,pending,,,,,,,,
-2026-12-08,ENG2,West Ham,Middlesbrough,Championship,20:00,80.9,79.2,76.8,64.7,63.1,61.8,leg,leg,,,pending,,,,,,,,
-2026-12-08,ENG5,Boreham Wood,Sutton,National League,19:00,87.6,86.6,84.4,64.3,65.6,63.8,leg,leg,,,pending,,,,,,,,
-2026-12-08,ENG5,Aldershot,Altrincham,National League,19:45,78.2,77.0,84.4,60.8,59.1,63.8,reserve,,,,pending,,,,,,,,
-2026-12-08,ENG5,Eastleigh,Hornchurch,National League,19:45,81.0,87.1,84.4,61.8,65.1,63.8,leg,,,,pending,,,,,,,,
-2026-12-08,ENG5,Harrogate,Woking,National League,19:45,83.3,84.6,84.4,66.5,64.1,63.8,leg,leg,,,pending,,,,,,,,
-2026-12-08,ENG5,Hartlepool,Forest Green,National League,19:45,83.3,79.7,84.4,60.6,59.7,63.8,leg,,,,pending,,,,,,,,
-2026-12-08,ENG5,Kidderminster,Carlisle,National League,19:45,81.9,82.3,84.4,62.1,63.7,63.8,leg,,,,pending,,,,,,,,
-2026-12-08,ENG5,Solihull,Worthing,National League,19:45,87.9,88.9,84.4,69.4,68.9,63.8,leg,leg,,,pending,,,,,,,,
-2026-12-08,ENG5,Southend,Boston Utd,National League,19:45,85.2,86.6,84.4,68.4,67.0,63.8,leg,leg,,,pending,,,,,,,,
-2026-12-08,ENG6N,Bedford Town,Oxford City,National League North,19:45,72.0,72.8,78.1,57.3,59.4,61.2,,,,,pending,,,,,,,,
-2026-12-08,ENG6N,Brackley Town,AFC Telford United,National League North,19:45,76.3,74.8,78.1,60.7,62.3,61.2,,,,,pending,,,,,,,,
-2026-12-08,ENG6N,Harborough Town FC,King's Lynn Town,National League North,19:45,76.0,78.8,78.1,62.4,63.7,61.2,,,,,pending,,,,,,,,
-2026-12-08,ENG6N,Hednesford,Merthyr Town,National League North,19:45,77.7,78.8,78.1,57.3,60.8,61.2,reserve,,,,pending,,,,,,,,
-2026-12-08,ENG6N,Hereford FC,Buxton,National League North,19:45,82.0,76.8,78.1,65.1,60.8,61.2,leg,,,,pending,,,,,,,,
-2026-12-08,ENG6N,Macclesfield FC,Marine,National League North,19:45,74.1,78.3,78.1,58.6,63.1,61.2,,,,,pending,,,,,,,,
-2026-12-08,ENG6N,South Shields,Scarborough Athletic,National League North,19:45,78.9,84.6,78.1,60.2,64.6,61.2,reserve,,,,pending,,,,,,,,
-2026-12-08,ENG6N,Spalding United,Radcliffe,National League North,19:45,77.7,74.8,78.1,57.3,62.3,61.2,reserve,,,,pending,,,,,,,,
-2026-12-08,ENG6N,Spennymoor Town,Morecambe,National League North,19:45,82.0,80.8,78.1,62.9,60.8,61.2,leg,,,,pending,,,,,,,,
-2026-12-08,ENG6N,Worksop Town,Darlington,National League North,19:45,80.3,78.8,78.1,69.2,65.1,61.2,leg,,,,pending,,,,,,,,
-2026-12-08,ENG6S,Chesham United,Weston Super Mare,National League South,19:45,83.7,83.0,79.8,65.5,65.1,59.2,leg,,,,pending,,,,,,,,
-2026-12-08,ENG6S,Dagenham & Redbridge,Dorking Wanderers,National League South,19:45,73.7,77.2,79.8,56.6,59.8,59.2,,,,,pending,,,,,,,,
-2026-12-08,ENG6S,Ebbsfleet United,Slough Town,National League South,19:45,81.4,77.9,79.8,56.2,59.4,59.2,leg,,,,pending,,,,,,,,
-2026-12-08,ENG6S,Horsham,Torquay United,National League South,19:45,79.7,77.9,79.8,56.8,56.6,59.2,leg,,,,pending,,,,,,,,
-2026-12-08,ENG6S,Maidenhead United,Truro City,National League South,19:45,76.7,75.4,79.8,53.5,54.6,59.2,,,,,pending,,,,,,,,
-2026-12-08,ENG6S,Tonbridge Angels,Braintree Town,National League South,19:45,81.5,83.8,79.8,63.0,62.1,59.2,leg,,,,pending,,,,,,,,
-2026-12-08,ENG6S,Walton and Hersham,Folkestone Invicta,National League South,19:45,86.5,85.6,79.8,63.9,61.8,59.2,leg,,,,pending,,,,,,,,
+2026-12-08,ENG2,Blackburn,Norwich,Championship,19:45,79.5,81.3,76.8,62.4,63.1,61.8,reserve,reserve,,,graded,2.0,2.0,0.0,1.0,True,True,2026-12-12T00:03:21+00:00,football-data.co.uk
+2026-12-08,ENG2,Millwall,Sheffield United,Championship,19:45,76.5,75.1,76.8,62.4,60.2,61.8,,reserve,,,graded,2.0,2.0,1.0,0.0,True,True,2026-12-12T00:03:21+00:00,football-data.co.uk
+2026-12-08,ENG2,QPR,Wolves,Championship,19:45,75.0,75.1,76.8,59.0,61.6,61.8,,,,,graded,0.0,1.0,0.0,0.0,False,False,2026-12-12T00:03:21+00:00,football-data.co.uk
+2026-12-08,ENG2,Swansea,Bolton,Championship,19:45,76.5,73.0,76.8,64.7,60.2,61.8,,leg,,,graded,1.0,2.0,0.0,1.0,True,True,2026-12-12T00:03:21+00:00,football-data.co.uk
+2026-12-08,ENG2,West Brom,Cardiff,Championship,19:45,79.5,77.1,76.8,59.0,60.2,61.8,reserve,,,,graded,1.0,1.0,1.0,0.0,True,True,2026-12-12T00:03:21+00:00,football-data.co.uk
+2026-12-08,ENG2,Wrexham,Charlton,Championship,19:45,76.5,81.3,76.8,56.7,57.2,61.8,,,,,graded,2.0,0.0,0.0,0.0,True,False,2026-12-12T00:03:21+00:00,football-data.co.uk
+2026-12-08,ENG2,Birmingham,Watford,Championship,20:00,73.6,77.1,76.8,59.0,60.2,61.8,,,,,graded,3.0,3.0,2.0,0.0,True,True,2026-12-12T00:03:21+00:00,football-data.co.uk
+2026-12-08,ENG2,West Ham,Middlesbrough,Championship,20:00,80.9,79.2,76.8,64.7,63.1,61.8,leg,leg,,,graded,0.0,2.0,0.0,1.0,True,True,2026-12-12T00:03:21+00:00,football-data.co.uk
+2026-12-08,ENG5,Boreham Wood,Sutton,National League,19:00,87.6,86.6,84.4,64.3,65.6,63.8,leg,leg,,,graded,2.0,2.0,1.0,0.0,True,True,2026-12-12T00:03:22+00:00,football-data.co.uk
+2026-12-08,ENG5,Aldershot,Altrincham,National League,19:45,78.2,77.0,84.4,60.8,59.1,63.8,reserve,,,,graded,1.0,0.0,1.0,0.0,False,False,2026-12-12T00:03:22+00:00,football-data.co.uk
+2026-12-08,ENG5,Eastleigh,Hornchurch,National League,19:45,81.0,87.1,84.4,61.8,65.1,63.8,leg,,,,graded,1.0,0.0,1.0,0.0,False,False,2026-12-12T00:03:22+00:00,football-data.co.uk
+2026-12-08,ENG5,Harrogate,Woking,National League,19:45,83.3,84.6,84.4,66.5,64.1,63.8,leg,leg,,,graded,1.0,2.0,1.0,0.0,True,True,2026-12-12T00:03:22+00:00,football-data.co.uk
+2026-12-08,ENG5,Hartlepool,Forest Green,National League,19:45,83.3,79.7,84.4,60.6,59.7,63.8,leg,,,,graded,1.0,1.0,0.0,1.0,True,True,2026-12-12T00:03:22+00:00,football-data.co.uk
+2026-12-08,ENG5,Kidderminster,Carlisle,National League,19:45,81.9,82.3,84.4,62.1,63.7,63.8,leg,,,,graded,1.0,3.0,1.0,0.0,True,True,2026-12-12T00:03:22+00:00,football-data.co.uk
+2026-12-08,ENG5,Solihull,Worthing,National League,19:45,87.9,88.9,84.4,69.4,68.9,63.8,leg,leg,,,graded,4.0,2.0,1.0,2.0,True,True,2026-12-12T00:03:22+00:00,football-data.co.uk
+2026-12-08,ENG5,Southend,Boston Utd,National League,19:45,85.2,86.6,84.4,68.4,67.0,63.8,leg,leg,,,graded,3.0,2.0,0.0,1.0,True,True,2026-12-12T00:03:22+00:00,football-data.co.uk
+2026-12-08,ENG6N,Bedford Town,Oxford City,National League North,19:45,72.0,72.8,78.1,57.3,59.4,61.2,,,,,graded,1.0,2.0,1.0,0.0,True,True,2026-12-12T00:03:23+00:00,LiveScore
+2026-12-08,ENG6N,Brackley Town,AFC Telford United,National League North,19:45,76.3,74.8,78.1,60.7,62.3,61.2,,,,,graded,2.0,4.0,2.0,1.0,True,True,2026-12-12T00:03:23+00:00,LiveScore
+2026-12-08,ENG6N,Harborough Town FC,King's Lynn Town,National League North,19:45,76.0,78.8,78.1,62.4,63.7,61.2,,,,,graded,2.0,2.0,0.0,0.0,True,False,2026-12-12T00:03:23+00:00,LiveScore
+2026-12-08,ENG6N,Hednesford,Merthyr Town,National League North,19:45,77.7,78.8,78.1,57.3,60.8,61.2,reserve,,,,graded,1.0,0.0,1.0,0.0,False,False,2026-12-12T00:03:23+00:00,LiveScore
+2026-12-08,ENG6N,Hereford FC,Buxton,National League North,19:45,82.0,76.8,78.1,65.1,60.8,61.2,leg,,,,graded,0.0,1.0,0.0,0.0,False,False,2026-12-12T00:03:23+00:00,LiveScore
+2026-12-08,ENG6N,Macclesfield FC,Marine,National League North,19:45,74.1,78.3,78.1,58.6,63.1,61.2,,,,,graded,2.0,1.0,0.0,0.0,True,False,2026-12-12T00:03:23+00:00,LiveScore
+2026-12-08,ENG6N,South Shields,Scarborough Athletic,National League North,19:45,78.9,84.6,78.1,60.2,64.6,61.2,reserve,,,,graded,0.0,1.0,0.0,1.0,False,False,2026-12-12T00:03:23+00:00,LiveScore
+2026-12-08,ENG6N,Spalding United,Radcliffe,National League North,19:45,77.7,74.8,78.1,57.3,62.3,61.2,reserve,,,,graded,1.0,1.0,1.0,0.0,True,True,2026-12-12T00:03:23+00:00,LiveScore
+2026-12-08,ENG6N,Spennymoor Town,Morecambe,National League North,19:45,82.0,80.8,78.1,62.9,60.8,61.2,leg,,,,graded,0.0,1.0,0.0,0.0,False,False,2026-12-12T00:03:23+00:00,LiveScore
+2026-12-08,ENG6N,Worksop Town,Darlington,National League North,19:45,80.3,78.8,78.1,69.2,65.1,61.2,leg,,,,graded,1.0,3.0,0.0,2.0,True,True,2026-12-12T00:03:23+00:00,LiveScore
+2026-12-08,ENG6S,Chesham United,Weston Super Mare,National League South,19:45,83.7,83.0,79.8,65.5,65.1,59.2,leg,,,,graded,2.0,0.0,1.0,0.0,True,True,2026-12-12T00:03:23+00:00,LiveScore
+2026-12-08,ENG6S,Dagenham & Redbridge,Dorking Wanderers,National League South,19:45,73.7,77.2,79.8,56.6,59.8,59.2,,,,,graded,0.0,3.0,0.0,2.0,True,True,2026-12-12T00:03:23+00:00,LiveScore
+2026-12-08,ENG6S,Ebbsfleet United,Slough Town,National League South,19:45,81.4,77.9,79.8,56.2,59.4,59.2,leg,,,,graded,2.0,0.0,1.0,0.0,True,True,2026-12-12T00:03:23+00:00,LiveScore
+2026-12-08,ENG6S,Horsham,Torquay United,National League South,19:45,79.7,77.9,79.8,56.8,56.6,59.2,leg,,,,graded,1.0,3.0,1.0,1.0,True,True,2026-12-12T00:03:23+00:00,LiveScore
+2026-12-08,ENG6S,Maidenhead United,Truro City,National League South,19:45,76.7,75.4,79.8,53.5,54.6,59.2,,,,,graded,1.0,6.0,0.0,2.0,True,True,2026-12-12T00:03:23+00:00,LiveScore
+2026-12-08,ENG6S,Tonbridge Angels,Braintree Town,National League South,19:45,81.5,83.8,79.8,63.0,62.1,59.2,leg,,,,graded,3.0,0.0,2.0,0.0,True,True,2026-12-12T00:03:23+00:00,LiveScore
+2026-12-08,ENG6S,Walton and Hersham,Folkestone Invicta,National League South,19:45,86.5,85.6,79.8,63.9,61.8,59.2,leg,,,,graded,1.0,1.0,0.0,1.0,True,True,2026-12-12T00:03:23+00:00,LiveScore
+2026-12-12,ENG1,Fulham,Brentford,Premier League,15:00,82.0,82.3,78.6,59.2,58.4,56.4,leg,,,,pending,,,,,,,,
+2026-12-12,ENG1,Ipswich,Newcastle,Premier League,15:00,80.3,82.3,78.6,58.0,53.6,56.4,reserve,,,,pending,,,,,,,,
+2026-12-12,ENG1,Liverpool,Leeds,Premier League,15:00,76.8,76.3,78.6,55.4,53.5,56.4,,,,,pending,,,,,,,,
+2026-12-12,ENG1,Man City,Chelsea,Premier League,17:30,82.0,78.1,78.6,58.0,55.9,56.4,,,,,pending,,,,,,,,
+2026-12-12,ENG2,Preston,Middlesbrough,Championship,12:30,78.8,74.2,77.1,63.1,56.9,61.7,,,,,pending,,,,,,,,
+2026-12-12,ENG2,QPR,Watford,Championship,12:30,71.6,72.2,77.1,56.5,59.8,61.7,,,,,pending,,,,,,,,
+2026-12-12,ENG2,Stoke,West Brom,Championship,12:30,74.5,74.2,77.1,53.1,52.6,61.7,,,,,pending,,,,,,,,
+2026-12-12,ENG2,Blackburn,Derby,Championship,15:00,80.2,84.2,77.1,66.5,65.5,61.7,reserve,reserve,,,pending,,,,,,,,
+2026-12-12,ENG2,Cardiff,Southampton,Championship,15:00,81.6,80.2,77.1,66.5,66.9,61.7,leg,reserve,,,pending,,,,,,,,
+2026-12-12,ENG2,Charlton,Swansea,Championship,15:00,77.3,76.2,77.1,59.8,64.0,61.7,,,,,pending,,,,,,,,
+2026-12-12,ENG2,Portsmouth,Birmingham,Championship,15:00,74.5,76.2,77.1,60.9,64.0,61.7,,,,,pending,,,,,,,,
+2026-12-12,ENG2,Sheffield United,Burnley,Championship,15:00,80.2,78.2,77.1,65.4,65.5,61.7,,,,,pending,,,,,,,,
+2026-12-12,ENG2,West Ham,Bristol City,Championship,15:00,77.3,80.2,77.1,64.3,65.5,61.7,,,,,pending,,,,,,,,
+2026-12-12,ENG2,Wolves,Millwall,Championship,15:00,75.9,80.2,77.1,60.9,62.6,61.7,,,,,pending,,,,,,,,
+2026-12-12,ENG3,Burton,Reading,League One,12:30,78.7,79.1,79.9,58.6,59.4,60.8,,,,,pending,,,,,,,,
+2026-12-12,ENG3,Stevenage,Stockport,League One,12:30,71.6,74.3,79.9,51.5,52.8,60.8,,,,,pending,,,,,,,,
+2026-12-12,ENG3,Bradford,AFC Wimbledon,League One,15:00,71.8,83.3,79.9,55.2,59.4,60.8,,,,,pending,,,,,,,,
+2026-12-12,ENG3,Doncaster,Bromley,League One,15:00,80.9,76.1,79.9,60.7,59.6,60.8,reserve,,,,pending,,,,,,,,
+2026-12-12,ENG3,Huddersfield,Leyton Orient,League One,15:00,80.9,78.2,79.9,61.9,58.2,60.8,leg,,,,pending,,,,,,,,
+2026-12-12,ENG3,Luton,Wigan,League One,15:00,80.1,78.7,79.9,64.0,60.3,60.8,,,,,pending,,,,,,,,
+2026-12-12,ENG3,Mansfield,Wycombe,League One,15:00,82.4,82.9,79.9,64.3,64.8,60.8,leg,,,,pending,,,,,,,,
+2026-12-12,ENG3,Milton Keynes Dons,Cambridge,League One,15:00,82.8,83.0,79.9,62.4,63.2,60.8,leg,,,,pending,,,,,,,,
+2026-12-12,ENG3,Notts County,Plymouth,League One,15:00,82.4,82.8,79.9,64.2,63.2,60.8,leg,,,,pending,,,,,,,,
+2026-12-12,ENG3,Oxford,Blackpool,League One,15:00,82.8,76.5,79.9,61.2,58.8,60.8,leg,,,,pending,,,,,,,,
+2026-12-12,ENG3,Peterboro,Barnsley,League One,15:00,84.3,82.9,79.9,67.1,66.2,60.8,leg,leg,,,pending,,,,,,,,
+2026-12-12,ENG4,Chesterfield,Grimsby,League Two,12:30,77.2,77.0,76.5,62.0,60.8,58.7,,,,,pending,,,,,,,,
+2026-12-12,ENG4,Tranmere,York,League Two,12:30,81.8,83.2,76.5,58.5,59.3,58.7,,,,,pending,,,,,,,,
+2026-12-12,ENG4,Barnet,Northampton,League Two,15:00,77.0,83.2,76.5,61.7,63.7,58.7,,,,,pending,,,,,,,,
+2026-12-12,ENG4,Bristol Rvs,Accrington,League Two,15:00,78.7,77.0,76.5,58.5,59.3,58.7,,,,,pending,,,,,,,,
+2026-12-12,ENG4,Cheltenham,Crewe,League Two,15:00,80.2,77.0,76.5,60.9,60.8,58.7,reserve,,,,pending,,,,,,,,
+2026-12-12,ENG4,Crawley Town,Newport County,League Two,15:00,75.3,72.8,76.5,56.9,54.9,58.7,,,,,pending,,,,,,,,
+2026-12-12,ENG4,Exeter,Rochdale,League Two,15:00,66.6,70.7,76.5,53.9,53.4,58.7,,,,,pending,,,,,,,,
+2026-12-12,ENG4,Fleetwood Town,Swindon,League Two,15:00,72.7,70.7,76.5,56.2,53.4,58.7,,,,,pending,,,,,,,,
+2026-12-12,ENG4,Oldham,Gillingham,League Two,15:00,78.7,77.0,76.5,59.7,60.8,58.7,,,,,pending,,,,,,,,
+2026-12-12,ENG4,Rotherham,Walsall,League Two,15:00,76.5,80.8,76.5,58.7,58.8,58.7,,,,,pending,,,,,,,,
+2026-12-12,ENG4,Salford,Colchester,League Two,15:00,76.9,74.9,76.5,59.2,60.8,58.7,,,,,pending,,,,,,,,
+2026-12-12,ENG4,Shrewsbury,Port Vale,League Two,15:00,76.8,76.6,76.5,58.0,57.3,58.7,,,,,pending,,,,,,,,
+2026-12-12,ENG6N,Chester FC,Chorley,National League North,15:00,77.4,72.4,77.3,56.8,55.9,60.3,,,,,pending,,,,,,,,
+2026-12-12,ENG6N,Hereford FC,Harborough Town FC,National League North,15:00,76.3,74.5,77.3,57.3,57.4,60.3,,,,,pending,,,,,,,,
+2026-12-12,ENG6N,Macclesfield FC,Worksop Town,National League North,15:00,75.6,75.9,77.3,61.9,61.2,60.3,,,,,pending,,,,,,,,
+2026-12-12,ENG6S,AFC Totton,Farnham Town,National League South,15:00,75.9,70.2,80.4,54.7,53.2,60.4,,,,,pending,,,,,,,,
+2026-12-12,ENG6S,Farnborough,Maidstone United,National League South,15:00,81.6,78.2,80.4,63.6,60.3,60.4,leg,,,,pending,,,,,,,,
+2026-12-12,ENG6S,Folkestone Invicta,Dorking Wanderers,National League South,15:00,85.5,85.4,80.4,66.1,67.5,60.4,leg,,,,pending,,,,,,,,
+2026-12-12,ENG6S,Hemel Hempstead,Braintree Town,National League South,15:00,83.0,85.7,80.4,65.8,66.5,60.4,leg,,,,pending,,,,,,,,
+2026-12-12,SCO1,Dundee United,St Mirren,Scottish Premiership,15:00,83.6,79.3,82.2,68.9,66.4,66.3,leg,leg,,,pending,,,,,,,,
+2026-12-12,SCO1,Falkirk,Aberdeen,Scottish Premiership,15:00,80.7,88.4,82.2,64.5,70.0,66.3,reserve,,,,pending,,,,,,,,
+2026-12-12,SCO1,Kilmarnock,Dundee,Scottish Premiership,15:00,80.7,84.0,82.2,68.1,70.0,66.3,reserve,leg,,,pending,,,,,,,,
+2026-12-12,SCO2,Ayr,Livingston,Scottish Championship,15:00,72.5,73.2,72.3,43.7,45.9,44.6,,,,,pending,,,,,,,,
+2026-12-12,SCO2,Dunfermline,Stenhousemuir,Scottish Championship,15:00,64.5,70.4,72.3,37.7,38.9,44.6,,,,,pending,,,,,,,,
+2026-12-12,SCO2,Inverness C,Queens Park,Scottish Championship,15:00,77.6,75.4,72.3,46.8,44.4,44.6,,,,,pending,,,,,,,,
+2026-12-12,SCO2,Raith Rvs,Morton,Scottish Championship,15:00,78.6,79.3,72.3,49.2,45.1,44.6,,,,,pending,,,,,,,,
+2026-12-12,SCO3,Alloa,Ross County,Scottish League One,15:00,83.3,81.1,81.0,65.9,62.7,60.7,leg,,,,pending,,,,,,,,
+2026-12-12,SCO3,Cove Rangers,Queen of Sth,Scottish League One,15:00,81.4,80.7,81.0,59.4,60.5,60.7,leg,,,,pending,,,,,,,,
+2026-12-12,SCO3,Montrose,Airdrie Utd,Scottish League One,15:00,81.7,85.4,81.0,64.7,68.7,60.7,leg,,,,pending,,,,,,,,
+2026-12-12,SCO3,Peterhead,Hamilton,Scottish League One,15:00,77.0,76.7,81.0,55.2,56.6,60.7,,,,,pending,,,,,,,,
+2026-12-12,SCO3,East Kilbride,East Fife,Scottish League One,17:30,81.5,81.1,81.0,58.3,59.6,60.7,,,,,pending,,,,,,,,
+2026-12-12,SCO4,Annan Athletic,Edinburgh City,Scottish League Two,15:00,76.9,81.9,82.3,62.1,63.5,65.8,,,,,pending,,,,,,,,
+2026-12-12,SCO4,Clyde,Elgin,Scottish League Two,15:00,83.4,86.3,82.3,67.0,68.0,65.8,leg,leg,,,pending,,,,,,,,
+2026-12-12,SCO4,Dumbarton,Kelty Hearts,Scottish League Two,15:00,83.2,81.9,82.3,67.8,66.5,65.8,leg,leg,,,pending,,,,,,,,
+2026-12-12,SCO4,Spartans,Stirling,Scottish League Two,15:00,88.0,86.0,82.3,70.3,70.7,65.8,leg,leg,,,pending,,,,,,,,
+2026-12-12,SCO4,Stranraer,Forfar,Scottish League Two,15:00,80.1,79.7,82.3,62.1,60.5,65.8,,,,,pending,,,,,,,,

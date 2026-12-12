@@ -1,0 +1,177 @@
+{
+ "locked_at": "2026-12-12T00:03+00:00",
+ "o15": {
+  "legs": [
+   [
+    "SCO4",
+    "Spartans",
+    "Stirling"
+   ],
+   [
+    "ENG6S",
+    "Folkestone Invicta",
+    "Dorking Wanderers"
+   ],
+   [
+    "ENG3",
+    "Peterboro",
+    "Barnsley"
+   ],
+   [
+    "SCO1",
+    "Dundee United",
+    "St Mirren"
+   ],
+   [
+    "SCO4",
+    "Clyde",
+    "Elgin"
+   ],
+   [
+    "SCO3",
+    "Alloa",
+    "Ross County"
+   ],
+   [
+    "SCO4",
+    "Dumbarton",
+    "Kelty Hearts"
+   ],
+   [
+    "ENG6S",
+    "Hemel Hempstead",
+    "Braintree Town"
+   ],
+   [
+    "ENG3",
+    "Milton Keynes Dons",
+    "Cambridge"
+   ],
+   [
+    "ENG3",
+    "Oxford",
+    "Blackpool"
+   ],
+   [
+    "ENG3",
+    "Mansfield",
+    "Wycombe"
+   ],
+   [
+    "ENG3",
+    "Notts County",
+    "Plymouth"
+   ],
+   [
+    "ENG1",
+    "Fulham",
+    "Brentford"
+   ],
+   [
+    "SCO3",
+    "Montrose",
+    "Airdrie Utd"
+   ],
+   [
+    "ENG2",
+    "Cardiff",
+    "Southampton"
+   ],
+   [
+    "ENG6S",
+    "Farnborough",
+    "Maidstone United"
+   ],
+   [
+    "SCO3",
+    "Cove Rangers",
+    "Queen of Sth"
+   ],
+   [
+    "ENG3",
+    "Huddersfield",
+    "Leyton Orient"
+   ]
+  ],
+  "reserves": [
+   [
+    "ENG3",
+    "Doncaster",
+    "Bromley"
+   ],
+   [
+    "SCO1",
+    "Falkirk",
+    "Aberdeen"
+   ],
+   [
+    "SCO1",
+    "Kilmarnock",
+    "Dundee"
+   ],
+   [
+    "ENG1",
+    "Ipswich",
+    "Newcastle"
+   ],
+   [
+    "ENG4",
+    "Cheltenham",
+    "Crewe"
+   ],
+   [
+    "ENG2",
+    "Blackburn",
+    "Derby"
+   ]
+  ],
+  "below_line": []
+ },
+ "gibh": {
+  "legs": [
+   [
+    "SCO4",
+    "Spartans",
+    "Stirling"
+   ],
+   [
+    "SCO1",
+    "Dundee United",
+    "St Mirren"
+   ],
+   [
+    "SCO1",
+    "Kilmarnock",
+    "Dundee"
+   ],
+   [
+    "SCO4",
+    "Dumbarton",
+    "Kelty Hearts"
+   ],
+   [
+    "ENG3",
+    "Peterboro",
+    "Barnsley"
+   ],
+   [
+    "SCO4",
+    "Clyde",
+    "Elgin"
+   ]
+  ],
+  "reserves": [
+   [
+    "ENG2",
+    "Cardiff",
+    "Southampton"
+   ],
+   [
+    "ENG2",
+    "Blackburn",
+    "Derby"
+   ]
+  ],
+  "below_line": []
+ }
+}
