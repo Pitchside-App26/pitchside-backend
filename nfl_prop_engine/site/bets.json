@@ -2,6 +2,197 @@
   "note": "Bets shown on tracker.html. Each leg's game is ESPN's AWAY@HOME abbreviations; stat names are in tracker-core.js.",
   "bets": [
     {
+      "id": "issue-71-slip-1",
+      "book": "Spreadex",
+      "kind": "Football Accumulator",
+      "odds": "",
+      "dates": [
+        "20261212"
+      ],
+      "legs": [
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Alloa",
+          "away": "Ross County",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Blackburn",
+          "away": "Derby",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Cheltenham",
+          "away": "Crewe",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Clyde",
+          "away": "Elgin",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Cove Rangers",
+          "away": "Queen of South",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Doncaster",
+          "away": "Bromley",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Dumbarton",
+          "away": "Kelty Hearts",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Dundee United",
+          "away": "St Mirren",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Falkirk",
+          "away": "Aberdeen",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Farnborough",
+          "away": "Maidstone",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Fulham",
+          "away": "Brentford",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Hemel Hempstead",
+          "away": "Braintree",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Huddersfield",
+          "away": "Leyton Orient",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Ipswich",
+          "away": "Newcastle",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Mansfield",
+          "away": "Wycombe",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "MK Dons",
+          "away": "Cambridge",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Montrose",
+          "away": "Airdrieonians",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Notts County",
+          "away": "Plymouth",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Oxford United",
+          "away": "Blackpool",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Peterborough",
+          "away": "Barnsley",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        }
+      ]
+    },
+    {
       "id": "issue-72-slip-1",
       "book": "bet365",
       "kind": "Football Accumulator",

@@ -153,3 +153,23 @@ issue,confirmed_at,date,competition,game,market,side,line,odds_text,book_price,b
 72,2026-12-12T14:34:34Z,2026-12-12,,Clyde v Elgin,match_goals,over,1.5,,,bet365,1,8,accumulator,BB4
 72,2026-12-12T14:34:34Z,2026-12-12,,Montrose v Airdrieonians,match_result,other,,,,bet365,1,9,accumulator,BB5
 72,2026-12-12T14:34:34Z,2026-12-12,,Montrose v Airdrieonians,match_goals,over,1.5,,,bet365,1,10,accumulator,BB5
+71,2026-12-12T14:40:10Z,2026-12-12,,Alloa v Ross County,match_goals,over,1.5,1/8,1.125,Spreadex,1,1,accumulator,
+71,2026-12-12T14:40:10Z,2026-12-12,,Blackburn v Derby,match_goals,over,1.5,2/7,1.2857,Spreadex,1,2,accumulator,
+71,2026-12-12T14:40:10Z,2026-12-12,,Cheltenham v Crewe,match_goals,over,1.5,2/9,1.2222,Spreadex,1,3,accumulator,
+71,2026-12-12T14:40:10Z,2026-12-12,,Clyde v Elgin,match_goals,over,1.5,1/7,1.1429,Spreadex,1,4,accumulator,
+71,2026-12-12T14:40:10Z,2026-12-12,,Cove Rangers v Queen of South,match_goals,over,1.5,1/7,1.1429,Spreadex,1,5,accumulator,
+71,2026-12-12T14:40:10Z,2026-12-12,,Doncaster v Bromley,match_goals,over,1.5,1/6,1.1667,Spreadex,1,6,accumulator,
+71,2026-12-12T14:40:10Z,2026-12-12,,Dumbarton v Kelty Hearts,match_goals,over,1.5,2/11,1.1818,Spreadex,1,7,accumulator,
+71,2026-12-12T14:40:10Z,2026-12-12,,Dundee United v St Mirren,match_goals,over,1.5,1/7,1.1429,Spreadex,1,8,accumulator,
+71,2026-12-12T14:40:10Z,2026-12-12,,Falkirk v Aberdeen,match_goals,over,1.5,2/9,1.2222,Spreadex,1,9,accumulator,
+71,2026-12-12T14:40:10Z,2026-12-12,,Farnborough v Maidstone,match_goals,over,1.5,1/8,1.125,Spreadex,1,10,accumulator,
+71,2026-12-12T14:40:10Z,2026-12-12,,Fulham v Brentford,match_goals,over,1.5,1/4,1.25,Spreadex,1,11,accumulator,
+71,2026-12-12T14:40:10Z,2026-12-12,,Hemel Hempstead v Braintree,match_goals,over,1.5,2/13,1.1538,Spreadex,1,12,accumulator,
+71,2026-12-12T14:40:10Z,2026-12-12,,Huddersfield v Leyton Orient,match_goals,over,1.5,1/6,1.1667,Spreadex,1,13,accumulator,
+71,2026-12-12T14:40:10Z,2026-12-12,,Ipswich v Newcastle,match_goals,over,1.5,2/11,1.1818,Spreadex,1,14,accumulator,
+71,2026-12-12T14:40:10Z,2026-12-12,,Mansfield v Wycombe,match_goals,over,1.5,1/6,1.1667,Spreadex,1,15,accumulator,
+71,2026-12-12T14:40:10Z,2026-12-12,,MK Dons v Cambridge,match_goals,over,1.5,1/4,1.25,Spreadex,1,16,accumulator,
+71,2026-12-12T14:40:10Z,2026-12-12,,Montrose v Airdrieonians,match_goals,over,1.5,2/11,1.1818,Spreadex,1,17,accumulator,
+71,2026-12-12T14:40:10Z,2026-12-12,,Notts County v Plymouth,match_goals,over,1.5,2/7,1.2857,Spreadex,1,18,accumulator,
+71,2026-12-12T14:40:10Z,2026-12-12,,Oxford United v Blackpool,match_goals,over,1.5,2/13,1.1538,Spreadex,1,19,accumulator,
+71,2026-12-12T14:40:10Z,2026-12-12,,Peterborough v Barnsley,match_goals,over,1.5,1/8,1.125,Spreadex,1,20,accumulator,
