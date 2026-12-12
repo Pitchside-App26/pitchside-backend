@@ -2,6 +2,102 @@
   "note": "Bets shown on tracker.html. Each leg's game is ESPN's AWAY@HOME abbreviations; stat names are in tracker-core.js.",
   "bets": [
     {
+      "id": "issue-72-slip-1",
+      "book": "bet365",
+      "kind": "Football Accumulator",
+      "odds": "",
+      "dates": [
+        "20261212"
+      ],
+      "legs": [
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Wolverhampton",
+          "away": "Millwall",
+          "type": "result",
+          "pick": "home"
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Wolverhampton",
+          "away": "Millwall",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Chester",
+          "away": "Chorley",
+          "type": "result",
+          "pick": "home"
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Chester",
+          "away": "Chorley",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Ayr",
+          "away": "Livingston",
+          "type": "result",
+          "pick": "away"
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Ayr",
+          "away": "Livingston",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Clyde",
+          "away": "Elgin",
+          "type": "result",
+          "pick": "home"
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Clyde",
+          "away": "Elgin",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Montrose",
+          "away": "Airdrieonians",
+          "type": "result",
+          "pick": "away"
+        },
+        {
+          "sport": "soccer",
+          "date": "20261212",
+          "home": "Montrose",
+          "away": "Airdrieonians",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        }
+      ]
+    },
+    {
       "id": "issue-70-slip-1",
       "book": "Spreadex",
       "kind": "Football Accumulator",
@@ -563,244 +659,6 @@
           "date": "20261202",
           "home": "Brentford",
           "away": "Arsenal",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        }
-      ]
-    },
-    {
-      "id": "issue-61-slip-1",
-      "book": "Spreadex",
-      "kind": "Football Accumulator",
-      "odds": "",
-      "dates": [
-        "20261201"
-      ],
-      "legs": [
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Leyton Orient",
-          "away": "Peterborough",
-          "type": "result",
-          "pick": "home"
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Accrington",
-          "away": "Crewe",
-          "type": "btts",
-          "side": "yes"
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Barnet",
-          "away": "Rotherham",
-          "type": "result",
-          "pick": "home"
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Chesterfield",
-          "away": "Exeter",
-          "type": "result",
-          "pick": "home"
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Huddersfield",
-          "away": "Stevenage",
-          "type": "result",
-          "pick": "home"
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Northampton",
-          "away": "Fleetwood",
-          "type": "btts",
-          "side": "yes"
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Plymouth",
-          "away": "Bromley",
-          "type": "result",
-          "pick": "home"
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Coventry",
-          "away": "Ipswich",
-          "type": "btts",
-          "side": "yes"
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Reading",
-          "away": "Doncaster",
-          "type": "result",
-          "pick": "home"
-        }
-      ]
-    },
-    {
-      "id": "issue-62-slip-1",
-      "book": "Spreadex",
-      "kind": "Football Accumulator",
-      "odds": "",
-      "dates": [
-        "20261201"
-      ],
-      "legs": [
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Accrington",
-          "away": "Crewe",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Barnet",
-          "away": "Rotherham",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Burton",
-          "away": "Wigan",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Dunfermline",
-          "away": "Arbroath",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Gillingham",
-          "away": "Swindon",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Harborough Town",
-          "away": "Radcliffe",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Huddersfield",
-          "away": "Stevenage",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Marine",
-          "away": "Bedford Town",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Notts County",
-          "away": "Wimbledon",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Oldham",
-          "away": "Bristol Rovers",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Oxford Utd",
-          "away": "Sheff Wed",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "CE Europa",
-          "away": "Rayo Vallecano",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Coventry",
-          "away": "Ipswich",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "FC Cartagena",
-          "away": "Elche",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Inter Milan",
-          "away": "Genoa",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261201",
-          "home": "Numancia",
-          "away": "Athletic Bilbao",
           "type": "goals",
           "side": "over",
           "line": 1.5
