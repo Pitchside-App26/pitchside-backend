@@ -246,3 +246,14 @@ test("'Dep.' on a slip is Deportivo (Portugalete v Deportivo, 2 Dec 2026)", () =
   assert.equal(T.findMatch(board, "Portugalete", "Dep.La Coruna").id, "a");
   assert.equal(T.findMatch(board, "Dep. Madryn", "Atlanta").id, "b");
 });
+
+test("second tiers and ESPN's names for Rennes and Olympiacos (13 Dec 2026 slip)", () => {
+  for (const slug of ["ger.2", "esp.2", "ita.2", "gre.1", "nor.1"]) assert.ok(T.SEARCH_LEAGUES.includes(slug), slug);
+  assert.equal(T.SEARCH_LEAGUES[T.SEARCH_LEAGUES.length - 1], "all");   // the catch-all is searched last
+  const board = [{ id: "a", home: { name: "Stade Rennais" }, away: { name: "AS Monaco" } },
+                 { id: "b", home: { name: "Atromitos" }, away: { name: "Olympiacos" } },
+                 { id: "c", home: { name: "VfL Bochum" }, away: { name: "1. FC Heidenheim 1846" } }];
+  assert.equal(T.findMatch(board, "Rennes", "Monaco").id, "a");
+  assert.equal(T.findMatch(board, "Atromitos", "Olympiakos").id, "b");
+  assert.equal(T.findMatch(board, "Bochum", "Heidenheim").id, "c");
+});

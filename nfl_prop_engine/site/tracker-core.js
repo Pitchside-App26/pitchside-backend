@@ -219,7 +219,12 @@
   const SEARCH_LEAGUES = ["eng.1", "eng.2", "eng.3", "eng.4", "eng.5", "sco.1", "sco.2", "esp.1", "ger.1", "ita.1",
     "fra.1", "ned.1", "por.1", "uefa.champions", "uefa.europa", "uefa.europa.conf", "eng.fa", "eng.league_cup",
     "eng.trophy", "sco.tennents", "sco.cis", "esp.copa_del_rey", "ita.coppa_italia", "ger.dfb_pokal",
-    "fra.coupe_de_france"];
+    "fra.coupe_de_france",
+    // Second tiers and other European leagues (13 Dec 2026 slip: Bochum, Granada, Modena, PAOK, Lillestrom...).
+    "ger.2", "esp.2", "ita.2", "fra.2", "eng.6", "gre.1", "nor.1", "swe.1", "den.1", "bel.1", "aut.1", "sui.1",
+    "tur.1", "sco.3", "sco.4",
+    // Last: ESPN's all-leagues board, for anything not listed above (it may not list every game).
+    "all"];
   const OFF = /POSTPONED|CANCEL|ABANDON|SUSPENDED|FORFEIT/;
 
   // Club names differ between sources ("Man Utd" / "Manchester United"); a
@@ -232,7 +237,8 @@
     ["bristol rvs", "bristol rovers"], ["hearts", "heart of midlothian"], ["st johnstone", "saint johnstone"],
     ["st mirren", "saint mirren"], ["raith rvs", "raith rovers"], ["airdrie", "airdrieonians"],
     ["sheff wed", "sheffield wednesday"], ["sheff utd", "sheffield united"], ["inter milan", "internazionale"],
-    ["athletic bilbao", "athletic club"], ["dep", "deportivo"]];
+    ["athletic bilbao", "athletic club"], ["dep", "deportivo"], ["rennes", "stade rennais"],
+    ["olympiakos", "olympiacos"]];
 
   function clubKey(name) {
     let s = String(name || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase()
