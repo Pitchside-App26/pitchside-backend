@@ -208,6 +208,9 @@
   const RELAY_LEAGUES = {
     "National League North": "ls:north", "National League South": "ls:south",
     "Scottish League One": "ls:sco3", "Scottish League Two": "ls:sco4",
+    // Leagues in European countries ESPN doesn't carry (Cyprus, Israel, Romania...):
+    // searched last, for slips that don't name the league.
+    "Other European leagues": "ls:other",
   };
   const GOALS_LEAGUES = {
     "Premier League": "eng.1", "Championship": "eng.2", "League One": "eng.3", "League Two": "eng.4",

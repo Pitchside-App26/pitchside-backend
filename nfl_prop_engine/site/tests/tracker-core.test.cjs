@@ -257,3 +257,11 @@ test("second tiers and ESPN's names for Rennes and Olympiacos (13 Dec 2026 slip)
   assert.equal(T.findMatch(board, "Atromitos", "Olympiakos").id, "b");
   assert.equal(T.findMatch(board, "Bochum", "Heidenheim").id, "c");
 });
+
+test("leagues ESPN lacks come through the relay as 'other' and are searched last (Cyprus, 13 Dec 2026)", () => {
+  const vals = Object.values(T.RELAY_LEAGUES);
+  assert.equal(vals[vals.length - 1], "ls:other");
+  const boards = T.parseRelay({ matches: [{ league: "other", id: "1", home: "Anorthosis", away: "AEL Limassol",
+    status: "NS", kickoff: "20261213140000", homeGoals: null, awayGoals: null }] });
+  assert.equal(T.findMatch(boards, "Anorthosis", "AEL Limassol").slug, "ls:other");
+});
