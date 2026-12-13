@@ -1,5 +1,5 @@
 // Pitchside live relay: a Cloudflare Worker (free plan) that passes LiveScore's
-// live scores for the four leagues ESPN doesn't cover to the bet tracker.
+// live scores for the leagues ESPN doesn't cover to the bet tracker.
 //
 //   GET https://<your-worker>.workers.dev/?date=20261114
 //   -> { "date": "20261114", "matches": [ { league, id, home, away, status, kickoff,
@@ -7,7 +7,7 @@
 //
 // LiveScore refuses requests made from a web page, so the tracker can't call
 // it directly; this Worker calls it from Cloudflare's servers instead, keeps
-// only the four leagues, and lets the tracker's site (and nobody else's) read
+// only those leagues, and lets the tracker's site (and nobody else's) read
 // the answer. Each date is cached for 30 seconds, so however often the page
 // refreshes, LiveScore sees at most two requests a minute.
 //
@@ -23,11 +23,22 @@ const LEAGUES = {
   "Scotland|League 2": "sco4",
 };
 
+// European football ESPN doesn't carry at all (13 Dec 2026: Anorthosis v AEL
+// Limassol, Cyprus "1st Division"). Every league in these countries goes out as
+// "other"; the tracker matches the clubs by name, so the league doesn't matter.
+const OTHER_COUNTRIES = new Set([
+  "Cyprus", "Israel", "Romania", "Bulgaria", "Croatia", "Serbia", "Poland", "Czech Republic", "Slovakia",
+  "Slovenia", "Hungary", "Ukraine", "Malta", "Bosnia and Herzegovina", "Montenegro", "North Macedonia",
+  "Albania", "Kosovo", "Georgia", "Armenia", "Azerbaijan", "Kazakhstan", "Moldova", "Belarus", "Lithuania",
+  "Latvia", "Estonia", "Finland", "Iceland", "Republic of Ireland", "Northern Ireland", "Wales",
+  "Luxembourg", "Faroe Islands", "Gibraltar", "San Marino",
+]);
+
 export function pickMatches(feed) {
   const num = v => (/^\d+$/.test(String(v ?? "").trim()) ? Number(v) : null);
   const out = [];
   for (const stage of (feed && feed.Stages) || []) {
-    const league = LEAGUES[`${stage.Cnm}|${stage.Snm}`];
+    const league = LEAGUES[`${stage.Cnm}|${stage.Snm}`] || (OTHER_COUNTRIES.has(stage.Cnm) ? "other" : null);
     if (!league) continue;
     for (const e of stage.Events || []) {
       out.push({
