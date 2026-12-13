@@ -1,0 +1,24 @@
+name: TEMP probe live feeds
+on:
+  push:
+    branches: [ccr-c752a3e8-uikena]
+    paths: [.github/workflows/probe-live-feeds.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for s in all fra.1 ger.2 esp.2 ita.2 gre.1 cyp.1 nor.1 nor.2 nor.playoff; do
+            echo "== $s"
+            curl -sS "https://site.api.espn.com/apis/site/v2/sports/soccer/$s/scoreboard?dates=20261213" | python3 -c "import json,sys
+          try: d=json.load(sys.stdin)
+          except Exception: print('   (no JSON)'); sys.exit()
+          keys=('Bochum','Heidenheim','Anorthosis','AEL','Atromitos','Olympiac','Olympiak','Granada','Girona','Lillestr','Troms','Rennes','Rennais','Monaco','rdoba','Castell','PAOK','Panathin','Modena','Catanzaro','Atl')
+          for e in d.get('events',[]):
+              c=e['competitions'][0]; t={x['homeAway']:x['team'].get('displayName') for x in c['competitors']}
+              n=str(t.get('home'))+' v '+str(t.get('away'))
+              if any(k in n for k in keys): print('  ', n, '|', e['date'], '|', (e.get('season') or {}).get('slug'), '|', [l.get('slug') for l in d.get('leagues',[])][:1])
+          print('   events:', len(d.get('events',[])), 'leagues:', [l.get('slug') for l in d.get('leagues',[])][:3])"
+          done
