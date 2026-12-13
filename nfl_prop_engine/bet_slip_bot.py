@@ -97,7 +97,7 @@ def ensure_label(number: int, labels: list[dict]) -> None:
 def download_images(urls: list[str]) -> tuple[list[tuple[str, bytes]], list[str]]:
     """No Authorization header: these are pre-signed storage URLs, and the
     GitHub token must never be sent to a host outside api.github.com."""
-    images, problems = [], []
+    images, problems, total = [], [], 0
     for n, url in enumerate(urls[: BET_SLIP["max_images"]], start=1):
         resp = requests.get(url, timeout=60)
         if resp.status_code != 200:
@@ -111,8 +111,13 @@ def download_images(urls: list[str]) -> tuple[list[tuple[str, bytes]], list[str]
             problems.append(f"Image {n} isn't a PNG, JPEG, GIF or WebP file.")
         elif len(data) > BET_SLIP["max_image_bytes"]:
             problems.append(f"Image {n} is over 5 MB. Attach a smaller screenshot.")
+        elif total + len(data) > BET_SLIP["max_total_bytes"]:
+            problems.append(f"Images {n} onwards weren't read: together the images are too large for one reading. "
+                            "Attach smaller screenshots, or split the slip over two issues.")
+            break
         else:
             images.append((media_type, data))
+            total += len(data)
     if len(urls) > BET_SLIP["max_images"]:
         problems.append(f"Only the first {BET_SLIP['max_images']} images were read.")
     return images, problems

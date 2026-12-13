@@ -306,3 +306,25 @@ def test_a_football_slip_needs_no_nfl_week_and_goes_on_the_tracker_only(gh, tmp_
     rows = list(csv.DictReader(open(gh.prices_path)))
     assert [(r["issue"], r["game"], r["book_price"]) for r in rows] == [
         ("5", "Forfar Athletic v Spartans", "2.1"), ("5", "Stockport County v Bolton Wanderers", "1.6667")]
+
+
+# Long slips: 4 screenshots used to be the cap, so legs on the 5th onwards were never read.
+def test_download_reads_every_screenshot_of_a_long_slip(monkeypatch):
+    class Resp:
+        status_code = 200
+        content = PNG
+    monkeypatch.setattr(bet_slip_bot.requests, "get", lambda url, timeout: Resp())
+    images, problems = bet_slip_bot.download_images([f"https://example/{n}" for n in range(8)])
+    assert len(images) == 8 and problems == []
+    images, problems = bet_slip_bot.download_images([f"https://example/{n}" for n in range(25)])
+    assert len(images) == 20 and problems == ["Only the first 20 images were read."]
+
+
+def test_download_stops_before_the_request_gets_too_big(monkeypatch):
+    class Resp:
+        status_code = 200
+        content = PNG
+    monkeypatch.setattr(bet_slip_bot.requests, "get", lambda url, timeout: Resp())
+    monkeypatch.setitem(bet_slip_bot.BET_SLIP, "max_total_bytes", 2 * len(PNG) + 1)
+    images, problems = bet_slip_bot.download_images([f"https://example/{n}" for n in range(5)])
+    assert len(images) == 2 and problems[0].startswith("Images 3 onwards weren't read")

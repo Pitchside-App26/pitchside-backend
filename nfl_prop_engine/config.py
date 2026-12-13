@@ -384,6 +384,9 @@ ANALYST_PICKS = {
 BET_SLIP = {
     "model": "claude-sonnet-5",  # same account/key/spend cap as the analyst sweep; the confirm step, not model tier, is the accuracy backstop
     "label": "bet-slip",
-    "max_images": 4,
+    # Long slips run to 5-8 screenshots; 4 cut them short (Dec 2026). Up to 20
+    # images per request, Claude keeps tall phone screenshots at full size.
+    "max_images": 20,
     "max_image_bytes": 5_000_000,  # Claude API per-image limit
+    "max_total_bytes": 22_000_000,  # all images together, kept under the 32 MB request limit once base64-encoded
 }
