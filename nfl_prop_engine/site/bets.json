@@ -2,6 +2,179 @@
   "note": "Bets shown on tracker.html. Each leg's game is ESPN's AWAY@HOME abbreviations; stat names are in tracker-core.js.",
   "bets": [
     {
+      "id": "issue-73-slip-1",
+      "book": "Spreadex",
+      "kind": "Football Accumulator",
+      "odds": "",
+      "dates": [
+        "20261213"
+      ],
+      "legs": [
+        {
+          "sport": "soccer",
+          "date": "20261213",
+          "home": "Bochum",
+          "away": "Heidenheim",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261213",
+          "home": "Atletico Madrid",
+          "away": "Valencia",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261213",
+          "home": "Anorthosis",
+          "away": "AEL Limassol",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261213",
+          "home": "Lincoln",
+          "away": "Norwich",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261213",
+          "home": "Lorient",
+          "away": "Lille",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261213",
+          "home": "Mainz",
+          "away": "Freiburg",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261213",
+          "home": "Atromitos",
+          "away": "Olympiakos",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261213",
+          "home": "Dep.La Coruna",
+          "away": "Athletic Bilbao",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261213",
+          "home": "Granada",
+          "away": "Girona",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261213",
+          "home": "Moreirense",
+          "away": "Famalicao",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261213",
+          "home": "Lillestrom",
+          "away": "Tromso",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261213",
+          "home": "Rennes",
+          "away": "Monaco",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261213",
+          "home": "Coventry",
+          "away": "Aston Villa",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261213",
+          "home": "Parma",
+          "away": "Fiorentina",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261213",
+          "home": "Cordoba",
+          "away": "CD Castellon",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261213",
+          "home": "PAOK",
+          "away": "Panathinaikos",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261213",
+          "home": "Modena",
+          "away": "Catanzano",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261213",
+          "home": "Crystal Palace",
+          "away": "Man Utd",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        }
+      ]
+    },
+    {
       "id": "issue-71-slip-1",
       "book": "Spreadex",
       "kind": "Football Accumulator",
@@ -686,170 +859,6 @@
           "date": "20261205",
           "home": "Yeovil",
           "away": "Hartlepool",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        }
-      ]
-    },
-    {
-      "id": "issue-65-slip-1",
-      "book": "Spreadex",
-      "kind": "Football Accumulator",
-      "odds": "",
-      "dates": [
-        "20261202"
-      ],
-      "legs": [
-        {
-          "sport": "soccer",
-          "date": "20261202",
-          "home": "Kaiserslautern",
-          "away": "Freiburg",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261202",
-          "home": "Ceuta",
-          "away": "Cadiz",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261202",
-          "home": "Portugalete",
-          "away": "Dep.La Coruna",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261202",
-          "home": "UE Sant Andreu",
-          "away": "Eibar",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261202",
-          "home": "Almeria",
-          "away": "Granada",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261202",
-          "home": "CD Eldense",
-          "away": "Tenerife",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261202",
-          "home": "Leonesa",
-          "away": "CD Castellon",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261202",
-          "home": "Mirandes",
-          "away": "Leganes",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261202",
-          "home": "Sabadell",
-          "away": "Gijon",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261202",
-          "home": "Zamora",
-          "away": "Valladolid",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261202",
-          "home": "Hull",
-          "away": "Nottingham Forest",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261202",
-          "home": "Falkirk",
-          "away": "Motherwell",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261202",
-          "home": "St Johnstone",
-          "away": "St Mirren",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261202",
-          "home": "Rayo Majadahonda",
-          "away": "Mallorca",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261202",
-          "home": "Aston Villa",
-          "away": "Everton",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261202",
-          "home": "Bournemouth",
-          "away": "Brighton",
-          "type": "goals",
-          "side": "over",
-          "line": 1.5
-        },
-        {
-          "sport": "soccer",
-          "date": "20261202",
-          "home": "Brentford",
-          "away": "Arsenal",
           "type": "goals",
           "side": "over",
           "line": 1.5
