@@ -241,10 +241,14 @@
     ["st mirren", "saint mirren"], ["raith rvs", "raith rovers"], ["airdrie", "airdrieonians"],
     ["sheff wed", "sheffield wednesday"], ["sheff utd", "sheffield united"], ["inter milan", "internazionale"],
     ["athletic bilbao", "athletic club"], ["dep", "deportivo"], ["rennes", "stade rennais"],
-    ["olympiakos", "olympiacos"]];
+    ["olympiakos", "olympiacos"], ["crvena zvezda", "red star belgrade"], ["univ", "universitatea"],
+    ["copenhagen", "kobenhavn"]];
+  // Letters NFKD doesn't split into a base letter + accent (ø in København, ß, ł...).
+  const LETTERS = { "ø": "o", "æ": "ae", "ß": "ss", "ł": "l", "đ": "d", "ð": "d", "þ": "th", "œ": "oe", "ı": "i" };
 
   function clubKey(name) {
-    let s = String(name || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase()
+    let s = String(name || "").toLowerCase().replace(/[øæßłđðþœı]/g, c => LETTERS[c]).normalize("NFKD")
+      .replace(/[̀-ͯ]/g, "")
       .replace(/[^a-z0-9& ]+/g, " ").replace(/\s+/g, " ").trim();
     for (const [k, v] of ALIASES) s = s.replace(new RegExp(`\\b${k}\\b`, "g"), v);
     return s;
