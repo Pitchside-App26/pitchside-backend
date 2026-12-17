@@ -265,3 +265,11 @@ test("leagues ESPN lacks come through the relay as 'other' and are searched last
     status: "NS", kickoff: "20261213140000", homeGoals: null, awayGoals: null }] });
   assert.equal(T.findMatch(boards, "Anorthosis", "AEL Limassol").slug, "ls:other");
 });
+
+test("local and English club names, and letters like ø (17 Dec 2026 Conference League)", () => {
+  const board = [{ id: "a", home: { name: "Red Star Belgrade" }, away: { name: "Trabzonspor" } },
+                 { id: "b", home: { name: "Universitatea Craiova" }, away: { name: "F.C. København" } }];
+  assert.equal(T.findMatch(board, "Crvena Zvezda", "Trabzonspor").id, "a");
+  assert.equal(T.findMatch(board, "Univ.Craiova", "Copenhagen").id, "b");
+  assert.equal(T.findMatch(board, "Craiova", "FC Kobenhavn").id, "b");
+});
