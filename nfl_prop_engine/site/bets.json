@@ -2,6 +2,47 @@
   "note": "Bets shown on tracker.html. Each leg's game is ESPN's AWAY@HOME abbreviations; stat names are in tracker-core.js.",
   "bets": [
     {
+      "id": "issue-81-slip-1",
+      "book": "Sky Bet",
+      "kind": "Football Accumulator",
+      "odds": "",
+      "dates": [
+        "20261219"
+      ],
+      "legs": [
+        {
+          "type": "other",
+          "label": "Dundee Utd v Kilmarnock \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
+          "note": "can't be followed live"
+        },
+        {
+          "type": "other",
+          "label": "Motherwell v Dundee \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
+          "note": "can't be followed live"
+        },
+        {
+          "type": "other",
+          "label": "St Mirren v Falkirk \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
+          "note": "can't be followed live"
+        },
+        {
+          "type": "other",
+          "label": "Hibernian v St Johnstone \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
+          "note": "can't be followed live"
+        },
+        {
+          "type": "other",
+          "label": "Wycombe v Doncaster \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
+          "note": "can't be followed live"
+        },
+        {
+          "type": "other",
+          "label": "Grimsby v Barnet \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
+          "note": "can't be followed live"
+        }
+      ]
+    },
+    {
       "id": "manual-skybet-20261218-eerste-divisie",
       "book": "Sky Bet",
       "kind": "@FootyAccums special: a goal and 3+ corners in each half of every Friday Eerste Divisie match",
