@@ -1,0 +1,33 @@
+name: TEMP probe live feeds
+on:
+  push:
+    branches: [ccr-c752a3e8-uikena]
+    paths: [.github/workflows/probe-live-feeds.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir p && cd p && npm init -y >/dev/null && npm i -s playwright@1.49.1 >/dev/null 2>&1 && npx playwright install chromium >/dev/null 2>&1
+          cat > t.js <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const b = await chromium.launch(); const p = await (await b.newContext({ viewport: { width: 390, height: 900 } })).newPage();
+            const reqs = {}; const errs = [];
+            p.on('pageerror', e => errs.push(e.message));
+            p.on('response', r => { const u = new URL(r.url()); const k = u.host + (u.searchParams.get('espn') ? ' espn' : '') + ' ' + r.status(); reqs[k] = (reqs[k] || 0) + 1; });
+            await p.goto('https://pitchside-app26.github.io/pitchside-backend/tracker.html?probe=' + Date.now());
+            await p.waitForTimeout(30000);
+            const L = (await p.locator('#bets').innerText()).split('\n');
+            for (const k of ['Blackpool v Burton', 'Gillingham v Cheltenham', 'Motherwell v Dundee · Over', 'Wycombe v Doncaster · Over', 'Crvena Zvezda v Trabzonspor', 'Kauno Zalgiris v Freiburg']) {
+              const i = L.findIndex(t => t.includes(k)); console.log('P', i < 0 ? 'missing ' + k : L.slice(i - 1, i + 3).join(' | '));
+            }
+            console.log('P "not found" legs:', L.filter(t => t.includes('match not found')).length, '| pills:', JSON.stringify(L.filter(t => /^(LIVE|WON|LOST|NOT STARTED|CHECK LEGS)$/i.test(t.trim()))));
+            const nf = []; L.forEach((t, i) => { if (t.includes('match not found')) nf.push(L[i - 1]); }); console.log('P not found:', JSON.stringify(nf));
+            console.log('P responses', JSON.stringify(reqs), '| page errors', errs.length);
+            await b.close();
+          })();
+          JS
+          node t.js | grep "^P "
