@@ -273,3 +273,29 @@ test("local and English club names, and letters like ø (17 Dec 2026 Conference 
   assert.equal(T.findMatch(board, "Univ.Craiova", "Copenhagen").id, "b");
   assert.equal(T.findMatch(board, "Craiova", "FC Kobenhavn").id, "b");
 });
+
+test("3+ corners in each half, from LiveScore's per-half counts (18 Dec 2026 special)", () => {
+  const leg = { sport: "soccer", type: "corners_half", min: 3, home: "NAC Breda", away: "Roda JC Kerkrade" };
+  const m = (state, period, final = false, name = "") => ({ state, period, final, name, off: false,
+    home: { name: "NAC Breda", score: 0 }, away: { name: "Roda JC Kerkrade", score: 0 } });
+  assert.equal(T.evaluateSoccerLeg(leg, m("pre", 0)).status, "pending");
+  assert.equal(T.evaluateSoccerLeg(leg, m("in", 1)).note, "corner count loading");
+  assert.equal(T.evaluateSoccerLeg(leg, m("in", 1), null, [[1, 1], [0, 0]]).status, "losing");
+  assert.equal(T.evaluateSoccerLeg(leg, m("in", 1), null, [[2, 1], [0, 0]]).status, "winning");
+  assert.equal(T.evaluateSoccerLeg(leg, m("in", 1, false, "STATUS_HALFTIME"), null, [[1, 1], [0, 0]]).status, "lost");
+  assert.equal(T.evaluateSoccerLeg(leg, m("in", 2), null, [[2, 2], [1, 1]]).status, "winning");
+  assert.equal(T.evaluateSoccerLeg(leg, m("in", 2), null, [[2, 2], [2, 1]]).status, "won");
+  assert.equal(T.evaluateSoccerLeg(leg, m("post", 2, true), null, [[3, 1], [1, 1]]).status, "lost");
+  const r = T.evaluateSoccerLeg(leg, m("in", 2), null, [[2, 2], [1, 1]]);
+  assert.deepEqual(r.corners, [4, 2]);
+  assert.match(T.soccerProgress(leg, r), /1st half 4 ✓ · 2nd half 2 \(3\+ each\)/);
+});
+
+test("the relay turns LiveScore's per-team, per-half stats into corners per half", async () => {
+  const { halfCorners } = await import("../../../relay/lower-leagues-worker.js");
+  // Almere City 6-2 VVV-Venlo, 11 Dec 2026: corners 2+3 and 2+0, as LiveScore sends them.
+  const json = { PStat: [{ 1: { Tnb: 1, Cos: 2 }, 2: { Tnb: 1, Cos: 3 } }, { 1: { Tnb: 2, Cos: 2 }, 2: { Tnb: 2, Cos: 0 } }] };
+  assert.deepEqual(halfCorners(json), [[2, 2], [3, 0]]);
+  assert.deepEqual(halfCorners({ PStat: [{ 1: { Cos: 1 } }, { 1: { Cos: 0 } }] }), [[1, 0], [0, 0]]);  // 2nd half not started
+  assert.equal(halfCorners({}), null);                                                               // before kick-off
+});

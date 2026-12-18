@@ -21,6 +21,7 @@ const LEAGUES = {
   "England|National League: South": "south",
   "Scotland|League 1": "sco3",
   "Scotland|League 2": "sco4",
+  "Netherlands|Eerste Divisie": "ned2",  // ESPN has it too, but corners per half come from LiveScore
 };
 
 // European football ESPN doesn't carry at all (13 Dec 2026: Anorthosis v AEL
@@ -57,6 +58,14 @@ export function pickMatches(feed) {
   return out;
 }
 
+// [[home, away] 1st half, [home, away] 2nd half] corners, or null before kick-off.
+export function halfCorners(json) {
+  const teams = (json && json.PStat) || [];
+  if (teams.length < 2) return null;
+  const cos = (team, half) => Number(((team || {})[half] || {}).Cos) || 0;
+  return [[cos(teams[0], "1"), cos(teams[1], "1")], [cos(teams[0], "2"), cos(teams[1], "2")]];
+}
+
 function respond(body, status, origin) {
   const headers = { "content-type": "application/json; charset=utf-8", "cache-control": `max-age=${CACHE_SECONDS}` };
   if (origin === ALLOWED_ORIGIN) {
@@ -74,6 +83,25 @@ export default {
         "access-control-allow-origin": ALLOWED_ORIGIN, "access-control-allow-methods": "GET", "vary": "Origin" } : {} });
     }
     if (request.method !== "GET") return respond({ error: "GET only" }, 405, origin);
+
+    // ?stats=<LiveScore event id>: corners in each half, as [[home, away] 1st half, [home, away] 2nd half].
+    // LiveScore's PStat lists each team's stats by half ("1", "2"); Cos is corners. Empty before kick-off.
+    const stats = new URL(request.url).searchParams.get("stats") || "";
+    if (stats) {
+      if (!/^\d{1,12}$/.test(stats)) return respond({ error: "stats must be a LiveScore event id" }, 400, origin);
+      const key = new Request(`https://relay.cache/stats-${stats}`);
+      let out = await (await caches.default.match(key))?.json?.();
+      if (!out) {
+        const up = await fetch(`https://prod-public-api.livescore.com/v1/api/app/statistics/soccer/${stats}`, {
+          headers: { "accept": "application/json", "user-agent": "Mozilla/5.0 (pitchside bet tracker relay)" },
+        });
+        if (!up.ok) return respond({ error: `LiveScore answered ${up.status}` }, 502, origin);
+        out = { event: stats, corners: halfCorners(await up.json()) };
+        ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), {
+          headers: { "cache-control": `max-age=${CACHE_SECONDS}` } })));
+      }
+      return respond(out, 200, origin);
+    }
 
     const date = new URL(request.url).searchParams.get("date") || "";
     if (!/^\d{8}$/.test(date)) return respond({ error: "add ?date=YYYYMMDD" }, 400, origin);

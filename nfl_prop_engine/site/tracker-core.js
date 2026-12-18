@@ -161,6 +161,17 @@
         note: player ? "" : (final ? "not in the box score (did he play?)" : "no stats yet") };
       return out;
     }
+    if (leg.type === "corners_half") {
+      // corners: [[home, away] 1st half, [home, away] 2nd half], from LiveScore via the relay.
+      if (!corners) return { ...base, value: null, status: "unknown", note: "corner count loading" };
+      const first = corners[0][0] + corners[0][1], second = corners[1][0] + corners[1][1], need = leg.min || 3;
+      const firstOver = match.period >= 2 || match.name === "STATUS_HALFTIME" || final;
+      let status;
+      if (first >= need && second >= need) status = "won";
+      else if ((firstOver && first < need) || (final && second < need)) status = "lost";
+      else status = first >= need ? "winning" : "losing";   // as goal in both halves: on track once the 1st half is done
+      return { ...base, value: first + second, corners: [first, second], status };
+    }
     return { ...base, status: "unknown", note: `unknown leg type ${leg.type}` };
   }
 
@@ -327,7 +338,7 @@
     return !!match && match.state !== "pre" && (leg.type === "gibh" || /AET|PEN/.test(match.name));
   }
 
-  function evaluateSoccerLeg(leg, match, halves) {
+  function evaluateSoccerLeg(leg, match, halves, corners) {
     if (!match) return { status: "unknown", note: "match not found on the live feed" };
     const base = { match };
     if (match.off) return { ...base, status: "void", note: "postponed or abandoned" };
@@ -359,6 +370,17 @@
       else status = first > 0 ? "winning" : "losing";
       return { ...base, value: total, halves: [first, second], status };
     }
+    if (leg.type === "corners_half") {
+      // corners: [[home, away] 1st half, [home, away] 2nd half], from LiveScore via the relay.
+      if (!corners) return { ...base, value: null, status: "unknown", note: "corner count loading" };
+      const first = corners[0][0] + corners[0][1], second = corners[1][0] + corners[1][1], need = leg.min || 3;
+      const firstOver = match.period >= 2 || match.name === "STATUS_HALFTIME" || final;
+      let status;
+      if (first >= need && second >= need) status = "won";
+      else if ((firstOver && first < need) || (final && second < need)) status = "lost";
+      else status = first >= need ? "winning" : "losing";   // as goal in both halves: on track once the 1st half is done
+      return { ...base, value: first + second, corners: [first, second], status };
+    }
     return { ...base, status: "unknown", note: `unknown leg type ${leg.type}` };
   }
 
@@ -372,6 +394,10 @@
     if (leg.type === "gibh" && r.halves) {
       const [f, s] = r.halves;
       return `1st half ${f > 0 ? "✓" : "–"} · 2nd half ${s > 0 ? "✓" : "–"}`;
+    }
+    if (leg.type === "corners_half" && r.corners) {
+      const [f, s] = r.corners, need = leg.min || 3;
+      return `corners: 1st half ${f}${f >= need ? " ✓" : ""} · 2nd half ${s}${s >= need ? " ✓" : ""} (${need}+ each)`;
     }
     return "";
   }

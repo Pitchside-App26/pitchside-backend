@@ -2,6 +2,153 @@
   "note": "Bets shown on tracker.html. Each leg's game is ESPN's AWAY@HOME abbreviations; stat names are in tracker-core.js.",
   "bets": [
     {
+      "id": "manual-skybet-20261218-eerste-divisie",
+      "book": "Sky Bet",
+      "kind": "@FootyAccums special: a goal and 3+ corners in each half of every Friday Eerste Divisie match",
+      "odds": "80/1",
+      "dates": [
+        "20261218"
+      ],
+      "legs": [
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "De Graafschap",
+          "away": "Heracles",
+          "type": "gibh"
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "De Graafschap",
+          "away": "Heracles",
+          "type": "corners_half",
+          "min": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "FC Dordrecht",
+          "away": "FC Den Bosch",
+          "type": "gibh"
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "FC Dordrecht",
+          "away": "FC Den Bosch",
+          "type": "corners_half",
+          "min": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "FC Volendam",
+          "away": "FC Emmen",
+          "type": "gibh"
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "FC Volendam",
+          "away": "FC Emmen",
+          "type": "corners_half",
+          "min": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "Helmond Sport",
+          "away": "Jong AZ Alkmaar",
+          "type": "gibh"
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "Helmond Sport",
+          "away": "Jong AZ Alkmaar",
+          "type": "corners_half",
+          "min": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "Jong PSV",
+          "away": "FC Eindhoven",
+          "type": "gibh"
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "Jong PSV",
+          "away": "FC Eindhoven",
+          "type": "corners_half",
+          "min": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "MVV Maastricht",
+          "away": "TOP Oss",
+          "type": "gibh"
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "MVV Maastricht",
+          "away": "TOP Oss",
+          "type": "corners_half",
+          "min": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "NAC Breda",
+          "away": "Roda JC Kerkrade",
+          "type": "gibh"
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "NAC Breda",
+          "away": "Roda JC Kerkrade",
+          "type": "corners_half",
+          "min": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "RKC Waalwijk",
+          "away": "Jong Ajax",
+          "type": "gibh"
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "RKC Waalwijk",
+          "away": "Jong Ajax",
+          "type": "corners_half",
+          "min": 3
+        }
+      ]
+    },
+    {
       "id": "issue-77-slip-1",
       "book": "Spreadex",
       "kind": "Football Accumulator",
