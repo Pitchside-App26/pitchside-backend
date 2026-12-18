@@ -1,0 +1,45 @@
+name: Football goals - collect corners per half
+# Collects each finished match's goals and corners per half from LiveScore
+# for the report's 11 leagues into football_goals/data/corners_halves.csv.
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "First date (YYYY-MM-DD)"
+        default: "2026-07-15"
+      end:
+        description: "Last date (YYYY-MM-DD); blank = yesterday"
+        default: ""
+  push:
+    branches: [ccr-c752a3e8-uikena]
+    paths: [.github/workflows/football-goals-corners.yml]
+permissions:
+  contents: write
+concurrency:
+  group: football-goals-corners
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Collect
+        env:
+          START: ${{ inputs.start || '2026-07-15' }}
+          END: ${{ inputs.end }}
+        run: |
+          END=${END:-$(date -u -d yesterday +%F)}
+          python -m football_goals.corners collect --start "$START" --end "$END"
+      - name: Commit the data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add football_goals/data/corners_halves.csv
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: collect goals and corners per half"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done; exit 1
