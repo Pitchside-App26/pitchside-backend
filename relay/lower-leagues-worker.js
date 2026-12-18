@@ -103,9 +103,15 @@ export default {
       const key = new Request(`https://relay.cache/espn/${espn}`);
       let text = await (await caches.default.match(key))?.text?.();
       if (!text) {
-        const up = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${espn}`, {
-          headers: { "accept": "application/json", "user-agent": "Mozilla/5.0 (pitchside bet tracker relay)" },
-        });
+        // ESPN now and then fails a request in a burst: try up to three times.
+        let up;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          up = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${espn}`, {
+            headers: { "accept": "application/json", "user-agent": "Mozilla/5.0 (pitchside bet tracker relay)" },
+          });
+          if (up.ok) break;
+          await new Promise(r => setTimeout(r, 400 * (attempt + 1)));
+        }
         if (!up.ok) return respond({ error: `ESPN answered ${up.status}` }, 502, origin);
         text = await up.text();
         ctx.waitUntil(caches.default.put(key, new Response(text, { headers: { "cache-control": `max-age=${CACHE_SECONDS}` } })));
