@@ -172,8 +172,12 @@
   const ESPN_ROOT = "https://site.api.espn.com/apis/site/v2/sports/";
   async function getJson(url) {
     if (LOWER_LEAGUE_RELAY && url.startsWith(ESPN_ROOT)) {
-      try { return await fetchJson(`${LOWER_LEAGUE_RELAY}?espn=${encodeURIComponent(url.slice(ESPN_ROOT.length))}`); }
-      catch (e) { /* fall through to ESPN */ }
+      const viaRelay = `${LOWER_LEAGUE_RELAY}?espn=${encodeURIComponent(url.slice(ESPN_ROOT.length))}`;
+      try { return await fetchJson(viaRelay); }
+      catch (e) {   // one more try a moment later before giving up on this round
+        await new Promise(r => setTimeout(r, 1500));
+        try { return await fetchJson(viaRelay); } catch (e2) { /* fall through to ESPN */ }
+      }
     }
     return fetchJson(url);
   }
