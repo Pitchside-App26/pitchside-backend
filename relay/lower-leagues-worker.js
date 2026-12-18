@@ -63,6 +63,13 @@ export function pickMatches(feed) {
   return out;
 }
 
+// ESPN pages the tracker reads. Browsers on the tracker's site get no CORS
+// permission from ESPN (seen 18 Dec 2026: every request blocked, though a
+// server's requests are answered), so they come through here. Only these four
+// shapes are passed on: this is not an open proxy.
+const ESPN_PATH = /^(soccer\/[a-z0-9._]{2,40}\/(scoreboard\?dates=\d{8}|summary\?event=\d{1,12})|football\/nfl\/(scoreboard\?dates=\d{8}|summary\?event=\d{1,12}))$/;
+export const espnAllowed = path => ESPN_PATH.test(path);
+
 // [[home, away] 1st half, [home, away] 2nd half] corners, or null before kick-off.
 export function halfCorners(json) {
   const teams = (json && json.PStat) || [];
@@ -88,6 +95,25 @@ export default {
         "access-control-allow-origin": ALLOWED_ORIGIN, "access-control-allow-methods": "GET", "vary": "Origin" } : {} });
     }
     if (request.method !== "GET") return respond({ error: "GET only" }, 405, origin);
+
+    // ?espn=<path after /apis/site/v2/sports/>: ESPN's scoreboard or match summary, cached 30 s.
+    const espn = new URL(request.url).searchParams.get("espn") || "";
+    if (espn) {
+      if (!espnAllowed(espn)) return respond({ error: "not an ESPN page the tracker reads" }, 400, origin);
+      const key = new Request(`https://relay.cache/espn/${espn}`);
+      let text = await (await caches.default.match(key))?.text?.();
+      if (!text) {
+        const up = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${espn}`, {
+          headers: { "accept": "application/json", "user-agent": "Mozilla/5.0 (pitchside bet tracker relay)" },
+        });
+        if (!up.ok) return respond({ error: `ESPN answered ${up.status}` }, 502, origin);
+        text = await up.text();
+        ctx.waitUntil(caches.default.put(key, new Response(text, { headers: { "cache-control": `max-age=${CACHE_SECONDS}` } })));
+      }
+      const headers = { "content-type": "application/json; charset=utf-8", "cache-control": `max-age=${CACHE_SECONDS}` };
+      if (origin === ALLOWED_ORIGIN) { headers["access-control-allow-origin"] = ALLOWED_ORIGIN; headers["vary"] = "Origin"; }
+      return new Response(text, { status: 200, headers });
+    }
 
     // ?stats=<LiveScore event id>: corners in each half, as [[home, away] 1st half, [home, away] 2nd half].
     // LiveScore's PStat lists each team's stats by half ("1", "2"); Cos is corners. Empty before kick-off.

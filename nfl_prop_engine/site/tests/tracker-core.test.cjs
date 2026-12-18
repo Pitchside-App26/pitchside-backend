@@ -321,3 +321,16 @@ test("one half of a match: a goal and 3+ corners in that half (18 Dec 2026 speci
   assert.equal(T.evaluateSoccerLeg(h2, m("in", 2), [[1, 0], [1, 0]], [[2, 1], [2, 1]]).status, "won");
   assert.equal(T.evaluateSoccerLeg(h2, m("post", 2, true), [[1, 0], [1, 0]], [[2, 1], [1, 1]]).status, "lost");
 });
+
+test("the relay passes on only the four ESPN pages the tracker reads", async () => {
+  const { pathToFileURL } = require("node:url");
+  const { espnAllowed } = await import(pathToFileURL(path.join(__dirname, "../../../relay/lower-leagues-worker.js")).href);
+  for (const ok of ["soccer/eng.3/scoreboard?dates=20261219", "soccer/uefa.europa.conf/summary?event=401912257",
+    "football/nfl/scoreboard?dates=20261220", "football/nfl/summary?event=401772900", "soccer/all/scoreboard?dates=20261213"]) {
+    assert.ok(espnAllowed(ok), ok);
+  }
+  for (const bad of ["soccer/eng.3/teams", "football/nfl/scoreboard?dates=20261220&x=1", "../../etc", "basketball/nba/scoreboard?dates=20261220",
+    "soccer/eng.3/scoreboard?dates=2026121", "https://evil.example/soccer/eng.1/scoreboard?dates=20261219"]) {
+    assert.ok(!espnAllowed(bad), bad);
+  }
+});
