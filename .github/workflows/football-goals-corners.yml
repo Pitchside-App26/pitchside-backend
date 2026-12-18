@@ -12,7 +12,7 @@ on:
         default: ""
   push:
     branches: [ccr-c752a3e8-uikena]
-    paths: [.github/workflows/football-goals-corners.yml]
+    paths: [.github/workflows/football-goals-corners.yml, football_goals/corners.py]
 permissions:
   contents: write
 concurrency:

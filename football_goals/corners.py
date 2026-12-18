@@ -34,9 +34,12 @@ STATS_URL = "https://prod-public-api.livescore.com/v1/api/app/statistics/soccer/
 HEADERS = {"accept": "application/json", "user-agent": "Mozilla/5.0 (pitchside goals report)"}
 COLUMNS = ["date", "league", "eid", "home", "away", "hg1", "ag1", "hg2", "ag2", "hc1", "ac1", "hc2", "ac2"]
 # LiveScore (country, stage) -> league key. Stage names as LiveScore writes them.
+# No corner statistics on LiveScore for the National League and North/South
+# (checked Dec 2026): those matches are saved without corners and not rated.
 STAGES = {
     ("England", "Premier League"): "ENG1", ("England", "Championship"): "ENG2",
     ("England", "League One"): "ENG3", ("England", "League Two"): "ENG4",
+    ("England", "League 1"): "ENG3", ("England", "League 2"): "ENG4",
     ("England", "National League"): "ENG5", ("England", "National League: North"): "ENG6N",
     ("England", "National League: South"): "ENG6S",
     ("Scotland", "Premiership"): "SCO1", ("Scotland", "Championship"): "SCO2",
