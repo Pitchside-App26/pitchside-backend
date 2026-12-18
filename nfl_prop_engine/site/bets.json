@@ -2,6 +2,238 @@
   "note": "Bets shown on tracker.html. Each leg's game is ESPN's AWAY@HOME abbreviations; stat names are in tracker-core.js.",
   "bets": [
     {
+      "id": "issue-82-slip-1",
+      "book": "Spreadex",
+      "kind": "Football Accumulator",
+      "odds": "",
+      "dates": [
+        "20261219"
+      ],
+      "legs": [
+        {
+          "sport": "soccer",
+          "date": "20261219",
+          "home": "Airdrieonians",
+          "away": "Ross County",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261219",
+          "home": "Blackpool",
+          "away": "Burton",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261219",
+          "home": "Bournemouth",
+          "away": "Coventry",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261219",
+          "home": "Buxton",
+          "away": "Southport",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261219",
+          "home": "Chorley",
+          "away": "South Shields",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261219",
+          "home": "East Fife",
+          "away": "Cove Rangers",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261219",
+          "home": "Elgin",
+          "away": "Spartans",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261219",
+          "home": "Folkestone Inv.",
+          "away": "Ebbsfleet",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261219",
+          "home": "Forfar",
+          "away": "Dumbarton",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261219",
+          "home": "Gillingham",
+          "away": "Cheltenham",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261219",
+          "home": "Hampton & Richmond",
+          "away": "Weston Super Mare",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261219",
+          "home": "Hebburn Town",
+          "away": "Brackley",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261219",
+          "home": "Hibernian",
+          "away": "St Johnstone",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261219",
+          "home": "Kelty Hearts",
+          "away": "Clyde",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261219",
+          "home": "Merthyr Town",
+          "away": "Spennymoor",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261219",
+          "home": "Montrose",
+          "away": "East Kilbride",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261219",
+          "home": "Motherwell",
+          "away": "Dundee",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261219",
+          "home": "Stirling",
+          "away": "Annan",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261219",
+          "home": "Torquay",
+          "away": "Tonbridge Angels",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "sport": "soccer",
+          "date": "20261219",
+          "home": "Wycombe",
+          "away": "Doncaster",
+          "type": "goals",
+          "side": "over",
+          "line": 1.5
+        }
+      ]
+    },
+    {
+      "id": "issue-81-slip-1",
+      "book": "Sky Bet",
+      "kind": "Football Accumulator",
+      "odds": "",
+      "dates": [
+        "20261219"
+      ],
+      "legs": [
+        {
+          "type": "other",
+          "label": "Dundee Utd v Kilmarnock \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
+          "note": "can't be followed live"
+        },
+        {
+          "type": "other",
+          "label": "Motherwell v Dundee \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
+          "note": "can't be followed live"
+        },
+        {
+          "type": "other",
+          "label": "St Mirren v Falkirk \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
+          "note": "can't be followed live"
+        },
+        {
+          "type": "other",
+          "label": "Hibernian v St Johnstone \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
+          "note": "can't be followed live"
+        },
+        {
+          "type": "other",
+          "label": "Wycombe v Doncaster \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
+          "note": "can't be followed live"
+        },
+        {
+          "type": "other",
+          "label": "Grimsby v Barnet \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
+          "note": "can't be followed live"
+        }
+      ]
+    },
+    {
       "id": "manual-skybet-20261218-eerste-divisie",
       "book": "Sky Bet",
       "kind": "@FootyAccums special: a goal and 3+ corners in each half of every Friday Eerste Divisie match",
