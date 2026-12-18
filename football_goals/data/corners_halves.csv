@@ -1,0 +1,1968 @@
+date,league,eid,home,away,hg1,ag1,hg2,ag2,hc1,ac1,hc2,ac2
+2026-07-31,SCO1,1792775,Dundee United,Rangers,1,0,0,1,3,4,2,6
+2026-08-01,SCO1,1792786,Aberdeen,Hearts,0,1,2,0,2,1,2,5
+2026-08-01,SCO1,1792785,Falkirk,St. Mirren,0,1,0,1,2,3,5,4
+2026-08-01,SCO2,1793157,Ayr United,Arbroath,1,0,1,0,3,5,0,2
+2026-08-01,SCO2,1793156,Greenock Morton,Partick Thistle,0,0,0,1,1,1,3,0
+2026-08-01,SCO2,1793158,Inverness CT,Dunfermline Athletic,0,0,0,0,3,0,2,2
+2026-08-01,SCO2,1793160,Livingston,Queen's Park,0,0,2,0,7,0,2,0
+2026-08-01,SCO2,1793155,Raith Rovers,Stenhousemuir,1,1,0,0,2,1,2,1
+2026-08-01,SCO3,1793344,Alloa Athletic,East Fife,0,0,0,0,7,2,5,1
+2026-08-01,SCO3,1793346,Cove Rangers,Airdrieonians,0,0,0,0,3,4,1,1
+2026-08-01,SCO3,1793343,East Kilbride,Queen of the South,3,1,2,0,2,1,2,0
+2026-08-01,SCO3,1793345,Montrose,Hamilton Academical,0,2,0,3,2,5,2,4
+2026-08-01,SCO3,1793347,Peterhead,Ross County,0,0,0,1,1,4,2,2
+2026-08-01,SCO4,1792982,Annan Athletic,Spartans,1,0,1,4,3,1,4,2
+2026-08-01,SCO4,1792987,Clyde,Stranraer,3,1,0,0,2,3,5,4
+2026-08-01,SCO4,1792984,Edinburgh City,Elgin City,0,3,0,2,1,3,2,2
+2026-08-01,SCO4,1792981,Forfar Athletic,Kelty Hearts,1,0,0,0,4,1,0,4
+2026-08-01,SCO4,1792983,Stirling Albion,Dumbarton,1,0,1,0,3,2,4,6
+2026-08-02,SCO1,1792778,Hibernian,Motherwell,0,1,1,1,2,2,7,0
+2026-08-02,SCO1,1792776,St. Johnstone,Kilmarnock,1,1,3,2,4,1,2,2
+2026-08-03,SCO1,1792777,Celtic,Dundee FC,0,0,1,0,6,3,3,1
+2026-08-07,SCO2,1793162,Partick Thistle,Livingston,2,0,0,0,6,2,3,8
+2026-08-08,ENG5,1823411,AFC Fylde,Wealdstone,0,0,2,2,,,,
+2026-08-08,ENG5,1823410,Altrincham,Southend United,1,1,0,2,,,,
+2026-08-08,ENG5,1823405,Boreham Wood,Tamworth,1,1,2,2,,,,
+2026-08-08,ENG5,1823407,Boston United,Aldershot Town,0,0,0,1,,,,
+2026-08-08,ENG5,1823414,Carlisle United,Worthing,1,0,1,3,,,,
+2026-08-08,ENG5,1823409,Eastleigh,Gateshead FC,1,0,1,1,,,,
+2026-08-08,ENG5,1823413,Forest Green Rovers,FC Halifax Town,0,1,3,1,,,,
+2026-08-08,ENG5,1823416,Harrogate Town,Solihull Moors,1,0,4,2,,,,
+2026-08-08,ENG5,1823406,Hartlepool United,Barrow,1,0,1,0,,,,
+2026-08-08,ENG5,1823408,Hornchurch,Kidderminster Harriers,3,0,0,0,,,,
+2026-08-08,ENG5,1823412,Scunthorpe United,Yeovil Town,0,0,1,1,,,,
+2026-08-08,ENG5,1823415,Woking,Sutton United,0,1,0,2,,,,
+2026-08-08,ENG6N,1822853,AFC Telford United,Brackley Town,0,0,1,2,,,,
+2026-08-08,ENG6N,1822855,Buxton,Hereford FC,1,0,1,1,,,,
+2026-08-08,ENG6N,1822854,Chorley,Chester FC,0,1,1,1,,,,
+2026-08-08,ENG6N,1822856,Darlington,Worksop Town,0,1,1,1,,,,
+2026-08-08,ENG6N,1822859,Hebburn Town,Southport,2,0,1,1,,,,
+2026-08-08,ENG6N,1822857,King's Lynn Town,Harborough Town FC,0,1,1,0,,,,
+2026-08-08,ENG6N,1822858,Marine,Macclesfield FC,0,0,0,1,,,,
+2026-08-08,ENG6N,1822863,Merthyr Town,Hednesford,2,0,0,0,,,,
+2026-08-08,ENG6N,1822862,Morecambe,Spennymoor Town,0,1,1,0,,,,
+2026-08-08,ENG6N,1822864,Oxford City,Bedford Town,0,0,1,0,,,,
+2026-08-08,ENG6N,1822860,Radcliffe,Spalding United,0,0,0,2,,,,
+2026-08-08,ENG6N,1822861,Scarborough Athletic,South Shields,0,1,0,0,,,,
+2026-08-08,ENG6S,1823965,Billericay,Dover Athletic,1,0,1,0,,,,
+2026-08-08,ENG6S,1823966,Braintree Town,Tonbridge Angels,0,2,0,2,,,,
+2026-08-08,ENG6S,1823958,Dorking Wanderers,Dagenham & Redbridge,0,1,0,0,,,,
+2026-08-08,ENG6S,1823959,Farnham Town,AFC Totton,0,0,0,1,,,,
+2026-08-08,ENG6S,1823963,Folkestone Invicta,Walton and Hersham,3,0,2,1,,,,
+2026-08-08,ENG6S,1823964,Hemel Hempstead,Chelmsford City,0,1,1,0,,,,
+2026-08-08,ENG6S,1823962,Maidstone United,Farnborough,0,1,1,1,,,,
+2026-08-08,ENG6S,1823960,Salisbury FC,Hampton & Richmond,1,0,4,0,,,,
+2026-08-08,ENG6S,1823967,Torquay United,Horsham,1,0,0,1,,,,
+2026-08-08,ENG6S,1823961,Truro City,Maidenhead United,2,0,0,0,,,,
+2026-08-08,ENG6S,1823968,Weston Super Mare,Chesham United,1,0,2,0,,,,
+2026-08-08,SCO1,1792782,Dundee FC,Aberdeen,1,0,1,0,2,2,3,2
+2026-08-08,SCO1,1792784,St. Mirren,St. Johnstone,0,0,1,0,3,0,2,2
+2026-08-08,SCO2,1793154,Arbroath,Inverness CT,0,0,0,0,0,3,1,3
+2026-08-08,SCO2,1793161,Dunfermline Athletic,Ayr United,1,1,0,0,5,4,7,2
+2026-08-08,SCO2,1793159,Queen's Park,Raith Rovers,0,1,1,1,1,1,3,1
+2026-08-08,SCO2,1793153,Stenhousemuir,Greenock Morton,0,0,2,0,1,2,8,2
+2026-08-08,SCO3,1793334,Airdrieonians,East Kilbride,0,0,1,1,3,1,0,6
+2026-08-08,SCO3,1793333,East Fife,Cove Rangers,0,0,2,0,2,2,0,1
+2026-08-08,SCO3,1793342,Hamilton Academical,Alloa Athletic,1,0,0,0,3,1,4,2
+2026-08-08,SCO3,1793340,Queen of the South,Peterhead,0,1,0,0,3,2,6,0
+2026-08-08,SCO3,1793341,Ross County,Montrose,1,1,1,0,4,2,6,2
+2026-08-08,SCO4,1792980,Dumbarton,Clyde,0,0,1,0,0,5,4,2
+2026-08-08,SCO4,1792973,Elgin City,Forfar Athletic,1,1,0,0,2,2,1,3
+2026-08-08,SCO4,1792974,Kelty Hearts,Stirling Albion,2,0,1,2,2,1,0,2
+2026-08-08,SCO4,1792977,Spartans,Edinburgh City,0,1,2,1,1,1,1,3
+2026-08-08,SCO4,1792985,Stranraer,Annan Athletic,0,0,0,1,4,3,1,3
+2026-08-09,SCO1,1792783,Hearts,Dundee United,2,0,2,0,4,2,3,0
+2026-08-09,SCO1,1792779,Kilmarnock,Celtic,0,3,1,2,3,2,2,5
+2026-08-09,SCO1,1792781,Motherwell,Falkirk,0,0,0,0,2,0,0,2
+2026-08-09,SCO1,1792780,Rangers,Hibernian,0,1,1,1,3,3,4,0
+2026-08-14,ENG2,1802334,Wolves,Blackburn Rovers,1,1,1,1,3,2,2,3
+2026-08-14,ENG6S,1824005,Dagenham & Redbridge,Farnham Town,1,0,1,1,,,,
+2026-08-15,ENG2,1802337,Bolton Wanderers,Preston North End,2,0,0,1,1,1,4,1
+2026-08-15,ENG2,1802340,Bristol City,Millwall,0,1,0,1,5,2,1,4
+2026-08-15,ENG2,1802343,Charlton Athletic,Derby County,0,1,2,0,3,1,2,3
+2026-08-15,ENG2,1802341,Middlesbrough,Lincoln City,0,1,2,0,2,5,3,0
+2026-08-15,ENG2,1802338,Norwich City,West Bromwich Albion,0,0,1,2,4,0,4,2
+2026-08-15,ENG2,1802342,Portsmouth,QPR,1,3,0,0,2,1,4,2
+2026-08-15,ENG2,1802344,Sheffield United,Birmingham City,0,0,0,0,2,5,0,3
+2026-08-15,ENG2,1802339,Stoke City,Swansea City,1,1,0,1,1,3,3,2
+2026-08-15,ENG3,1802886,Barnsley,Bromley,0,0,0,1,8,1,4,1
+2026-08-15,ENG3,1802888,Blackpool,Wycombe Wanderers,0,1,1,0,4,2,1,2
+2026-08-15,ENG3,1802889,Bradford City,Peterborough United,0,0,2,0,5,1,2,2
+2026-08-15,ENG3,1802887,Burton Albion,Stevenage,0,0,1,1,2,0,0,0
+2026-08-15,ENG3,1802893,Cambridge United,Wigan Athletic,2,0,1,2,6,2,2,3
+2026-08-15,ENG3,1802894,Huddersfield Town,AFC Wimbledon,2,0,1,0,2,2,2,3
+2026-08-15,ENG3,1802891,Leyton Orient,Sheffield Wednesday,1,1,0,1,4,1,1,6
+2026-08-15,ENG3,1802896,Mansfield Town,Doncaster Rovers,1,0,1,1,1,1,6,0
+2026-08-15,ENG3,1802885,Notts County,Leicester City,0,0,1,1,1,1,2,4
+2026-08-15,ENG3,1802890,Oxford United,MK Dons,1,2,1,0,2,5,6,4
+2026-08-15,ENG3,1802892,Plymouth Argyle,Stockport County,0,2,1,1,1,3,4,0
+2026-08-15,ENG3,1802895,Reading,Luton Town,3,1,0,3,3,1,2,1
+2026-08-15,ENG4,1803471,Accrington Stanley,Colchester United,2,1,0,1,6,0,3,4
+2026-08-15,ENG4,1803474,Barnet,Salford City,2,0,1,1,3,2,3,3
+2026-08-15,ENG4,1803480,Cheltenham Town,Rotherham United,1,0,1,1,3,0,2,4
+2026-08-15,ENG4,1803475,Chesterfield,Fleetwood Town,0,1,0,0,3,1,2,0
+2026-08-15,ENG4,1803476,Crawley Town,Crewe Alexandra,0,0,0,1,2,3,2,8
+2026-08-15,ENG4,1803482,Gillingham,Walsall,0,0,0,3,5,3,1,6
+2026-08-15,ENG4,1803479,Grimsby Town,Exeter City,1,0,0,0,3,0,3,3
+2026-08-15,ENG4,1803469,Newport County,Rochdale,2,0,1,0,7,4,2,2
+2026-08-15,ENG4,1803481,Northampton Town,Swindon Town,0,0,0,0,7,0,3,1
+2026-08-15,ENG4,1803470,Oldham Athletic,Port Vale,0,0,2,0,1,2,0,4
+2026-08-15,ENG4,1803478,Tranmere Rovers,Shrewsbury Town,1,0,1,0,2,3,1,2
+2026-08-15,ENG4,1803477,York City,Bristol Rovers,0,1,3,1,4,0,3,6
+2026-08-15,ENG5,1823449,Aldershot Town,Hartlepool United,0,0,0,1,,,,
+2026-08-15,ENG5,1823440,Barrow,Hornchurch,0,0,1,2,,,,
+2026-08-15,ENG5,1823458,FC Halifax Town,Boreham Wood,0,1,1,2,,,,
+2026-08-15,ENG5,1823470,Gateshead FC,Woking,0,0,2,0,,,,
+2026-08-15,ENG5,1823441,Kidderminster Harriers,Eastleigh,0,0,1,0,,,,
+2026-08-15,ENG5,1823468,Solihull Moors,Boston United,0,1,0,1,,,,
+2026-08-15,ENG5,1823446,Southend United,Scunthorpe United,1,0,0,0,,,,
+2026-08-15,ENG5,1823443,Sutton United,Altrincham,1,0,0,0,,,,
+2026-08-15,ENG5,1823444,Tamworth,AFC Fylde,1,2,0,0,,,,
+2026-08-15,ENG5,1823447,Wealdstone,Harrogate Town,1,1,0,2,,,,
+2026-08-15,ENG5,1823445,Worthing,Forest Green Rovers,1,0,0,2,,,,
+2026-08-15,ENG5,1823448,Yeovil Town,Carlisle United,1,0,0,1,,,,
+2026-08-15,ENG6N,1822910,Bedford Town,Darlington,1,2,1,1,,,,
+2026-08-15,ENG6N,1822911,Brackley Town,Hebburn Town,0,0,1,1,,,,
+2026-08-15,ENG6N,1822913,Chester FC,King's Lynn Town,2,0,0,0,,,,
+2026-08-15,ENG6N,1822923,Harborough Town FC,Morecambe,0,0,1,0,,,,
+2026-08-15,ENG6N,1822914,Hednesford,Scarborough Athletic,1,1,2,3,,,,
+2026-08-15,ENG6N,1822915,Hereford FC,Marine,0,0,1,0,,,,
+2026-08-15,ENG6N,1822916,Macclesfield FC,Radcliffe,0,0,2,1,,,,
+2026-08-15,ENG6N,1822919,South Shields,Chorley,0,1,2,0,,,,
+2026-08-15,ENG6N,1822917,Southport,Buxton,1,0,0,1,,,,
+2026-08-15,ENG6N,1822918,Spalding United,Oxford City,0,1,0,0,,,,
+2026-08-15,ENG6N,1822922,Spennymoor Town,Merthyr Town,0,0,2,1,,,,
+2026-08-15,ENG6N,1822920,Worksop Town,AFC Telford United,1,0,1,1,,,,
+2026-08-15,ENG6S,1824002,AFC Totton,Billericay,0,0,1,0,,,,
+2026-08-15,ENG6S,1824008,Braintree Town,Chesham United,2,1,1,1,,,,
+2026-08-15,ENG6S,1824030,Chelmsford City,Truro City,0,0,0,0,,,,
+2026-08-15,ENG6S,1824007,Dover Athletic,Slough Town,3,0,2,3,,,,
+2026-08-15,ENG6S,1824003,Farnborough,Hemel Hempstead,0,2,0,0,,,,
+2026-08-15,ENG6S,1824006,Horsham,Salisbury FC,0,0,0,0,,,,
+2026-08-15,ENG6S,1824010,Maidenhead United,Dorking Wanderers,0,0,0,0,,,,
+2026-08-15,ENG6S,1824004,Tonbridge Angels,Torquay United,0,1,1,1,,,,
+2026-08-15,ENG6S,1824009,Walton and Hersham,Maidstone United,0,2,0,1,,,,
+2026-08-15,ENG6S,1824028,Weston Super Mare,Hampton & Richmond,1,0,2,0,,,,
+2026-08-15,SCO3,1793335,Alloa Athletic,Montrose,2,0,1,0,2,2,4,3
+2026-08-15,SCO3,1793337,East Kilbride,Cove Rangers,0,0,3,0,6,1,1,1
+2026-08-15,SCO3,1793336,Hamilton Academical,Airdrieonians,1,0,3,0,4,8,3,0
+2026-08-15,SCO3,1793338,Peterhead,East Fife,0,0,2,1,0,0,2,1
+2026-08-15,SCO4,1792986,Annan Athletic,Clyde,1,1,0,1,2,2,1,2
+2026-08-15,SCO4,1792976,Dumbarton,Edinburgh City,0,2,0,1,1,1,7,1
+2026-08-15,SCO4,1792975,Elgin City,Kelty Hearts,1,0,3,1,1,1,3,3
+2026-08-15,SCO4,1792979,Forfar Athletic,Stirling Albion,2,0,1,0,2,3,6,2
+2026-08-15,SCO4,1792978,Stranraer,Spartans,0,0,1,0,3,3,7,4
+2026-08-16,ENG2,1802336,Burnley,West Ham United,0,1,2,1,1,4,4,2
+2026-08-16,ENG2,1802335,Watford,Southampton,2,0,0,1,3,0,1,8
+2026-08-17,ENG2,1802333,Cardiff City,Wrexham,0,1,1,0,2,6,7,3
+2026-08-18,ENG6N,1822876,Bedford Town,Buxton,1,1,1,0,,,,
+2026-08-18,ENG6N,1822868,Brackley Town,King's Lynn Town,0,1,0,1,,,,
+2026-08-18,ENG6N,1822873,Darlington,Chester FC,0,0,0,1,,,,
+2026-08-18,ENG6N,1822867,Hebburn Town,Worksop Town,0,0,1,0,,,,
+2026-08-18,ENG6N,1822874,Hednesford,Southport,1,0,1,2,,,,
+2026-08-18,ENG6N,1822865,Hereford FC,Radcliffe,1,0,2,0,,,,
+2026-08-18,ENG6N,1822877,Marine,Chorley,0,2,0,0,,,,
+2026-08-18,ENG6N,1822870,Merthyr Town,AFC Telford United,1,1,1,1,,,,
+2026-08-18,ENG6N,1822871,Morecambe,South Shields,0,0,0,1,,,,
+2026-08-18,ENG6N,1822866,Oxford City,Harborough Town FC,0,0,1,1,,,,
+2026-08-18,ENG6N,1822872,Scarborough Athletic,Spennymoor Town,3,0,0,0,,,,
+2026-08-18,ENG6N,1822869,Spalding United,Macclesfield FC,0,0,0,0,,,,
+2026-08-18,ENG6S,1823971,AFC Totton,Dorking Wanderers,0,2,0,1,,,,
+2026-08-18,ENG6S,1823970,Dover Athletic,Tonbridge Angels,0,0,0,1,,,,
+2026-08-18,ENG6S,1823993,Hemel Hempstead,Maidenhead United,0,1,0,0,,,,
+2026-08-18,ENG6S,1823978,Horsham,Hampton & Richmond,1,0,1,0,,,,
+2026-08-18,ENG6S,1823992,Maidstone United,Folkestone Invicta,0,0,1,1,,,,
+2026-08-18,ENG6S,1823972,Slough Town,Farnham Town,0,1,0,0,,,,
+2026-08-18,ENG6S,1823974,Torquay United,Weston Super Mare,0,0,0,0,,,,
+2026-08-18,ENG6S,1823969,Walton and Hersham,Dagenham & Redbridge,0,0,0,2,,,,
+2026-08-19,ENG6S,1823995,Farnborough,Chesham United,0,0,1,0,,,,
+2026-08-20,ENG3,1802904,Sheffield Wednesday,Bradford City,0,0,0,1,6,3,2,6
+2026-08-21,ENG1,1793530,Arsenal,Coventry City,2,0,1,0,5,1,3,1
+2026-08-21,SCO2,1793165,Inverness CT,Partick Thistle,0,1,1,0,3,2,2,1
+2026-08-22,ENG1,1793556,Brentford,Tottenham Hotspur,2,0,1,0,2,0,5,3
+2026-08-22,ENG1,1793554,Everton,Crystal Palace,1,0,1,0,2,0,2,0
+2026-08-22,ENG1,1793553,Hull City,Manchester United,2,0,0,0,1,1,0,5
+2026-08-22,ENG1,1793552,Ipswich Town,Sunderland,1,1,1,0,0,4,3,1
+2026-08-22,ENG1,1793565,Nottingham Forest,Leeds United,0,0,0,1,1,1,2,1
+2026-08-22,ENG2,1802345,Birmingham City,Bristol City,1,1,1,1,2,1,5,2
+2026-08-22,ENG2,1802353,Blackburn Rovers,Middlesbrough,0,1,2,0,0,2,2,8
+2026-08-22,ENG2,1802347,Derby County,Cardiff City,1,2,1,0,5,5,2,2
+2026-08-22,ENG2,1802349,Lincoln City,Portsmouth,1,2,0,1,6,2,2,1
+2026-08-22,ENG2,1802350,Millwall,Norwich City,1,0,2,0,5,0,3,3
+2026-08-22,ENG2,1802352,Preston North End,Wolves,0,1,1,2,2,2,3,2
+2026-08-22,ENG2,1802346,QPR,Bolton Wanderers,0,0,0,0,3,1,6,1
+2026-08-22,ENG2,1802354,Southampton,Stoke City,1,1,2,0,1,0,3,2
+2026-08-22,ENG2,1802355,Swansea City,Sheffield United,0,0,0,0,1,1,5,2
+2026-08-22,ENG2,1802351,West Ham United,Charlton Athletic,0,1,1,1,1,3,6,1
+2026-08-22,ENG2,1802356,Wrexham,Watford,1,1,0,0,3,1,7,2
+2026-08-22,ENG3,1802897,AFC Wimbledon,Reading,0,0,0,0,2,5,5,2
+2026-08-22,ENG3,1802898,Bromley,Cambridge United,0,0,1,1,0,4,2,1
+2026-08-22,ENG3,1802901,Doncaster Rovers,Barnsley,0,0,0,0,1,3,3,1
+2026-08-22,ENG3,1802899,Leicester City,Burton Albion,1,2,0,0,2,2,3,1
+2026-08-22,ENG3,1802900,Luton Town,Notts County,1,1,1,1,4,1,4,2
+2026-08-22,ENG3,1802903,MK Dons,Huddersfield Town,0,1,1,0,2,1,1,3
+2026-08-22,ENG3,1802902,Peterborough United,Mansfield Town,0,0,2,1,4,3,2,0
+2026-08-22,ENG3,1802906,Stevenage,Oxford United,0,0,1,2,4,3,2,3
+2026-08-22,ENG3,1802907,Stockport County,Blackpool,0,2,1,0,4,2,10,0
+2026-08-22,ENG3,1802905,Wigan Athletic,Leyton Orient,0,1,0,1,2,2,2,1
+2026-08-22,ENG3,1802908,Wycombe Wanderers,Plymouth Argyle,0,1,1,0,2,4,3,1
+2026-08-22,ENG4,1803462,Bristol Rovers,Newport County,1,1,4,2,3,0,8,1
+2026-08-22,ENG4,1803463,Colchester United,Oldham Athletic,0,1,2,0,2,1,6,1
+2026-08-22,ENG4,1803465,Crewe Alexandra,Northampton Town,0,0,1,0,3,0,4,6
+2026-08-22,ENG4,1803467,Exeter City,Accrington Stanley,2,0,0,0,3,0,6,1
+2026-08-22,ENG4,1803459,Fleetwood Town,Gillingham,0,0,0,0,2,0,8,2
+2026-08-22,ENG4,1803466,Port Vale,Tranmere Rovers,1,0,0,1,2,3,2,0
+2026-08-22,ENG4,1803468,Rochdale,Crawley Town,0,1,1,1,2,0,3,3
+2026-08-22,ENG4,1803460,Rotherham United,York City,1,1,0,0,2,6,3,3
+2026-08-22,ENG4,1803461,Salford City,Chesterfield,0,1,0,0,3,0,2,1
+2026-08-22,ENG4,1803464,Shrewsbury Town,Barnet,1,1,0,2,2,5,5,4
+2026-08-22,ENG4,1803473,Swindon Town,Cheltenham Town,1,0,1,1,1,4,1,1
+2026-08-22,ENG4,1803472,Walsall,Grimsby Town,0,0,0,0,2,1,6,6
+2026-08-22,ENG5,1823471,Boston United,Altrincham,0,0,1,0,,,,
+2026-08-22,ENG5,1823464,Carlisle United,Hornchurch,1,0,3,1,,,,
+2026-08-22,ENG5,1823459,Eastleigh,Scunthorpe United,1,0,2,2,,,,
+2026-08-22,ENG5,1823473,FC Halifax Town,Tamworth,3,0,1,1,,,,
+2026-08-22,ENG5,1823474,Forest Green Rovers,Boreham Wood,0,2,0,1,,,,
+2026-08-22,ENG5,1823461,Harrogate Town,Barrow,1,1,1,1,,,,
+2026-08-22,ENG5,1823476,Kidderminster Harriers,Aldershot Town,1,0,0,1,,,,
+2026-08-22,ENG5,1823467,Solihull Moors,Southend United,1,2,0,1,,,,
+2026-08-22,ENG5,1823463,Sutton United,Hartlepool United,2,1,0,0,,,,
+2026-08-22,ENG5,1823462,Woking,AFC Fylde,0,1,3,1,,,,
+2026-08-22,ENG5,1823465,Worthing,Wealdstone,1,0,0,0,,,,
+2026-08-22,ENG5,1823469,Yeovil Town,Gateshead FC,1,0,2,0,,,,
+2026-08-22,ENG6N,1822939,AFC Telford United,Hednesford,0,0,1,1,,,,
+2026-08-22,ENG6N,1822936,Buxton,Hebburn Town,1,1,0,1,,,,
+2026-08-22,ENG6N,1822935,Chester FC,Spalding United,0,0,1,0,,,,
+2026-08-22,ENG6N,1822940,Chorley,Scarborough Athletic,0,0,2,1,,,,
+2026-08-22,ENG6N,1822943,Harborough Town FC,Darlington,1,2,3,0,,,,
+2026-08-22,ENG6N,1822937,King's Lynn Town,Marine,1,0,0,4,,,,
+2026-08-22,ENG6N,1822938,Macclesfield FC,Brackley Town,0,1,2,0,,,,
+2026-08-22,ENG6N,1822944,Radcliffe,Morecambe,0,0,2,1,,,,
+2026-08-22,ENG6N,1822945,South Shields,Merthyr Town,0,0,1,1,,,,
+2026-08-22,ENG6N,1822941,Southport,Bedford Town,2,1,2,0,,,,
+2026-08-22,ENG6N,1822946,Spennymoor Town,Oxford City,1,3,0,1,,,,
+2026-08-22,ENG6N,1822942,Worksop Town,Hereford FC,0,1,0,2,,,,
+2026-08-22,ENG6S,1824018,Braintree Town,Horsham,0,1,1,1,,,,
+2026-08-22,ENG6S,1824021,Chesham United,Walton and Hersham,1,0,1,0,,,,
+2026-08-22,ENG6S,1824025,Dagenham & Redbridge,Torquay United,1,0,1,0,,,,
+2026-08-22,ENG6S,1824022,Dorking Wanderers,Maidstone United,1,1,1,2,,,,
+2026-08-22,ENG6S,1824031,Farnham Town,Billericay,1,3,1,1,,,,
+2026-08-22,ENG6S,1824019,Folkestone Invicta,Chelmsford City,0,1,1,0,,,,
+2026-08-22,ENG6S,1824033,Hampton & Richmond,Slough Town,1,0,4,3,,,,
+2026-08-22,ENG6S,1824035,Maidenhead United,Farnborough,1,1,0,0,,,,
+2026-08-22,ENG6S,1824032,Salisbury FC,Hemel Hempstead,1,0,0,2,,,,
+2026-08-22,ENG6S,1824027,Tonbridge Angels,Truro City,0,0,0,2,,,,
+2026-08-22,ENG6S,1824026,Weston Super Mare,Dover Athletic,1,1,1,2,,,,
+2026-08-22,SCO1,1792800,Dundee United,Dundee FC,0,1,0,1,2,3,4,3
+2026-08-22,SCO2,1793173,Greenock Morton,Arbroath,0,1,1,1,1,3,0,3
+2026-08-22,SCO2,1793169,Livingston,Dunfermline Athletic,1,0,1,0,2,3,4,3
+2026-08-22,SCO2,1793168,Queen's Park,Stenhousemuir,0,0,0,2,0,4,4,3
+2026-08-22,SCO2,1793167,Raith Rovers,Ayr United,2,0,0,0,2,2,3,0
+2026-08-22,SCO3,1793355,Airdrieonians,Ross County,0,2,1,1,4,3,0,4
+2026-08-22,SCO3,1793351,Cove Rangers,Peterhead,0,0,3,0,0,3,3,1
+2026-08-22,SCO3,1793358,East Fife,Hamilton Academical,0,0,0,0,4,2,1,7
+2026-08-22,SCO3,1793353,Montrose,East Kilbride,2,0,1,0,1,2,0,2
+2026-08-22,SCO3,1793354,Queen of the South,Alloa Athletic,0,0,0,2,2,3,2,2
+2026-08-22,SCO4,1792996,Clyde,Forfar Athletic,2,0,1,0,2,2,2,2
+2026-08-22,SCO4,1792993,Edinburgh City,Annan Athletic,0,0,1,0,0,3,3,2
+2026-08-22,SCO4,1792992,Kelty Hearts,Dumbarton,2,1,1,0,4,3,2,1
+2026-08-22,SCO4,1792995,Spartans,Elgin City,1,2,2,1,1,1,1,2
+2026-08-22,SCO4,1792997,Stirling Albion,Stranraer,0,2,2,0,6,6,3,2
+2026-08-23,ENG1,1793529,Brighton,Aston Villa,4,0,0,0,2,1,3,1
+2026-08-23,ENG1,1793531,Manchester City,AFC Bournemouth,0,1,2,0,4,1,4,2
+2026-08-23,ENG1,1793532,Newcastle United,Liverpool,1,0,1,2,2,4,0,2
+2026-08-23,ENG2,1802348,West Bromwich Albion,Burnley,1,1,2,0,0,2,3,3
+2026-08-24,ENG1,1793533,Fulham,Chelsea,1,2,1,1,4,3,2,1
+2026-08-27,ENG5,1823442,Boreham Wood,Boston United,0,1,2,0,,,,
+2026-08-28,ENG1,1793566,Crystal Palace,Manchester City,0,1,1,3,2,2,0,4
+2026-08-28,ENG2,1802427,Wrexham,Birmingham City,0,1,1,1,0,3,3,3
+2026-08-28,ENG5,1823427,AFC Fylde,Forest Green Rovers,0,0,2,0,,,,
+2026-08-28,ENG5,1823428,Aldershot Town,Harrogate Town,3,0,0,1,,,,
+2026-08-28,ENG5,1823429,Altrincham,FC Halifax Town,2,0,0,1,,,,
+2026-08-28,ENG5,1823433,Barrow,Yeovil Town,0,0,1,2,,,,
+2026-08-28,ENG5,1823436,Gateshead FC,Sutton United,0,0,0,1,,,,
+2026-08-28,ENG5,1823431,Hartlepool United,Eastleigh,0,0,0,1,,,,
+2026-08-28,ENG5,1823435,Hornchurch,Woking,0,0,1,0,,,,
+2026-08-28,ENG5,1823434,Scunthorpe United,Solihull Moors,1,1,2,0,,,,
+2026-08-28,ENG5,1823439,Southend United,Kidderminster Harriers,1,0,0,3,,,,
+2026-08-28,ENG5,1823432,Tamworth,Worthing,0,1,3,1,,,,
+2026-08-28,ENG5,1823437,Wealdstone,Carlisle United,0,1,1,0,,,,
+2026-08-28,ENG6N,1822907,Hednesford,Harborough Town FC,0,0,2,1,,,,
+2026-08-28,ENG6N,1822903,Morecambe,AFC Telford United,2,0,0,1,,,,
+2026-08-28,ENG6N,1822901,Oxford City,Buxton,0,2,2,1,,,,
+2026-08-28,SCO2,1793179,Dunfermline Athletic,Raith Rovers,0,0,1,0,1,1,2,2
+2026-08-28,SCO4,1792994,Edinburgh City,Forfar Athletic,0,0,1,1,5,2,4,6
+2026-08-29,ENG1,1793557,AFC Bournemouth,Everton,1,0,0,1,3,4,7,3
+2026-08-29,ENG1,1793561,Coventry City,Hull City,0,0,0,1,2,2,4,0
+2026-08-29,ENG1,1793564,Liverpool,Nottingham Forest,0,1,2,1,2,4,1,1
+2026-08-29,ENG1,1793568,Tottenham Hotspur,Newcastle United,0,0,0,2,6,5,3,2
+2026-08-29,ENG2,1802419,Blackburn Rovers,QPR,0,0,1,2,1,1,2,2
+2026-08-29,ENG2,1802417,Bolton Wanderers,Lincoln City,0,0,0,1,5,0,9,2
+2026-08-29,ENG2,1802420,Bristol City,Portsmouth,1,0,1,1,2,4,1,6
+2026-08-29,ENG2,1802426,Cardiff City,Sheffield United,2,2,0,0,6,0,7,2
+2026-08-29,ENG2,1802422,Charlton Athletic,Preston North End,0,0,1,0,2,1,5,3
+2026-08-29,ENG2,1802425,Derby County,Swansea City,0,2,0,1,0,0,5,6
+2026-08-29,ENG2,1802421,Middlesbrough,West Bromwich Albion,0,0,3,1,2,4,5,2
+2026-08-29,ENG2,1802418,Norwich City,Burnley,3,1,1,0,2,1,1,4
+2026-08-29,ENG2,1802423,Southampton,Millwall,2,1,3,0,6,4,2,7
+2026-08-29,ENG2,1802424,Watford,West Ham United,1,1,0,0,0,4,3,7
+2026-08-29,ENG2,1802428,Wolves,Stoke City,2,1,2,0,1,1,6,0
+2026-08-29,ENG3,1802960,Blackpool,Peterborough United,2,0,2,0,0,2,3,3
+2026-08-29,ENG3,1802959,Cambridge United,Huddersfield Town,0,0,1,2,0,2,4,1
+2026-08-29,ENG3,1802961,Leyton Orient,Barnsley,0,1,1,2,2,3,2,6
+2026-08-29,ENG3,1802958,MK Dons,Leicester City,0,0,0,0,2,3,2,6
+2026-08-29,ENG3,1802963,Notts County,Burton Albion,0,1,2,0,1,1,6,0
+2026-08-29,ENG3,1802965,Plymouth Argyle,Bradford City,1,0,1,0,3,2,5,4
+2026-08-29,ENG3,1802966,Sheffield Wednesday,Bromley,3,0,4,2,2,2,3,1
+2026-08-29,ENG3,1802967,Stevenage,Doncaster Rovers,0,0,2,2,6,2,3,7
+2026-08-29,ENG3,1802968,Stockport County,Wycombe Wanderers,2,1,3,0,2,2,4,3
+2026-08-29,ENG4,1803515,Barnet,Cheltenham Town,1,0,1,2,4,0,7,4
+2026-08-29,ENG4,1803516,Colchester United,Rochdale,0,0,1,0,2,0,3,3
+2026-08-29,ENG4,1803519,Crawley Town,Bristol Rovers,0,2,0,0,1,2,1,2
+2026-08-29,ENG4,1803522,Gillingham,Northampton Town,1,1,0,0,1,4,3,0
+2026-08-29,ENG4,1803518,Grimsby Town,Fleetwood Town,1,1,1,1,2,2,5,3
+2026-08-29,ENG4,1803521,Newport County,Tranmere Rovers,1,0,1,2,3,4,1,2
+2026-08-29,ENG4,1803523,Oldham Athletic,Swindon Town,1,0,2,0,8,1,6,3
+2026-08-29,ENG4,1803524,Port Vale,Crewe Alexandra,0,0,0,0,1,1,2,0
+2026-08-29,ENG4,1803528,Rotherham United,Chesterfield,1,0,1,1,1,0,1,0
+2026-08-29,ENG4,1803525,Shrewsbury Town,Salford City,0,0,1,0,2,0,3,3
+2026-08-29,ENG4,1803526,Walsall,Accrington Stanley,2,1,1,1,3,0,1,4
+2026-08-29,ENG4,1803527,York City,Exeter City,1,0,1,1,3,2,4,3
+2026-08-29,ENG6N,1822906,Bedford Town,Spennymoor Town,2,0,1,1,,,,
+2026-08-29,ENG6N,1822947,Darlington,Macclesfield FC,1,0,0,2,,,,
+2026-08-29,ENG6N,1822899,Hebburn Town,King's Lynn Town,1,2,3,0,,,,
+2026-08-29,ENG6N,1822898,Hereford FC,Chester FC,1,1,0,0,,,,
+2026-08-29,ENG6N,1822900,Marine,Radcliffe,1,0,1,0,,,,
+2026-08-29,ENG6N,1822902,Merthyr Town,Chorley,0,1,1,0,,,,
+2026-08-29,ENG6N,1822912,Scarborough Athletic,Southport,3,0,2,1,,,,
+2026-08-29,ENG6N,1822905,Spalding United,Worksop Town,2,0,1,1,,,,
+2026-08-29,ENG6S,1824011,AFC Totton,Chesham United,0,3,0,1,,,,
+2026-08-29,ENG6S,1824034,Billericay,Tonbridge Angels,2,1,0,1,,,,
+2026-08-29,ENG6S,1824017,Chelmsford City,Maidenhead United,1,0,0,0,,,,
+2026-08-29,ENG6S,1824013,Dover Athletic,Braintree Town,2,1,1,2,,,,
+2026-08-29,ENG6S,1824024,Hemel Hempstead,Weston Super Mare,1,0,0,3,,,,
+2026-08-29,ENG6S,1824012,Horsham,Farnham Town,1,2,0,0,,,,
+2026-08-29,ENG6S,1824023,Maidstone United,Salisbury FC,1,1,1,0,,,,
+2026-08-29,ENG6S,1824014,Slough Town,Folkestone Invicta,0,2,0,0,,,,
+2026-08-29,ENG6S,1824015,Torquay United,Hampton & Richmond,1,1,0,0,,,,
+2026-08-29,ENG6S,1824020,Truro City,Dagenham & Redbridge,1,0,2,0,,,,
+2026-08-29,ENG6S,1824016,Walton and Hersham,Dorking Wanderers,1,2,0,2,,,,
+2026-08-29,SCO1,1792806,Celtic,Falkirk,2,0,0,1,3,2,3,1
+2026-08-29,SCO1,1792808,Hearts,St. Johnstone,2,0,0,1,6,2,2,2
+2026-08-29,SCO1,1792798,Kilmarnock,Dundee United,0,3,0,1,2,2,1,3
+2026-08-29,SCO2,1793166,Arbroath,Livingston,0,0,1,0,2,3,0,1
+2026-08-29,SCO2,1793175,Ayr United,Greenock Morton,1,0,0,1,1,2,2,2
+2026-08-29,SCO2,1793163,Partick Thistle,Queen's Park,0,0,0,0,7,0,12,2
+2026-08-29,SCO2,1793164,Stenhousemuir,Inverness CT,1,0,2,1,2,4,7,2
+2026-08-29,SCO3,1793363,Airdrieonians,East Fife,0,0,0,0,2,1,3,2
+2026-08-29,SCO3,1793352,Alloa Athletic,Peterhead,1,0,0,1,2,2,1,2
+2026-08-29,SCO3,1793348,Hamilton Academical,Cove Rangers,1,0,0,0,2,1,1,2
+2026-08-29,SCO3,1793349,Montrose,Queen of the South,1,0,1,1,1,0,4,2
+2026-08-29,SCO3,1793350,Ross County,East Kilbride,1,0,3,0,6,0,1,3
+2026-08-29,SCO4,1792989,Annan Athletic,Dumbarton,0,0,2,0,1,0,4,0
+2026-08-29,SCO4,1792991,Elgin City,Stirling Albion,2,0,2,0,2,5,1,4
+2026-08-29,SCO4,1792990,Spartans,Clyde,0,1,3,2,4,4,6,0
+2026-08-29,SCO4,1792988,Stranraer,Kelty Hearts,2,0,0,0,3,0,3,7
+2026-08-30,ENG1,1793559,Chelsea,Brighton,3,1,1,2,2,4,2,3
+2026-08-30,ENG1,1793563,Leeds United,Brentford,0,1,1,0,0,4,5,2
+2026-08-30,ENG1,1793562,Manchester United,Ipswich Town,1,1,4,1,4,2,4,2
+2026-08-30,ENG1,1793567,Sunderland,Fulham,0,0,1,0,3,1,0,3
+2026-08-30,ENG3,1802957,AFC Wimbledon,Wigan Athletic,0,0,1,0,4,7,1,2
+2026-08-30,ENG3,1802962,Mansfield Town,Luton Town,3,0,2,2,3,1,1,6
+2026-08-30,SCO1,1792794,Aberdeen,Rangers,0,0,0,1,2,3,4,3
+2026-08-30,SCO1,1792809,Dundee FC,Hibernian,0,1,1,1,0,3,3,2
+2026-08-30,SCO1,1792810,St. Mirren,Motherwell,3,2,0,1,4,3,3,4
+2026-08-31,ENG1,1793558,Aston Villa,Arsenal,0,0,0,1,1,3,1,1
+2026-08-31,ENG5,1823420,Boston United,Hornchurch,2,1,0,2,,,,
+2026-08-31,ENG5,1823454,Carlisle United,Scunthorpe United,3,1,1,1,,,,
+2026-08-31,ENG5,1823430,Eastleigh,Aldershot Town,0,0,1,1,,,,
+2026-08-31,ENG5,1823417,Forest Green Rovers,Altrincham,0,0,1,2,,,,
+2026-08-31,ENG5,1823422,Harrogate Town,Gateshead FC,0,0,2,1,,,,
+2026-08-31,ENG5,1823424,Kidderminster Harriers,Barrow,1,1,0,0,,,,
+2026-08-31,ENG5,1823418,Solihull Moors,AFC Fylde,0,2,1,1,,,,
+2026-08-31,ENG5,1823423,Sutton United,Wealdstone,0,1,0,1,,,,
+2026-08-31,ENG5,1823425,Woking,Southend United,0,1,1,0,,,,
+2026-08-31,ENG5,1823419,Worthing,Boreham Wood,1,0,1,3,,,,
+2026-08-31,ENG5,1823421,Yeovil Town,Tamworth,1,1,2,1,,,,
+2026-08-31,ENG6N,1822875,AFC Telford United,Bedford Town,0,1,0,0,,,,
+2026-08-31,ENG6N,1822881,Buxton,Merthyr Town,1,1,1,0,,,,
+2026-08-31,ENG6N,1822909,Chester FC,Morecambe,0,0,0,1,,,,
+2026-08-31,ENG6N,1822891,Chorley,Brackley Town,0,1,2,1,,,,
+2026-08-31,ENG6N,1822882,Harborough Town FC,Marine,1,1,1,0,,,,
+2026-08-31,ENG6N,1822878,King's Lynn Town,Scarborough Athletic,1,1,2,0,,,,
+2026-08-31,ENG6N,1822879,Macclesfield FC,Hebburn Town,1,0,2,0,,,,
+2026-08-31,ENG6N,1822886,Radcliffe,Darlington,0,1,0,0,,,,
+2026-08-31,ENG6N,1822884,South Shields,Spalding United,0,0,1,1,,,,
+2026-08-31,ENG6N,1822904,Southport,Hereford FC,0,0,0,1,,,,
+2026-08-31,ENG6N,1822885,Spennymoor Town,Hednesford,1,1,0,0,,,,
+2026-08-31,ENG6N,1822892,Worksop Town,Oxford City,0,0,0,1,,,,
+2026-08-31,ENG6S,1823983,Braintree Town,Farnborough,0,0,0,2,,,,
+2026-08-31,ENG6S,1823981,Chesham United,Dover Athletic,0,1,2,1,,,,
+2026-08-31,ENG6S,1823973,Dagenham & Redbridge,Slough Town,1,0,0,0,,,,
+2026-08-31,ENG6S,1823977,Dorking Wanderers,Truro City,0,0,1,0,,,,
+2026-08-31,ENG6S,1823979,Farnham Town,Torquay United,0,0,2,0,,,,
+2026-08-31,ENG6S,1823976,Folkestone Invicta,Hemel Hempstead,1,0,1,0,,,,
+2026-08-31,ENG6S,1823986,Hampton & Richmond,Maidstone United,0,1,1,3,,,,
+2026-08-31,ENG6S,1823985,Maidenhead United,AFC Totton,1,1,0,0,,,,
+2026-08-31,ENG6S,1823980,Salisbury FC,Billericay,0,0,1,0,,,,
+2026-08-31,ENG6S,1823987,Tonbridge Angels,Walton and Hersham,3,0,2,1,,,,
+2026-08-31,ENG6S,1824000,Weston Super Mare,Chelmsford City,0,0,1,1,,,,
+2026-09-01,ENG2,1802368,Birmingham City,Southampton,0,1,1,0,3,3,0,2
+2026-09-01,ENG2,1802383,Lincoln City,Blackburn Rovers,0,0,0,0,0,2,5,5
+2026-09-01,ENG2,1802363,Portsmouth,Derby County,0,1,0,1,4,0,7,2
+2026-09-01,ENG2,1802377,Preston North End,Bristol City,0,1,1,2,1,2,4,0
+2026-09-01,ENG2,1802364,Sheffield United,Bolton Wanderers,1,1,2,1,3,2,2,3
+2026-09-01,ENG2,1802367,Stoke City,Norwich City,1,0,0,0,1,1,2,4
+2026-09-01,ENG2,1802365,Swansea City,Watford,2,0,0,0,1,2,4,1
+2026-09-01,ENG2,1802366,West Ham United,Wolves,2,1,2,1,3,3,3,4
+2026-09-01,ENG3,1802909,Bradford City,Cambridge United,0,0,1,2,6,2,6,1
+2026-09-01,ENG3,1802935,Bromley,Leyton Orient,0,1,0,4,0,1,2,3
+2026-09-01,ENG3,1802917,Doncaster Rovers,Notts County,1,0,0,1,1,4,3,2
+2026-09-01,ENG3,1802912,Huddersfield Town,Oxford United,0,0,3,1,2,0,3,0
+2026-09-01,ENG3,1802926,Leicester City,Plymouth Argyle,2,0,0,0,4,1,1,8
+2026-09-01,ENG3,1802918,Peterborough United,Stevenage,0,0,0,0,0,1,3,2
+2026-09-01,ENG3,1802915,Wycombe Wanderers,Sheffield Wednesday,1,2,0,0,3,6,3,0
+2026-09-01,ENG4,1803484,Accrington Stanley,Grimsby Town,1,2,1,0,1,4,1,4
+2026-09-01,ENG4,1803485,Bristol Rovers,Colchester United,1,0,1,0,3,1,0,1
+2026-09-01,ENG4,1803483,Cheltenham Town,York City,1,1,2,1,3,4,1,0
+2026-09-01,ENG4,1803486,Chesterfield,Gillingham,1,0,0,1,4,0,4,2
+2026-09-01,ENG4,1803488,Crewe Alexandra,Walsall,0,1,2,1,3,3,6,1
+2026-09-01,ENG4,1803489,Exeter City,Barnet,0,0,1,1,1,0,0,2
+2026-09-01,ENG4,1803508,Fleetwood Town,Oldham Athletic,0,1,1,0,2,2,5,2
+2026-09-01,ENG4,1803511,Northampton Town,Crawley Town,1,0,0,1,2,3,2,1
+2026-09-01,ENG4,1803490,Rochdale,Shrewsbury Town,2,0,1,0,1,1,0,2
+2026-09-01,ENG4,1803501,Salford City,Newport County,0,0,2,1,4,0,6,0
+2026-09-01,ENG4,1803487,Swindon Town,Port Vale,1,1,2,0,5,1,5,3
+2026-09-01,ENG4,1803491,Tranmere Rovers,Rotherham United,1,0,1,2,2,1,0,3
+2026-09-01,ENG5,1823426,FC Halifax Town,Hartlepool United,0,0,1,0,,,,
+2026-09-02,ENG2,1802373,Burnley,Middlesbrough,0,1,1,0,3,0,2,1
+2026-09-02,ENG2,1802375,Millwall,Wrexham,0,1,0,2,1,0,0,2
+2026-09-02,ENG2,1802374,QPR,Cardiff City,1,0,1,1,2,2,1,2
+2026-09-02,ENG2,1802390,West Bromwich Albion,Charlton Athletic,0,0,1,1,3,2,5,1
+2026-09-02,ENG3,1802911,Barnsley,Blackpool,0,0,2,1,6,4,7,0
+2026-09-02,ENG3,1802916,Burton Albion,AFC Wimbledon,2,1,2,0,2,1,2,6
+2026-09-02,ENG3,1802910,Luton Town,Stockport County,0,0,2,0,1,3,1,5
+2026-09-02,ENG3,1802914,Reading,Mansfield Town,3,0,2,0,4,1,1,1
+2026-09-02,ENG3,1802913,Wigan Athletic,MK Dons,1,0,2,1,3,3,2,2
+2026-09-02,SCO1,1792787,Celtic,Aberdeen,3,0,0,0,8,3,7,2
+2026-09-02,SCO1,1792788,Dundee FC,St. Johnstone,0,0,1,1,1,4,1,1
+2026-09-02,SCO1,1792789,Falkirk,Rangers,1,1,0,1,3,2,2,4
+2026-09-02,SCO1,1792791,Kilmarnock,St. Mirren,0,1,0,0,3,2,4,1
+2026-09-02,SCO1,1792793,Motherwell,Dundee United,1,0,2,0,6,0,3,3
+2026-09-03,SCO1,1792790,Hibernian,Hearts,0,2,1,1,1,5,6,2
+2026-09-04,ENG1,1793536,Ipswich Town,Liverpool,0,2,0,0,3,2,1,1
+2026-09-04,ENG5,1823438,Altrincham,Eastleigh,1,1,1,0,,,,
+2026-09-04,SCO2,1793170,Livingston,Stenhousemuir,0,1,0,0,2,0,3,2
+2026-09-05,ENG1,1793534,Brentford,Sunderland,0,0,1,1,3,3,1,0
+2026-09-05,ENG1,1793538,Brighton,Leeds United,0,1,1,0,2,4,5,2
+2026-09-05,ENG1,1793537,Fulham,Crystal Palace,2,1,0,2,2,1,5,0
+2026-09-05,ENG1,1793535,Hull City,Aston Villa,0,0,0,0,2,3,1,1
+2026-09-05,ENG1,1793539,Manchester City,Coventry City,1,0,0,0,4,2,0,3
+2026-09-05,ENG1,1793540,Newcastle United,AFC Bournemouth,1,2,1,0,2,2,2,1
+2026-09-05,ENG1,1793545,Nottingham Forest,Tottenham Hotspur,0,0,0,0,2,5,0,5
+2026-09-05,ENG2,1802379,Burnley,Bristol City,0,0,1,2,3,5,2,3
+2026-09-05,ENG2,1802378,Lincoln City,Southampton,0,1,1,0,3,2,1,4
+2026-09-05,ENG2,1802380,Millwall,Bolton Wanderers,1,0,3,0,3,3,1,6
+2026-09-05,ENG2,1802381,Portsmouth,Cardiff City,1,0,1,0,1,1,4,6
+2026-09-05,ENG2,1802382,Preston North End,Blackburn Rovers,2,0,0,1,2,6,1,5
+2026-09-05,ENG2,1802391,QPR,Middlesbrough,0,1,0,0,4,2,8,1
+2026-09-05,ENG2,1802384,Sheffield United,Norwich City,1,2,0,1,3,2,4,2
+2026-09-05,ENG2,1802386,Stoke City,Charlton Athletic,4,0,0,0,5,2,0,1
+2026-09-05,ENG2,1802385,Swansea City,Wrexham,0,0,0,0,2,0,3,2
+2026-09-05,ENG2,1802388,West Bromwich Albion,Watford,1,0,0,0,3,2,2,2
+2026-09-05,ENG2,1802387,West Ham United,Derby County,1,0,2,0,1,1,4,5
+2026-09-05,ENG3,1802919,Barnsley,Stevenage,1,1,0,4,7,0,0,3
+2026-09-05,ENG3,1802920,Bradford City,Mansfield Town,1,0,0,0,3,2,1,1
+2026-09-05,ENG3,1802922,Burton Albion,Cambridge United,1,1,1,1,1,3,1,4
+2026-09-05,ENG3,1802923,Doncaster Rovers,Plymouth Argyle,0,1,2,2,3,3,4,0
+2026-09-05,ENG3,1802924,Huddersfield Town,Notts County,1,1,0,0,4,3,5,3
+2026-09-05,ENG3,1802925,Leicester City,Oxford United,0,1,0,3,3,1,7,4
+2026-09-05,ENG3,1802931,Luton Town,Leyton Orient,1,1,0,0,5,2,2,0
+2026-09-05,ENG3,1802927,Peterborough United,Sheffield Wednesday,0,1,1,1,2,4,2,5
+2026-09-05,ENG3,1802928,Reading,Blackpool,1,0,2,1,5,1,1,2
+2026-09-05,ENG3,1802929,Wigan Athletic,Stockport County,0,3,0,1,3,4,3,1
+2026-09-05,ENG3,1802930,Wycombe Wanderers,MK Dons,2,0,1,3,3,3,2,2
+2026-09-05,ENG4,1803529,Accrington Stanley,Crawley Town,1,1,2,1,0,3,1,1
+2026-09-05,ENG4,1803530,Bristol Rovers,Rotherham United,1,0,0,0,2,2,8,2
+2026-09-05,ENG4,1803532,Cheltenham Town,Grimsby Town,2,0,0,2,2,1,1,6
+2026-09-05,ENG4,1803531,Chesterfield,Barnet,1,2,2,1,1,5,3,3
+2026-09-05,ENG4,1803533,Crewe Alexandra,York City,1,1,0,0,1,3,4,6
+2026-09-05,ENG4,1803535,Exeter City,Walsall,0,0,0,0,2,3,2,5
+2026-09-05,ENG4,1803536,Fleetwood Town,Shrewsbury Town,1,0,1,0,2,0,1,4
+2026-09-05,ENG4,1803537,Northampton Town,Newport County,0,0,1,0,1,0,1,0
+2026-09-05,ENG4,1803538,Rochdale,Gillingham,0,1,1,3,3,0,3,6
+2026-09-05,ENG4,1803542,Salford City,Port Vale,0,0,1,0,1,3,5,3
+2026-09-05,ENG4,1803539,Swindon Town,Colchester United,0,1,3,0,0,3,4,3
+2026-09-05,ENG4,1803540,Tranmere Rovers,Oldham Athletic,1,0,1,0,0,1,2,9
+2026-09-05,ENG5,1823450,AFC Fylde,Worthing,0,1,2,1,,,,
+2026-09-05,ENG5,1823475,Aldershot Town,FC Halifax Town,0,0,1,0,,,,
+2026-09-05,ENG5,1823451,Barrow,Sutton United,1,0,2,0,,,,
+2026-09-05,ENG5,1823466,Boreham Wood,Carlisle United,0,0,2,1,,,,
+2026-09-05,ENG5,1823460,Gateshead FC,Solihull Moors,0,0,1,1,,,,
+2026-09-05,ENG5,1823452,Hartlepool United,Woking,0,0,1,0,,,,
+2026-09-05,ENG5,1823455,Hornchurch,Forest Green Rovers,0,1,0,0,,,,
+2026-09-05,ENG5,1823453,Scunthorpe United,Harrogate Town,0,1,0,1,,,,
+2026-09-05,ENG5,1823457,Southend United,Yeovil Town,0,1,3,1,,,,
+2026-09-05,ENG5,1823472,Tamworth,Boston United,1,1,1,1,,,,
+2026-09-05,ENG5,1823456,Wealdstone,Kidderminster Harriers,1,1,0,3,,,,
+2026-09-05,ENG6N,1822925,Bedford Town,Radcliffe,1,0,0,0,,,,
+2026-09-05,ENG6N,1822924,Brackley Town,Harborough Town FC,1,0,0,0,,,,
+2026-09-05,ENG6N,1822928,Darlington,King's Lynn Town,0,1,0,1,,,,
+2026-09-05,ENG6N,1822926,Hebburn Town,Chester FC,0,1,1,0,,,,
+2026-09-05,ENG6N,1822927,Hednesford,South Shields,0,1,0,0,,,,
+2026-09-05,ENG6N,1822930,Hereford FC,Spennymoor Town,1,0,1,1,,,,
+2026-09-05,ENG6N,1822948,Marine,Worksop Town,0,0,0,1,,,,
+2026-09-05,ENG6N,1822929,Merthyr Town,Macclesfield FC,0,0,2,1,,,,
+2026-09-05,ENG6N,1822931,Morecambe,Buxton,0,0,4,0,,,,
+2026-09-05,ENG6N,1822932,Oxford City,Chorley,2,0,2,0,,,,
+2026-09-05,ENG6N,1822934,Scarborough Athletic,AFC Telford United,0,0,0,1,,,,
+2026-09-05,ENG6N,1822933,Spalding United,Southport,1,0,1,0,,,,
+2026-09-05,ENG6S,1824037,AFC Totton,Hampton & Richmond,3,0,1,1,,,,
+2026-09-05,ENG6S,1824036,Billericay,Dorking Wanderers,2,2,1,1,,,,
+2026-09-05,ENG6S,1824044,Chelmsford City,Salisbury FC,1,1,0,0,,,,
+2026-09-05,ENG6S,1824046,Dover Athletic,Maidenhead United,0,1,0,2,,,,
+2026-09-05,ENG6S,1824043,Farnborough,Tonbridge Angels,0,2,0,2,,,,
+2026-09-05,ENG6S,1824039,Hemel Hempstead,Farnham Town,1,1,0,0,,,,
+2026-09-05,ENG6S,1824045,Horsham,Dagenham & Redbridge,1,1,0,0,,,,
+2026-09-05,ENG6S,1824042,Maidstone United,Weston Super Mare,0,0,1,0,,,,
+2026-09-05,ENG6S,1824041,Slough Town,Braintree Town,1,1,0,1,,,,
+2026-09-05,ENG6S,1824040,Torquay United,Folkestone Invicta,2,0,1,2,,,,
+2026-09-05,ENG6S,1824048,Truro City,Chesham United,1,1,2,0,,,,
+2026-09-05,ENG6S,1824038,Walton and Hersham,Ebbsfleet United,0,1,0,1,,,,
+2026-09-05,SCO1,1792795,Aberdeen,Kilmarnock,0,0,0,0,3,2,3,5
+2026-09-05,SCO1,1792792,Dundee United,Falkirk,0,1,1,0,7,5,7,0
+2026-09-05,SCO1,1792796,Rangers,Motherwell,1,0,0,0,3,3,4,2
+2026-09-05,SCO1,1792799,St. Mirren,Celtic,1,0,0,2,3,6,3,4
+2026-09-05,SCO2,1793172,Arbroath,Dunfermline Athletic,0,0,1,1,2,3,1,2
+2026-09-05,SCO2,1793180,Inverness CT,Raith Rovers,0,1,0,1,0,2,2,2
+2026-09-05,SCO2,1793171,Partick Thistle,Ayr United,1,0,0,0,2,1,3,2
+2026-09-05,SCO2,1793176,Queen's Park,Greenock Morton,1,1,1,0,2,3,4,3
+2026-09-05,SCO3,1793357,Cove Rangers,Alloa Athletic,1,0,0,1,2,4,2,3
+2026-09-05,SCO3,1793356,East Fife,Ross County,0,0,2,2,1,3,0,5
+2026-09-05,SCO3,1793359,East Kilbride,Hamilton Academical,0,1,0,0,6,3,5,2
+2026-09-05,SCO3,1793360,Peterhead,Montrose,0,2,0,1,1,0,3,0
+2026-09-05,SCO3,1793364,Queen of the South,Airdrieonians,0,1,2,0,3,0,3,3
+2026-09-05,SCO4,1792998,Clyde,Edinburgh City,0,1,3,1,1,3,4,3
+2026-09-05,SCO4,1793004,Dumbarton,Elgin City,1,0,1,1,1,1,4,1
+2026-09-05,SCO4,1793006,Forfar Athletic,Stranraer,0,1,0,2,4,3,2,5
+2026-09-05,SCO4,1793000,Kelty Hearts,Annan Athletic,1,0,1,1,1,1,0,5
+2026-09-05,SCO4,1792999,Stirling Albion,Spartans,0,1,0,1,3,2,1,0
+2026-09-06,ENG1,1793544,Arsenal,Chelsea,1,1,1,0,2,0,3,3
+2026-09-06,ENG1,1793541,Everton,Manchester United,0,0,2,2,0,2,4,1
+2026-09-06,ENG2,1802376,Birmingham City,Wolves,2,2,0,0,2,3,6,1
+2026-09-06,SCO1,1792807,Hearts,Dundee FC,0,1,2,0,9,2,5,0
+2026-09-06,SCO1,1792797,St. Johnstone,Hibernian,2,1,0,0,0,0,2,7
+2026-09-07,ENG3,1802921,Bromley,AFC Wimbledon,0,1,0,1,2,1,2,3
+2026-09-08,ENG2,1802358,Blackburn Rovers,Sheffield United,1,2,0,0,3,1,4,2
+2026-09-08,ENG2,1802357,Bolton Wanderers,West Ham United,2,2,0,1,1,2,3,2
+2026-09-08,ENG2,1802360,Cardiff City,Stoke City,0,1,1,0,4,4,3,1
+2026-09-08,ENG2,1802362,Southampton,Swansea City,2,0,1,1,3,2,6,1
+2026-09-08,ENG2,1802389,Watford,Preston North End,0,1,2,0,1,3,1,1
+2026-09-08,ENG2,1802403,Wrexham,Burnley,0,1,1,0,2,2,2,2
+2026-09-08,ENG6N,1822896,AFC Telford United,Oxford City,0,0,1,0,,,,
+2026-09-08,ENG6N,1822880,Buxton,Brackley Town,1,0,4,0,,,,
+2026-09-08,ENG6N,1822883,Chester FC,Merthyr Town,0,1,0,0,,,,
+2026-09-08,ENG6N,1822893,Chorley,Darlington,3,0,2,2,,,,
+2026-09-08,ENG6N,1822921,Harborough Town FC,Hereford FC,0,0,0,3,,,,
+2026-09-08,ENG6N,1822887,King's Lynn Town,Hednesford,1,1,1,2,,,,
+2026-09-08,ENG6N,1822888,Macclesfield FC,Scarborough Athletic,0,0,0,0,,,,
+2026-09-08,ENG6N,1822889,Radcliffe,Hebburn Town,3,1,2,0,,,,
+2026-09-08,ENG6N,1822894,South Shields,Marine,2,0,0,1,,,,
+2026-09-08,ENG6N,1822908,Southport,Morecambe,1,0,1,1,,,,
+2026-09-08,ENG6N,1822890,Spennymoor Town,Spalding United,1,0,0,3,,,,
+2026-09-08,ENG6N,1822895,Worksop Town,Bedford Town,1,0,0,2,,,,
+2026-09-08,ENG6S,1823991,Chesham United,Billericay,0,2,1,0,,,,
+2026-09-08,ENG6S,1823982,Dagenham & Redbridge,Dover Athletic,0,1,0,0,,,,
+2026-09-08,ENG6S,1823988,Dorking Wanderers,Chelmsford City,2,3,1,0,,,,
+2026-09-08,ENG6S,1823984,Ebbsfleet United,Hemel Hempstead,0,0,0,0,,,,
+2026-09-08,ENG6S,1823994,Folkestone Invicta,Horsham,1,0,0,1,,,,
+2026-09-08,ENG6S,1823996,Hampton & Richmond,Farnborough,1,0,1,0,,,,
+2026-09-08,ENG6S,1823989,Maidenhead United,Torquay United,0,0,0,4,,,,
+2026-09-08,ENG6S,1823990,Salisbury FC,Slough Town,2,1,3,0,,,,
+2026-09-08,ENG6S,1823999,Tonbridge Angels,Maidstone United,0,0,0,1,,,,
+2026-09-08,ENG6S,1823997,Weston Super Mare,AFC Totton,2,0,1,1,,,,
+2026-09-09,ENG2,1802369,Charlton Athletic,QPR,0,0,0,0,3,9,2,3
+2026-09-09,ENG2,1802370,Derby County,West Bromwich Albion,0,1,0,0,3,1,8,2
+2026-09-09,ENG2,1802371,Norwich City,Birmingham City,2,0,0,1,0,4,6,3
+2026-09-09,SCO1,1792803,Rangers,St. Mirren,0,0,1,0,9,0,3,0
+2026-09-09,SCO1,1792804,St. Johnstone,Celtic,0,0,0,1,2,7,0,4
+2026-09-10,ENG3,1802955,Stevenage,Luton Town,1,0,1,1,2,2,0,2
+2026-09-11,ENG2,1802414,West Ham United,Wrexham,2,0,4,0,2,3,1,3
+2026-09-11,ENG5,1823481,Kidderminster Harriers,Hartlepool United,1,0,1,0,,,,
+2026-09-11,SCO2,1793182,Greenock Morton,Livingston,0,2,1,2,4,4,3,2
+2026-09-12,ENG1,1793547,AFC Bournemouth,Brentford,1,1,1,1,1,0,1,1
+2026-09-12,ENG1,1793546,Aston Villa,Nottingham Forest,0,0,1,2,5,0,1,1
+2026-09-12,ENG1,1793549,Chelsea,Hull City,1,2,1,0,6,2,4,2
+2026-09-12,ENG1,1793543,Crystal Palace,Ipswich Town,1,2,1,1,5,0,1,3
+2026-09-12,ENG1,1793550,Liverpool,Fulham,0,0,0,0,3,3,2,5
+2026-09-12,ENG1,1793560,Sunderland,Arsenal,0,0,0,2,2,1,2,1
+2026-09-12,ENG1,1793555,Tottenham Hotspur,Everton,0,0,0,0,2,3,3,3
+2026-09-12,ENG2,1802407,Blackburn Rovers,Millwall,1,0,2,1,5,0,1,2
+2026-09-12,ENG2,1802406,Bolton Wanderers,Cardiff City,0,0,1,0,2,4,0,6
+2026-09-12,ENG2,1802405,Charlton Athletic,Portsmouth,0,0,0,0,5,1,2,4
+2026-09-12,ENG2,1802409,Derby County,Birmingham City,1,1,0,1,2,1,8,3
+2026-09-12,ENG2,1802408,Middlesbrough,Norwich City,3,1,1,2,0,4,3,1
+2026-09-12,ENG2,1802410,Preston North End,Lincoln City,0,0,0,1,7,2,9,1
+2026-09-12,ENG2,1802412,Southampton,Bristol City,1,0,3,1,2,3,0,2
+2026-09-12,ENG2,1802416,Swansea City,Burnley,2,0,1,1,2,4,1,2
+2026-09-12,ENG2,1802413,Watford,Stoke City,0,1,1,1,2,6,3,2
+2026-09-12,ENG2,1802415,West Bromwich Albion,QPR,1,1,0,0,1,0,4,3
+2026-09-12,ENG3,1802945,AFC Wimbledon,Doncaster Rovers,1,0,0,0,1,2,5,4
+2026-09-12,ENG3,1802946,Blackpool,Bromley,2,1,0,1,5,6,7,0
+2026-09-12,ENG3,1802948,Cambridge United,Reading,0,1,2,0,2,2,5,1
+2026-09-12,ENG3,1802949,Leyton Orient,Wycombe Wanderers,1,2,1,1,4,4,2,5
+2026-09-12,ENG3,1802950,MK Dons,Peterborough United,1,0,0,1,2,6,4,3
+2026-09-12,ENG3,1802951,Mansfield Town,Huddersfield Town,0,0,0,0,1,2,1,4
+2026-09-12,ENG3,1802947,Notts County,Bradford City,0,0,0,1,4,1,1,3
+2026-09-12,ENG3,1802952,Oxford United,Burton Albion,0,0,3,0,0,3,2,2
+2026-09-12,ENG3,1802953,Plymouth Argyle,Barnsley,2,0,1,0,2,1,2,7
+2026-09-12,ENG3,1802954,Sheffield Wednesday,Wigan Athletic,0,0,0,0,5,3,3,4
+2026-09-12,ENG3,1802956,Stockport County,Leicester City,1,2,2,2,2,0,6,1
+2026-09-12,ENG4,1803503,Barnet,Accrington Stanley,0,1,2,0,3,1,3,3
+2026-09-12,ENG4,1803502,Colchester United,Crewe Alexandra,1,0,0,1,0,0,1,3
+2026-09-12,ENG4,1803506,Crawley Town,Cheltenham Town,1,2,0,1,3,2,5,1
+2026-09-12,ENG4,1803505,Gillingham,Tranmere Rovers,0,0,2,0,3,4,2,1
+2026-09-12,ENG4,1803504,Grimsby Town,Bristol Rovers,2,0,0,0,4,3,4,5
+2026-09-12,ENG4,1803517,Newport County,Fleetwood Town,1,0,0,1,5,1,4,2
+2026-09-12,ENG4,1803509,Oldham Athletic,Chesterfield,0,1,1,1,1,2,0,2
+2026-09-12,ENG4,1803520,Port Vale,Exeter City,0,0,1,0,3,2,3,2
+2026-09-12,ENG4,1803510,Rotherham United,Salford City,2,2,1,1,1,3,3,0
+2026-09-12,ENG4,1803514,Shrewsbury Town,Northampton Town,2,0,0,0,1,2,0,3
+2026-09-12,ENG4,1803513,Walsall,Rochdale,0,0,0,0,4,3,3,1
+2026-09-12,ENG4,1803512,York City,Swindon Town,2,0,2,0,4,0,2,1
+2026-09-12,ENG5,1823524,Boston United,Wealdstone,1,1,0,2,,,,
+2026-09-12,ENG5,1823546,Carlisle United,Southend United,1,0,1,2,,,,
+2026-09-12,ENG5,1823544,Eastleigh,Boreham Wood,0,0,1,1,,,,
+2026-09-12,ENG5,1823526,FC Halifax Town,Hornchurch,1,0,2,0,,,,
+2026-09-12,ENG5,1823547,Forest Green Rovers,Gateshead FC,1,0,3,0,,,,
+2026-09-12,ENG5,1823541,Harrogate Town,Tamworth,2,1,1,0,,,,
+2026-09-12,ENG5,1823528,Solihull Moors,Aldershot Town,1,0,0,2,,,,
+2026-09-12,ENG5,1823527,Sutton United,Scunthorpe United,0,1,0,1,,,,
+2026-09-12,ENG5,1823545,Woking,Altrincham,3,1,2,0,,,,
+2026-09-12,ENG5,1823529,Worthing,Barrow,0,2,2,0,,,,
+2026-09-12,ENG5,1823534,Yeovil Town,AFC Fylde,0,2,1,2,,,,
+2026-09-12,ENG6N,1822960,Buxton,Chester FC,2,1,1,0,,,,
+2026-09-12,ENG6N,1822962,Harborough Town FC,AFC Telford United,0,0,0,0,,,,
+2026-09-12,ENG6N,1822961,Hebburn Town,Hednesford,2,1,0,0,,,,
+2026-09-12,ENG6N,1822963,Hereford FC,South Shields,3,0,3,0,,,,
+2026-09-12,ENG6N,1822964,King's Lynn Town,Chorley,1,0,1,0,,,,
+2026-09-12,ENG6N,1822972,Marine,Darlington,1,1,1,0,,,,
+2026-09-12,ENG6N,1822967,Morecambe,Brackley Town,1,0,2,0,,,,
+2026-09-12,ENG6N,1822966,Radcliffe,Oxford City,0,2,0,1,,,,
+2026-09-12,ENG6N,1822969,Scarborough Athletic,Merthyr Town,0,0,0,0,,,,
+2026-09-12,ENG6N,1822971,Spalding United,Bedford Town,1,1,1,0,,,,
+2026-09-12,ENG6N,1822970,Spennymoor Town,Macclesfield FC,0,1,1,0,,,,
+2026-09-12,ENG6N,1822968,Worksop Town,Southport,0,0,2,0,,,,
+2026-09-12,ENG6S,1824065,AFC Totton,Slough Town,0,0,0,1,,,,
+2026-09-12,ENG6S,1824068,Braintree Town,Maidstone United,0,0,2,1,,,,
+2026-09-12,ENG6S,1824066,Ebbsfleet United,Salisbury FC,0,1,1,0,,,,
+2026-09-12,ENG6S,1824074,Farnborough,Dover Athletic,0,1,0,0,,,,
+2026-09-12,ENG6S,1824067,Folkestone Invicta,Farnham Town,0,1,1,1,,,,
+2026-09-12,ENG6S,1824076,Hampton & Richmond,Chelmsford City,0,0,1,1,,,,
+2026-09-12,ENG6S,1824073,Hemel Hempstead,Tonbridge Angels,0,1,1,0,,,,
+2026-09-12,ENG6S,1824075,Horsham,Chesham United,0,1,1,3,,,,
+2026-09-12,ENG6S,1824071,Maidenhead United,Billericay,1,1,1,1,,,,
+2026-09-12,ENG6S,1824069,Torquay United,Dorking Wanderers,1,1,1,1,,,,
+2026-09-12,ENG6S,1824072,Truro City,Walton and Hersham,0,0,1,1,,,,
+2026-09-12,ENG6S,1824070,Weston Super Mare,Dagenham & Redbridge,0,0,1,0,,,,
+2026-09-12,SCO2,1793178,Ayr United,Inverness CT,1,2,0,1,4,4,4,1
+2026-09-12,SCO2,1793174,Dunfermline Athletic,Queen's Park,2,0,0,0,4,3,2,6
+2026-09-12,SCO2,1793177,Raith Rovers,Arbroath,3,0,1,0,1,1,5,0
+2026-09-12,SCO3,1793366,Airdrieonians,Alloa Athletic,1,0,0,0,2,4,2,3
+2026-09-12,SCO3,1793361,East Kilbride,Peterhead,1,0,2,1,2,0,2,2
+2026-09-12,SCO3,1793362,Montrose,Cove Rangers,1,0,1,1,3,2,4,2
+2026-09-12,SCO3,1793365,Queen of the South,East Fife,0,0,1,1,3,0,1,6
+2026-09-12,SCO4,1793007,Annan Athletic,Elgin City,1,0,1,0,1,3,0,9
+2026-09-12,SCO4,1793001,Clyde,Kelty Hearts,1,0,3,1,3,3,5,3
+2026-09-12,SCO4,1793002,Edinburgh City,Stirling Albion,5,0,2,3,2,1,3,4
+2026-09-12,SCO4,1793005,Spartans,Forfar Athletic,3,0,2,1,1,1,4,1
+2026-09-12,SCO4,1793003,Stranraer,Dumbarton,0,1,3,0,5,1,4,2
+2026-09-13,ENG1,1793542,Coventry City,Brighton,0,1,0,4,4,3,1,0
+2026-09-13,ENG1,1793551,Manchester United,Manchester City,0,0,0,1,1,4,5,3
+2026-09-13,ENG2,1802411,Sheffield United,Wolves,0,0,0,1,0,5,0,4
+2026-09-14,ENG1,1793548,Leeds United,Newcastle United,3,0,1,1,3,2,2,3
+2026-09-15,ENG2,1802359,Bristol City,Lincoln City,0,0,0,1,6,1,7,3
+2026-09-15,ENG2,1802361,Middlesbrough,Millwall,0,2,2,0,7,1,7,0
+2026-09-15,ENG5,1823482,Aldershot Town,Yeovil Town,0,1,1,0,,,,
+2026-09-15,ENG5,1823477,Boston United,Woking,1,0,0,1,,,,
+2026-09-15,ENG5,1823478,Carlisle United,Forest Green Rovers,1,1,0,0,,,,
+2026-09-15,ENG5,1823480,Harrogate Town,AFC Fylde,0,0,1,2,,,,
+2026-09-15,ENG5,1823492,Solihull Moors,Barrow,0,0,1,0,,,,
+2026-09-15,ENG5,1823483,Southend United,Tamworth,0,0,3,1,,,,
+2026-09-15,ENG5,1823502,Sutton United,Eastleigh,2,0,0,1,,,,
+2026-09-15,ENG5,1823485,Wealdstone,FC Halifax Town,0,0,0,1,,,,
+2026-09-15,ENG5,1823499,Worthing,Hornchurch,1,0,0,0,,,,
+2026-09-15,ENG6S,1824051,Billericay,Braintree Town,2,0,1,2,,,,
+2026-09-15,ENG6S,1824049,Truro City,Salisbury FC,0,1,0,0,,,,
+2026-09-15,SCO1,1792801,Falkirk,Hearts,1,1,1,0,1,3,2,1
+2026-09-15,SCO1,1792805,Hibernian,Kilmarnock,0,1,0,0,2,4,13,3
+2026-09-15,SCO1,1792802,Motherwell,Aberdeen,0,1,0,3,3,2,2,0
+2026-09-15,SCO2,1793181,Stenhousemuir,Partick Thistle,0,0,1,0,3,4,0,8
+2026-09-15,SCO3,1793339,Ross County,Queen of the South,2,0,6,0,6,0,1,2
+2026-09-16,ENG5,1823479,Altrincham,Hartlepool United,1,1,1,0,,,,
+2026-09-16,ENG5,1823513,Kidderminster Harriers,Gateshead FC,1,0,0,0,,,,
+2026-09-16,ENG5,1823488,Scunthorpe United,Boreham Wood,0,0,1,2,,,,
+2026-09-17,ENG3,1802933,AFC Wimbledon,MK Dons,0,0,0,0,3,3,2,3
+2026-09-18,ENG1,1793579,Brentford,Chelsea,0,0,3,0,2,3,2,9
+2026-09-18,ENG2,1802393,Bristol City,Watford,1,0,0,0,1,3,1,2
+2026-09-18,ENG5,1823500,Yeovil Town,Solihull Moors,1,0,3,1,,,,
+2026-09-18,SCO2,1793207,Queen's Park,Ayr United,0,1,0,1,2,2,1,4
+2026-09-19,ENG1,1793580,Brighton,Arsenal,2,0,1,0,2,0,3,6
+2026-09-19,ENG1,1793581,Everton,Ipswich Town,1,0,0,0,0,3,4,1
+2026-09-19,ENG1,1793589,Newcastle United,Hull City,2,0,0,1,2,2,2,5
+2026-09-19,ENG1,1793585,Nottingham Forest,Coventry City,0,0,0,1,1,1,5,1
+2026-09-19,ENG1,1793587,Tottenham Hotspur,Aston Villa,0,1,2,2,7,1,4,0
+2026-09-19,ENG2,1802392,Birmingham City,Middlesbrough,0,1,2,1,2,2,3,1
+2026-09-19,ENG2,1802394,Burnley,Derby County,1,0,0,1,3,2,1,4
+2026-09-19,ENG2,1802396,Cardiff City,Charlton Athletic,2,1,1,0,2,1,4,0
+2026-09-19,ENG2,1802395,Lincoln City,Swansea City,1,0,0,2,1,0,1,1
+2026-09-19,ENG2,1802397,Millwall,West Ham United,2,0,0,2,2,0,1,11
+2026-09-19,ENG2,1802398,Portsmouth,Blackburn Rovers,1,1,1,1,7,4,2,3
+2026-09-19,ENG2,1802400,QPR,Preston North End,0,2,2,0,4,1,6,2
+2026-09-19,ENG2,1802401,Stoke City,Sheffield United,0,0,2,1,6,1,2,0
+2026-09-19,ENG2,1802404,Wrexham,Southampton,1,0,1,1,2,1,0,2
+2026-09-19,ENG3,1802932,Barnsley,Leicester City,0,1,1,0,4,2,1,10
+2026-09-19,ENG3,1802934,Blackpool,Plymouth Argyle,1,1,1,3,2,3,1,5
+2026-09-19,ENG3,1802936,Bromley,Huddersfield Town,1,1,1,0,3,5,1,4
+2026-09-19,ENG3,1802937,Burton Albion,Mansfield Town,2,1,0,1,4,3,0,2
+2026-09-19,ENG3,1802941,Leyton Orient,Stevenage,0,0,1,0,3,2,0,4
+2026-09-19,ENG3,1802938,Luton Town,Bradford City,0,1,0,0,6,3,8,0
+2026-09-19,ENG3,1802939,Oxford United,Cambridge United,1,0,0,1,3,5,2,3
+2026-09-19,ENG3,1802944,Peterborough United,Doncaster Rovers,0,1,0,1,4,2,4,1
+2026-09-19,ENG3,1802940,Reading,Notts County,0,0,2,0,4,0,0,1
+2026-09-19,ENG3,1802942,Sheffield Wednesday,Stockport County,0,0,0,0,2,1,2,4
+2026-09-19,ENG3,1802943,Wigan Athletic,Wycombe Wanderers,0,0,0,1,3,2,1,3
+2026-09-19,ENG4,1803492,Accrington Stanley,Newport County,0,0,0,0,1,3,3,2
+2026-09-19,ENG4,1803493,Barnet,Fleetwood Town,1,1,2,0,5,4,0,2
+2026-09-19,ENG4,1803494,Chesterfield,York City,0,0,2,0,4,4,3,0
+2026-09-19,ENG4,1803495,Colchester United,Cheltenham Town,0,0,1,1,2,4,1,5
+2026-09-19,ENG4,1803496,Crewe Alexandra,Shrewsbury Town,1,1,0,0,3,6,3,3
+2026-09-19,ENG4,1803534,Exeter City,Tranmere Rovers,0,0,0,0,2,2,4,0
+2026-09-19,ENG4,1803497,Gillingham,Bristol Rovers,0,0,3,0,1,1,1,0
+2026-09-19,ENG4,1803541,Grimsby Town,Crawley Town,2,0,0,0,6,2,3,4
+2026-09-19,ENG4,1803498,Northampton Town,Rotherham United,0,0,0,1,3,1,2,6
+2026-09-19,ENG4,1803507,Rochdale,Oldham Athletic,1,0,1,0,0,5,0,1
+2026-09-19,ENG4,1803499,Salford City,Swindon Town,0,0,1,0,6,3,6,2
+2026-09-19,ENG4,1803500,Walsall,Port Vale,1,0,1,0,3,2,4,2
+2026-09-19,ENG5,1823530,AFC Fylde,Altrincham,1,2,0,0,,,,
+2026-09-19,ENG5,1823536,Barrow,Aldershot Town,0,0,1,0,,,,
+2026-09-19,ENG5,1823531,Boreham Wood,Harrogate Town,2,1,2,0,,,,
+2026-09-19,ENG5,1823532,Eastleigh,Carlisle United,1,0,0,0,,,,
+2026-09-19,ENG5,1823533,FC Halifax Town,Sutton United,0,0,1,1,,,,
+2026-09-19,ENG5,1823537,Forest Green Rovers,Boston United,1,1,0,2,,,,
+2026-09-19,ENG5,1823535,Gateshead FC,Southend United,0,6,1,0,,,,
+2026-09-19,ENG5,1823538,Hartlepool United,Worthing,0,1,1,2,,,,
+2026-09-19,ENG5,1823539,Hornchurch,Scunthorpe United,0,0,1,0,,,,
+2026-09-19,ENG5,1823540,Tamworth,Wealdstone,0,1,2,0,,,,
+2026-09-19,ENG5,1823548,Woking,Kidderminster Harriers,0,0,0,0,,,,
+2026-09-19,SCO1,1792812,Dundee FC,Motherwell,2,1,0,0,3,1,6,8
+2026-09-19,SCO1,1792815,Hibernian,Aberdeen,0,1,1,0,1,5,5,4
+2026-09-19,SCO1,1792813,Kilmarnock,Hearts,1,0,0,1,1,2,1,4
+2026-09-19,SCO1,1792814,St. Johnstone,Falkirk,0,0,1,1,2,5,1,3
+2026-09-19,SCO1,1792816,St. Mirren,Dundee United,0,3,0,0,1,1,3,6
+2026-09-19,SCO2,1793204,Greenock Morton,Dunfermline Athletic,0,0,0,1,1,5,1,3
+2026-09-19,SCO2,1793203,Livingston,Inverness CT,1,0,1,2,0,2,0,2
+2026-09-19,SCO2,1793206,Partick Thistle,Raith Rovers,0,0,0,0,5,0,4,4
+2026-09-19,SCO2,1793205,Stenhousemuir,Arbroath,1,0,0,0,2,0,3,4
+2026-09-19,SCO3,1793373,Alloa Athletic,East Kilbride,0,1,1,1,1,4,1,3
+2026-09-19,SCO3,1793382,Cove Rangers,Ross County,0,1,0,1,1,3,3,0
+2026-09-19,SCO3,1793386,East Fife,Montrose,0,1,1,1,2,0,1,1
+2026-09-19,SCO3,1793387,Hamilton Academical,Queen of the South,3,1,1,0,5,0,4,0
+2026-09-19,SCO3,1793383,Peterhead,Airdrieonians,0,1,1,1,3,1,6,3
+2026-09-19,SCO4,1793013,Dumbarton,Spartans,1,0,2,0,0,2,5,1
+2026-09-19,SCO4,1793026,Elgin City,Stranraer,1,3,0,2,2,2,1,4
+2026-09-19,SCO4,1793017,Forfar Athletic,Annan Athletic,1,0,0,0,1,4,2,1
+2026-09-19,SCO4,1793019,Kelty Hearts,Edinburgh City,0,3,1,0,0,1,1,1
+2026-09-19,SCO4,1793025,Stirling Albion,Clyde,1,1,0,0,1,4,2,5
+2026-09-20,ENG1,1793578,AFC Bournemouth,Liverpool,0,0,0,1,2,1,1,2
+2026-09-20,ENG1,1793584,Fulham,Manchester United,0,0,1,1,2,3,1,10
+2026-09-20,ENG1,1793582,Leeds United,Crystal Palace,0,0,0,0,4,1,0,2
+2026-09-20,ENG1,1793586,Manchester City,Sunderland,3,2,2,1,2,3,4,2
+2026-09-20,ENG2,1802399,Norwich City,Bolton Wanderers,2,2,1,2,1,1,3,1
+2026-09-20,ENG2,1802402,Wolves,West Bromwich Albion,0,0,1,0,6,1,2,6
+2026-09-20,SCO1,1792811,Celtic,Rangers,0,1,0,0,5,2,3,2
+2026-09-25,SCO2,1793184,Arbroath,Queen's Park,2,0,0,1,1,6,0,3
+2026-09-25,SCO2,1793185,Ayr United,Stenhousemuir,0,1,0,0,5,2,5,1
+2026-09-25,SCO2,1793187,Inverness CT,Greenock Morton,1,0,1,0,3,0,4,0
+2026-09-25,SCO2,1793183,Raith Rovers,Livingston,0,0,0,2,0,1,4,1
+2026-09-26,ENG3,1802979,Cambridge United,AFC Wimbledon,0,1,1,0,2,0,6,1
+2026-09-26,ENG3,1802981,Plymouth Argyle,Burton Albion,0,0,0,1,1,3,2,1
+2026-09-26,ENG3,1802992,Stockport County,Peterborough United,0,0,1,0,5,1,1,3
+2026-09-26,ENG3,1802989,Wycombe Wanderers,Reading,0,0,2,2,1,4,4,3
+2026-09-26,ENG4,1803552,Bristol Rovers,Exeter City,0,0,1,0,3,2,3,1
+2026-09-26,ENG4,1803559,Cheltenham Town,Chesterfield,2,0,0,1,2,4,0,7
+2026-09-26,ENG4,1803560,Fleetwood Town,Rochdale,1,2,0,0,1,5,4,0
+2026-09-26,ENG4,1803562,Newport County,Grimsby Town,0,0,2,1,2,3,5,0
+2026-09-26,ENG4,1803553,Oldham Athletic,Salford City,1,2,0,2,2,3,9,2
+2026-09-26,ENG4,1803554,Rotherham United,Crewe Alexandra,1,1,0,0,0,2,3,0
+2026-09-26,ENG4,1803566,Shrewsbury Town,Colchester United,1,1,1,1,5,3,3,1
+2026-09-26,ENG4,1803564,Swindon Town,Accrington Stanley,1,1,0,0,3,4,3,3
+2026-09-26,ENG4,1803584,Tranmere Rovers,Walsall,0,0,1,1,2,3,4,2
+2026-09-26,ENG4,1803557,York City,Gillingham,1,0,2,0,2,1,2,1
+2026-09-26,ENG5,1823523,Aldershot Town,Tamworth,4,0,1,1,,,,
+2026-09-26,ENG5,1823501,Altrincham,Hornchurch,1,0,2,0,,,,
+2026-09-26,ENG5,1823511,Boston United,AFC Fylde,0,0,0,1,,,,
+2026-09-26,ENG5,1823504,Carlisle United,Woking,1,1,1,4,,,,
+2026-09-26,ENG5,1823503,Harrogate Town,Eastleigh,2,1,2,0,,,,
+2026-09-26,ENG5,1823505,Kidderminster Harriers,Yeovil Town,0,0,0,1,,,,
+2026-09-26,ENG5,1823510,Scunthorpe United,Hartlepool United,2,1,2,0,,,,
+2026-09-26,ENG5,1823515,Solihull Moors,Boreham Wood,0,1,0,2,,,,
+2026-09-26,ENG5,1823506,Southend United,Barrow,0,0,2,4,,,,
+2026-09-26,ENG5,1823508,Sutton United,Forest Green Rovers,0,1,3,2,,,,
+2026-09-26,ENG5,1823507,Wealdstone,Gateshead FC,2,0,2,0,,,,
+2026-09-26,ENG5,1823509,Worthing,FC Halifax Town,2,1,0,0,,,,
+2026-09-26,ENG6N,1822949,AFC Telford United,King's Lynn Town,0,1,0,4,,,,
+2026-09-26,ENG6N,1822951,Bedford Town,Hereford FC,0,0,1,1,,,,
+2026-09-26,ENG6N,1822950,Brackley Town,Scarborough Athletic,1,0,0,1,,,,
+2026-09-26,ENG6N,1822965,Chester FC,Worksop Town,1,0,3,1,,,,
+2026-09-26,ENG6N,1822952,Chorley,Spalding United,0,0,2,1,,,,
+2026-09-26,ENG6N,1822953,Darlington,Hebburn Town,1,0,0,1,,,,
+2026-09-26,ENG6N,1822954,Hednesford,Radcliffe,3,1,1,0,,,,
+2026-09-26,ENG6N,1822955,Macclesfield FC,Harborough Town FC,1,0,0,0,,,,
+2026-09-26,ENG6N,1822956,Merthyr Town,Marine,0,1,1,1,,,,
+2026-09-26,ENG6N,1822957,Oxford City,Morecambe,0,0,1,1,,,,
+2026-09-26,ENG6N,1822958,South Shields,Buxton,2,0,2,0,,,,
+2026-09-26,ENG6N,1822959,Southport,Spennymoor Town,2,0,0,2,,,,
+2026-09-26,ENG6S,1824060,Billericay,Torquay United,2,0,1,0,,,,
+2026-09-26,ENG6S,1824057,Chelmsford City,Horsham,0,0,0,0,,,,
+2026-09-26,ENG6S,1824059,Chesham United,Maidenhead United,0,1,0,3,,,,
+2026-09-26,ENG6S,1824063,Dagenham & Redbridge,Hampton & Richmond,0,0,1,0,,,,
+2026-09-26,ENG6S,1824055,Dorking Wanderers,Braintree Town,2,2,2,1,,,,
+2026-09-26,ENG6S,1824056,Dover Athletic,AFC Totton,2,0,0,0,,,,
+2026-09-26,ENG6S,1824054,Farnham Town,Weston Super Mare,3,1,0,1,,,,
+2026-09-26,ENG6S,1824064,Maidstone United,Truro City,1,0,0,2,,,,
+2026-09-26,ENG6S,1824053,Salisbury FC,Folkestone Invicta,2,0,0,0,,,,
+2026-09-26,ENG6S,1824062,Slough Town,Hemel Hempstead,0,1,0,1,,,,
+2026-09-26,ENG6S,1824061,Tonbridge Angels,Ebbsfleet United,1,2,0,0,,,,
+2026-09-26,ENG6S,1824058,Walton and Hersham,Farnborough,1,1,1,1,,,,
+2026-09-29,ENG5,1823484,AFC Fylde,Carlisle United,0,1,0,1,,,,
+2026-09-29,ENG5,1823486,Barrow,Scunthorpe United,0,0,3,0,,,,
+2026-09-29,ENG5,1823490,Boreham Wood,Kidderminster Harriers,2,0,1,1,,,,
+2026-09-29,ENG5,1823495,FC Halifax Town,Boston United,0,1,1,0,,,,
+2026-09-29,ENG5,1823487,Forest Green Rovers,Wealdstone,1,1,0,0,,,,
+2026-09-29,ENG5,1823489,Gateshead FC,Altrincham,0,1,0,0,,,,
+2026-09-29,ENG5,1823493,Hartlepool United,Harrogate Town,0,0,0,1,,,,
+2026-09-29,ENG5,1823496,Hornchurch,Aldershot Town,1,1,1,0,,,,
+2026-09-29,ENG5,1823491,Woking,Solihull Moors,2,3,0,1,,,,
+2026-09-29,ENG5,1823497,Yeovil Town,Worthing,0,1,1,0,,,,
+2026-09-29,ENG6N,1890409,Brackley Town,South Shields,2,1,1,1,,,,
+2026-09-29,ENG6S,1823957,Slough Town,Ebbsfleet United,0,0,1,1,,,,
+2026-09-30,ENG5,1823498,Eastleigh,Southend United,0,1,1,0,,,,
+2026-09-30,ENG5,1823494,Tamworth,Sutton United,0,0,2,0,,,,
+2026-10-03,ENG3,1802997,Burton Albion,Huddersfield Town,1,2,0,1,1,10,0,5
+2026-10-03,ENG3,1802998,Leyton Orient,Plymouth Argyle,0,0,0,2,1,3,3,3
+2026-10-03,ENG3,1803003,Reading,Bradford City,0,1,1,0,7,2,2,3
+2026-10-03,ENG4,1803567,Accrington Stanley,Cheltenham Town,0,0,2,0,6,0,2,2
+2026-10-03,ENG4,1803558,Chesterfield,Tranmere Rovers,1,0,3,2,3,0,9,1
+2026-10-03,ENG4,1803576,Crewe Alexandra,Bristol Rovers,2,0,1,1,3,1,0,4
+2026-10-03,ENG4,1803565,Exeter City,Rotherham United,0,0,1,0,5,1,3,1
+2026-10-03,ENG4,1803577,Gillingham,Newport County,0,0,0,0,1,1,2,1
+2026-10-03,ENG4,1803571,Grimsby Town,Shrewsbury Town,0,1,1,1,4,4,4,2
+2026-10-03,ENG4,1803573,Rochdale,Swindon Town,0,0,1,0,5,3,6,2
+2026-10-03,ENG4,1803578,Salford City,Fleetwood Town,0,0,1,0,4,3,8,1
+2026-10-03,ENG5,1823512,Aldershot Town,Carlisle United,0,2,1,1,,,,
+2026-10-03,ENG5,1823521,Barrow,Wealdstone,1,1,1,0,,,,
+2026-10-03,ENG5,1823514,Boreham Wood,Altrincham,0,1,3,0,,,,
+2026-10-03,ENG5,1823543,Eastleigh,Woking,1,1,0,2,,,,
+2026-10-03,ENG5,1823516,Gateshead FC,Worthing,1,1,0,1,,,,
+2026-10-03,ENG5,1823517,Harrogate Town,Hornchurch,1,0,2,0,,,,
+2026-10-03,ENG5,1823520,Hartlepool United,Tamworth,0,1,0,0,,,,
+2026-10-03,ENG5,1823522,Kidderminster Harriers,Sutton United,1,0,0,1,,,,
+2026-10-03,ENG5,1823542,Solihull Moors,FC Halifax Town,0,0,0,2,,,,
+2026-10-03,ENG5,1823519,Southend United,AFC Fylde,2,1,1,0,,,,
+2026-10-03,ENG5,1823525,Yeovil Town,Boston United,4,0,2,0,,,,
+2026-10-03,SCO2,1793191,Greenock Morton,Raith Rovers,0,1,1,1,1,2,4,1
+2026-10-03,SCO2,1793202,Livingston,Ayr United,1,2,0,0,5,0,5,0
+2026-10-03,SCO2,1793190,Partick Thistle,Arbroath,2,0,1,0,6,3,3,1
+2026-10-03,SCO3,1793371,Airdrieonians,Montrose,0,0,1,0,1,0,0,2
+2026-10-03,SCO3,1793368,East Fife,East Kilbride,0,1,0,2,2,3,0,1
+2026-10-03,SCO3,1793369,Hamilton Academical,Peterhead,0,0,2,1,6,1,1,1
+2026-10-03,SCO3,1793370,Queen of the South,Cove Rangers,2,0,2,3,2,3,4,4
+2026-10-03,SCO3,1793375,Ross County,Alloa Athletic,1,0,3,1,6,1,1,2
+2026-10-03,SCO4,1793009,Annan Athletic,Stirling Albion,0,0,0,1,1,4,4,3
+2026-10-03,SCO4,1793012,Dumbarton,Forfar Athletic,0,1,2,0,3,0,4,3
+2026-10-03,SCO4,1793011,Elgin City,Clyde,0,1,6,1,3,1,1,1
+2026-10-03,SCO4,1793008,Spartans,Kelty Hearts,0,1,0,1,1,4,5,5
+2026-10-03,SCO4,1793010,Stranraer,Edinburgh City,0,0,0,0,1,0,2,0
+2026-10-06,ENG6S,1824052,Braintree Town,Walton and Hersham,1,1,0,2,,,,
+2026-10-06,ENG6S,1824001,Ebbsfleet United,Folkestone Invicta,1,0,0,0,,,,
+2026-10-06,ENG6S,1824050,Farnham Town,Truro City,0,2,2,0,,,,
+2026-10-09,ENG2,1802452,West Ham United,QPR,0,1,1,0,1,0,3,1
+2026-10-09,ENG5,1823553,Sutton United,Boreham Wood,0,0,0,2,,,,
+2026-10-10,ENG1,1793569,Arsenal,Leeds United,0,0,2,1,0,2,2,2
+2026-10-10,ENG1,1793570,Aston Villa,Brentford,1,1,1,1,0,1,2,1
+2026-10-10,ENG1,1793571,Chelsea,AFC Bournemouth,2,0,3,1,1,3,0,4
+2026-10-10,ENG1,1793575,Ipswich Town,Fulham,0,0,2,1,2,2,0,3
+2026-10-10,ENG1,1793583,Manchester United,Tottenham Hotspur,0,0,1,1,0,1,4,3
+2026-10-10,ENG1,1793577,Sunderland,Brighton,0,0,0,2,3,3,4,2
+2026-10-10,ENG2,1802441,Blackburn Rovers,Cardiff City,2,0,0,1,2,1,9,5
+2026-10-10,ENG2,1802445,Bolton Wanderers,Stoke City,0,1,1,1,3,1,7,3
+2026-10-10,ENG2,1802442,Charlton Athletic,Bristol City,1,1,0,0,4,4,1,1
+2026-10-10,ENG2,1802443,Derby County,Wrexham,1,0,0,1,0,4,1,4
+2026-10-10,ENG2,1802446,Middlesbrough,Wolves,0,0,1,0,3,1,1,5
+2026-10-10,ENG2,1802444,Preston North End,Millwall,0,0,0,1,1,1,3,3
+2026-10-10,ENG2,1802451,Sheffield United,Lincoln City,1,0,2,0,0,1,2,1
+2026-10-10,ENG2,1802448,Swansea City,Norwich City,0,1,2,0,2,1,1,1
+2026-10-10,ENG2,1802449,Watford,Burnley,0,3,0,1,1,0,5,2
+2026-10-10,ENG2,1802450,West Bromwich Albion,Birmingham City,0,1,0,0,3,7,4,2
+2026-10-10,ENG3,1803005,Bradford City,Leyton Orient,0,0,0,0,7,0,4,2
+2026-10-10,ENG3,1803007,Cambridge United,Blackpool,0,0,1,0,4,5,9,1
+2026-10-10,ENG3,1803013,Doncaster Rovers,Burton Albion,1,0,0,0,3,3,0,9
+2026-10-10,ENG3,1803008,Huddersfield Town,Sheffield Wednesday,0,0,2,2,3,1,2,7
+2026-10-10,ENG3,1803006,Leicester City,Peterborough United,0,3,1,0,5,3,3,5
+2026-10-10,ENG3,1803010,MK Dons,Reading,0,1,1,4,0,4,2,1
+2026-10-10,ENG3,1803009,Mansfield Town,Bromley,1,1,1,0,4,0,3,1
+2026-10-10,ENG3,1803011,Notts County,Oxford United,0,1,1,1,0,2,5,2
+2026-10-10,ENG3,1803014,Plymouth Argyle,AFC Wimbledon,1,1,1,0,1,3,3,6
+2026-10-10,ENG3,1803015,Stevenage,Wigan Athletic,0,0,1,0,1,4,1,3
+2026-10-10,ENG3,1803016,Stockport County,Barnsley,0,1,3,0,4,2,7,3
+2026-10-10,ENG3,1803012,Wycombe Wanderers,Luton Town,0,2,1,2,0,5,4,1
+2026-10-10,ENG4,1803570,Bristol Rovers,Barnet,1,0,0,3,2,1,6,1
+2026-10-10,ENG4,1803582,Cheltenham Town,Salford City,0,0,0,2,0,2,4,2
+2026-10-10,ENG4,1803583,Crawley Town,Chesterfield,0,1,2,1,1,3,0,4
+2026-10-10,ENG4,1803585,Fleetwood Town,Walsall,0,0,1,1,4,1,3,0
+2026-10-10,ENG4,1803579,Newport County,Colchester United,0,0,1,0,1,2,4,2
+2026-10-10,ENG4,1803572,Oldham Athletic,Accrington Stanley,0,0,0,0,1,3,1,6
+2026-10-10,ENG4,1803587,Port Vale,Grimsby Town,1,0,0,0,4,1,4,3
+2026-10-10,ENG4,1803589,Rotherham United,Gillingham,1,1,0,3,1,1,1,1
+2026-10-10,ENG4,1803588,Shrewsbury Town,Exeter City,0,0,0,1,3,1,4,2
+2026-10-10,ENG4,1803580,Swindon Town,Crewe Alexandra,0,0,0,1,1,2,5,0
+2026-10-10,ENG4,1803591,Tranmere Rovers,Rochdale,1,0,0,1,3,1,2,2
+2026-10-10,ENG4,1803590,York City,Northampton Town,0,1,1,0,0,3,8,1
+2026-10-10,ENG5,1823564,AFC Fylde,Scunthorpe United,1,0,1,0,,,,
+2026-10-10,ENG5,1823565,Altrincham,Aldershot Town,1,0,2,1,,,,
+2026-10-10,ENG5,1823573,Boston United,Southend United,1,1,0,1,,,,
+2026-10-10,ENG5,1823574,Carlisle United,Kidderminster Harriers,0,0,0,0,,,,
+2026-10-10,ENG5,1823566,FC Halifax Town,Gateshead FC,0,1,4,0,,,,
+2026-10-10,ENG5,1823570,Forest Green Rovers,Hartlepool United,0,1,2,3,,,,
+2026-10-10,ENG5,1823568,Hornchurch,Eastleigh,1,0,1,0,,,,
+2026-10-10,ENG5,1823579,Tamworth,Barrow,0,0,1,2,,,,
+2026-10-10,ENG5,1823576,Wealdstone,Yeovil Town,0,1,0,5,,,,
+2026-10-10,ENG5,1823567,Woking,Harrogate Town,0,1,0,0,,,,
+2026-10-10,ENG5,1823569,Worthing,Solihull Moors,3,0,2,0,,,,
+2026-10-10,ENG6N,1822985,Brackley Town,Spennymoor Town,1,1,1,0,,,,
+2026-10-10,ENG6N,1822986,Chester FC,Bedford Town,0,0,1,0,,,,
+2026-10-10,ENG6N,1822987,Chorley,AFC Telford United,1,0,1,1,,,,
+2026-10-10,ENG6N,1822991,Darlington,Merthyr Town,0,1,1,0,,,,
+2026-10-10,ENG6N,1822990,Harborough Town FC,Southport,1,0,0,0,,,,
+2026-10-10,ENG6N,1822988,Hebburn Town,Oxford City,0,1,0,2,,,,
+2026-10-10,ENG6N,1822989,Hereford FC,Hednesford,0,1,0,0,,,,
+2026-10-10,ENG6N,1823033,King's Lynn Town,Buxton,1,0,0,0,,,,
+2026-10-10,ENG6N,1822992,Macclesfield FC,South Shields,2,3,2,0,,,,
+2026-10-10,ENG6N,1822993,Marine,Spalding United,0,0,1,0,,,,
+2026-10-10,ENG6N,1822994,Radcliffe,Scarborough Athletic,1,0,3,1,,,,
+2026-10-10,ENG6N,1822995,Worksop Town,Morecambe,2,0,0,1,,,,
+2026-10-10,ENG6S,1824105,AFC Totton,Walton and Hersham,0,0,0,1,,,,
+2026-10-10,ENG6S,1824099,Billericay,Farnborough,2,0,2,0,,,,
+2026-10-10,ENG6S,1824096,Braintree Town,Truro City,1,1,0,1,,,,
+2026-10-10,ENG6S,1824098,Chesham United,Chelmsford City,0,5,0,0,,,,
+2026-10-10,ENG6S,1824102,Dagenham & Redbridge,Hemel Hempstead,0,0,0,0,,,,
+2026-10-10,ENG6S,1824100,Dover Athletic,Dorking Wanderers,0,0,1,1,,,,
+2026-10-10,ENG6S,1824103,Farnham Town,Salisbury FC,1,0,0,2,,,,
+2026-10-10,ENG6S,1824109,Hampton & Richmond,Ebbsfleet United,0,0,0,2,,,,
+2026-10-10,ENG6S,1824108,Horsham,Maidstone United,0,1,1,1,,,,
+2026-10-10,ENG6S,1824111,Maidenhead United,Tonbridge Angels,0,0,0,1,,,,
+2026-10-10,ENG6S,1824112,Torquay United,Slough Town,0,0,5,1,,,,
+2026-10-10,ENG6S,1824110,Weston Super Mare,Folkestone Invicta,0,1,1,0,,,,
+2026-10-10,SCO1,1792817,Dundee United,Hibernian,1,0,0,0,3,0,5,3
+2026-10-10,SCO1,1792819,Falkirk,Dundee FC,1,0,0,2,1,6,2,4
+2026-10-10,SCO1,1792818,Hearts,St. Mirren,2,0,3,0,4,1,2,1
+2026-10-10,SCO1,1792820,Rangers,Kilmarnock,3,0,0,1,2,1,5,2
+2026-10-10,SCO2,1793192,Arbroath,Greenock Morton,0,1,1,1,1,5,2,1
+2026-10-10,SCO2,1793194,Ayr United,Dunfermline Athletic,0,0,1,1,0,3,2,6
+2026-10-10,SCO2,1793196,Inverness CT,Stenhousemuir,2,0,0,0,3,1,1,5
+2026-10-10,SCO2,1793193,Livingston,Partick Thistle,1,1,0,1,5,5,2,2
+2026-10-10,SCO2,1793198,Raith Rovers,Queen's Park,1,0,1,0,1,2,3,2
+2026-10-10,SCO3,1793372,Alloa Athletic,Hamilton Academical,0,3,0,0,1,4,1,0
+2026-10-10,SCO3,1793374,Cove Rangers,East Fife,1,0,0,1,2,5,2,4
+2026-10-10,SCO3,1793381,East Kilbride,Airdrieonians,2,1,0,1,3,1,4,3
+2026-10-10,SCO3,1793377,Montrose,Ross County,0,3,0,2,0,5,1,3
+2026-10-10,SCO3,1793378,Peterhead,Queen of the South,0,0,0,1,2,1,1,0
+2026-10-10,SCO4,1793016,Annan Athletic,Stranraer,0,2,1,4,2,0,1,2
+2026-10-10,SCO4,1793018,Clyde,Dumbarton,2,0,0,1,2,1,1,0
+2026-10-10,SCO4,1793015,Edinburgh City,Spartans,1,1,0,2,0,2,2,9
+2026-10-10,SCO4,1793021,Forfar Athletic,Elgin City,0,1,1,1,2,1,1,0
+2026-10-10,SCO4,1793023,Stirling Albion,Kelty Hearts,0,1,2,0,3,2,4,2
+2026-10-11,ENG1,1793573,Crystal Palace,Nottingham Forest,2,1,1,0,2,3,3,5
+2026-10-11,ENG1,1793574,Hull City,Everton,0,0,2,2,5,5,2,1
+2026-10-11,ENG1,1793576,Liverpool,Manchester City,0,0,0,3,4,2,1,4
+2026-10-11,ENG2,1802447,Southampton,Portsmouth,1,0,0,0,1,1,1,3
+2026-10-11,SCO1,1792822,Aberdeen,St. Johnstone,0,1,0,0,5,1,8,1
+2026-10-11,SCO1,1792821,Motherwell,Celtic,0,1,0,1,1,3,1,6
+2026-10-12,ENG1,1793572,Coventry City,Newcastle United,1,0,3,1,0,3,2,3
+2026-10-13,ENG2,1802434,Birmingham City,Preston North End,3,0,1,0,0,3,6,0
+2026-10-13,ENG2,1802433,Bristol City,Blackburn Rovers,0,1,0,0,6,4,4,1
+2026-10-13,ENG2,1802435,Burnley,Charlton Athletic,1,0,1,2,1,4,6,3
+2026-10-13,ENG2,1802436,Cardiff City,Watford,4,0,1,1,4,0,2,1
+2026-10-13,ENG2,1802437,Millwall,Swansea City,0,0,0,1,7,1,6,1
+2026-10-13,ENG2,1802440,Stoke City,Middlesbrough,0,0,2,3,3,1,1,2
+2026-10-13,ENG2,1802438,Wolves,Bolton Wanderers,0,1,1,2,5,3,4,0
+2026-10-13,ENG2,1802439,Wrexham,West Bromwich Albion,0,0,1,2,3,3,0,4
+2026-10-13,ENG6S,1824029,Ebbsfleet United,AFC Totton,0,0,5,0,,,,
+2026-10-13,SCO2,1793189,Queen's Park,Inverness CT,2,1,0,0,0,5,5,6
+2026-10-14,ENG2,1802429,Lincoln City,West Ham United,0,1,0,5,2,6,1,5
+2026-10-14,ENG2,1802430,Norwich City,Southampton,0,0,0,1,0,1,5,2
+2026-10-14,ENG2,1802431,Portsmouth,Sheffield United,1,0,2,2,5,4,5,2
+2026-10-14,ENG2,1802432,QPR,Derby County,3,0,1,1,1,0,0,3
+2026-10-15,ENG3,1803023,Mansfield Town,Oxford United,0,1,1,0,4,1,7,2
+2026-10-16,ENG2,1802455,Burnley,Wolves,1,1,0,1,2,0,1,6
+2026-10-16,SCO2,1793199,Ayr United,Partick Thistle,0,1,0,0,2,3,3,2
+2026-10-17,ENG1,1793590,Brentford,Liverpool,1,0,0,2,3,3,0,6
+2026-10-17,ENG1,1793592,Everton,Chelsea,0,0,0,2,3,4,2,3
+2026-10-17,ENG1,1793593,Fulham,Hull City,1,0,0,0,7,1,3,1
+2026-10-17,ENG1,1793595,Manchester City,Ipswich Town,2,1,1,1,1,0,1,3
+2026-10-17,ENG1,1793598,Newcastle United,Aston Villa,0,1,0,0,2,3,2,2
+2026-10-17,ENG2,1802454,Birmingham City,QPR,1,0,2,0,0,1,0,3
+2026-10-17,ENG2,1802453,Bristol City,Sheffield United,0,1,0,0,0,2,3,3
+2026-10-17,ENG2,1802457,Derby County,Stoke City,0,0,0,1,2,3,4,1
+2026-10-17,ENG2,1802456,Middlesbrough,Cardiff City,0,2,2,0,3,2,8,2
+2026-10-17,ENG2,1802458,Millwall,Lincoln City,0,2,2,0,8,1,4,1
+2026-10-17,ENG2,1802459,Norwich City,Portsmouth,0,0,0,1,1,1,0,0
+2026-10-17,ENG2,1802460,Southampton,Bolton Wanderers,0,0,0,0,3,0,2,3
+2026-10-17,ENG2,1802461,Swansea City,West Ham United,0,1,0,0,4,0,2,1
+2026-10-17,ENG2,1802462,Watford,Charlton Athletic,0,0,2,0,1,2,3,1
+2026-10-17,ENG2,1802463,West Bromwich Albion,Blackburn Rovers,1,2,2,0,4,1,4,3
+2026-10-17,ENG2,1802464,Wrexham,Preston North End,2,1,2,0,5,2,3,0
+2026-10-17,ENG3,1803017,Barnsley,Cambridge United,1,0,0,2,6,5,5,6
+2026-10-17,ENG3,1803021,Bradford City,Stevenage,0,0,2,0,6,2,3,1
+2026-10-17,ENG3,1803018,Leicester City,Doncaster Rovers,1,0,1,1,4,4,2,3
+2026-10-17,ENG3,1803019,Leyton Orient,Blackpool,1,0,1,0,3,5,0,6
+2026-10-17,ENG3,1803022,MK Dons,Luton Town,1,0,1,1,2,3,3,3
+2026-10-17,ENG3,1803024,Peterborough United,Burton Albion,1,1,1,1,2,3,6,1
+2026-10-17,ENG3,1803026,Plymouth Argyle,Huddersfield Town,0,1,0,1,0,7,2,1
+2026-10-17,ENG3,1803020,Sheffield Wednesday,AFC Wimbledon,3,0,2,0,1,0,1,4
+2026-10-17,ENG3,1803025,Stockport County,Bromley,1,0,0,0,2,2,5,1
+2026-10-17,ENG3,1803028,Wigan Athletic,Reading,0,0,1,0,1,2,4,3
+2026-10-17,ENG3,1803027,Wycombe Wanderers,Notts County,1,0,1,0,4,1,5,2
+2026-10-17,ENG4,1803592,Accrington Stanley,Gillingham,2,1,1,0,4,0,7,1
+2026-10-17,ENG4,1803586,Colchester United,Exeter City,0,0,0,0,2,1,3,1
+2026-10-17,ENG4,1803593,Crewe Alexandra,Rochdale,2,0,1,2,1,5,0,2
+2026-10-17,ENG4,1803595,Fleetwood Town,Rotherham United,0,0,2,0,3,1,6,4
+2026-10-17,ENG4,1803594,Grimsby Town,Northampton Town,0,1,0,1,3,4,0,3
+2026-10-17,ENG4,1803597,Newport County,York City,0,1,1,0,2,0,4,0
+2026-10-17,ENG4,1803596,Oldham Athletic,Cheltenham Town,3,1,1,0,4,2,0,3
+2026-10-17,ENG4,1803598,Port Vale,Chesterfield,1,0,0,0,0,4,0,6
+2026-10-17,ENG4,1803599,Salford City,Crawley Town,1,0,1,1,4,0,1,4
+2026-10-17,ENG4,1803600,Shrewsbury Town,Bristol Rovers,0,0,1,0,3,2,3,1
+2026-10-17,ENG4,1803601,Swindon Town,Walsall,1,0,0,1,1,5,1,5
+2026-10-17,ENG4,1803602,Tranmere Rovers,Barnet,1,0,0,2,1,4,0,2
+2026-10-17,ENG6N,1823017,AFC Telford United,Darlington,1,1,1,0,,,,
+2026-10-17,ENG6N,1823026,Buxton,Worksop Town,0,2,2,0,,,,
+2026-10-17,ENG6N,1822975,Hebburn Town,Scarborough Athletic,0,1,0,1,,,,
+2026-10-17,ENG6N,1823038,Hednesford,Brackley Town,3,1,0,1,,,,
+2026-10-17,ENG6N,1823019,Merthyr Town,King's Lynn Town,1,0,0,1,,,,
+2026-10-17,ENG6N,1823022,Southport,Radcliffe,0,1,0,1,,,,
+2026-10-17,ENG6S,1824125,Ebbsfleet United,Weston Super Mare,4,0,2,1,,,,
+2026-10-17,ENG6S,1824128,Farnborough,Dagenham & Redbridge,0,0,2,0,,,,
+2026-10-17,ENG6S,1824123,Folkestone Invicta,AFC Totton,2,0,0,1,,,,
+2026-10-17,ENG6S,1824133,Maidstone United,Maidenhead United,1,0,1,1,,,,
+2026-10-17,ENG6S,1824130,Slough Town,Horsham,1,1,0,1,,,,
+2026-10-17,ENG6S,1824309,Tonbridge Angels,Hemel Hempstead,1,0,0,0,,,,
+2026-10-17,SCO1,1792840,Aberdeen,St. Mirren,1,1,2,0,1,4,1,2
+2026-10-17,SCO1,1792844,Dundee FC,Rangers,1,1,1,1,3,0,0,6
+2026-10-17,SCO1,1792842,Hibernian,Falkirk,1,2,0,0,3,2,3,1
+2026-10-17,SCO1,1792847,Kilmarnock,Motherwell,1,1,2,1,2,3,3,0
+2026-10-17,SCO1,1792851,St. Johnstone,Dundee United,1,0,0,1,2,4,2,3
+2026-10-17,SCO2,1793195,Dunfermline Athletic,Livingston,0,0,0,0,1,2,2,3
+2026-10-17,SCO2,1793201,Greenock Morton,Queen's Park,2,0,0,0,3,3,2,0
+2026-10-17,SCO2,1793197,Inverness CT,Arbroath,2,0,0,0,7,1,3,1
+2026-10-17,SCO2,1793200,Stenhousemuir,Raith Rovers,1,0,0,1,6,3,3,1
+2026-10-17,SCO3,1793376,Airdrieonians,Hamilton Academical,0,1,1,1,2,5,2,2
+2026-10-17,SCO3,1793380,East Fife,Alloa Athletic,0,1,0,2,3,4,4,1
+2026-10-17,SCO3,1793379,East Kilbride,Montrose,0,0,1,1,7,0,6,1
+2026-10-17,SCO3,1793384,Peterhead,Cove Rangers,0,0,2,0,3,3,3,2
+2026-10-17,SCO3,1793385,Queen of the South,Ross County,0,5,1,2,2,4,1,1
+2026-10-17,SCO4,1793014,Clyde,Annan Athletic,1,0,3,1,3,0,2,3
+2026-10-17,SCO4,1793020,Dumbarton,Stirling Albion,0,0,1,1,4,1,4,5
+2026-10-17,SCO4,1793022,Elgin City,Edinburgh City,0,0,0,0,3,4,5,3
+2026-10-17,SCO4,1793024,Kelty Hearts,Forfar Athletic,1,1,1,0,3,4,2,1
+2026-10-17,SCO4,1793027,Spartans,Stranraer,0,1,0,1,1,1,0,1
+2026-10-18,ENG1,1793588,AFC Bournemouth,Sunderland,1,0,1,0,4,1,1,2
+2026-10-18,ENG1,1793591,Brighton,Crystal Palace,3,0,2,0,3,1,5,4
+2026-10-18,ENG1,1793594,Leeds United,Manchester United,0,1,1,0,0,1,2,2
+2026-10-18,ENG1,1793597,Nottingham Forest,Arsenal,0,0,0,1,3,2,5,4
+2026-10-18,SCO1,1792838,Celtic,Hearts,5,1,2,0,3,2,3,1
+2026-10-19,ENG1,1793596,Tottenham Hotspur,Coventry City,1,0,2,1,1,3,3,1
+2026-10-20,ENG2,1802372,Wolves,Portsmouth,0,0,1,1,2,0,4,2
+2026-10-20,ENG3,1802970,AFC Wimbledon,Mansfield Town,0,2,0,1,5,4,4,2
+2026-10-20,ENG3,1802973,Blackpool,MK Dons,0,0,2,0,0,1,2,3
+2026-10-20,ENG3,1802969,Bromley,Leicester City,0,3,0,1,2,1,3,3
+2026-10-20,ENG3,1802971,Burton Albion,Bradford City,0,0,0,0,1,6,3,7
+2026-10-20,ENG3,1802972,Cambridge United,Wycombe Wanderers,0,1,2,1,4,3,8,6
+2026-10-20,ENG3,1802990,Doncaster Rovers,Stockport County,0,0,0,2,1,4,1,2
+2026-10-20,ENG3,1802983,Huddersfield Town,Peterborough United,1,0,3,1,2,1,0,1
+2026-10-20,ENG3,1802977,Luton Town,Barnsley,2,0,0,1,5,1,2,3
+2026-10-20,ENG3,1802974,Notts County,Sheffield Wednesday,1,0,1,0,2,0,2,0
+2026-10-20,ENG3,1802975,Oxford United,Wigan Athletic,1,0,1,1,5,0,4,1
+2026-10-20,ENG3,1802978,Stevenage,Plymouth Argyle,2,0,1,0,3,1,2,4
+2026-10-20,ENG4,1803545,Barnet,Swindon Town,0,3,1,0,7,0,7,0
+2026-10-20,ENG4,1803544,Bristol Rovers,Salford City,0,2,1,0,3,2,4,1
+2026-10-20,ENG4,1803547,Cheltenham Town,Fleetwood Town,3,0,1,2,2,2,4,3
+2026-10-20,ENG4,1803546,Chesterfield,Colchester United,1,0,0,1,5,0,2,2
+2026-10-20,ENG4,1803548,Crawley Town,Shrewsbury Town,1,0,1,3,4,2,0,0
+2026-10-20,ENG4,1803543,Exeter City,Crewe Alexandra,1,0,1,0,0,2,3,4
+2026-10-20,ENG4,1803556,Gillingham,Port Vale,1,0,0,1,6,2,3,2
+2026-10-20,ENG4,1803550,Northampton Town,Tranmere Rovers,0,1,0,0,5,5,4,1
+2026-10-20,ENG4,1803563,Rochdale,Grimsby Town,1,0,1,2,4,5,3,5
+2026-10-20,ENG4,1803575,Rotherham United,Newport County,2,1,0,1,1,0,1,2
+2026-10-20,ENG4,1803555,Walsall,Oldham Athletic,2,0,1,0,4,0,4,1
+2026-10-20,ENG4,1803549,York City,Accrington Stanley,0,0,1,1,2,2,5,4
+2026-10-20,ENG6S,1823975,Ebbsfleet United,Horsham,0,1,2,1,,,,
+2026-10-20,SCO2,1793186,Dunfermline Athletic,Partick Thistle,1,1,0,0,2,2,3,0
+2026-10-21,ENG3,1802976,Reading,Leyton Orient,0,0,1,0,3,1,0,5
+2026-10-23,ENG1,1793625,Ipswich Town,Nottingham Forest,1,1,0,0,0,2,0,3
+2026-10-23,ENG2,1802517,Bolton Wanderers,Middlesbrough,1,3,0,2,1,9,1,3
+2026-10-24,ENG1,1793622,Arsenal,Everton,1,0,1,0,10,3,2,0
+2026-10-24,ENG1,1793618,Aston Villa,Manchester City,1,0,1,1,3,5,1,2
+2026-10-24,ENG1,1793619,Chelsea,Tottenham Hotspur,0,0,0,2,3,2,1,4
+2026-10-24,ENG1,1793621,Coventry City,Fulham,0,0,0,1,1,2,3,4
+2026-10-24,ENG2,1802506,Blackburn Rovers,Wrexham,1,0,1,0,5,5,2,4
+2026-10-24,ENG2,1802518,Cardiff City,Birmingham City,1,0,0,0,1,1,2,2
+2026-10-24,ENG2,1802509,Charlton Athletic,Norwich City,1,1,0,2,0,2,3,5
+2026-10-24,ENG2,1802520,Lincoln City,Burnley,1,1,3,0,0,3,2,2
+2026-10-24,ENG2,1802519,Portsmouth,Millwall,1,1,1,0,3,2,2,3
+2026-10-24,ENG2,1802521,Preston North End,West Bromwich Albion,0,0,1,1,1,5,5,4
+2026-10-24,ENG2,1802510,QPR,Swansea City,4,0,1,0,1,3,5,5
+2026-10-24,ENG2,1802522,Sheffield United,Derby County,0,1,1,0,1,6,6,1
+2026-10-24,ENG2,1802523,Stoke City,Bristol City,0,0,0,0,2,1,3,5
+2026-10-24,ENG2,1802516,West Ham United,Southampton,1,3,1,0,7,4,6,2
+2026-10-24,ENG2,1802524,Wolves,Watford,1,0,0,0,8,0,6,2
+2026-10-24,ENG3,1803069,AFC Wimbledon,Wycombe Wanderers,1,0,0,1,4,4,3,1
+2026-10-24,ENG3,1803065,Blackpool,Mansfield Town,1,1,0,3,4,6,2,1
+2026-10-24,ENG3,1803067,Bromley,Peterborough United,1,0,0,1,1,6,0,8
+2026-10-24,ENG3,1803068,Burton Albion,Leyton Orient,0,1,2,0,6,4,3,0
+2026-10-24,ENG3,1803072,Cambridge United,Plymouth Argyle,0,1,2,2,2,2,11,1
+2026-10-24,ENG3,1803066,Doncaster Rovers,Sheffield Wednesday,2,0,0,0,5,1,4,4
+2026-10-24,ENG3,1803074,Huddersfield Town,Wigan Athletic,1,0,1,1,6,1,0,3
+2026-10-24,ENG3,1803073,Luton Town,Leicester City,1,0,1,1,9,3,0,5
+2026-10-24,ENG3,1803070,Notts County,Stockport County,1,0,0,1,3,5,2,3
+2026-10-24,ENG3,1803071,Oxford United,Bradford City,0,0,0,0,4,1,1,7
+2026-10-24,ENG3,1803076,Reading,Barnsley,0,1,2,0,1,0,5,7
+2026-10-24,ENG3,1803075,Stevenage,MK Dons,0,0,0,1,2,5,5,4
+2026-10-24,ENG4,1803638,Barnet,Oldham Athletic,1,0,0,1,11,1,0,6
+2026-10-24,ENG4,1803640,Bristol Rovers,Swindon Town,0,0,0,0,2,1,0,5
+2026-10-24,ENG4,1803639,Cheltenham Town,Newport County,1,0,0,0,0,2,1,3
+2026-10-24,ENG4,1803641,Chesterfield,Crewe Alexandra,5,0,0,1,2,3,0,1
+2026-10-24,ENG4,1803642,Crawley Town,Tranmere Rovers,0,0,1,1,3,2,2,13
+2026-10-24,ENG4,1803643,Exeter City,Fleetwood Town,0,0,2,1,2,3,3,2
+2026-10-24,ENG4,1803644,Gillingham,Grimsby Town,1,1,0,3,3,4,1,2
+2026-10-24,ENG4,1803645,Northampton Town,Colchester United,1,0,1,0,3,2,4,0
+2026-10-24,ENG4,1803646,Rochdale,Accrington Stanley,0,3,0,2,1,2,2,1
+2026-10-24,ENG4,1803649,Rotherham United,Shrewsbury Town,2,1,1,2,4,3,0,5
+2026-10-24,ENG4,1803648,York City,Port Vale,0,0,2,0,1,1,1,7
+2026-10-24,ENG5,1823588,Aldershot Town,Wealdstone,0,0,0,1,,,,
+2026-10-24,ENG5,1823587,Boreham Wood,AFC Fylde,3,0,1,0,,,,
+2026-10-24,ENG5,1823585,Eastleigh,Boston United,2,2,2,0,,,,
+2026-10-24,ENG5,1823593,Harrogate Town,Sutton United,3,0,0,1,,,,
+2026-10-24,ENG5,1823591,Hartlepool United,Hornchurch,0,0,2,1,,,,
+2026-10-24,ENG5,1823592,Kidderminster Harriers,Worthing,1,0,0,2,,,,
+2026-10-24,ENG5,1823589,Scunthorpe United,Woking,0,2,2,1,,,,
+2026-10-24,ENG5,1823590,Solihull Moors,Carlisle United,1,0,0,2,,,,
+2026-10-24,ENG5,1823595,Southend United,FC Halifax Town,1,1,1,1,,,,
+2026-10-24,ENG5,1823594,Yeovil Town,Altrincham,1,0,0,2,,,,
+2026-10-24,ENG6N,1823029,AFC Telford United,Hebburn Town,0,1,2,1,,,,
+2026-10-24,ENG6N,1823037,Brackley Town,Radcliffe,0,1,0,0,,,,
+2026-10-24,ENG6N,1823036,Chorley,Buxton,1,2,1,1,,,,
+2026-10-24,ENG6N,1823035,Darlington,Spennymoor Town,1,0,2,0,,,,
+2026-10-24,ENG6N,1823030,Harborough Town FC,Worksop Town,0,1,1,0,,,,
+2026-10-24,ENG6N,1823032,Hednesford,Spalding United,0,0,2,0,,,,
+2026-10-24,ENG6N,1823042,King's Lynn Town,Southport,0,0,0,0,,,,
+2026-10-24,ENG6N,1823041,Macclesfield FC,Hereford FC,0,1,1,1,,,,
+2026-10-24,ENG6N,1823043,Marine,Oxford City,1,1,0,0,,,,
+2026-10-24,ENG6N,1823034,Merthyr Town,Morecambe,0,1,1,2,,,,
+2026-10-24,ENG6N,1823040,Scarborough Athletic,Bedford Town,1,1,0,1,,,,
+2026-10-24,ENG6N,1823039,South Shields,Chester FC,1,1,2,0,,,,
+2026-10-24,ENG6S,1824117,Chelmsford City,Tonbridge Angels,1,0,2,3,,,,
+2026-10-24,ENG6S,1824113,Dagenham & Redbridge,Chesham United,2,0,0,0,,,,
+2026-10-24,ENG6S,1824132,Ebbsfleet United,Maidenhead United,2,0,2,0,,,,
+2026-10-24,ENG6S,1824116,Farnham Town,Braintree Town,2,0,4,0,,,,
+2026-10-24,ENG6S,1824114,Folkestone Invicta,Farnborough,1,0,1,0,,,,
+2026-10-24,ENG6S,1824119,Hampton & Richmond,Truro City,2,1,1,3,,,,
+2026-10-24,ENG6S,1824141,Hemel Hempstead,AFC Totton,1,2,0,1,,,,
+2026-10-24,ENG6S,1824115,Horsham,Walton and Hersham,0,0,1,0,,,,
+2026-10-24,ENG6S,1824118,Salisbury FC,Dover Athletic,0,0,1,1,,,,
+2026-10-24,ENG6S,1824120,Slough Town,Dorking Wanderers,1,0,0,3,,,,
+2026-10-24,ENG6S,1824126,Torquay United,Maidstone United,1,0,0,1,,,,
+2026-10-24,SCO1,1792846,Dundee United,Aberdeen,2,1,1,1,1,4,2,4
+2026-10-24,SCO1,1792845,Falkirk,Kilmarnock,2,0,1,0,2,2,7,5
+2026-10-24,SCO1,1792849,Rangers,St. Johnstone,1,0,3,0,9,0,3,2
+2026-10-24,SCO1,1792852,St. Mirren,Dundee FC,1,0,1,1,2,1,0,4
+2026-10-24,SCO2,1793225,Livingston,Arbroath,0,0,1,0,1,3,3,5
+2026-10-24,SCO2,1793224,Partick Thistle,Stenhousemuir,2,0,1,0,5,2,0,1
+2026-10-24,SCO2,1793217,Queen's Park,Dunfermline Athletic,0,1,0,0,1,4,2,3
+2026-10-24,SCO2,1793220,Raith Rovers,Inverness CT,0,2,0,0,2,1,2,2
+2026-10-24,SCO3,1793396,Alloa Athletic,Queen of the South,0,1,0,0,3,4,4,1
+2026-10-24,SCO3,1793400,Hamilton Academical,East Fife,1,0,1,1,5,1,2,0
+2026-10-24,SCO3,1793401,Montrose,Peterhead,2,0,1,0,3,2,3,2
+2026-10-24,SCO3,1793406,Ross County,Airdrieonians,3,0,1,0,2,1,4,1
+2026-10-25,ENG1,1793623,Crystal Palace,Newcastle United,0,0,0,2,1,1,6,3
+2026-10-25,ENG1,1793624,Hull City,Brentford,1,0,0,1,4,3,1,3
+2026-10-25,ENG1,1793626,Liverpool,Brighton,2,0,0,0,1,0,3,2
+2026-10-25,ENG1,1793627,Manchester United,AFC Bournemouth,0,2,0,1,1,4,4,0
+2026-10-25,ENG1,1793628,Sunderland,Leeds United,0,0,0,0,1,1,3,4
+2026-10-25,SCO1,1792848,Hibernian,Celtic,1,2,0,0,1,2,1,4
+2026-10-25,SCO1,1792850,Motherwell,Hearts,0,1,0,1,3,3,3,2
+2026-10-26,ENG4,1803650,Walsall,Salford City,0,1,2,3,1,4,5,2
+2026-10-27,ENG3,1802986,Leicester City,Wigan Athletic,1,0,2,0,5,1,2,2
+2026-10-27,ENG3,1911591,Luton Town,Doncaster Rovers,1,0,2,1,1,3,4,2
+2026-10-27,ENG3,1911590,MK Dons,Bromley,1,1,3,0,2,0,5,5
+2026-10-27,ENG3,1803000,Oxford United,Stockport County,1,0,0,0,1,2,2,5
+2026-10-27,ENG3,1911589,Sheffield Wednesday,Cambridge United,0,0,1,1,0,5,6,6
+2026-10-27,ENG4,1911601,Barnet,York City,1,1,2,0,2,3,2,1
+2026-10-27,ENG5,1823552,AFC Fylde,Hartlepool United,0,1,3,0,,,,
+2026-10-27,ENG5,1823563,Altrincham,Kidderminster Harriers,0,0,0,0,,,,
+2026-10-27,ENG5,1823549,Boston United,Gateshead FC,0,1,2,0,,,,
+2026-10-27,ENG5,1823556,FC Halifax Town,Barrow,1,0,1,3,,,,
+2026-10-27,ENG5,1823551,Hornchurch,Yeovil Town,0,0,1,2,,,,
+2026-10-27,ENG5,1823555,Tamworth,Scunthorpe United,3,1,1,0,,,,
+2026-10-27,ENG5,1823554,Wealdstone,Solihull Moors,0,2,2,1,,,,
+2026-10-27,ENG5,1823560,Woking,Boreham Wood,1,1,0,1,,,,
+2026-10-27,ENG5,1823550,Worthing,Southend United,0,2,3,1,,,,
+2026-10-27,ENG6N,1822983,Bedford Town,Hednesford,1,0,0,0,,,,
+2026-10-27,ENG6N,1822974,Buxton,Harborough Town FC,1,0,2,0,,,,
+2026-10-27,ENG6N,1822973,Chester FC,Marine,0,0,2,1,,,,
+2026-10-27,ENG6N,1822977,Hereford FC,AFC Telford United,0,1,0,0,,,,
+2026-10-27,ENG6N,1822979,Morecambe,Darlington,0,0,1,0,,,,
+2026-10-27,ENG6N,1822980,Oxford City,Merthyr Town,1,0,2,0,,,,
+2026-10-27,ENG6N,1822976,Radcliffe,Chorley,0,2,0,1,,,,
+2026-10-27,ENG6N,1822978,Spalding United,Brackley Town,1,0,1,2,,,,
+2026-10-27,ENG6N,1822981,Spennymoor Town,South Shields,0,1,0,0,,,,
+2026-10-27,ENG6N,1822982,Worksop Town,King's Lynn Town,2,0,3,0,,,,
+2026-10-27,ENG6S,1824079,AFC Totton,Torquay United,0,0,1,0,,,,
+2026-10-27,ENG6S,1824081,Billericay,Hampton & Richmond,1,1,1,1,,,,
+2026-10-27,ENG6S,1824086,Braintree Town,Dagenham & Redbridge,1,0,1,1,,,,
+2026-10-27,ENG6S,1824080,Chesham United,Farnham Town,1,2,1,2,,,,
+2026-10-27,ENG6S,1824078,Dorking Wanderers,Hemel Hempstead,1,2,2,1,,,,
+2026-10-27,ENG6S,1824083,Dover Athletic,Chelmsford City,0,1,0,0,,,,
+2026-10-27,ENG6S,1824084,Maidenhead United,Horsham,1,1,0,0,,,,
+2026-10-27,ENG6S,1824087,Maidstone United,Ebbsfleet United,0,1,1,2,,,,
+2026-10-27,ENG6S,1824088,Tonbridge Angels,Folkestone Invicta,0,0,2,0,,,,
+2026-10-27,ENG6S,1824082,Truro City,Slough Town,0,1,3,0,,,,
+2026-10-27,ENG6S,1824077,Walton and Hersham,Salisbury FC,0,1,0,1,,,,
+2026-10-27,SCO2,1793188,Stenhousemuir,Dunfermline Athletic,0,0,0,1,1,4,0,6
+2026-10-27,SCO3,1793367,Ross County,Hamilton Academical,1,1,0,0,3,3,7,3
+2026-10-28,ENG5,1823558,Carlisle United,Harrogate Town,1,0,2,0,,,,
+2026-10-28,ENG5,1823559,Forest Green Rovers,Eastleigh,1,0,1,0,,,,
+2026-10-28,ENG5,1823562,Sutton United,Aldershot Town,2,0,0,0,,,,
+2026-10-28,ENG6S,1824085,Farnborough,Weston Super Mare,0,1,2,0,,,,
+2026-10-28,SCO1,1792824,Aberdeen,Falkirk,0,0,0,1,5,3,0,1
+2026-10-28,SCO1,1792823,Celtic,Dundee United,1,2,1,0,3,5,10,0
+2026-10-28,SCO1,1792825,Dundee FC,Kilmarnock,1,0,2,1,4,3,3,2
+2026-10-28,SCO1,1792827,Hearts,Rangers,0,1,2,1,2,1,2,3
+2026-10-28,SCO1,1792826,St. Johnstone,Motherwell,1,1,1,1,0,4,2,4
+2026-10-28,SCO1,1792828,St. Mirren,Hibernian,0,0,1,1,2,1,1,4
+2026-10-30,ENG2,1802481,Sheffield United,Wrexham,1,0,0,0,3,0,4,0
+2026-10-30,ENG4,1803633,Newport County,Chesterfield,4,0,0,1,3,2,3,2
+2026-10-30,ENG5,1823561,AFC Fylde,Hornchurch,2,1,1,0,,,,
+2026-10-30,SCO2,1793223,Stenhousemuir,Livingston,0,2,0,1,2,2,2,3
+2026-10-31,ENG1,1793607,AFC Bournemouth,Leeds United,1,0,1,0,2,1,2,3
+2026-10-31,ENG1,1793610,Aston Villa,Fulham,1,0,0,1,5,2,2,5
+2026-10-31,ENG1,1793606,Brentford,Nottingham Forest,1,0,1,0,2,2,1,2
+2026-10-31,ENG1,1793608,Chelsea,Manchester United,0,0,2,0,3,6,5,1
+2026-10-31,ENG1,1793612,Coventry City,Sunderland,2,0,1,1,3,1,1,3
+2026-10-31,ENG1,1793614,Hull City,Ipswich Town,0,1,2,1,3,3,3,0
+2026-10-31,ENG1,1793620,Manchester City,Brighton,0,1,0,0,3,1,5,1
+2026-10-31,ENG1,1793616,Tottenham Hotspur,Crystal Palace,1,0,1,0,6,0,13,0
+2026-10-31,ENG2,1802477,Bolton Wanderers,Bristol City,1,1,1,2,5,2,6,2
+2026-10-31,ENG2,1802478,Burnley,Portsmouth,0,0,0,0,4,1,1,1
+2026-10-31,ENG2,1802479,Lincoln City,Birmingham City,0,1,1,2,3,2,0,1
+2026-10-31,ENG2,1802476,Middlesbrough,Charlton Athletic,2,0,1,0,5,1,3,3
+2026-10-31,ENG2,1802492,Millwall,Derby County,3,0,1,1,0,1,4,4
+2026-10-31,ENG2,1802480,Norwich City,Watford,0,2,3,0,5,0,4,2
+2026-10-31,ENG2,1802482,Southampton,QPR,1,0,3,1,5,4,4,0
+2026-10-31,ENG2,1802486,Stoke City,Preston North End,1,0,1,0,3,3,6,4
+2026-10-31,ENG2,1802483,Swansea City,Blackburn Rovers,3,0,1,0,1,0,0,2
+2026-10-31,ENG2,1802484,West Ham United,West Bromwich Albion,1,1,0,2,3,4,5,2
+2026-10-31,ENG2,1802487,Wolves,Cardiff City,2,0,1,0,1,2,2,3
+2026-10-31,ENG3,1803041,Barnsley,Oxford United,1,0,0,1,1,8,3,6
+2026-10-31,ENG3,1803043,Bradford City,Huddersfield Town,0,1,0,2,3,1,4,3
+2026-10-31,ENG3,1803044,Leicester City,Stevenage,1,1,1,1,8,1,3,1
+2026-10-31,ENG3,1803042,Leyton Orient,Cambridge United,1,0,2,0,2,4,2,3
+2026-10-31,ENG3,1803049,MK Dons,Doncaster Rovers,2,0,4,1,2,2,2,3
+2026-10-31,ENG3,1803047,Mansfield Town,Notts County,0,1,0,1,4,1,5,2
+2026-10-31,ENG3,1803045,Peterborough United,Luton Town,0,1,0,1,2,1,2,5
+2026-10-31,ENG3,1803040,Plymouth Argyle,Reading,0,0,0,0,1,2,2,5
+2026-10-31,ENG3,1803046,Stockport County,AFC Wimbledon,0,0,2,1,9,1,1,3
+2026-10-31,ENG3,1803050,Wigan Athletic,Bromley,2,2,1,0,2,3,2,2
+2026-10-31,ENG3,1803051,Wycombe Wanderers,Burton Albion,1,0,1,0,2,3,2,2
+2026-10-31,ENG4,1803622,Accrington Stanley,Northampton Town,1,0,0,1,4,1,0,5
+2026-10-31,ENG4,1803625,Colchester United,Walsall,1,1,0,2,5,1,5,5
+2026-10-31,ENG4,1803624,Crewe Alexandra,Barnet,0,1,1,0,0,1,3,4
+2026-10-31,ENG4,1803627,Fleetwood Town,Bristol Rovers,1,0,2,1,0,2,3,0
+2026-10-31,ENG4,1803629,Grimsby Town,York City,2,2,3,0,1,2,4,2
+2026-10-31,ENG4,1803631,Oldham Athletic,Crawley Town,0,0,0,1,1,3,1,2
+2026-10-31,ENG4,1803630,Port Vale,Rochdale,3,0,1,2,3,1,1,3
+2026-10-31,ENG4,1803632,Salford City,Exeter City,0,1,2,0,1,3,2,2
+2026-10-31,ENG4,1803635,Shrewsbury Town,Gillingham,0,1,1,1,3,1,4,1
+2026-10-31,ENG4,1803634,Swindon Town,Rotherham United,1,0,1,1,6,0,1,0
+2026-10-31,ENG4,1803637,Tranmere Rovers,Cheltenham Town,3,1,0,0,0,0,1,4
+2026-10-31,ENG5,1823582,Aldershot Town,Gateshead FC,1,0,0,0,,,,
+2026-10-31,ENG5,1823571,Altrincham,Carlisle United,1,1,1,3,,,,
+2026-10-31,ENG5,1823584,Barrow,Eastleigh,0,0,1,1,,,,
+2026-10-31,ENG5,1823572,Boreham Wood,Hartlepool United,2,0,2,3,,,,
+2026-10-31,ENG5,1823575,Boston United,Scunthorpe United,2,0,0,1,,,,
+2026-10-31,ENG5,1823583,FC Halifax Town,Yeovil Town,0,0,2,0,,,,
+2026-10-31,ENG5,1823577,Forest Green Rovers,Harrogate Town,2,0,0,2,,,,
+2026-10-31,ENG5,1823578,Solihull Moors,Kidderminster Harriers,2,1,0,0,,,,
+2026-10-31,ENG5,1823586,Tamworth,Woking,0,0,0,1,,,,
+2026-10-31,ENG5,1823580,Wealdstone,Southend United,1,2,2,0,,,,
+2026-10-31,ENG5,1823581,Worthing,Sutton United,0,3,0,0,,,,
+2026-10-31,ENG6N,1823015,Bedford Town,Macclesfield FC,0,2,0,1,,,,
+2026-10-31,ENG6N,1823044,Buxton,Marine,1,0,3,2,,,,
+2026-10-31,ENG6N,1823007,Chester FC,Hednesford,0,1,0,0,,,,
+2026-10-31,ENG6N,1823006,Hebburn Town,Harborough Town FC,0,1,1,0,,,,
+2026-10-31,ENG6N,1823028,Hereford FC,King's Lynn Town,0,2,0,1,,,,
+2026-10-31,ENG6N,1823008,Morecambe,Scarborough Athletic,2,0,0,0,,,,
+2026-10-31,ENG6N,1823010,Oxford City,South Shields,1,3,0,0,,,,
+2026-10-31,ENG6N,1823009,Radcliffe,Merthyr Town,1,1,2,2,,,,
+2026-10-31,ENG6N,1823031,Southport,AFC Telford United,1,1,0,1,,,,
+2026-10-31,ENG6N,1823012,Spalding United,Darlington,2,0,1,2,,,,
+2026-10-31,ENG6N,1823014,Spennymoor Town,Chorley,0,0,2,0,,,,
+2026-10-31,ENG6N,1823023,Worksop Town,Brackley Town,0,1,0,0,,,,
+2026-10-31,ENG6S,1824089,AFC Totton,Chelmsford City,0,3,1,0,,,,
+2026-10-31,ENG6S,1824091,Billericay,Hemel Hempstead,2,0,3,0,,,,
+2026-10-31,ENG6S,1824107,Braintree Town,Hampton & Richmond,1,0,0,0,,,,
+2026-10-31,ENG6S,1824093,Chesham United,Folkestone Invicta,1,0,1,2,,,,
+2026-10-31,ENG6S,1824090,Dorking Wanderers,Weston Super Mare,1,0,1,0,,,,
+2026-10-31,ENG6S,1824092,Dover Athletic,Farnham Town,1,0,0,0,,,,
+2026-10-31,ENG6S,1824094,Farnborough,Horsham,0,2,0,3,,,,
+2026-10-31,ENG6S,1824104,Maidenhead United,Dagenham & Redbridge,0,0,0,0,,,,
+2026-10-31,ENG6S,1824101,Maidstone United,Slough Town,1,0,1,1,,,,
+2026-10-31,ENG6S,1824095,Tonbridge Angels,Salisbury FC,1,2,0,0,,,,
+2026-10-31,ENG6S,1824106,Truro City,Ebbsfleet United,0,0,3,0,,,,
+2026-10-31,ENG6S,1824097,Walton and Hersham,Torquay United,0,1,0,2,,,,
+2026-10-31,SCO1,1792834,Kilmarnock,St. Johnstone,2,1,0,1,6,1,4,1
+2026-10-31,SCO1,1792829,Motherwell,St. Mirren,0,0,1,0,3,2,3,1
+2026-10-31,SCO2,1793213,Arbroath,Raith Rovers,0,3,0,1,3,1,3,1
+2026-10-31,SCO2,1793216,Ayr United,Queen's Park,1,0,2,2,4,0,2,3
+2026-10-31,SCO2,1793218,Dunfermline Athletic,Inverness CT,0,1,5,0,2,0,3,1
+2026-10-31,SCO2,1793219,Partick Thistle,Greenock Morton,2,1,0,2,2,1,1,3
+2026-10-31,SCO3,1793393,Airdrieonians,Cove Rangers,0,0,0,1,3,3,3,2
+2026-10-31,SCO3,1793394,East Fife,Queen of the South,2,0,0,0,1,1,0,5
+2026-10-31,SCO3,1793398,East Kilbride,Ross County,0,1,1,1,1,2,5,2
+2026-10-31,SCO3,1793402,Hamilton Academical,Montrose,1,0,0,1,4,0,2,1
+2026-10-31,SCO3,1793405,Peterhead,Alloa Athletic,1,0,1,1,2,3,4,1
+2026-10-31,SCO4,1793033,Edinburgh City,Dumbarton,1,1,1,0,1,3,5,3
+2026-10-31,SCO4,1793035,Kelty Hearts,Elgin City,0,0,0,1,3,2,5,0
+2026-10-31,SCO4,1793041,Spartans,Annan Athletic,1,1,2,1,2,3,4,0
+2026-10-31,SCO4,1793037,Stirling Albion,Forfar Athletic,3,2,2,0,1,1,1,4
+2026-10-31,SCO4,1793039,Stranraer,Clyde,0,0,0,0,1,4,1,3
+2026-11-01,ENG1,1793615,Liverpool,Arsenal,0,1,0,0,6,1,1,3
+2026-11-01,ENG3,1803048,Sheffield Wednesday,Blackpool,1,0,0,1,5,5,5,4
+2026-11-01,SCO1,1792835,Falkirk,Celtic,2,0,0,0,0,4,0,10
+2026-11-02,ENG1,1793617,Newcastle United,Everton,0,0,0,1,2,0,2,5
+2026-11-02,ENG6S,1824122,Chelmsford City,Farnham Town,0,0,0,2,,,,
+2026-11-03,ENG2,1802465,Birmingham City,Millwall,3,0,0,0,4,0,2,2
+2026-11-03,ENG2,1802466,Blackburn Rovers,Stoke City,0,1,1,1,5,2,1,3
+2026-11-03,ENG2,1802474,Charlton Athletic,Bolton Wanderers,0,1,0,0,0,1,4,2
+2026-11-03,ENG2,1802467,Derby County,Norwich City,0,3,0,1,2,4,2,1
+2026-11-03,ENG2,1802485,Portsmouth,Swansea City,1,0,2,1,3,1,2,4
+2026-11-03,ENG2,1802468,Preston North End,Sheffield United,1,3,1,0,1,0,2,3
+2026-11-03,ENG2,1802473,QPR,Burnley,0,1,1,0,4,0,4,1
+2026-11-03,ENG2,1802475,Watford,Lincoln City,0,0,1,0,6,4,1,2
+2026-11-03,ENG2,1802469,West Bromwich Albion,Southampton,1,0,0,1,1,0,2,5
+2026-11-03,ENG3,1802985,Huddersfield Town,Luton Town,0,1,1,0,6,0,3,1
+2026-11-03,ENG3,1803004,Wigan Athletic,Mansfield Town,0,0,0,0,1,2,4,0
+2026-11-03,ENG4,1914820,Northampton Town,Oldham Athletic,0,0,0,1,0,1,3,1
+2026-11-03,ENG6S,1824127,Dorking Wanderers,Hampton & Richmond,1,1,2,1,,,,
+2026-11-03,ENG6S,1824047,Farnborough,Ebbsfleet United,0,3,0,3,,,,
+2026-11-04,ENG2,1802470,Bristol City,Wolves,1,0,0,2,1,3,1,2
+2026-11-04,ENG2,1802471,Cardiff City,West Ham United,3,0,0,3,3,1,1,5
+2026-11-04,ENG2,1802472,Wrexham,Middlesbrough,0,0,2,0,0,2,3,0
+2026-11-04,ENG3,1802964,Oxford United,Reading,0,0,2,0,0,1,5,7
+2026-11-06,ENG1,1793600,Everton,Coventry City,0,0,3,1,1,1,1,1
+2026-11-06,ENG2,1802511,Derby County,Bolton Wanderers,0,1,3,0,2,2,2,4
+2026-11-06,SCO2,1793227,Raith Rovers,Dunfermline Athletic,0,0,0,0,0,1,1,1
+2026-11-07,ENG1,1793601,Arsenal,Hull City,0,0,1,0,1,3,6,1
+2026-11-07,ENG1,1793613,Fulham,Newcastle United,0,0,1,1,2,3,1,0
+2026-11-07,ENG1,1793611,Leeds United,Tottenham Hotspur,0,0,1,0,1,2,5,2
+2026-11-07,ENG1,1793605,Nottingham Forest,Manchester City,2,0,1,1,2,4,1,3
+2026-11-07,ENG2,1802505,Birmingham City,Swansea City,1,0,1,1,3,3,5,2
+2026-11-07,ENG2,1802502,Blackburn Rovers,West Ham United,0,0,2,1,1,6,3,3
+2026-11-07,ENG2,1802501,Bristol City,Norwich City,0,1,0,4,3,0,5,3
+2026-11-07,ENG2,1802508,Cardiff City,Burnley,1,2,4,2,5,3,0,3
+2026-11-07,ENG2,1802514,Charlton Athletic,Sheffield United,1,1,1,0,0,2,1,4
+2026-11-07,ENG2,1802507,Portsmouth,Stoke City,1,0,0,2,5,0,2,0
+2026-11-07,ENG2,1802503,Preston North End,Southampton,1,0,0,0,1,0,2,9
+2026-11-07,ENG2,1802512,QPR,Lincoln City,1,1,1,0,1,1,5,1
+2026-11-07,ENG2,1802513,Watford,Middlesbrough,0,0,0,0,3,6,2,0
+2026-11-07,ENG2,1802504,West Bromwich Albion,Millwall,0,0,3,0,3,1,4,3
+2026-11-07,ENG2,1802515,Wrexham,Wolves,1,1,0,0,2,3,0,4
+2026-11-07,ENG6N,1822996,AFC Telford United,Spalding United,2,1,0,0,,,,
+2026-11-07,ENG6N,1823011,Brackley Town,Chester FC,0,0,0,1,,,,
+2026-11-07,ENG6N,1822997,Chorley,Hereford FC,0,0,1,2,,,,
+2026-11-07,ENG6N,1823000,Hednesford,Morecambe,3,1,3,1,,,,
+2026-11-07,ENG6N,1823002,King's Lynn Town,Spennymoor Town,1,0,1,0,,,,
+2026-11-07,ENG6N,1823013,Merthyr Town,Hebburn Town,2,1,2,0,,,,
+2026-11-07,ENG6N,1823005,Scarborough Athletic,Buxton,0,2,2,0,,,,
+2026-11-07,ENG6N,1823004,South Shields,Southport,4,0,1,1,,,,
+2026-11-07,ENG6S,1824139,Chelmsford City,Farnborough,0,1,2,0,,,,
+2026-11-07,ENG6S,1824135,Dagenham & Redbridge,Billericay,1,1,1,1,,,,
+2026-11-07,ENG6S,1824137,Ebbsfleet United,Chesham United,0,0,1,0,,,,
+2026-11-07,ENG6S,1824140,Farnham Town,Tonbridge Angels,1,1,2,0,,,,
+2026-11-07,ENG6S,1824147,Hampton & Richmond,Maidenhead United,0,0,1,1,,,,
+2026-11-07,ENG6S,1824143,Hemel Hempstead,Maidstone United,1,0,0,2,,,,
+2026-11-07,ENG6S,1824138,Horsham,AFC Totton,2,2,0,1,,,,
+2026-11-07,ENG6S,1824145,Slough Town,Walton and Hersham,0,0,3,1,,,,
+2026-11-07,ENG6S,1824148,Weston Super Mare,Braintree Town,2,0,2,1,,,,
+2026-11-07,SCO1,1792831,Aberdeen,Hibernian,0,0,0,4,8,5,0,1
+2026-11-07,SCO1,1792839,Dundee United,Motherwell,1,1,0,0,5,5,8,2
+2026-11-07,SCO1,1792841,St. Johnstone,Dundee FC,1,0,1,1,1,2,3,3
+2026-11-07,SCO1,1792843,St. Mirren,Rangers,0,1,0,1,4,3,3,1
+2026-11-07,SCO2,1793214,Arbroath,Ayr United,2,0,2,1,2,2,2,2
+2026-11-07,SCO2,1793226,Greenock Morton,Stenhousemuir,2,2,2,1,1,1,1,5
+2026-11-07,SCO2,1793222,Inverness CT,Livingston,0,0,1,1,6,0,2,2
+2026-11-07,SCO2,1793221,Queen's Park,Partick Thistle,0,0,0,1,2,5,4,4
+2026-11-07,SCO3,1793397,Alloa Athletic,Airdrieonians,1,2,1,1,2,4,1,1
+2026-11-07,SCO3,1793399,Cove Rangers,Hamilton Academical,1,0,3,0,1,4,0,2
+2026-11-07,SCO3,1793403,Montrose,East Fife,1,1,0,1,1,6,2,1
+2026-11-07,SCO3,1793404,Queen of the South,East Kilbride,1,1,0,1,1,2,4,2
+2026-11-07,SCO3,1793407,Ross County,Peterhead,1,0,3,1,6,0,4,2
+2026-11-07,SCO4,1793034,Annan Athletic,Kelty Hearts,0,1,1,1,2,1,1,5
+2026-11-07,SCO4,1793036,Clyde,Spartans,1,2,2,0,3,0,3,2
+2026-11-07,SCO4,1793038,Elgin City,Dumbarton,0,1,0,1,2,1,5,3
+2026-11-07,SCO4,1793040,Forfar Athletic,Edinburgh City,1,1,0,0,3,2,1,5
+2026-11-07,SCO4,1793042,Stranraer,Stirling Albion,2,0,1,0,7,1,6,4
+2026-11-08,ENG1,1793599,Brighton,Brentford,2,0,0,0,3,1,4,2
+2026-11-08,ENG1,1793602,Crystal Palace,Liverpool,0,1,1,2,2,5,2,2
+2026-11-08,ENG1,1793603,Ipswich Town,AFC Bournemouth,0,1,1,1,0,4,2,3
+2026-11-08,ENG1,1793609,Manchester United,Aston Villa,2,2,2,2,4,1,4,0
+2026-11-08,ENG1,1793604,Sunderland,Chelsea,1,0,0,0,0,1,2,1
+2026-11-08,SCO1,1792837,Celtic,Kilmarnock,1,0,0,0,6,2,2,1
+2026-11-08,SCO1,1792836,Hearts,Falkirk,0,4,2,1,0,4,4,1
+2026-11-09,ENG6S,1823998,Chelmsford City,Ebbsfleet United,1,1,1,1,,,,
+2026-11-10,ENG6N,1822998,Darlington,Oxford City,0,1,1,0,,,,
+2026-11-10,ENG6N,1823018,Morecambe,Hereford FC,1,0,1,2,,,,
+2026-11-10,ENG6N,1823021,Scarborough Athletic,Marine,0,3,1,0,,,,
+2026-11-10,ENG6S,1824134,Hemel Hempstead,Torquay United,0,2,0,0,,,,
+2026-11-10,ENG6S,1824121,Salisbury FC,Braintree Town,1,0,1,0,,,,
+2026-11-14,ENG3,1803029,AFC Wimbledon,Blackpool,1,0,0,0,0,2,3,5
+2026-11-14,ENG3,1803033,MK Dons,Burton Albion,2,0,4,2,1,0,3,1
+2026-11-14,ENG3,1803039,Sheffield Wednesday,Plymouth Argyle,1,0,2,0,7,4,0,1
+2026-11-14,ENG3,1803036,Stockport County,Reading,2,1,1,0,1,0,6,5
+2026-11-14,ENG3,1803037,Wigan Athletic,Barnsley,1,0,1,1,1,4,1,6
+2026-11-14,ENG4,1803603,Bristol Rovers,Chesterfield,0,1,0,1,0,0,2,0
+2026-11-14,ENG4,1803607,Colchester United,Gillingham,0,0,2,0,1,1,1,4
+2026-11-14,ENG4,1803604,Crewe Alexandra,Newport County,0,2,2,0,1,6,3,0
+2026-11-14,ENG4,1803605,Exeter City,Cheltenham Town,0,0,1,0,3,1,2,4
+2026-11-14,ENG4,1803606,Fleetwood Town,Tranmere Rovers,0,0,1,0,2,4,6,2
+2026-11-14,ENG4,1803626,Port Vale,Accrington Stanley,2,0,2,2,4,1,3,2
+2026-11-14,ENG4,1803636,Rochdale,York City,0,0,0,1,4,6,2,1
+2026-11-14,ENG4,1803612,Salford City,Northampton Town,0,1,1,0,4,3,0,5
+2026-11-14,ENG4,1803609,Shrewsbury Town,Oldham Athletic,0,0,2,1,2,1,1,2
+2026-11-14,ENG4,1803610,Swindon Town,Grimsby Town,0,2,1,2,3,6,3,5
+2026-11-14,ENG5,1823613,Carlisle United,Boston United,1,0,1,0,,,,
+2026-11-14,ENG5,1823612,Eastleigh,AFC Fylde,0,1,1,1,,,,
+2026-11-14,ENG5,1823615,Gateshead FC,Barrow,0,1,0,2,,,,
+2026-11-14,ENG5,1823616,Harrogate Town,Altrincham,0,0,4,0,,,,
+2026-11-14,ENG5,1823619,Hartlepool United,Wealdstone,0,0,1,1,,,,
+2026-11-14,ENG5,1823617,Hornchurch,Tamworth,1,1,1,0,,,,
+2026-11-14,ENG5,1823641,Kidderminster Harriers,FC Halifax Town,0,0,1,1,,,,
+2026-11-14,ENG5,1823623,Scunthorpe United,Worthing,0,1,1,0,,,,
+2026-11-14,ENG5,1823625,Southend United,Aldershot Town,0,1,2,0,,,,
+2026-11-14,ENG5,1823622,Sutton United,Solihull Moors,0,1,0,1,,,,
+2026-11-14,ENG5,1823627,Yeovil Town,Boreham Wood,2,1,0,1,,,,
+2026-11-14,SCO2,1793210,Ayr United,Raith Rovers,2,0,1,1,0,2,0,3
+2026-11-14,SCO2,1793212,Livingston,Greenock Morton,2,0,0,0,4,2,0,3
+2026-11-14,SCO2,1793211,Partick Thistle,Inverness CT,2,0,1,2,4,3,5,6
+2026-11-14,SCO2,1793208,Stenhousemuir,Queen's Park,1,0,1,0,4,4,1,0
+2026-11-14,SCO3,1793390,Airdrieonians,Queen of the South,1,0,1,0,3,5,1,3
+2026-11-14,SCO3,1793391,Cove Rangers,Montrose,0,0,3,0,2,2,0,0
+2026-11-14,SCO3,1793388,East Fife,Peterhead,1,0,0,0,1,2,0,4
+2026-11-14,SCO3,1793389,East Kilbride,Alloa Athletic,2,0,2,1,2,0,3,3
+2026-11-14,SCO3,1793392,Hamilton Academical,Ross County,1,1,0,1,1,2,0,0
+2026-11-14,SCO4,1793031,Dumbarton,Annan Athletic,0,3,0,2,2,0,3,3
+2026-11-14,SCO4,1793032,Edinburgh City,Clyde,2,2,0,4,3,3,0,1
+2026-11-14,SCO4,1793029,Forfar Athletic,Spartans,1,0,1,1,2,3,0,3
+2026-11-14,SCO4,1793030,Kelty Hearts,Stranraer,0,1,0,0,1,2,2,5
+2026-11-14,SCO4,1793028,Stirling Albion,Elgin City,0,0,2,1,0,4,3,2
+2026-11-17,ENG6N,1823016,Bedford Town,Chorley,1,1,0,1,,,,
+2026-11-17,ENG6N,1823020,Oxford City,Macclesfield FC,0,1,1,2,,,,
+2026-11-17,ENG6N,1823024,Spalding United,Hebburn Town,0,0,0,0,,,,
+2026-11-17,ENG6N,1823027,Spennymoor Town,Chester FC,0,2,0,3,,,,
+2026-11-17,ENG6S,1824124,Tonbridge Angels,Chesham United,1,0,1,0,,,,
+2026-11-17,ENG6S,1824131,Truro City,Billericay,0,0,0,0,,,,
+2026-11-20,ENG3,1803054,Barnsley,Sheffield Wednesday,1,2,0,0,0,0,4,2
+2026-11-20,ENG5,1823598,Southend United,Boreham Wood,0,3,2,0,,,,
+2026-11-20,SCO2,1793238,Inverness CT,Ayr United,0,0,0,0,5,2,1,1
+2026-11-21,ENG1,1793629,AFC Bournemouth,Nottingham Forest,2,0,0,0,4,1,2,3
+2026-11-21,ENG1,1793636,Aston Villa,Sunderland,0,0,0,0,5,0,2,2
+2026-11-21,ENG1,1793633,Chelsea,Leeds United,1,1,0,3,0,1,3,1
+2026-11-21,ENG1,1793638,Coventry City,Crystal Palace,2,2,1,0,1,1,3,5
+2026-11-21,ENG1,1793651,Manchester City,Fulham,0,1,1,0,5,2,3,4
+2026-11-21,ENG1,1793654,Newcastle United,Arsenal,0,1,2,1,0,1,6,2
+2026-11-21,ENG1,1793655,Tottenham Hotspur,Ipswich Town,1,0,1,0,5,2,3,4
+2026-11-21,ENG2,1802494,Bolton Wanderers,Portsmouth,1,1,0,0,1,1,6,3
+2026-11-21,ENG2,1802496,Lincoln City,Wrexham,0,0,0,1,4,3,3,2
+2026-11-21,ENG2,1802498,Middlesbrough,Bristol City,1,0,1,0,3,1,4,4
+2026-11-21,ENG2,1802497,Millwall,QPR,0,1,0,0,1,5,2,7
+2026-11-21,ENG2,1802489,Norwich City,Cardiff City,0,0,2,1,1,1,7,2
+2026-11-21,ENG2,1802499,Sheffield United,Watford,2,0,2,0,1,1,2,0
+2026-11-21,ENG2,1802500,Southampton,Derby County,0,0,2,0,5,1,5,3
+2026-11-21,ENG2,1802490,Stoke City,Birmingham City,0,0,1,0,7,2,0,2
+2026-11-21,ENG2,1802491,Swansea City,West Bromwich Albion,2,2,0,0,0,2,0,6
+2026-11-21,ENG2,1802493,West Ham United,Preston North End,0,1,1,0,5,2,9,0
+2026-11-21,ENG2,1802495,Wolves,Charlton Athletic,0,0,2,1,4,2,3,4
+2026-11-21,ENG3,1803055,Blackpool,Wigan Athletic,1,1,0,1,3,0,4,4
+2026-11-21,ENG3,1803061,Bradford City,Doncaster Rovers,0,0,2,2,4,0,2,3
+2026-11-21,ENG3,1803056,Burton Albion,Luton Town,1,1,0,1,1,3,1,4
+2026-11-21,ENG3,1803062,Cambridge United,Stockport County,0,0,0,3,2,3,0,3
+2026-11-21,ENG3,1803057,Huddersfield Town,Leicester City,0,0,0,1,3,1,2,0
+2026-11-21,ENG3,1803058,Leyton Orient,AFC Wimbledon,3,0,1,1,0,5,2,2
+2026-11-21,ENG3,1803059,Mansfield Town,MK Dons,1,0,0,1,3,2,2,3
+2026-11-21,ENG3,1803053,Notts County,Stevenage,0,0,0,1,2,1,4,4
+2026-11-21,ENG3,1803060,Oxford United,Wycombe Wanderers,0,1,4,2,3,2,5,2
+2026-11-21,ENG3,1803063,Plymouth Argyle,Peterborough United,0,1,0,1,4,2,1,3
+2026-11-21,ENG3,1803052,Reading,Bromley,0,0,0,1,4,2,8,0
+2026-11-21,ENG4,1803614,Accrington Stanley,Salford City,0,0,1,1,5,1,4,1
+2026-11-21,ENG4,1803615,Barnet,Port Vale,1,1,1,0,1,4,3,0
+2026-11-21,ENG4,1803613,Cheltenham Town,Bristol Rovers,0,2,0,1,2,2,0,3
+2026-11-21,ENG4,1803616,Chesterfield,Shrewsbury Town,3,1,1,0,2,2,5,2
+2026-11-21,ENG4,1803647,Crawley Town,Fleetwood Town,1,0,1,1,0,2,1,3
+2026-11-21,ENG4,1803617,Gillingham,Crewe Alexandra,2,1,1,2,3,3,4,2
+2026-11-21,ENG4,1803619,Grimsby Town,Rotherham United,0,0,0,0,3,3,2,0
+2026-11-21,ENG4,1803618,Newport County,Swindon Town,2,0,0,0,0,3,3,3
+2026-11-21,ENG4,1803628,Northampton Town,Rochdale,1,0,2,2,7,0,7,2
+2026-11-21,ENG4,1803620,Oldham Athletic,Exeter City,1,0,0,1,1,2,3,4
+2026-11-21,ENG4,1803623,Tranmere Rovers,Colchester United,1,1,1,0,4,0,2,2
+2026-11-21,ENG4,1803621,York City,Walsall,0,0,0,0,1,1,4,0
+2026-11-21,ENG5,1823647,Aldershot Town,Scunthorpe United,1,0,1,0,,,,
+2026-11-21,ENG5,1823643,Barrow,Carlisle United,0,1,0,1,,,,
+2026-11-21,ENG5,1823645,FC Halifax Town,Woking,2,0,3,0,,,,
+2026-11-21,ENG5,1823650,Gateshead FC,Hartlepool United,0,0,1,2,,,,
+2026-11-21,ENG5,1823646,Kidderminster Harriers,AFC Fylde,1,0,1,2,,,,
+2026-11-21,ENG5,1823649,Solihull Moors,Altrincham,0,0,2,1,,,,
+2026-11-21,ENG5,1823648,Sutton United,Boston United,1,0,0,0,,,,
+2026-11-21,ENG5,1823651,Tamworth,Eastleigh,0,1,1,2,,,,
+2026-11-21,ENG5,1823653,Wealdstone,Hornchurch,1,0,3,0,,,,
+2026-11-21,ENG5,1823654,Worthing,Harrogate Town,1,1,1,0,,,,
+2026-11-21,ENG5,1823655,Yeovil Town,Forest Green Rovers,0,1,3,1,,,,
+2026-11-21,ENG6N,1823077,Bedford Town,South Shields,0,1,2,3,,,,
+2026-11-21,ENG6N,1823078,Buxton,Hednesford,1,2,0,1,,,,
+2026-11-21,ENG6N,1823081,Chester FC,Macclesfield FC,3,1,3,0,,,,
+2026-11-21,ENG6N,1823079,Hebburn Town,Marine,2,1,0,1,,,,
+2026-11-21,ENG6N,1823083,Hereford FC,Darlington,1,0,1,0,,,,
+2026-11-21,ENG6N,1823084,Morecambe,King's Lynn Town,1,0,0,0,,,,
+2026-11-21,ENG6N,1823085,Oxford City,Scarborough Athletic,0,1,2,0,,,,
+2026-11-21,ENG6N,1823088,Radcliffe,AFC Telford United,2,3,0,1,,,,
+2026-11-21,ENG6N,1823087,Southport,Brackley Town,0,1,1,0,,,,
+2026-11-21,ENG6N,1823089,Spalding United,Merthyr Town,2,0,0,1,,,,
+2026-11-21,ENG6N,1823086,Spennymoor Town,Harborough Town FC,0,1,1,0,,,,
+2026-11-21,ENG6N,1823091,Worksop Town,Chorley,2,0,0,1,,,,
+2026-11-21,ENG6S,1824189,AFC Totton,Dagenham & Redbridge,0,1,0,0,,,,
+2026-11-21,ENG6S,1824191,Billericay,Slough Town,3,0,1,1,,,,
+2026-11-21,ENG6S,1824186,Braintree Town,Torquay United,0,0,0,0,,,,
+2026-11-21,ENG6S,1824190,Chesham United,Hampton & Richmond,1,0,1,0,,,,
+2026-11-21,ENG6S,1824188,Dorking Wanderers,Ebbsfleet United,0,0,2,2,,,,
+2026-11-21,ENG6S,1824195,Dover Athletic,Horsham,1,1,1,0,,,,
+2026-11-21,ENG6S,1824193,Farnborough,Salisbury FC,1,1,2,2,,,,
+2026-11-21,ENG6S,1824185,Maidenhead United,Folkestone Invicta,1,1,1,1,,,,
+2026-11-21,ENG6S,1824187,Maidstone United,Farnham Town,0,1,0,0,,,,
+2026-11-21,ENG6S,1824196,Tonbridge Angels,Weston Super Mare,0,1,1,0,,,,
+2026-11-21,ENG6S,1824194,Truro City,Hemel Hempstead,1,0,3,0,,,,
+2026-11-21,ENG6S,1824192,Walton and Hersham,Chelmsford City,0,2,2,0,,,,
+2026-11-21,SCO1,1792864,Celtic,St. Mirren,3,0,1,1,2,3,2,2
+2026-11-21,SCO1,1792865,Dundee FC,Hearts,0,4,0,4,1,4,0,4
+2026-11-21,SCO1,1792875,Falkirk,St. Johnstone,1,0,1,1,1,3,2,3
+2026-11-21,SCO1,1792870,Hibernian,Dundee United,0,2,0,2,2,2,2,3
+2026-11-21,SCO1,1792876,Kilmarnock,Aberdeen,1,3,1,1,7,1,7,0
+2026-11-21,SCO1,1792871,Motherwell,Rangers,1,1,0,1,3,10,1,3
+2026-11-21,SCO2,1793239,Arbroath,Stenhousemuir,0,0,2,1,3,1,3,2
+2026-11-21,SCO2,1793240,Queen's Park,Livingston,1,1,0,3,0,6,0,4
+2026-11-21,SCO2,1793242,Raith Rovers,Partick Thistle,0,0,0,2,2,2,4,3
+2026-11-21,SCO3,1793418,East Fife,Airdrieonians,0,1,0,1,2,2,2,0
+2026-11-21,SCO3,1793419,Montrose,Alloa Athletic,0,1,1,0,4,3,6,1
+2026-11-21,SCO3,1793422,Peterhead,East Kilbride,0,0,1,0,0,2,2,3
+2026-11-21,SCO3,1793420,Queen of the South,Hamilton Academical,0,2,1,1,1,3,6,0
+2026-11-21,SCO3,1793421,Ross County,Cove Rangers,1,0,4,1,6,3,3,0
+2026-11-21,SCO4,1793055,Annan Athletic,Forfar Athletic,0,0,1,1,5,0,1,4
+2026-11-21,SCO4,1793053,Clyde,Stirling Albion,3,2,1,1,1,2,8,3
+2026-11-21,SCO4,1793056,Edinburgh City,Kelty Hearts,0,0,0,1,2,1,4,3
+2026-11-21,SCO4,1793057,Stranraer,Elgin City,3,0,0,0,3,5,2,4
+2026-11-22,ENG1,1793646,Hull City,Brighton,0,0,2,0,1,3,2,1
+2026-11-22,ENG1,1793647,Liverpool,Manchester United,2,0,2,0,6,3,9,2
+2026-11-22,ENG2,1802488,Burnley,Blackburn Rovers,1,1,1,1,4,1,0,1
+2026-11-23,ENG1,1793635,Brentford,Everton,2,0,2,0,3,3,3,0
+2026-11-23,ENG6S,1824149,Chelmsford City,Maidstone United,0,0,1,0,,,,
+2026-11-24,ENG2,1802526,Bristol City,Wrexham,0,1,1,0,0,4,4,5
+2026-11-24,ENG2,1802527,Cardiff City,Preston North End,0,2,0,2,4,3,4,5
+2026-11-24,ENG2,1802525,Charlton Athletic,Lincoln City,2,0,2,0,6,3,4,0
+2026-11-24,ENG2,1802529,Middlesbrough,Swansea City,1,1,1,0,1,1,2,1
+2026-11-24,ENG2,1802541,Norwich City,QPR,0,1,1,0,2,3,2,0
+2026-11-24,ENG2,1802528,Portsmouth,West Ham United,1,0,0,0,2,3,2,2
+2026-11-24,ENG2,1802532,Sheffield United,Southampton,0,1,1,0,2,4,7,2
+2026-11-24,ENG2,1802530,Wolves,Derby County,1,0,2,0,4,1,7,0
+2026-11-24,ENG3,1920610,Blackpool,Leicester City,0,0,1,1,0,5,1,7
+2026-11-24,ENG3,1920608,Bradford City,Barnsley,1,0,2,0,2,4,3,1
+2026-11-24,ENG3,1920611,Bromley,Wycombe Wanderers,0,0,1,1,1,1,5,3
+2026-11-24,ENG3,1920609,Stevenage,Sheffield Wednesday,0,0,0,0,1,4,4,3
+2026-11-24,ENG4,1920612,Crawley Town,Barnet,0,0,0,0,1,4,1,3
+2026-11-24,ENG4,1920613,Port Vale,Northampton Town,0,0,1,1,4,1,3,2
+2026-11-24,ENG5,1823601,AFC Fylde,FC Halifax Town,0,0,0,2,,,,
+2026-11-24,ENG5,1823599,Altrincham,Wealdstone,0,0,3,0,,,,
+2026-11-24,ENG5,1823606,Boston United,Barrow,0,0,0,1,,,,
+2026-11-24,ENG5,1823603,Carlisle United,Tamworth,0,0,1,2,,,,
+2026-11-24,ENG5,1823600,Eastleigh,Yeovil Town,0,1,1,2,,,,
+2026-11-24,ENG5,1823604,Forest Green Rovers,Southend United,0,0,0,2,,,,
+2026-11-24,ENG5,1823607,Hornchurch,Sutton United,0,0,0,0,,,,
+2026-11-24,ENG5,1823605,Scunthorpe United,Gateshead FC,1,1,0,1,,,,
+2026-11-24,ENG5,1823602,Woking,Worthing,1,1,3,2,,,,
+2026-11-24,ENG6N,1823053,AFC Telford United,Buxton,0,0,1,0,,,,
+2026-11-24,ENG6N,1823046,Brackley Town,Hereford FC,2,1,1,1,,,,
+2026-11-24,ENG6N,1823054,Chorley,Hebburn Town,0,0,1,1,,,,
+2026-11-24,ENG6N,1823055,Darlington,Southport,1,1,1,0,,,,
+2026-11-24,ENG6N,1823045,Harborough Town FC,Chester FC,0,2,1,0,,,,
+2026-11-24,ENG6N,1823056,Hednesford,Oxford City,0,0,1,0,,,,
+2026-11-24,ENG6N,1823052,King's Lynn Town,Radcliffe,1,0,0,0,,,,
+2026-11-24,ENG6N,1823048,Macclesfield FC,Morecambe,2,1,1,1,,,,
+2026-11-24,ENG6N,1823051,Marine,Spennymoor Town,4,0,1,0,,,,
+2026-11-24,ENG6N,1823050,Merthyr Town,Bedford Town,1,0,0,0,,,,
+2026-11-24,ENG6N,1823047,Scarborough Athletic,Spalding United,2,0,0,0,,,,
+2026-11-24,ENG6N,1823049,South Shields,Worksop Town,0,1,2,0,,,,
+2026-11-24,ENG6S,1824153,Dagenham & Redbridge,Tonbridge Angels,1,1,3,0,,,,
+2026-11-24,ENG6S,1824150,Ebbsfleet United,Billericay,1,1,0,0,,,,
+2026-11-24,ENG6S,1824156,Farnham Town,Maidenhead United,0,0,2,1,,,,
+2026-11-24,ENG6S,1824160,Hampton & Richmond,Dover Athletic,0,2,0,3,,,,
+2026-11-24,ENG6S,1824154,Horsham,Truro City,1,0,0,0,,,,
+2026-11-24,ENG6S,1824155,Salisbury FC,AFC Totton,0,1,1,0,,,,
+2026-11-24,ENG6S,1824158,Slough Town,Farnborough,2,1,2,1,,,,
+2026-11-24,ENG6S,1824159,Torquay United,Chesham United,0,0,2,1,,,,
+2026-11-24,ENG6S,1824151,Weston Super Mare,Walton and Hersham,0,0,2,0,,,,
+2026-11-24,SCO1,1792833,Hibernian,Dundee FC,2,0,0,1,2,2,3,1
+2026-11-24,SCO1,1792830,Rangers,Aberdeen,0,1,3,1,0,1,2,2
+2026-11-25,ENG2,1802531,Bolton Wanderers,West Bromwich Albion,0,1,1,2,0,2,1,2
+2026-11-25,ENG2,1802543,Burnley,Birmingham City,0,1,0,1,6,3,3,4
+2026-11-25,ENG2,1802538,Stoke City,Millwall,2,0,0,1,2,1,0,4
+2026-11-25,ENG2,1802534,Watford,Blackburn Rovers,0,0,0,1,3,0,2,4
+2026-11-25,ENG5,1823610,Boreham Wood,Aldershot Town,2,1,2,0,,,,
+2026-11-25,ENG5,1823608,Harrogate Town,Kidderminster Harriers,0,1,3,0,,,,
+2026-11-25,ENG5,1823611,Hartlepool United,Solihull Moors,1,0,1,0,,,,
+2026-11-26,ENG3,1803117,Doncaster Rovers,Huddersfield Town,1,2,1,1,1,5,4,1
+2026-11-27,ENG1,1793676,Nottingham Forest,Chelsea,1,0,2,2,1,1,0,1
+2026-11-27,ENG2,1802593,Southampton,Middlesbrough,0,0,2,0,4,4,2,2
+2026-11-27,ENG5,1823597,Scunthorpe United,Wealdstone,1,1,3,0,,,,
+2026-11-28,ENG1,1793674,Ipswich Town,Aston Villa,1,2,1,0,2,3,2,4
+2026-11-28,ENG1,1793677,Leeds United,Coventry City,2,0,1,0,7,1,2,2
+2026-11-28,ENG1,1793675,Manchester United,Brentford,0,2,0,2,3,1,2,4
+2026-11-28,ENG2,1802585,Birmingham City,Bolton Wanderers,1,1,1,3,1,3,2,2
+2026-11-28,ENG2,1802588,Blackburn Rovers,Charlton Athletic,0,0,1,0,4,3,4,4
+2026-11-28,ENG2,1802586,Derby County,Watford,0,0,0,0,3,6,2,2
+2026-11-28,ENG2,1802587,Lincoln City,Wolves,0,0,0,0,0,1,3,8
+2026-11-28,ENG2,1802592,Millwall,Burnley,0,0,0,1,3,5,7,1
+2026-11-28,ENG2,1802589,Preston North End,Norwich City,0,0,1,1,0,8,2,5
+2026-11-28,ENG2,1802590,QPR,Sheffield United,0,1,1,0,5,2,5,2
+2026-11-28,ENG2,1802595,West Bromwich Albion,Bristol City,0,0,1,0,6,1,3,3
+2026-11-28,ENG2,1802596,West Ham United,Stoke City,0,0,1,0,5,2,5,0
+2026-11-28,ENG2,1802594,Wrexham,Portsmouth,1,0,0,0,0,0,1,5
+2026-11-28,ENG3,1803114,AFC Wimbledon,Barnsley,1,0,1,0,3,2,4,3
+2026-11-28,ENG3,1803116,Bromley,Burton Albion,0,2,0,1,0,2,2,3
+2026-11-28,ENG3,1803113,Leicester City,Mansfield Town,0,0,1,0,2,1,2,2
+2026-11-28,ENG3,1803118,Luton Town,Oxford United,0,1,2,1,1,5,1,3
+2026-11-28,ENG3,1803122,MK Dons,Notts County,0,0,0,0,1,2,4,3
+2026-11-28,ENG3,1803119,Peterborough United,Cambridge United,1,1,0,1,2,0,3,1
+2026-11-28,ENG3,1803120,Sheffield Wednesday,Reading,1,2,0,2,2,1,2,2
+2026-11-28,ENG3,1803115,Stevenage,Blackpool,0,0,0,0,2,4,3,3
+2026-11-28,ENG3,1803121,Stockport County,Leyton Orient,0,1,1,1,2,3,10,0
+2026-11-28,ENG3,1803124,Wigan Athletic,Plymouth Argyle,0,1,1,0,6,3,6,0
+2026-11-28,ENG3,1803123,Wycombe Wanderers,Bradford City,1,2,1,0,1,3,3,3
+2026-11-28,ENG4,1803669,Bristol Rovers,Tranmere Rovers,0,3,1,0,2,3,10,2
+2026-11-28,ENG4,1803679,Colchester United,York City,2,1,0,0,1,5,1,6
+2026-11-28,ENG4,1803666,Crewe Alexandra,Grimsby Town,0,2,2,1,4,2,2,2
+2026-11-28,ENG4,1803684,Exeter City,Crawley Town,0,0,0,0,5,4,6,0
+2026-11-28,ENG4,1803674,Fleetwood Town,Accrington Stanley,0,1,1,0,1,0,10,1
+2026-11-28,ENG4,1803680,Port Vale,Newport County,0,0,3,2,2,3,1,0
+2026-11-28,ENG4,1803682,Rochdale,Barnet,1,1,1,0,2,6,1,6
+2026-11-28,ENG4,1803683,Rotherham United,Oldham Athletic,2,0,3,0,2,1,1,2
+2026-11-28,ENG4,1803681,Salford City,Gillingham,0,1,1,1,3,2,5,5
+2026-11-28,ENG4,1803686,Shrewsbury Town,Cheltenham Town,0,1,1,2,2,3,6,0
+2026-11-28,ENG4,1803689,Swindon Town,Chesterfield,0,1,0,1,2,2,2,2
+2026-11-28,ENG4,1803687,Walsall,Northampton Town,2,0,1,0,5,2,8,1
+2026-11-28,ENG5,1823614,AFC Fylde,Aldershot Town,0,1,0,0,,,,
+2026-11-28,ENG5,1823624,Altrincham,Worthing,1,1,1,1,,,,
+2026-11-28,ENG5,1823632,Boreham Wood,Gateshead FC,0,1,3,0,,,,
+2026-11-28,ENG5,1823620,Boston United,Kidderminster Harriers,0,2,0,0,,,,
+2026-11-28,ENG5,1823618,Carlisle United,Sutton United,1,0,2,0,,,,
+2026-11-28,ENG5,1823652,Eastleigh,FC Halifax Town,0,0,3,1,,,,
+2026-11-28,ENG5,1823629,Forest Green Rovers,Tamworth,0,0,3,1,,,,
+2026-11-28,ENG5,1823630,Hartlepool United,Southend United,0,1,1,1,,,,
+2026-11-28,ENG5,1823626,Hornchurch,Solihull Moors,0,0,1,0,,,,
+2026-11-28,ENG5,1823644,Woking,Barrow,1,1,0,1,,,,
+2026-11-28,ENG6N,1823057,AFC Telford United,South Shields,1,1,0,0,,,,
+2026-11-28,ENG6N,1823058,Buxton,Spennymoor Town,1,1,1,2,,,,
+2026-11-28,ENG6N,1823061,Chorley,Harborough Town FC,1,0,3,1,,,,
+2026-11-28,ENG6N,1823065,Darlington,Brackley Town,0,2,1,0,,,,
+2026-11-28,ENG6N,1823059,Hebburn Town,Bedford Town,0,1,1,0,,,,
+2026-11-28,ENG6N,1823060,King's Lynn Town,Macclesfield FC,0,0,0,0,,,,
+2026-11-28,ENG6N,1823082,Marine,Hednesford,0,0,0,0,,,,
+2026-11-28,ENG6N,1823066,Merthyr Town,Worksop Town,0,3,1,3,,,,
+2026-11-28,ENG6N,1823071,Morecambe,Spalding United,2,1,1,2,,,,
+2026-11-28,ENG6N,1823064,Oxford City,Southport,0,0,0,1,,,,
+2026-11-28,ENG6N,1823067,Radcliffe,Chester FC,0,0,1,3,,,,
+2026-11-28,ENG6N,1823070,Scarborough Athletic,Hereford FC,0,2,1,2,,,,
+2026-11-28,ENG6S,1824181,Billericay,Horsham,0,0,1,0,,,,
+2026-11-28,ENG6S,1824162,Braintree Town,AFC Totton,1,3,2,0,,,,
+2026-11-28,ENG6S,1824168,Dorking Wanderers,Farnborough,0,1,2,0,,,,
+2026-11-28,ENG6S,1824165,Farnham Town,Ebbsfleet United,0,0,0,2,,,,
+2026-11-28,ENG6S,1824163,Folkestone Invicta,Hampton & Richmond,1,0,0,1,,,,
+2026-11-28,ENG6S,1824170,Hemel Hempstead,Walton and Hersham,2,2,2,2,,,,
+2026-11-28,ENG6S,1824167,Maidstone United,Chesham United,2,0,3,1,,,,
+2026-11-28,ENG6S,1824164,Salisbury FC,Dagenham & Redbridge,0,0,0,0,,,,
+2026-11-28,ENG6S,1824166,Slough Town,Tonbridge Angels,0,0,1,0,,,,
+2026-11-28,ENG6S,1824169,Torquay United,Chelmsford City,1,1,0,0,,,,
+2026-11-28,ENG6S,1824171,Truro City,Dover Athletic,0,2,3,1,,,,
+2026-11-28,ENG6S,1824184,Weston Super Mare,Maidenhead United,1,0,3,3,,,,
+2026-11-28,SCO1,1792866,Aberdeen,Dundee FC,1,0,1,0,6,2,0,4
+2026-11-28,SCO1,1792867,Dundee United,St. Johnstone,1,4,1,3,7,6,5,4
+2026-11-28,SCO1,1792869,Motherwell,Hibernian,2,0,1,0,2,1,3,1
+2026-11-28,SCO1,1792872,Rangers,Falkirk,0,1,2,0,3,1,10,0
+2026-11-28,SCO1,1792874,St. Mirren,Kilmarnock,1,1,0,3,1,3,1,3
+2026-11-29,ENG1,1793669,Arsenal,Manchester City,1,1,1,1,1,2,5,1
+2026-11-29,ENG1,1793670,Brighton,Newcastle United,0,1,0,0,1,1,2,4
+2026-11-29,ENG1,1793671,Crystal Palace,Hull City,0,1,2,2,2,3,3,2
+2026-11-29,ENG1,1793672,Everton,Liverpool,1,1,0,0,2,4,3,5
+2026-11-29,ENG1,1793673,Fulham,AFC Bournemouth,1,1,0,1,0,1,3,1
+2026-11-29,ENG1,1793678,Sunderland,Tottenham Hotspur,0,1,0,1,0,1,1,4
+2026-11-29,ENG2,1802591,Swansea City,Cardiff City,1,0,2,0,6,3,5,3
+2026-11-29,SCO1,1792868,Hearts,Celtic,0,0,3,1,2,1,1,3
+2026-12-01,ENG1,1793661,Coventry City,Ipswich Town,1,0,1,0,3,1,1,6
+2026-12-01,ENG3,1803079,Barnsley,Wycombe Wanderers,1,0,1,2,3,1,4,3
+2026-12-01,ENG3,1803080,Blackpool,Luton Town,0,2,0,0,2,0,1,3
+2026-12-01,ENG3,1803081,Bradford City,MK Dons,1,1,0,0,3,4,5,3
+2026-12-01,ENG3,1803082,Burton Albion,Wigan Athletic,0,0,1,1,1,0,2,0
+2026-12-01,ENG3,1803078,Cambridge United,Leicester City,2,0,1,0,1,2,4,1
+2026-12-01,ENG3,1803083,Huddersfield Town,Stevenage,1,0,0,0,3,1,2,0
+2026-12-01,ENG3,1803084,Leyton Orient,Peterborough United,1,0,1,1,3,1,0,1
+2026-12-01,ENG3,1803077,Mansfield Town,Stockport County,0,0,0,2,3,1,1,1
+2026-12-01,ENG3,1803085,Notts County,AFC Wimbledon,1,0,0,1,2,0,2,3
+2026-12-01,ENG3,1803086,Oxford United,Sheffield Wednesday,1,1,1,0,3,1,0,6
+2026-12-01,ENG3,1803087,Plymouth Argyle,Bromley,2,0,0,2,2,0,2,4
+2026-12-01,ENG3,1803088,Reading,Doncaster Rovers,0,0,1,2,3,1,5,4
+2026-12-01,ENG4,1803654,Accrington Stanley,Crewe Alexandra,0,1,0,1,2,1,0,0
+2026-12-01,ENG4,1803651,Barnet,Rotherham United,1,0,2,0,6,2,2,4
+2026-12-01,ENG4,1803655,Cheltenham Town,Rochdale,0,2,1,0,2,2,6,1
+2026-12-01,ENG4,1803652,Chesterfield,Exeter City,0,0,1,0,2,0,3,2
+2026-12-01,ENG4,1803653,Crawley Town,Port Vale,0,1,0,2,1,2,0,1
+2026-12-01,ENG4,1803658,Gillingham,Swindon Town,0,0,1,0,4,3,1,3
+2026-12-01,ENG4,1803656,Grimsby Town,Colchester United,0,1,2,0,3,2,5,2
+2026-12-01,ENG4,1803659,Newport County,Walsall,2,0,0,2,3,0,1,1
+2026-12-01,ENG4,1803661,Northampton Town,Fleetwood Town,0,0,0,1,0,8,0,3
+2026-12-01,ENG4,1803660,Oldham Athletic,Bristol Rovers,0,0,0,0,3,2,3,2
+2026-12-01,ENG4,1803663,York City,Shrewsbury Town,2,0,2,1,1,2,7,2
+2026-12-01,ENG6N,1822999,Harborough Town FC,Radcliffe,2,0,1,0,,,,
+2026-12-01,ENG6N,1823003,Marine,Bedford Town,0,0,2,1,,,,
+2026-12-01,SCO2,1793209,Dunfermline Athletic,Arbroath,1,0,0,0,4,0,3,1
+2026-12-02,ENG1,1793659,AFC Bournemouth,Brighton,0,0,0,0,0,2,1,5
+2026-12-02,ENG1,1793662,Aston Villa,Everton,0,1,2,0,4,3,5,3
+2026-12-02,ENG1,1793660,Brentford,Arsenal,0,1,1,0,1,1,2,2
+2026-12-02,ENG1,1793664,Chelsea,Crystal Palace,0,0,2,1,2,0,10,1
+2026-12-02,ENG1,1793665,Hull City,Nottingham Forest,1,1,0,0,6,2,2,0
+2026-12-02,ENG1,1793666,Liverpool,Sunderland,1,1,1,0,4,1,6,1
+2026-12-02,ENG1,1793663,Manchester City,Leeds United,2,0,0,0,1,1,4,4
+2026-12-02,ENG1,1793667,Newcastle United,Manchester United,1,0,1,1,1,0,3,3
+2026-12-02,SCO1,1792854,Dundee FC,Celtic,1,1,0,2,1,3,0,5
+2026-12-02,SCO1,1792853,Falkirk,Motherwell,0,0,1,1,1,6,3,1
+2026-12-02,SCO1,1792855,Hearts,Aberdeen,3,1,1,0,6,3,3,1
+2026-12-02,SCO1,1792856,Kilmarnock,Hibernian,0,0,1,2,0,5,3,1
+2026-12-02,SCO1,1792859,Rangers,Dundee United,1,0,2,0,3,1,1,1
+2026-12-02,SCO1,1792862,St. Johnstone,St. Mirren,0,2,1,2,3,2,3,1
+2026-12-03,ENG1,1793668,Tottenham Hotspur,Fulham,0,1,1,0,2,1,3,0
+2026-12-04,ENG2,1802556,Sheffield United,West Ham United,1,0,0,1,0,3,1,4
+2026-12-04,ENG5,1823609,Wealdstone,Woking,1,1,1,0,,,,
+2026-12-04,SCO2,1793232,Livingston,Raith Rovers,0,1,3,0,1,0,3,1
+2026-12-04,SCO4,1793043,Dumbarton,Stranraer,0,1,0,1,2,1,1,4
+2026-12-05,ENG1,1793630,AFC Bournemouth,Hull City,0,1,0,1,8,2,5,0
+2026-12-05,ENG1,1793637,Aston Villa,Crystal Palace,0,3,3,0,4,0,8,0
+2026-12-05,ENG1,1793631,Brentford,Manchester City,0,1,1,0,5,2,2,2
+2026-12-05,ENG1,1793640,Chelsea,Liverpool,1,0,2,0,5,2,2,1
+2026-12-05,ENG1,1793643,Leeds United,Ipswich Town,1,0,1,1,3,0,0,2
+2026-12-05,ENG1,1793645,Manchester United,Coventry City,3,0,0,1,2,1,2,4
+2026-12-05,ENG1,1793652,Nottingham Forest,Brighton,0,0,0,0,2,1,3,3
+2026-12-05,ENG2,1802549,Bolton Wanderers,Blackburn Rovers,3,0,0,1,4,2,2,2
+2026-12-05,ENG2,1802550,Bristol City,Swansea City,1,2,1,2,4,3,0,4
+2026-12-05,ENG2,1802552,Cardiff City,Lincoln City,3,0,0,2,2,4,0,5
+2026-12-05,ENG2,1802555,Charlton Athletic,Birmingham City,1,1,1,0,3,1,3,2
+2026-12-05,ENG2,1802553,Middlesbrough,Derby County,0,1,1,0,1,0,3,0
+2026-12-05,ENG2,1802554,Norwich City,Wrexham,0,0,1,1,1,2,2,1
+2026-12-05,ENG2,1802557,Portsmouth,West Bromwich Albion,0,1,0,1,2,2,4,3
+2026-12-05,ENG2,1802559,Stoke City,QPR,1,0,0,0,0,2,4,4
+2026-12-05,ENG2,1802558,Watford,Millwall,1,0,0,2,1,1,4,2
+2026-12-05,ENG2,1802560,Wolves,Southampton,2,0,2,1,3,4,3,2
+2026-12-05,ENG3,1803035,Peterborough United,Oxford United,0,1,1,0,0,1,2,2
+2026-12-05,ENG4,1803664,Tranmere Rovers,Salford City,1,0,1,1,2,2,8,4
+2026-12-05,ENG4,1803581,Walsall,Crawley Town,0,1,0,1,7,6,9,2
+2026-12-05,ENG5,1823634,Aldershot Town,Forest Green Rovers,2,3,0,2,,,,
+2026-12-05,ENG5,1823633,Gateshead FC,Hornchurch,0,1,3,1,,,,
+2026-12-05,ENG5,1823636,Solihull Moors,Eastleigh,1,0,1,1,,,,
+2026-12-05,ENG5,1823635,Southend United,Harrogate Town,1,1,0,0,,,,
+2026-12-05,ENG5,1823642,Tamworth,Altrincham,1,0,0,1,,,,
+2026-12-05,ENG5,1823638,Worthing,Boston United,1,0,1,0,,,,
+2026-12-05,ENG5,1823656,Yeovil Town,Hartlepool United,0,1,0,2,,,,
+2026-12-05,ENG6N,1823062,Bedford Town,Morecambe,1,1,2,2,,,,
+2026-12-05,ENG6N,1823063,Brackley Town,Marine,1,1,1,1,,,,
+2026-12-05,ENG6N,1823068,Chester FC,Oxford City,0,0,0,0,,,,
+2026-12-05,ENG6N,1823072,Harborough Town FC,Scarborough Athletic,0,1,1,0,,,,
+2026-12-05,ENG6N,1823074,Hednesford,Darlington,0,1,1,1,,,,
+2026-12-05,ENG6N,1823069,Hereford FC,Hebburn Town,0,0,2,0,,,,
+2026-12-05,ENG6N,1823073,Macclesfield FC,Chorley,0,1,0,0,,,,
+2026-12-05,ENG6N,1823075,South Shields,King's Lynn Town,1,1,2,0,,,,
+2026-12-05,ENG6N,1823080,Southport,Merthyr Town,1,0,0,1,,,,
+2026-12-05,ENG6N,1823076,Spalding United,Buxton,2,1,1,0,,,,
+2026-12-05,ENG6N,1823092,Spennymoor Town,AFC Telford United,0,2,1,1,,,,
+2026-12-05,ENG6N,1823090,Worksop Town,Radcliffe,0,1,3,0,,,,
+2026-12-05,ENG6S,1824178,AFC Totton,Maidstone United,0,1,0,0,,,,
+2026-12-05,ENG6S,1824172,Chelmsford City,Slough Town,3,0,1,1,,,,
+2026-12-05,ENG6S,1824176,Dagenham & Redbridge,Folkestone Invicta,1,0,2,1,,,,
+2026-12-05,ENG6S,1824197,Ebbsfleet United,Torquay United,2,0,0,1,,,,
+2026-12-05,ENG6S,1824180,Farnborough,Truro City,1,1,0,1,,,,
+2026-12-05,ENG6S,1824173,Hampton & Richmond,Farnham Town,0,0,0,2,,,,
+2026-12-05,ENG6S,1824175,Horsham,Weston Super Mare,1,1,1,0,,,,
+2026-12-05,ENG6S,1824182,Maidenhead United,Braintree Town,0,2,1,1,,,,
+2026-12-05,ENG6S,1824183,Tonbridge Angels,Dorking Wanderers,2,1,3,1,,,,
+2026-12-05,ENG6S,1824177,Walton and Hersham,Billericay,0,1,1,3,,,,
+2026-12-05,SCO1,1792878,Aberdeen,Dundee United,1,0,0,2,4,6,4,3
+2026-12-05,SCO1,1792877,Celtic,St. Johnstone,0,0,5,1,7,1,5,1
+2026-12-05,SCO1,1792880,Dundee FC,Falkirk,0,0,1,0,3,4,3,2
+2026-12-05,SCO1,1792881,Motherwell,Kilmarnock,0,1,0,0,4,1,1,0
+2026-12-05,SCO1,1792882,St. Mirren,Hearts,0,1,0,4,0,4,4,1
+2026-12-05,SCO2,1793229,Greenock Morton,Inverness CT,0,0,1,2,2,6,2,1
+2026-12-05,SCO2,1793231,Partick Thistle,Dunfermline Athletic,0,1,1,0,0,1,1,1
+2026-12-05,SCO2,1793230,Queen's Park,Arbroath,0,3,1,0,1,5,3,1
+2026-12-05,SCO2,1793228,Stenhousemuir,Ayr United,1,0,0,0,2,3,0,2
+2026-12-05,SCO3,1793408,Airdrieonians,Peterhead,3,0,0,0,4,1,0,4
+2026-12-05,SCO3,1793411,Alloa Athletic,Cove Rangers,0,2,1,1,2,1,2,1
+2026-12-05,SCO3,1793409,Hamilton Academical,East Kilbride,0,0,1,1,1,2,2,5
+2026-12-05,SCO3,1793410,Queen of the South,Montrose,1,0,0,1,4,2,4,1
+2026-12-05,SCO3,1793412,Ross County,East Fife,1,0,1,0,6,2,4,1
+2026-12-05,SCO4,1793044,Elgin City,Annan Athletic,0,0,1,0,2,1,2,2
+2026-12-05,SCO4,1793046,Forfar Athletic,Clyde,1,3,0,1,3,6,3,4
+2026-12-05,SCO4,1793045,Kelty Hearts,Spartans,0,0,2,1,3,5,3,5
+2026-12-05,SCO4,1793048,Stirling Albion,Edinburgh City,1,2,0,0,0,4,3,0
+2026-12-06,ENG1,1793641,Everton,Fulham,1,1,1,1,7,0,4,5
+2026-12-06,ENG1,1793650,Newcastle United,Sunderland,0,1,0,0,7,0,9,0
+2026-12-06,ENG1,1793658,Tottenham Hotspur,Arsenal,1,0,0,1,2,1,1,2
+2026-12-06,ENG2,1802551,Burnley,Preston North End,1,0,0,1,2,4,3,1
+2026-12-07,ENG6S,1824161,Chelmsford City,Hemel Hempstead,1,0,2,0,,,,
+2026-12-07,SCO1,1792879,Hibernian,Rangers,0,1,1,1,0,4,6,2
+2026-12-08,ENG2,1802536,Birmingham City,Watford,2,0,1,3,0,2,0,1
+2026-12-08,ENG2,1802545,Blackburn Rovers,Norwich City,0,1,2,1,0,1,6,0
+2026-12-08,ENG2,1802544,Millwall,Sheffield United,1,0,1,2,0,3,5,5
+2026-12-08,ENG2,1802537,QPR,Wolves,0,0,0,1,4,1,3,4
+2026-12-08,ENG2,1802539,Swansea City,Bolton Wanderers,0,1,1,1,4,0,10,3
+2026-12-08,ENG2,1802546,West Bromwich Albion,Cardiff City,1,0,0,1,2,7,4,2
+2026-12-08,ENG2,1802547,West Ham United,Middlesbrough,0,1,0,1,5,0,1,2
+2026-12-08,ENG2,1802548,Wrexham,Charlton Athletic,0,0,2,0,1,1,6,2
+2026-12-08,ENG5,1823662,Aldershot Town,Altrincham,1,0,0,0,,,,
+2026-12-08,ENG5,1823666,Boreham Wood,Sutton United,1,0,1,2,,,,
+2026-12-08,ENG5,1823658,Eastleigh,Hornchurch,1,0,0,0,,,,
+2026-12-08,ENG5,1823665,Harrogate Town,Woking,1,0,0,2,,,,
+2026-12-08,ENG5,1823657,Hartlepool United,Forest Green Rovers,0,1,1,0,,,,
+2026-12-08,ENG5,1823661,Kidderminster Harriers,Carlisle United,1,0,0,3,,,,
+2026-12-08,ENG5,1823659,Solihull Moors,Worthing,1,2,3,0,,,,
+2026-12-08,ENG5,1823660,Southend United,Boston United,0,1,3,1,,,,
+2026-12-08,ENG6N,1823093,Bedford Town,Oxford City,1,0,0,2,,,,
+2026-12-08,ENG6N,1823100,Brackley Town,AFC Telford United,2,1,0,3,,,,
+2026-12-08,ENG6N,1823102,Harborough Town FC,King's Lynn Town,0,0,2,2,,,,
+2026-12-08,ENG6N,1823094,Hednesford,Merthyr Town,1,0,0,0,,,,
+2026-12-08,ENG6N,1823103,Hereford FC,Buxton,0,0,0,1,,,,
+2026-12-08,ENG6N,1823096,Macclesfield FC,Marine,0,0,2,1,,,,
+2026-12-08,ENG6N,1823104,South Shields,Scarborough Athletic,0,1,0,0,,,,
+2026-12-08,ENG6N,1823095,Spalding United,Radcliffe,1,0,0,1,,,,
+2026-12-08,ENG6N,1823101,Spennymoor Town,Morecambe,0,0,0,1,,,,
+2026-12-08,ENG6N,1823097,Worksop Town,Darlington,0,2,1,1,,,,
+2026-12-08,ENG6S,1824212,Chesham United,Weston Super Mare,1,0,1,0,,,,
+2026-12-08,ENG6S,1824205,Dagenham & Redbridge,Dorking Wanderers,0,2,0,1,,,,
+2026-12-08,ENG6S,1824200,Ebbsfleet United,Slough Town,1,0,1,0,,,,
+2026-12-08,ENG6S,1824217,Horsham,Torquay United,1,1,0,2,,,,
+2026-12-08,ENG6S,1824209,Maidenhead United,Truro City,0,2,1,4,,,,
+2026-12-08,ENG6S,1824207,Tonbridge Angels,Braintree Town,2,0,1,0,,,,
+2026-12-08,ENG6S,1824214,Walton and Hersham,Folkestone Invicta,0,1,1,0,,,,
+2026-12-09,ENG2,1802535,Derby County,Bristol City,1,0,2,0,4,1,4,2
+2026-12-09,ENG2,1802533,Lincoln City,Stoke City,2,0,0,0,0,3,2,6
+2026-12-09,ENG2,1802540,Preston North End,Portsmouth,0,0,0,1,8,2,0,3
+2026-12-09,ENG2,1802542,Southampton,Burnley,0,0,1,1,5,1,3,2
+2026-12-09,ENG5,1823667,Barrow,Tamworth,2,0,1,0,,,,
+2026-12-09,ENG5,1823668,Gateshead FC,FC Halifax Town,1,0,0,1,,,,
+2026-12-09,ENG5,1823663,Scunthorpe United,AFC Fylde,1,1,3,4,,,,
+2026-12-09,ENG5,1823669,Yeovil Town,Wealdstone,1,0,0,1,,,,
+2026-12-10,ENG3,1803106,Leicester City,Sheffield Wednesday,0,0,2,0,0,0,3,3
+2026-12-11,ENG2,1802575,Bolton Wanderers,Wrexham,1,0,0,0,1,1,1,4
+2026-12-11,SCO2,1793235,Arbroath,Partick Thistle,1,3,0,1,1,5,1,2
+2026-12-12,ENG1,1793644,Fulham,Brentford,0,2,0,0,3,0,5,2
+2026-12-12,ENG1,1793648,Ipswich Town,Newcastle United,0,3,0,0,2,2,3,2
+2026-12-12,ENG1,1793653,Liverpool,Leeds United,0,0,0,0,4,1,5,2
+2026-12-12,ENG1,1793657,Manchester City,Chelsea,0,1,3,2,5,3,8,2
+2026-12-12,ENG2,1802576,Blackburn Rovers,Derby County,0,0,0,1,2,2,2,2
+2026-12-12,ENG2,1802574,Cardiff City,Southampton,0,0,4,1,10,1,5,3
+2026-12-12,ENG2,1802581,Charlton Athletic,Swansea City,1,0,0,1,2,2,2,5
+2026-12-12,ENG2,1802578,Portsmouth,Birmingham City,0,0,0,1,2,2,3,0
+2026-12-12,ENG2,1802573,Preston North End,Middlesbrough,0,1,1,2,3,2,7,2
+2026-12-12,ENG2,1802579,QPR,Watford,2,1,1,1,2,4,2,1
+2026-12-12,ENG2,1802580,Sheffield United,Burnley,3,0,0,0,1,1,2,3
+2026-12-12,ENG2,1802583,Stoke City,West Bromwich Albion,1,0,0,0,2,6,0,6
+2026-12-12,ENG2,1802584,West Ham United,Bristol City,0,0,2,0,3,3,2,0
+2026-12-12,ENG2,1802582,Wolves,Millwall,0,0,1,1,1,0,5,4
+2026-12-12,ENG3,1803103,Bradford City,AFC Wimbledon,1,0,1,1,2,1,2,4
+2026-12-12,ENG3,1803101,Burton Albion,Reading,1,3,1,2,0,2,4,4
+2026-12-12,ENG3,1803102,Doncaster Rovers,Bromley,1,1,0,0,5,1,1,2
+2026-12-12,ENG3,1803104,Huddersfield Town,Leyton Orient,1,0,0,0,2,1,1,1
+2026-12-12,ENG3,1803105,Luton Town,Wigan Athletic,1,2,0,1,5,1,2,1
+2026-12-12,ENG3,1803107,MK Dons,Cambridge United,0,1,4,0,0,4,1,3
+2026-12-12,ENG3,1803108,Mansfield Town,Wycombe Wanderers,0,1,0,0,1,1,3,2
+2026-12-12,ENG3,1803109,Notts County,Plymouth Argyle,0,0,1,0,5,3,4,2
+2026-12-12,ENG3,1803110,Oxford United,Blackpool,1,0,2,1,4,2,1,1
+2026-12-12,ENG3,1803112,Peterborough United,Barnsley,0,0,0,0,2,4,8,0
+2026-12-12,ENG3,1803111,Stevenage,Stockport County,0,1,1,0,2,4,4,1
+2026-12-12,ENG4,1803678,Barnet,Northampton Town,0,0,1,0,5,2,2,3
+2026-12-12,ENG4,1803690,Bristol Rovers,Accrington Stanley,0,1,0,1,1,1,2,3
+2026-12-12,ENG4,1803691,Cheltenham Town,Crewe Alexandra,1,1,3,1,0,1,3,2
+2026-12-12,ENG4,1803692,Chesterfield,Grimsby Town,0,0,1,0,7,2,5,1
+2026-12-12,ENG4,1803693,Crawley Town,Newport County,0,1,2,1,1,1,0,4
+2026-12-12,ENG4,1803694,Exeter City,Rochdale,2,0,1,2,5,0,1,3
+2026-12-12,ENG4,1803695,Fleetwood Town,Swindon Town,1,0,1,0,1,3,3,5
+2026-12-12,ENG4,1803696,Oldham Athletic,Gillingham,1,0,2,1,4,3,2,1
+2026-12-12,ENG4,1803685,Rotherham United,Walsall,0,1,0,1,2,1,0,4
+2026-12-12,ENG4,1803688,Salford City,Colchester United,0,0,1,0,3,2,1,9
+2026-12-12,ENG4,1803698,Shrewsbury Town,Port Vale,0,0,2,3,1,3,2,0
+2026-12-12,ENG4,1803697,Tranmere Rovers,York City,0,0,3,1,0,0,1,3
+2026-12-12,ENG6N,1823098,Chester FC,Chorley,1,1,1,1,,,,
+2026-12-12,ENG6N,1823157,Hereford FC,Harborough Town FC,1,0,0,0,,,,
+2026-12-12,ENG6N,1823001,Macclesfield FC,Worksop Town,0,0,0,0,,,,
+2026-12-12,ENG6S,1824203,AFC Totton,Farnham Town,3,1,0,1,,,,
+2026-12-12,ENG6S,1824198,Farnborough,Maidstone United,0,0,2,2,,,,
+2026-12-12,ENG6S,1824152,Folkestone Invicta,Dorking Wanderers,1,1,0,1,,,,
+2026-12-12,ENG6S,1824157,Hemel Hempstead,Braintree Town,0,0,0,0,,,,
+2026-12-12,SCO1,1792858,Dundee United,St. Mirren,0,1,0,1,2,3,6,3
+2026-12-12,SCO1,1792861,Falkirk,Aberdeen,0,0,0,0,0,4,4,2
+2026-12-12,SCO1,1792863,Kilmarnock,Dundee FC,0,1,3,0,1,1,2,1
+2026-12-12,SCO2,1793233,Ayr United,Livingston,2,0,0,0,3,1,0,0
+2026-12-12,SCO2,1793236,Dunfermline Athletic,Stenhousemuir,4,0,2,0,3,1,2,1
+2026-12-12,SCO2,1793234,Inverness CT,Queen's Park,1,0,2,0,11,1,6,2
+2026-12-12,SCO2,1793237,Raith Rovers,Greenock Morton,0,1,2,2,1,1,3,1
+2026-12-12,SCO3,1793414,Alloa Athletic,Ross County,1,2,1,2,0,2,2,0
+2026-12-12,SCO3,1793416,Cove Rangers,Queen of the South,0,1,1,0,2,9,1,0
+2026-12-12,SCO3,1793413,East Kilbride,East Fife,2,0,1,0,2,1,6,0
+2026-12-12,SCO3,1793417,Montrose,Airdrieonians,0,0,0,1,1,1,0,2
+2026-12-12,SCO3,1793415,Peterhead,Hamilton Academical,0,0,0,0,0,2,4,2
+2026-12-12,SCO4,1793050,Annan Athletic,Edinburgh City,0,1,1,1,8,4,1,2
+2026-12-12,SCO4,1793049,Clyde,Elgin City,2,1,0,1,2,3,2,1
+2026-12-12,SCO4,1793047,Dumbarton,Kelty Hearts,1,0,1,2,4,3,2,5
+2026-12-12,SCO4,1793052,Spartans,Stirling Albion,1,1,3,0,3,0,4,2
+2026-12-13,ENG1,1793632,Arsenal,AFC Bournemouth,1,1,3,0,2,4,3,2
+2026-12-13,ENG1,1793634,Brighton,Everton,1,0,1,1,1,1,0,5
+2026-12-13,ENG1,1793639,Coventry City,Aston Villa,0,2,0,4,3,4,1,2
+2026-12-13,ENG1,1793642,Crystal Palace,Manchester United,1,0,1,1,0,1,0,9
+2026-12-13,ENG1,1793656,Sunderland,Nottingham Forest,1,1,1,1,1,2,2,0
+2026-12-13,ENG2,1802577,Lincoln City,Norwich City,2,1,0,1,1,2,2,0
+2026-12-13,SCO1,1792860,Hearts,Motherwell,2,0,1,0,2,4,4,4
+2026-12-14,ENG1,1793649,Hull City,Tottenham Hotspur,2,0,0,0,2,2,3,10
+2026-12-15,ENG3,1802994,Barnsley,MK Dons,1,1,0,0,2,2,5,4
+2026-12-15,ENG3,1802984,Doncaster Rovers,Oxford United,0,0,1,0,4,0,1,6
+2026-12-15,ENG3,1927900,Peterborough United,Notts County,0,2,1,2,0,6,3,0
+2026-12-15,ENG4,1803569,Colchester United,Port Vale,2,0,0,1,2,3,0,5
+2026-12-15,ENG6S,1824146,Torquay United,Dover Athletic,1,3,1,0,,,,
+2026-12-15,ENG6S,1914626,Weston Super Mare,Billericay,0,0,0,0,,,,
+2026-12-15,SCO2,1793241,Dunfermline Athletic,Greenock Morton,0,0,1,0,8,3,3,1
+2026-12-15,SCO3,1928340,Cove Rangers,East Kilbride,1,0,0,2,5,3,2,7
+2026-12-15,SCO4,1793054,Spartans,Dumbarton,0,2,3,0,1,2,6,3
+2026-12-17,ENG4,1803668,Crewe Alexandra,Salford City,0,1,1,0,3,3,5,1

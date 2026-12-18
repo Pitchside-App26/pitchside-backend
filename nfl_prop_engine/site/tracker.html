@@ -347,26 +347,43 @@
     return relayCalls[date];
   }
   // A slip that doesn't name the league: look everywhere the tracker follows.
-  const searchIn = leg => leg.league ? [leg.league]
-    : LOWER_LEAGUE_RELAY ? [...T.SEARCH_LEAGUES, ...Object.values(T.RELAY_LEAGUES)] : T.SEARCH_LEAGUES;
+  // Where to look for a leg whose slip doesn't name the league, in stages: the
+  // core leagues and the relay first, the other leagues only for legs still
+  // unmatched, ESPN's all-leagues board last. Asking for ~40 boards per date at
+  // once got requests throttled and lost, so most legs showed "not found" (18 Dec).
+  const CORE = ["eng.1", "eng.2", "eng.3", "eng.4", "eng.5", "sco.1", "sco.2"];
+  function searchStages(leg) {
+    if (leg.league) return [[leg.league]];
+    const relay = LOWER_LEAGUE_RELAY ? Object.values(T.RELAY_LEAGUES) : [];
+    return [[...CORE, ...relay], T.SEARCH_LEAGUES.filter(s => !CORE.includes(s) && s !== "all"), ["all"]];
+  }
+  const searchIn = leg => searchStages(leg).flat();
+  async function inTurn(items, width, fn) {   // at most `width` requests in flight
+    const queue = [...items];
+    await Promise.all(Array.from({ length: Math.min(width, queue.length) }, async () => {
+      while (queue.length) await fn(queue.shift());
+    }));
+  }
+  const emptyAt = {};  // "slug|date" -> when a fetch last came back with no matches
+  async function loadBoard(key) {
+    const old = soccerBoards[key];
+    if (old && old.length && old.every(m => m.state === "post")) return;  // all finished
+    if (old && !old.length && Date.now() - (emptyAt[key] || 0) < 5 * 60e3) return;  // no games: recheck every 5 min
+    const [slug, date] = key.split("|");
+    try {
+      let board;
+      if (slug.startsWith("ls:")) {
+        // One relay request per date covers all its leagues.
+        board = T.parseRelay(await relayDay(date)).filter(m => m.slug === slug);
+      } else {
+        board = T.parseSoccerBoard(await getJson(`${ESPN_SOCCER}/${slug}/scoreboard?dates=${date}`), slug);
+      }
+      soccerBoards[key] = board;
+      if (!board.length) emptyAt[key] = Date.now();
+    } catch (e) { /* a failed request is retried next round, not taken as "no games" */ }
+  }
   async function soccerResults(active) {
     const legs = active.flatMap(b => b.legs.filter(isSoccer));
-    const wanted = new Set();
-    for (const leg of legs) for (const slug of searchIn(leg)) wanted.add(`${slug}|${leg.date}`);
-    await Promise.all([...wanted].map(async key => {
-      const old = soccerBoards[key];
-      if (old && !old.some(m => m.state === "in") && old.every(m => m.state === "post")) return;  // all finished
-      const [slug, date] = key.split("|");
-      try {
-        if (slug.startsWith("ls:")) {
-          // One relay request per date covers all four leagues.
-          const all = T.parseRelay(await relayDay(date));
-          soccerBoards[key] = all.filter(m => m.slug === slug);
-        } else {
-          soccerBoards[key] = T.parseSoccerBoard(await getJson(`${ESPN_SOCCER}/${slug}/scoreboard?dates=${date}`), slug);
-        }
-      } catch (e) { soccerBoards[key] = soccerBoards[key] || []; }
-    }));
     const matchOf = leg => {
       for (const slug of searchIn(leg)) {
         const m = T.findMatch(soccerBoards[`${slug}|${leg.date}`] || [], leg.home, leg.away);
@@ -374,6 +391,15 @@
       }
       return null;
     };
+    for (let stage = 0; stage < 3; stage++) {
+      const wanted = new Set();
+      for (const leg of legs) {
+        const slugs = searchStages(leg)[stage];
+        if (!slugs || (stage > 0 && matchOf(leg))) continue;
+        for (const slug of slugs) wanted.add(`${slug}|${leg.date}`);
+      }
+      await inTurn([...wanted], 6, loadBoard);
+    }
     const halves = {};
     await Promise.all(legs.map(async leg => {
       const m = matchOf(leg);

@@ -182,11 +182,14 @@ const LIVESCORE = { Stages: [
   { Cnm: "England", Snm: "Premier League", Events: [{ Eid: "5", T1: [{ Nm: "X" }], T2: [{ Nm: "Y" }], Eps: "FT" }] },
 ] };
 
-test("the relay keeps only the four leagues, in the shape the tracker reads", async () => {
+test("the relay keeps only its leagues, in the shape the tracker reads", async () => {
   const { pathToFileURL } = require("node:url");
   const worker = await import(pathToFileURL(path.join(__dirname, "../../../relay/lower-leagues-worker.js")).href);
   const picked = worker.pickMatches(LIVESCORE);
-  assert.deepEqual(picked.map(m => m.league), ["sco3", "sco3", "sco3", "north"]);
+  // The Premier League comes through too (as eng1) since 18 Dec, for legs that need corners per half;
+  // only legs that name "ls:eng1" use it, as RELAY_LEAGUES (searched for leagueless legs) leaves it out.
+  assert.deepEqual(picked.map(m => m.league), ["sco3", "sco3", "sco3", "north", "eng1"]);
+  assert.ok(!Object.values(T.RELAY_LEAGUES).includes("ls:eng1"));
   assert.deepEqual(picked[0], { league: "sco3", id: "1793390", home: "Airdrieonians", away: "Queen of the South",
     status: "FT", kickoff: "20261114150000", homeGoals: 2, awayGoals: 0, homeHT: 1, awayHT: 0, homeFT90: null, awayFT90: null });
 
