@@ -10,29 +10,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo "== ESPN ned.2 today"
-          curl -sS "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.2/scoreboard?dates=20261218" | python3 -c "import json,sys
-          d=json.load(sys.stdin)
-          for e in d.get('events',[]):
-              c=e['competitions'][0]; t={x['homeAway']:x['team'].get('displayName') for x in c['competitors']}
-              print('P ESPN', e['id'], t.get('home'), 'v', t.get('away'), e['date'])"
-          echo "== LiveScore Netherlands stages today and last Friday"
-          for d in 20261218 20261212 20261211; do curl -sS "https://prod-public-api.livescore.com/v1/api/app/date/soccer/$d/0" -o ls$d.json; done
+          EID=1799915
+          for path in "app/statistics/soccer/$EID" "app/stats/soccer/$EID" "app/scoreboard/soccer/$EID?locale=en" "app/match-stats/soccer/$EID"; do
+            code=$(curl -sS -o out.json -w '%{http_code}' "https://prod-public-api.livescore.com/v1/api/$path")
+            echo "P $path -> $code"
+            [ "$code" = 200 ] && python3 -c "import json
+          s=open('out.json').read(); print('P keys', list(json.loads(s).keys())[:30]); i=s.lower().find('corner'); print('P corner at', i, s[max(0,i-300):i+500] if i>=0 else '')"
+          done
+          echo "== ESPN"
+          ID=$(curl -sS "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.2/scoreboard?dates=20261211" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['events'][0]['id'])")
+          curl -sS "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.2/summary?event=$ID" -o espn.json
           python3 - <<'PY'
           import json
-          for d in ('20261218','20261211','20261212'):
-              j=json.load(open(f'ls{d}.json'))
-              for s in j.get('Stages',[]):
-                  if s.get('Cnm')=='Netherlands':
-                      for e in s.get('Events',[]):
-                          print('P LS', d, repr(s.get('Snm')), s.get('Scd'), s.get('Ccd'), e.get('Eid'), e['T1'][0]['Nm'],'v',e['T2'][0]['Nm'], e.get('Eps'))
+          d=json.load(open('espn.json'))
+          print('P ESPN keys', list(d.keys()))
+          com=d.get('commentary') or []
+          corners=[c for c in com if 'corner' in (c.get('text','')+json.dumps(c.get('play',{}))).lower()]
+          print('P ESPN commentary', len(com), 'corner lines', len(corners), [ (c.get('time',{}).get('displayValue'), c.get('text','')[:70]) for c in corners[:4]])
+          ke=d.get('keyEvents') or []
+          kc=[k for k in ke if 'corner' in json.dumps(k).lower()]
+          print('P ESPN keyEvents', len(ke), 'corner', len(kc), [ (k.get('clock',{}).get('displayValue'), (k.get('type') or {}).get('text')) for k in kc[:4]])
+          for t in (d.get('boxscore') or {}).get('teams',[]):
+              print('P ESPN box', t['team']['displayName'], [ (s.get('name'), s.get('displayValue')) for s in t.get('statistics',[]) if 'orner' in s.get('name','')])
           PY
-          EID=$(python3 -c "import json
-          j=json.load(open('ls20261211.json'))
-          print(next((e['Eid'] for s in j['Stages'] if s.get('Cnm')=='Netherlands' for e in s['Events'] if e.get('Eps')=='FT'), ''))")
-          echo "P sample finished event $EID"
-          for path in "app/statistic/soccer/$EID" "app/incidents/soccer/$EID" "app/scoreboard/soccer/$EID" "app/commentary/soccer/$EID" "app/lineups/soccer/$EID"; do
-            code=$(curl -sS -o out.json -w '%{http_code}' "https://prod-public-api.livescore.com/v1/api/$path")
-            echo "P $path -> $code $(head -c 600 out.json | tr '\n' ' ')"
-            echo
-          done
