@@ -16,7 +16,87 @@
           "date": "20261218",
           "home": "De Graafschap",
           "away": "Heracles",
-          "type": "gibh"
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "FC Dordrecht",
+          "away": "FC Den Bosch",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "FC Volendam",
+          "away": "FC Emmen",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "Helmond Sport",
+          "away": "Jong AZ Alkmaar",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "Jong PSV",
+          "away": "FC Eindhoven",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "MVV Maastricht",
+          "away": "TOP Oss",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "NAC Breda",
+          "away": "Roda JC Kerkrade",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:ned2",
+          "date": "20261218",
+          "home": "RKC Waalwijk",
+          "away": "Jong Ajax",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
         },
         {
           "sport": "soccer",
@@ -24,8 +104,10 @@
           "date": "20261218",
           "home": "De Graafschap",
           "away": "Heracles",
-          "type": "corners_half",
-          "min": 3
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
         },
         {
           "sport": "soccer",
@@ -33,16 +115,10 @@
           "date": "20261218",
           "home": "FC Dordrecht",
           "away": "FC Den Bosch",
-          "type": "gibh"
-        },
-        {
-          "sport": "soccer",
-          "league": "ls:ned2",
-          "date": "20261218",
-          "home": "FC Dordrecht",
-          "away": "FC Den Bosch",
-          "type": "corners_half",
-          "min": 3
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
         },
         {
           "sport": "soccer",
@@ -50,16 +126,10 @@
           "date": "20261218",
           "home": "FC Volendam",
           "away": "FC Emmen",
-          "type": "gibh"
-        },
-        {
-          "sport": "soccer",
-          "league": "ls:ned2",
-          "date": "20261218",
-          "home": "FC Volendam",
-          "away": "FC Emmen",
-          "type": "corners_half",
-          "min": 3
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
         },
         {
           "sport": "soccer",
@@ -67,16 +137,10 @@
           "date": "20261218",
           "home": "Helmond Sport",
           "away": "Jong AZ Alkmaar",
-          "type": "gibh"
-        },
-        {
-          "sport": "soccer",
-          "league": "ls:ned2",
-          "date": "20261218",
-          "home": "Helmond Sport",
-          "away": "Jong AZ Alkmaar",
-          "type": "corners_half",
-          "min": 3
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
         },
         {
           "sport": "soccer",
@@ -84,16 +148,10 @@
           "date": "20261218",
           "home": "Jong PSV",
           "away": "FC Eindhoven",
-          "type": "gibh"
-        },
-        {
-          "sport": "soccer",
-          "league": "ls:ned2",
-          "date": "20261218",
-          "home": "Jong PSV",
-          "away": "FC Eindhoven",
-          "type": "corners_half",
-          "min": 3
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
         },
         {
           "sport": "soccer",
@@ -101,16 +159,10 @@
           "date": "20261218",
           "home": "MVV Maastricht",
           "away": "TOP Oss",
-          "type": "gibh"
-        },
-        {
-          "sport": "soccer",
-          "league": "ls:ned2",
-          "date": "20261218",
-          "home": "MVV Maastricht",
-          "away": "TOP Oss",
-          "type": "corners_half",
-          "min": 3
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
         },
         {
           "sport": "soccer",
@@ -118,16 +170,10 @@
           "date": "20261218",
           "home": "NAC Breda",
           "away": "Roda JC Kerkrade",
-          "type": "gibh"
-        },
-        {
-          "sport": "soccer",
-          "league": "ls:ned2",
-          "date": "20261218",
-          "home": "NAC Breda",
-          "away": "Roda JC Kerkrade",
-          "type": "corners_half",
-          "min": 3
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
         },
         {
           "sport": "soccer",
@@ -135,16 +181,10 @@
           "date": "20261218",
           "home": "RKC Waalwijk",
           "away": "Jong Ajax",
-          "type": "gibh"
-        },
-        {
-          "sport": "soccer",
-          "league": "ls:ned2",
-          "date": "20261218",
-          "home": "RKC Waalwijk",
-          "away": "Jong Ajax",
-          "type": "corners_half",
-          "min": 3
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
         }
       ]
     },

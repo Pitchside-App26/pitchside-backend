@@ -173,6 +173,7 @@
     result: leg => (leg.pick === "draw" ? "Draw" : `${leg.pick === "home" ? leg.home : leg.away} to win`),
     gibh: () => "Goal in both halves",
     corners_half: leg => `${leg.min || 3}+ corners each half`,
+    half_spec: leg => `${leg.half === 2 ? "2nd" : "1st"} half: ${leg.goals ?? 1}+ goal & ${leg.corners ?? 3}+ corners`,
   };
 
   function legTitle(leg) {
@@ -188,6 +189,7 @@
   function nowText(leg, r) {
     if (r.value === null || r.value === undefined) return "–";
     if (isSoccer(leg) && leg.type === "corners_half") return `${r.value} corner${r.value === 1 ? "" : "s"}`;
+    if (isSoccer(leg) && leg.type === "half_spec") return `${r.halfGoals}G · ${r.halfCorners}C`;
     if (isSoccer(leg)) return `${r.value} goal${r.value === 1 ? "" : "s"}`;
     if (leg.type === "moneyline") return r.value > 0 ? `+${r.value}` : String(r.value);
     if (leg.type === "anytime_td") return `${r.value} TD`;
@@ -198,6 +200,10 @@
     if (r.status === "won") return 100;
     if (leg.type === "anytime_td") return r.value > 0 ? 100 : 0;
     if (leg.type === "gibh" && r.halves) return (r.halves[0] > 0 ? 50 : 0) + (r.halves[1] > 0 ? 50 : 0);
+    if (leg.type === "half_spec" && r.halfCorners !== undefined) {
+      const needC = leg.corners ?? 3;
+      return (r.halfGoals >= (leg.goals ?? 1) ? 50 : 0) + Math.min(r.halfCorners, needC) / needC * 50;
+    }
     if (leg.type === "corners_half" && r.corners) {
       const need = leg.min || 3;
       return Math.min(r.corners[0], need) / need * 50 + Math.min(r.corners[1], need) / need * 50;
@@ -223,7 +229,7 @@
 
   function legHtml(l) {
     const settledLeg = l.status === "won" || l.status === "lost" || l.status === "void";
-    const need = isSoccer(l.leg) ? (settledLeg && !["gibh", "corners_half"].includes(l.leg.type) ? "" : T.soccerProgress(l.leg, l))
+    const need = isSoccer(l.leg) ? (settledLeg && !["gibh", "corners_half", "half_spec"].includes(l.leg.type) ? "" : T.soccerProgress(l.leg, l))
       : settledLeg ? "" : T.progressText(l.leg, l);
     const note = l.note ? `${need ? " · " : ""}${esc(l.note)}` : "";
     return `
@@ -376,7 +382,7 @@
       catch (e) { /* leg shows "half scores loading" */ }
     }));
     // Corners in each half: LiveScore's per-match statistics, through the relay (relay matches only).
-    await Promise.all(legs.filter(l => l.type === "corners_half").map(async leg => {
+    await Promise.all(legs.filter(l => l.type === "corners_half" || l.type === "half_spec").map(async leg => {
       const m = matchOf(leg);
       if (!m || m.state === "pre" || !m.id.startsWith("ls-") || !LOWER_LEAGUE_RELAY) return;
       if (m.final && cornerCounts[m.id]) return;   // finished: keep the last count

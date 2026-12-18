@@ -299,3 +299,22 @@ test("the relay turns LiveScore's per-team, per-half stats into corners per half
   assert.deepEqual(halfCorners({ PStat: [{ 1: { Cos: 1 } }, { 1: { Cos: 0 } }] }), [[1, 0], [0, 0]]);  // 2nd half not started
   assert.equal(halfCorners({}), null);                                                               // before kick-off
 });
+
+test("one half of a match: a goal and 3+ corners in that half (18 Dec 2026 special, split by half)", () => {
+  const m = (state, period, final = false, name = "") => ({ state, period, final, name, off: false,
+    home: { name: "NAC Breda", score: 0 }, away: { name: "Roda JC Kerkrade", score: 0 } });
+  const h1 = { sport: "soccer", type: "half_spec", half: 1, goals: 1, corners: 3 };
+  const h2 = { ...h1, half: 2 };
+  // 1st half in play: a goal, 2 corners so far
+  let r = T.evaluateSoccerLeg(h1, m("in", 1), [[1, 0], [0, 0]], [[1, 1], [0, 0]]);
+  assert.equal(r.status, "winning");
+  assert.equal(T.soccerProgress(h1, r), "goal ✓ · corners 2 of 3");
+  assert.equal(T.evaluateSoccerLeg(h2, m("in", 1), [[1, 0], [0, 0]], [[1, 1], [0, 0]]).note, "starts after half-time");
+  // half-time: 1st half done with a goal and 3 corners
+  assert.equal(T.evaluateSoccerLeg(h1, m("in", 1, false, "STATUS_HALFTIME"), [[1, 0], [0, 0]], [[2, 1], [0, 0]]).status, "won");
+  assert.equal(T.evaluateSoccerLeg(h1, m("in", 1, false, "STATUS_HALFTIME"), [[0, 0], [0, 0]], [[2, 2], [0, 0]]).status, "lost");
+  // 2nd half
+  assert.equal(T.evaluateSoccerLeg(h2, m("in", 2), [[1, 0], [0, 0]], [[2, 1], [1, 0]]).status, "losing");
+  assert.equal(T.evaluateSoccerLeg(h2, m("in", 2), [[1, 0], [1, 0]], [[2, 1], [2, 1]]).status, "won");
+  assert.equal(T.evaluateSoccerLeg(h2, m("post", 2, true), [[1, 0], [1, 0]], [[2, 1], [1, 1]]).status, "lost");
+});

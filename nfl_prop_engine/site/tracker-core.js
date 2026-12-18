@@ -161,17 +161,6 @@
         note: player ? "" : (final ? "not in the box score (did he play?)" : "no stats yet") };
       return out;
     }
-    if (leg.type === "corners_half") {
-      // corners: [[home, away] 1st half, [home, away] 2nd half], from LiveScore via the relay.
-      if (!corners) return { ...base, value: null, status: "unknown", note: "corner count loading" };
-      const first = corners[0][0] + corners[0][1], second = corners[1][0] + corners[1][1], need = leg.min || 3;
-      const firstOver = match.period >= 2 || match.name === "STATUS_HALFTIME" || final;
-      let status;
-      if (first >= need && second >= need) status = "won";
-      else if ((firstOver && first < need) || (final && second < need)) status = "lost";
-      else status = first >= need ? "winning" : "losing";   // as goal in both halves: on track once the 1st half is done
-      return { ...base, value: first + second, corners: [first, second], status };
-    }
     return { ...base, status: "unknown", note: `unknown leg type ${leg.type}` };
   }
 
@@ -370,6 +359,18 @@
       else status = first > 0 ? "winning" : "losing";
       return { ...base, value: total, halves: [first, second], status };
     }
+    if (leg.type === "half_spec") {
+      // One half of one match: at least `goals` goals and `corners` corners in that half (half 1 or 2).
+      const i = leg.half === 2 ? 1 : 0, needG = leg.goals ?? 1, needC = leg.corners ?? 3;
+      const firstOver = match.period >= 2 || match.name === "STATUS_HALFTIME" || final;
+      if (i === 1 && !firstOver) return { ...base, value: null, status: "pending", note: "starts after half-time" };
+      if (!halves) return { ...base, value: null, status: "unknown", note: "half scores loading" };
+      if (!corners) return { ...base, value: null, status: "unknown", note: "corner count loading" };
+      const g = halves[i][0] + halves[i][1], c = corners[i][0] + corners[i][1];
+      const done = i === 0 ? firstOver : final, met = g >= needG && c >= needC;
+      const status = met ? "won" : done ? "lost" : g >= needG || c >= needC ? "winning" : "losing";
+      return { ...base, value: g, halfGoals: g, halfCorners: c, status };
+    }
     if (leg.type === "corners_half") {
       // corners: [[home, away] 1st half, [home, away] 2nd half], from LiveScore via the relay.
       if (!corners) return { ...base, value: null, status: "unknown", note: "corner count loading" };
@@ -394,6 +395,10 @@
     if (leg.type === "gibh" && r.halves) {
       const [f, s] = r.halves;
       return `1st half ${f > 0 ? "✓" : "–"} · 2nd half ${s > 0 ? "✓" : "–"}`;
+    }
+    if (leg.type === "half_spec" && r.halfCorners !== undefined) {
+      const needG = leg.goals ?? 1, needC = leg.corners ?? 3, g = r.halfGoals, c = r.halfCorners;
+      return `${g >= needG ? "goal ✓" : "no goal yet"} · corners ${c >= needC ? `${c} ✓` : `${c} of ${needC}`}`;
     }
     if (leg.type === "corners_half" && r.corners) {
       const [f, s] = r.corners, need = leg.min || 3;
