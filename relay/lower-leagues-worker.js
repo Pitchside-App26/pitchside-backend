@@ -22,6 +22,11 @@ const LEAGUES = {
   "Scotland|League 1": "sco3",
   "Scotland|League 2": "sco4",
   "Netherlands|Eerste Divisie": "ned2",  // ESPN has it too, but corners per half come from LiveScore
+  // Leagues ESPN covers, also passed on for bets that need corners per half
+  // (only legs that name these as their league use them).
+  "England|Premier League": "eng1", "England|Championship": "eng2",
+  "England|League One": "eng3", "England|League 1": "eng3", "England|League Two": "eng4", "England|League 2": "eng4",
+  "Scotland|Premiership": "sco1", "Scotland|Championship": "sco2",
 };
 
 // European football ESPN doesn't carry at all (13 Dec 2026: Anorthosis v AEL

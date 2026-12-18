@@ -202,34 +202,136 @@
       ],
       "legs": [
         {
-          "type": "other",
-          "label": "Dundee Utd v Kilmarnock \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
-          "note": "can't be followed live"
+          "sport": "soccer",
+          "league": "ls:sco1",
+          "date": "20261219",
+          "home": "Dundee United",
+          "away": "Kilmarnock",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
         },
         {
-          "type": "other",
-          "label": "Motherwell v Dundee \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
-          "note": "can't be followed live"
+          "sport": "soccer",
+          "league": "ls:sco1",
+          "date": "20261219",
+          "home": "Motherwell",
+          "away": "Dundee",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
         },
         {
-          "type": "other",
-          "label": "St Mirren v Falkirk \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
-          "note": "can't be followed live"
+          "sport": "soccer",
+          "league": "ls:sco1",
+          "date": "20261219",
+          "home": "St Mirren",
+          "away": "Falkirk",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
         },
         {
-          "type": "other",
-          "label": "Hibernian v St Johnstone \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
-          "note": "can't be followed live"
+          "sport": "soccer",
+          "league": "ls:sco1",
+          "date": "20261219",
+          "home": "Hibernian",
+          "away": "St Johnstone",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
         },
         {
-          "type": "other",
-          "label": "Wycombe v Doncaster \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
-          "note": "can't be followed live"
+          "sport": "soccer",
+          "league": "ls:eng3",
+          "date": "20261219",
+          "home": "Wycombe",
+          "away": "Doncaster",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
         },
         {
-          "type": "other",
-          "label": "Grimsby v Barnet \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
-          "note": "can't be followed live"
+          "sport": "soccer",
+          "league": "ls:eng4",
+          "date": "20261219",
+          "home": "Grimsby",
+          "away": "Barnet",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:sco1",
+          "date": "20261219",
+          "home": "Dundee United",
+          "away": "Kilmarnock",
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:sco1",
+          "date": "20261219",
+          "home": "Motherwell",
+          "away": "Dundee",
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:sco1",
+          "date": "20261219",
+          "home": "St Mirren",
+          "away": "Falkirk",
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:sco1",
+          "date": "20261219",
+          "home": "Hibernian",
+          "away": "St Johnstone",
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:eng3",
+          "date": "20261219",
+          "home": "Wycombe",
+          "away": "Doncaster",
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:eng4",
+          "date": "20261219",
+          "home": "Grimsby",
+          "away": "Barnet",
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
         }
       ]
     },
