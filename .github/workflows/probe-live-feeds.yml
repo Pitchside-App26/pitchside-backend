@@ -1,0 +1,33 @@
+name: TEMP probe live feeds
+on:
+  push:
+    branches: [ccr-c752a3e8-uikena]
+    paths: [.github/workflows/probe-live-feeds.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import concurrent.futures as cf, urllib.request, collections, time
+          slugs=["eng.1","eng.2","eng.3","eng.4","eng.5","sco.1","sco.2","esp.1","ger.1","ita.1","fra.1","ned.1","por.1","uefa.champions","uefa.europa","uefa.europa.conf","eng.fa","eng.league_cup","eng.trophy","sco.tennents","sco.cis","esp.copa_del_rey","ita.coppa_italia","ger.dfb_pokal","fra.coupe_de_france","ger.2","esp.2","ita.2","fra.2","eng.6","gre.1","nor.1","swe.1","den.1","bel.1","aut.1","sui.1","tur.1","sco.3","sco.4","all"]
+          dates=["20261209","20261212","20261213","20261217","20261218","20261219"]
+          urls=[f"https://site.api.espn.com/apis/site/v2/sports/soccer/{s}/scoreboard?dates={d}" for s in slugs for d in dates]
+          def get(u):
+              t=time.time()
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent":"Mozilla/5.0 (Linux; Android 14) Chrome/131 Mobile"}), timeout=20); return r.status, time.time()-t
+              except urllib.error.HTTPError as e: return e.code, time.time()-t
+              except Exception as e: return type(e).__name__, time.time()-t
+          for rnd in range(3):
+              with cf.ThreadPoolExecutor(30) as ex: res=list(ex.map(get, urls))
+              c=collections.Counter(r[0] for r in res); print('P round', rnd, len(urls), 'requests:', dict(c), 'slowest %.1fs' % max(r[1] for r in res))
+          for s in ("eng.1","eng.3","sco.1"):
+              print('P', s, get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{s}/scoreboard?dates=20261219"))
+          import json
+          d=json.load(urllib.request.urlopen("https://site.api.espn.com/apis/site/v2/sports/soccer/eng.3/scoreboard?dates=20261219"))
+          print('P eng.3 19 Dec:', [e['name'] for e in d.get('events',[])][:6])
+          PY
+          echo "P CORS: $(curl -sSI -H 'Origin: https://pitchside-app26.github.io' 'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261219' | grep -i 'access-control-allow-origin')"
