@@ -1,0 +1,52 @@
+{
+"north": [],
+"south": [],
+"national": [
+{
+"home": "Barrow",
+"away": "Tamworth",
+"status": "FT",
+"date": "2026-12-09",
+"kickoff": "19:45",
+"fthg": 3,
+"ftag": 0,
+"hthg": 2,
+"htag": 0
+},
+{
+"home": "Gateshead FC",
+"away": "FC Halifax Town",
+"status": "FT",
+"date": "2026-12-09",
+"kickoff": "19:45",
+"fthg": 1,
+"ftag": 1,
+"hthg": 1,
+"htag": 0
+},
+{
+"home": "Scunthorpe United",
+"away": "AFC Fylde",
+"status": "FT",
+"date": "2026-12-09",
+"kickoff": "19:45",
+"fthg": 4,
+"ftag": 5,
+"hthg": 1,
+"htag": 1
+},
+{
+"home": "Yeovil Town",
+"away": "Wealdstone",
+"status": "FT",
+"date": "2026-12-09",
+"kickoff": "19:45",
+"fthg": 1,
+"ftag": 1,
+"hthg": 1,
+"htag": 0
+}
+],
+"sco3": [],
+"sco4": []
+}

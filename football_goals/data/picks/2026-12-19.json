@@ -1,0 +1,177 @@
+{
+ "locked_at": "2026-12-18T20:36+00:00",
+ "o15": {
+  "legs": [
+   [
+    "SCO4",
+    "Forfar",
+    "Dumbarton"
+   ],
+   [
+    "ENG6S",
+    "Folkestone Invicta",
+    "Ebbsfleet United"
+   ],
+   [
+    "SCO4",
+    "Elgin",
+    "Spartans"
+   ],
+   [
+    "SCO3",
+    "Montrose",
+    "East Kilbride"
+   ],
+   [
+    "ENG6S",
+    "Chesham United",
+    "Braintree Town"
+   ],
+   [
+    "SCO1",
+    "Hibernian",
+    "St Johnstone"
+   ],
+   [
+    "ENG6S",
+    "Hampton & Richmond",
+    "Weston Super Mare"
+   ],
+   [
+    "SCO4",
+    "Kelty Hearts",
+    "Clyde"
+   ],
+   [
+    "SCO4",
+    "Stirling",
+    "Annan Athletic"
+   ],
+   [
+    "SCO1",
+    "Motherwell",
+    "Dundee"
+   ],
+   [
+    "SCO1",
+    "Dundee United",
+    "Kilmarnock"
+   ],
+   [
+    "ENG4",
+    "Gillingham",
+    "Cheltenham"
+   ],
+   [
+    "ENG6N",
+    "Merthyr Town",
+    "Spennymoor Town"
+   ],
+   [
+    "ENG6S",
+    "Hemel Hempstead",
+    "Farnborough"
+   ],
+   [
+    "ENG6N",
+    "Hebburn Town",
+    "Brackley Town"
+   ],
+   [
+    "ENG6S",
+    "Maidstone United",
+    "Walton and Hersham"
+   ],
+   [
+    "ENG6N",
+    "Chorley",
+    "South Shields"
+   ],
+   [
+    "ENG3",
+    "Blackpool",
+    "Burton"
+   ]
+  ],
+  "reserves": [
+   [
+    "ENG3",
+    "Wycombe",
+    "Doncaster"
+   ],
+   [
+    "ENG6S",
+    "Torquay United",
+    "Tonbridge Angels"
+   ],
+   [
+    "ENG4",
+    "York",
+    "Crawley Town"
+   ],
+   [
+    "ENG6S",
+    "Dorking Wanderers",
+    "Maidenhead United"
+   ],
+   [
+    "SCO3",
+    "East Fife",
+    "Cove Rangers"
+   ],
+   [
+    "SCO3",
+    "Airdrie Utd",
+    "Ross County"
+   ]
+  ],
+  "below_line": []
+ },
+ "gibh": {
+  "legs": [
+   [
+    "SCO4",
+    "Elgin",
+    "Spartans"
+   ],
+   [
+    "SCO1",
+    "Dundee United",
+    "Kilmarnock"
+   ],
+   [
+    "SCO4",
+    "Forfar",
+    "Dumbarton"
+   ],
+   [
+    "SCO4",
+    "Kelty Hearts",
+    "Clyde"
+   ],
+   [
+    "SCO1",
+    "Motherwell",
+    "Dundee"
+   ],
+   [
+    "SCO4",
+    "Stirling",
+    "Annan Athletic"
+   ]
+  ],
+  "reserves": [
+   [
+    "SCO3",
+    "Montrose",
+    "East Kilbride"
+   ],
+   [
+    "SCO3",
+    "Airdrie Utd",
+    "Ross County"
+   ]
+  ],
+  "below_line": []
+ }
+}

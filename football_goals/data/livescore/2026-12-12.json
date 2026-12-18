@@ -1,0 +1,187 @@
+{
+"north": [
+{
+"home": "Chester FC",
+"away": "Chorley",
+"status": "FT",
+"date": "2026-12-12",
+"kickoff": "15:00",
+"fthg": 2,
+"ftag": 2,
+"hthg": 1,
+"htag": 1
+},
+{
+"home": "Hereford FC",
+"away": "Harborough Town FC",
+"status": "FT",
+"date": "2026-12-12",
+"kickoff": "15:00",
+"fthg": 1,
+"ftag": 0,
+"hthg": 1,
+"htag": 0
+},
+{
+"home": "Macclesfield FC",
+"away": "Worksop Town",
+"status": "FT",
+"date": "2026-12-12",
+"kickoff": "15:00",
+"fthg": 0,
+"ftag": 0,
+"hthg": 0,
+"htag": 0
+}
+],
+"south": [
+{
+"home": "AFC Totton",
+"away": "Farnham Town",
+"status": "FT",
+"date": "2026-12-12",
+"kickoff": "15:00",
+"fthg": 3,
+"ftag": 2,
+"hthg": 3,
+"htag": 1
+},
+{
+"home": "Farnborough",
+"away": "Maidstone United",
+"status": "FT",
+"date": "2026-12-12",
+"kickoff": "15:00",
+"fthg": 2,
+"ftag": 2,
+"hthg": 0,
+"htag": 0
+},
+{
+"home": "Folkestone Invicta",
+"away": "Dorking Wanderers",
+"status": "FT",
+"date": "2026-12-12",
+"kickoff": "15:00",
+"fthg": 1,
+"ftag": 2,
+"hthg": 1,
+"htag": 1
+},
+{
+"home": "Hemel Hempstead",
+"away": "Braintree Town",
+"status": "FT",
+"date": "2026-12-12",
+"kickoff": "15:00",
+"fthg": 0,
+"ftag": 0,
+"hthg": 0,
+"htag": 0
+}
+],
+"national": [],
+"sco3": [
+{
+"home": "Alloa Athletic",
+"away": "Ross County",
+"status": "FT",
+"date": "2026-12-12",
+"kickoff": "15:00",
+"fthg": 2,
+"ftag": 4,
+"hthg": 1,
+"htag": 2
+},
+{
+"home": "Cove Rangers",
+"away": "Queen of the South",
+"status": "FT",
+"date": "2026-12-12",
+"kickoff": "15:00",
+"fthg": 1,
+"ftag": 1,
+"hthg": 0,
+"htag": 1
+},
+{
+"home": "Montrose",
+"away": "Airdrieonians",
+"status": "FT",
+"date": "2026-12-12",
+"kickoff": "15:00",
+"fthg": 0,
+"ftag": 1,
+"hthg": 0,
+"htag": 0
+},
+{
+"home": "Peterhead",
+"away": "Hamilton Academical",
+"status": "FT",
+"date": "2026-12-12",
+"kickoff": "15:00",
+"fthg": 0,
+"ftag": 0,
+"hthg": 0,
+"htag": 0
+},
+{
+"home": "East Kilbride",
+"away": "East Fife",
+"status": "FT",
+"date": "2026-12-12",
+"kickoff": "17:30",
+"fthg": 3,
+"ftag": 0,
+"hthg": 2,
+"htag": 0
+}
+],
+"sco4": [
+{
+"home": "Annan Athletic",
+"away": "Edinburgh City",
+"status": "FT",
+"date": "2026-12-12",
+"kickoff": "15:00",
+"fthg": 1,
+"ftag": 2,
+"hthg": 0,
+"htag": 1
+},
+{
+"home": "Clyde",
+"away": "Elgin City",
+"status": "FT",
+"date": "2026-12-12",
+"kickoff": "15:00",
+"fthg": 2,
+"ftag": 2,
+"hthg": 2,
+"htag": 1
+},
+{
+"home": "Dumbarton",
+"away": "Kelty Hearts",
+"status": "FT",
+"date": "2026-12-12",
+"kickoff": "15:00",
+"fthg": 2,
+"ftag": 2,
+"hthg": 1,
+"htag": 0
+},
+{
+"home": "Spartans",
+"away": "Stirling Albion",
+"status": "FT",
+"date": "2026-12-12",
+"kickoff": "15:00",
+"fthg": 4,
+"ftag": 1,
+"hthg": 1,
+"htag": 1
+}
+]
+}
