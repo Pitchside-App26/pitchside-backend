@@ -161,10 +161,21 @@
   function money(v) { return Number.isFinite(v) ? `£${v.toFixed(2)}` : ""; }
   function fmt(n) { return Number.isInteger(n) ? String(n) : n.toFixed(1); }
 
-  async function getJson(url) {
+  async function fetchJson(url) {
     const r = await fetch(url, { cache: "no-store" });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return r.json();
+  }
+  // ESPN gives browsers on this site no CORS permission (18 Dec 2026), so its
+  // pages come through the relay, which passes on just the four the tracker
+  // reads. Straight to ESPN only if the relay is off or fails.
+  const ESPN_ROOT = "https://site.api.espn.com/apis/site/v2/sports/";
+  async function getJson(url) {
+    if (LOWER_LEAGUE_RELAY && url.startsWith(ESPN_ROOT)) {
+      try { return await fetchJson(`${LOWER_LEAGUE_RELAY}?espn=${encodeURIComponent(url.slice(ESPN_ROOT.length))}`); }
+      catch (e) { /* fall through to ESPN */ }
+    }
+    return fetchJson(url);
   }
 
   const SOCCER_MARKET = {
