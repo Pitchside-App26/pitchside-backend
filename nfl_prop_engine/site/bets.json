@@ -11,34 +11,136 @@
       ],
       "legs": [
         {
-          "type": "other",
-          "label": "Arbroath v Inverness CT \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
-          "note": "can't be followed live"
+          "sport": "soccer",
+          "league": "ls:sco2",
+          "date": "20261223",
+          "home": "Arbroath",
+          "away": "Inverness CT",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
         },
         {
-          "type": "other",
-          "label": "Ross Co v Montrose \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
-          "note": "can't be followed live"
+          "sport": "soccer",
+          "league": "ls:sco3",
+          "date": "20261223",
+          "home": "Ross County",
+          "away": "Montrose",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
         },
         {
-          "type": "other",
-          "label": "Alloa v East Fife \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
-          "note": "can't be followed live"
+          "sport": "soccer",
+          "league": "ls:sco3",
+          "date": "20261223",
+          "home": "Alloa",
+          "away": "East Fife",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
         },
         {
-          "type": "other",
-          "label": "Ayr v Morton \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
-          "note": "can't be followed live"
+          "sport": "soccer",
+          "league": "ls:sco2",
+          "date": "20261223",
+          "home": "Ayr",
+          "away": "Morton",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
         },
         {
-          "type": "other",
-          "label": "Elgin City FC v Forfar \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
-          "note": "can't be followed live"
+          "sport": "soccer",
+          "league": "ls:sco4",
+          "date": "20261223",
+          "home": "Elgin City",
+          "away": "Forfar",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
         },
         {
-          "type": "other",
-          "label": "Stranraer v Annan \u00b7 A Goal in Each Half and 3+ Corners in Each Half",
-          "note": "can't be followed live"
+          "sport": "soccer",
+          "league": "ls:sco4",
+          "date": "20261223",
+          "home": "Stranraer",
+          "away": "Annan",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:sco2",
+          "date": "20261223",
+          "home": "Arbroath",
+          "away": "Inverness CT",
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:sco3",
+          "date": "20261223",
+          "home": "Ross County",
+          "away": "Montrose",
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:sco3",
+          "date": "20261223",
+          "home": "Alloa",
+          "away": "East Fife",
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:sco2",
+          "date": "20261223",
+          "home": "Ayr",
+          "away": "Morton",
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:sco4",
+          "date": "20261223",
+          "home": "Elgin City",
+          "away": "Forfar",
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "league": "ls:sco4",
+          "date": "20261223",
+          "home": "Stranraer",
+          "away": "Annan",
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
         }
       ]
     },
