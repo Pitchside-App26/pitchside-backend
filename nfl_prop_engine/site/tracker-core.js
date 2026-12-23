@@ -212,6 +212,10 @@
     // searched last, for slips that don't name the league.
     "Other European leagues": "ls:other",
   };
+  // Every league the relay passes on. Legs that need corners per half (which
+  // only LiveScore has) and don't name a league are looked for in these.
+  const RELAY_SLUGS = ["ls:eng1", "ls:eng2", "ls:eng3", "ls:eng4", "ls:sco1", "ls:sco2", "ls:sco3", "ls:sco4",
+    "ls:north", "ls:south", "ls:ned2", "ls:other"];
   const GOALS_LEAGUES = {
     "Premier League": "eng.1", "Championship": "eng.2", "League One": "eng.3", "League Two": "eng.4",
     "National League": "eng.5", "Scottish Premiership": "sco.1", "Scottish Championship": "sco.2",
@@ -478,7 +482,7 @@
 
   const api = { STATS, nameKey, parseScoreboard, parseBoxscore, findPlayer, statValue, touchdowns,
     evaluateLeg, evaluateBet, progressText,
-    GOALS_LEAGUES, RELAY_LEAGUES, SEARCH_LEAGUES, parseRelay, clubScore, parseSoccerBoard, findMatch, soccerHalves, soccerLegNeedsSummary,
+    GOALS_LEAGUES, RELAY_LEAGUES, RELAY_SLUGS, SEARCH_LEAGUES, parseRelay, clubScore, parseSoccerBoard, findMatch, soccerHalves, soccerLegNeedsSummary,
     evaluateSoccerLeg, soccerProgress, goalsPageBets, groupLegs };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.TrackerCore = api;

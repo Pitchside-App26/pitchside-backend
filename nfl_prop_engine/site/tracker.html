@@ -369,6 +369,7 @@
   const CORE = ["eng.1", "eng.2", "eng.3", "eng.4", "eng.5", "sco.1", "sco.2"];
   function searchStages(leg) {
     if (leg.league) return [[leg.league]];
+    if ((leg.type === "half_spec" || leg.type === "corners_half") && LOWER_LEAGUE_RELAY) return [T.RELAY_SLUGS];
     const relay = LOWER_LEAGUE_RELAY ? Object.values(T.RELAY_LEAGUES) : [];
     return [[...CORE, ...relay], T.SEARCH_LEAGUES.filter(s => !CORE.includes(s) && s !== "all"), ["all"]];
   }

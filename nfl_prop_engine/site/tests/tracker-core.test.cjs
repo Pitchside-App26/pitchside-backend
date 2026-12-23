@@ -334,3 +334,9 @@ test("the relay passes on only the four ESPN pages the tracker reads", async () 
     assert.ok(!espnAllowed(bad), bad);
   }
 });
+
+test("legs that need corners per half and name no league search every relay league", () => {
+  for (const slug of Object.values(T.RELAY_LEAGUES)) assert.ok(T.RELAY_SLUGS.includes(slug), slug);
+  for (const slug of ["ls:sco2", "ls:sco3", "ls:sco4", "ls:eng1", "ls:ned2"]) assert.ok(T.RELAY_SLUGS.includes(slug), slug);
+  assert.ok(T.RELAY_SLUGS.every(s => s.startsWith("ls:")));
+});
