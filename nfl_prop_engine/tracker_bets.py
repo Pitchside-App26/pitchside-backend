@@ -84,8 +84,15 @@ def _same_club(a: str, b: str) -> float:
     return 1.0 if a and (a in b or b in a) else SequenceMatcher(None, a, b).ratio()
 
 
-def football_leg(leg: dict) -> tuple[dict, str | None]:
-    """(tracker leg, YYYYMMDD) for one confirmed football leg."""
+# Corners per half come from LiveScore through the relay: these leagues' relay names.
+RELAY_FOR = {"eng.1": "ls:eng1", "eng.2": "ls:eng2", "eng.3": "ls:eng3", "eng.4": "ls:eng4",
+             "sco.1": "ls:sco1", "sco.2": "ls:sco2"}
+
+
+def football_leg(leg: dict) -> tuple[dict | list[dict], str | None]:
+    """(tracker leg, YYYYMMDD) for one confirmed football leg. "A goal and N+
+    corners in each half" becomes two legs, one per half, so the bet shows at
+    half-time whether it's still alive."""
     match = (leg.get("game") or "").strip()
     teams = MATCH_SPLIT.split(match, maxsplit=1)
     day = (leg.get("date") or "").replace("-", "") or None
@@ -105,6 +112,15 @@ def football_leg(leg: dict) -> tuple[dict, str | None]:
         return {**base, "type": "btts", "side": side}, day
     if market == "goal_both_halves" and side == "yes":
         return {**base, "type": "gibh"}, day
+    if market == "goal_corners_each_half" and side == "yes" and line is not None:
+        half = dict(base)
+        if league:   # corners per half are on the relay: its name for the league, or let the tracker search the relay
+            relay = league if league.startswith("ls:") else RELAY_FOR.get(league)
+            half.pop("league")
+            if relay:
+                half["league"] = relay
+        corners = int(round(float(line)))
+        return [{**half, "type": "half_spec", "half": h, "goals": 1, "corners": corners} for h in (1, 2)], day
     if market == "match_result" and leg.get("team"):
         team = leg["team"].strip()
         if team.lower() == "draw":
@@ -195,7 +211,7 @@ def tracker_bets(issue: int, draft: dict, schedule: Schedule, team_of_player: di
         football = slip.get("sport") == "football"
         for leg in slip["legs"]:
             tracked, day = football_leg(leg) if football else tracker_leg(leg, schedule, team_of_player)
-            legs.append(tracked)
+            legs.extend(tracked if isinstance(tracked, list) else [tracked])
             if day:
                 days.add(day)
         bets.append({

@@ -113,3 +113,27 @@ def test_football_legs_become_live_legs_or_are_kept_as_not_tracked():
     assert "league" not in football_leg({**base, "market": "btts", "side": "no"})[0]
     assert football_leg({**base, "market": "other"})[0]["type"] == "other"
     assert football_leg({**base, "game": "Stockport", "market": "btts", "side": "yes"})[0]["type"] == "other"
+
+
+def test_a_goal_and_corners_in_each_half_becomes_one_leg_per_half_on_the_relay():
+    from tracker_bets import football_leg
+    base = {"game": "Arbroath v Inverness CT", "date": "2026-12-23", "market": "goal_corners_each_half",
+            "side": "yes", "book_line": 3, "market_text": "A Goal in Each Half and 3+ Corners in Each Half"}
+    legs, day = football_leg({**base, "competition": "Scottish Championship"})
+    assert day == "20261223"
+    assert [(l["type"], l["half"], l["goals"], l["corners"], l["league"]) for l in legs] == [
+        ("half_spec", 1, 1, 3, "ls:sco2"), ("half_spec", 2, 1, 3, "ls:sco2")]
+    assert football_leg({**base, "competition": "Scottish League One"})[0][0]["league"] == "ls:sco3"
+    # corners per half only come from the relay: an ESPN-only league is left for the tracker to find on it
+    assert "league" not in football_leg({**base, "competition": "Vanarama National League"})[0][0]
+    assert "league" not in football_leg({**base, "competition": None})[0][1]
+    assert football_leg({**base, "side": "no"})[0]["type"] == "other"
+
+
+def test_a_two_half_leg_adds_two_legs_to_the_bet():
+    from tracker_bets import tracker_bets
+    leg = {"game": "Ayr v Morton", "competition": "Scottish Championship", "date": "2026-12-23", "player": "",
+           "market": "goal_corners_each_half", "side": "yes", "book_line": 3, "market_text": "x"}
+    draft = {"slips": [{"sport": "football", "bet_type": "accumulator", "bookmaker": "Sky Bet", "legs": [leg, leg]}]}
+    bet = tracker_bets(86, draft, None, {})[0]
+    assert len(bet["legs"]) == 4 and bet["dates"] == ["20261223"]
