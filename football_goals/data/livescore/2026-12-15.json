@@ -1,0 +1,66 @@
+{
+"north": [],
+"south": [
+{
+"home": "Torquay United",
+"away": "Dover Athletic",
+"status": "FT",
+"date": "2026-12-15",
+"kickoff": "19:45",
+"fthg": 2,
+"ftag": 3,
+"hthg": 1,
+"htag": 3
+},
+{
+"home": "Weston Super Mare",
+"away": "Billericay",
+"status": "FT",
+"date": "2026-12-15",
+"kickoff": "19:45",
+"fthg": 0,
+"ftag": 0,
+"hthg": 0,
+"htag": 0
+}
+],
+"national": [
+{
+"home": "Barrow",
+"away": "Forest Green Rovers",
+"status": "Postp.",
+"date": "2026-12-15",
+"kickoff": "19:45",
+"fthg": null,
+"ftag": null,
+"hthg": null,
+"htag": null
+}
+],
+"sco3": [
+{
+"home": "Cove Rangers",
+"away": "East Kilbride",
+"status": "FT",
+"date": "2026-12-15",
+"kickoff": "19:45",
+"fthg": 1,
+"ftag": 2,
+"hthg": 1,
+"htag": 0
+}
+],
+"sco4": [
+{
+"home": "Spartans",
+"away": "Dumbarton",
+"status": "FT",
+"date": "2026-12-15",
+"kickoff": "19:45",
+"fthg": 3,
+"ftag": 2,
+"hthg": 0,
+"htag": 2
+}
+]
+}
