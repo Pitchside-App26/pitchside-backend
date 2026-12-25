@@ -1,0 +1,177 @@
+{
+ "locked_at": "2026-12-25T22:39+00:00",
+ "o15": {
+  "legs": [
+   [
+    "ENG1",
+    "Ipswich",
+    "Brentford"
+   ],
+   [
+    "SCO4",
+    "Dumbarton",
+    "Clyde"
+   ],
+   [
+    "ENG5",
+    "Boreham Wood",
+    "Wealdstone"
+   ],
+   [
+    "ENG5",
+    "Solihull",
+    "Tamworth"
+   ],
+   [
+    "ENG5",
+    "Yeovil",
+    "Sutton"
+   ],
+   [
+    "ENG5",
+    "Harrogate",
+    "Halifax"
+   ],
+   [
+    "ENG5",
+    "Barrow",
+    "Fylde"
+   ],
+   [
+    "SCO4",
+    "Spartans",
+    "Edinburgh City"
+   ],
+   [
+    "SCO4",
+    "Kelty Hearts",
+    "Stirling"
+   ],
+   [
+    "ENG6S",
+    "Walton and Hersham",
+    "Hampton & Richmond"
+   ],
+   [
+    "ENG5",
+    "Gateshead",
+    "Carlisle"
+   ],
+   [
+    "ENG5",
+    "Kidderminster",
+    "Forest Green"
+   ],
+   [
+    "ENG6S",
+    "Farnborough",
+    "Farnham Town"
+   ],
+   [
+    "ENG5",
+    "Southend",
+    "Hornchurch"
+   ],
+   [
+    "SCO1",
+    "Dundee",
+    "St Mirren"
+   ],
+   [
+    "SCO3",
+    "East Kilbride",
+    "Queen of Sth"
+   ],
+   [
+    "SCO1",
+    "Falkirk",
+    "Dundee United"
+   ],
+   [
+    "ENG5",
+    "Scunthorpe",
+    "Altrincham"
+   ]
+  ],
+  "reserves": [
+   [
+    "ENG6N",
+    "Radcliffe",
+    "Spennymoor Town"
+   ],
+   [
+    "ENG3",
+    "Luton",
+    "Bromley"
+   ],
+   [
+    "ENG2",
+    "West Ham",
+    "Norwich"
+   ],
+   [
+    "ENG2",
+    "Cardiff",
+    "Millwall"
+   ],
+   [
+    "ENG4",
+    "Tranmere",
+    "Accrington"
+   ],
+   [
+    "ENG1",
+    "Tottenham",
+    "Bournemouth"
+   ]
+  ],
+  "below_line": []
+ },
+ "gibh": {
+  "legs": [
+   [
+    "SCO4",
+    "Dumbarton",
+    "Clyde"
+   ],
+   [
+    "SCO1",
+    "Dundee",
+    "St Mirren"
+   ],
+   [
+    "SCO4",
+    "Spartans",
+    "Edinburgh City"
+   ],
+   [
+    "ENG5",
+    "Boreham Wood",
+    "Wealdstone"
+   ],
+   [
+    "SCO4",
+    "Kelty Hearts",
+    "Stirling"
+   ],
+   [
+    "SCO1",
+    "Falkirk",
+    "Dundee United"
+   ]
+  ],
+  "reserves": [
+   [
+    "ENG5",
+    "Gateshead",
+    "Carlisle"
+   ],
+   [
+    "ENG5",
+    "Solihull",
+    "Tamworth"
+   ]
+  ],
+  "below_line": []
+ }
+}
