@@ -41,6 +41,15 @@ accumulator:                    # the Over 1.5 accumulator
   # Shown on the accumulator card. Leave as "" to hide it.
   note: "SpreadEx acca boost: every leg must be priced above 1/10. Swap any leg priced 1/10 or shorter for the next reserve, top of the list first."
 
+ranking_trial:                  # the new Over 1.5 ranking, shown beside the original (see README)
+  enabled: true
+  # Leave out games rated this high or higher: SpreadEx usually pays about 96% of the fair price,
+  # which makes these 1/10 or shorter, too short for the boost.
+  max_pct: 87
+  # Each leg shows the price below which it's too short: this % of the fair price.
+  # 9 in 10 of the market-rated legs placed up to 19 Dec 2026 paid more than 94%.
+  too_short_pct: 94
+
 gibh_accumulator:               # the goal-in-both-halves accumulator
   # Smaller than the Over 1.5 fold on purpose: GIBH legs land far less often,
   # so each extra leg costs far more. A 6-fold at 60% a leg lands about 1 in 21.

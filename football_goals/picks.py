@@ -47,6 +47,17 @@ def save(on: date, accas: dict) -> dict:
     return lock
 
 
+def add(on: date, mk: str, acca: dict) -> None:
+    """Lock one more set of picks on a date that's already locked, with its own time
+    (the trial ranking waits until the bookmakers' prices are in)."""
+    lock = load(on)
+    if not lock or mk in lock or not acca["legs"]:
+        return
+    lock[mk] = {part: [key(r) for r in acca.get(part) or []] for part in PARTS}
+    lock[mk]["locked_at"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
+    _path(on).write_text(json.dumps(lock, indent=1) + "\n")
+
+
 def apply(rows, market: str, tag: str, lock_mk: dict, built: dict, locked_at: str) -> dict:
     """Rebuild `built` (a fresh build_acca result) from the locked picks.
 

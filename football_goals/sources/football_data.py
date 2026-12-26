@@ -61,17 +61,25 @@ def load_results(fd_code: str, on: date):
 
 
 def load_fixtures(on: date):
-    """All fixtures on a date from fixtures.csv, keyed by football-data division."""
+    """All fixtures on a date from fixtures.csv, keyed by football-data division.
+    `over25`/`under25` are the bookmakers' average prices (bet365's if there's no
+    average), or None. The file lists a Saturday's games from about the Thursday."""
     url = f"{BASE}/fixtures.csv"
     r = fetch(url)
     df = _read_csv(r.content)
     df["date"] = _parse_dates(df["Date"])
     df = df[df["date"].dt.date == on]
     out = {}
-    for row in df.itertuples(index=False):
+    none = pd.Series(None, index=df.index, dtype=object)
+
+    def prices(side):
+        cols = [pd.to_numeric(df.get(f"{book}{side}2.5", none), errors="coerce") for book in ("Avg", "B365")]
+        return [None if pd.isna(p) else float(p) for p in cols[0].fillna(cols[1])]
+    for row, over, under in zip(df.itertuples(index=False), prices(">"), prices("<")):
         out.setdefault(row.Div, []).append({
             "home": str(row.HomeTeam).strip(), "away": str(row.AwayTeam).strip(),
             "kickoff": str(row.Time) if isinstance(row.Time, str) else "",
+            "over25": over, "under25": under,
         })
     meta = {"url": url, "last_modified": r.headers.get("Last-Modified"),
             "fetched_at": datetime.utcnow().isoformat(timespec="seconds") + "Z"}
