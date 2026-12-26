@@ -2,6 +2,47 @@
   "note": "Bets shown on tracker.html. Each leg's game is ESPN's AWAY@HOME abbreviations; stat names are in tracker-core.js.",
   "bets": [
     {
+      "id": "issue-92-slip-1",
+      "book": "Sky Bet",
+      "kind": "Football Accumulator",
+      "odds": "",
+      "dates": [
+        "20261226"
+      ],
+      "legs": [
+        {
+          "type": "other",
+          "label": "MK Dons v Leyton Orient \u00b7 Full Time Result and O/U 1.5 Goals",
+          "note": "can't be followed live"
+        },
+        {
+          "type": "other",
+          "label": "Luton v Bromley \u00b7 Full Time Result and O/U 1.5 Goals",
+          "note": "can't be followed live"
+        },
+        {
+          "type": "other",
+          "label": "Partick v Queens Park \u00b7 Full Time Result and O/U 1.5 Goals",
+          "note": "can't be followed live"
+        },
+        {
+          "type": "other",
+          "label": "Huddersfield v Blackpool \u00b7 Full Time Result and O/U 1.5 Goals",
+          "note": "can't be followed live"
+        },
+        {
+          "type": "other",
+          "label": "Tranmere v Accrington \u00b7 Full Time Result and O/U 1.5 Goals",
+          "note": "can't be followed live"
+        },
+        {
+          "type": "other",
+          "label": "Oldham v York City \u00b7 Full Time Result and O/U 1.5 Goals",
+          "note": "can't be followed live"
+        }
+      ]
+    },
+    {
       "id": "issue-91-slip-1",
       "book": "Sky Bet",
       "kind": "Football Accumulator",
