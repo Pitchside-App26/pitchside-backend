@@ -137,3 +137,15 @@ def test_a_two_half_leg_adds_two_legs_to_the_bet():
     draft = {"slips": [{"sport": "football", "bet_type": "accumulator", "bookmaker": "Sky Bet", "legs": [leg, leg]}]}
     bet = tracker_bets(86, draft, None, {})[0]
     assert len(bet["legs"]) == 4 and bet["dates"] == ["20261223"]
+
+
+def test_result_and_goals_is_one_leg_that_needs_both():
+    from tracker_bets import football_leg
+    base = {"game": "Oldham v York City", "competition": None, "date": "2026-12-26", "market": "result_and_goals",
+            "side": "over", "book_line": 1.5, "market_text": "Full Time Result and O/U 1.5 Goals"}
+    leg = football_leg({**base, "team": "York City"})[0]
+    assert (leg["type"], leg["pick"], leg["side"], leg["line"]) == ("result_goals", "away", "over", 1.5)
+    assert football_leg({**base, "team": "Draw", "side": "under"})[0]["pick"] == "draw"
+    # over or under not shown, or no team: never guessed
+    assert football_leg({**base, "team": "York City", "side": "other"})[0]["type"] == "other"
+    assert football_leg({**base, "team": ""})[0]["type"] == "other"

@@ -40,7 +40,8 @@ STATUS_MARKER = "<!-- bet-slip-status -->"
 # follows them live; they aren't player props, so they're never graded as one.
 TEAM_MARKETS = ("moneyline", "game_total")
 # Football (soccer) markets the tracker can follow live.
-FOOTBALL_MARKETS = ("match_goals", "btts", "match_result", "goal_both_halves", "goal_corners_each_half")
+FOOTBALL_MARKETS = ("match_goals", "btts", "match_result", "goal_both_halves", "goal_corners_each_half",
+                    "result_and_goals")
 MARKET_KEYS = [*ALL_MARKETS.keys(), "player_anytime_td", *TEAM_MARKETS, *FOOTBALL_MARKETS, "other"]
 SPORTS = ["nfl", "football"]
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -142,6 +143,7 @@ Football (soccer) markets. player is "" for all of them; event is the match as w
 - match_result: full-time result / match odds / 1X2. team is the team backed, or "Draw". side other, line null.
 - goal_both_halves: a goal in both halves / score in both halves (match, not one team). side yes/no, line null.
 - goal_corners_each_half: a goal in each half AND a number of corners in each half, as one selection (e.g. "A Goal in Each Half and 3+ Corners in Each Half"). side yes, line the corners needed in each half (3 for "3+").
+- result_and_goals: the full-time result AND total goals over/under, as one selection (e.g. "Full Time Result and O/U 1.5 Goals", "Arsenal to win & over 2.5 goals"). team is the team backed, or "Draw"; side over/under for the goals; line the goals number. If the slip doesn't show whether it is over or under, take it from the issue title or the bettor's notes; if they don't say either, side other, and say so in the hard-to-read notes.
 - other: anything else (handicaps, team goals, first scorer, cards, corners, half markets, double chance, and so on).
 - competition: the league or cup as shown (e.g. "League One", "Scottish League Two", "National League North"), null if not shown.
 - match_date: the match date as YYYY-MM-DD if the slip shows it (e.g. "Sat 21 Nov", using the upload date to pick the year), or if the bettor's notes or correction give it; null otherwise.
@@ -385,7 +387,8 @@ def _football_slip(slip_no: int, slip: dict, default_date: str | None, warnings:
 
 FOOTBALL_LABELS = {"match_goals": "Total goals", "btts": "Both teams to score",
                    "match_result": "Result", "goal_both_halves": "Goal in both halves",
-                   "goal_corners_each_half": "Goal & corners in each half"}
+                   "goal_corners_each_half": "Goal & corners in each half",
+                   "result_and_goals": "Result & total goals"}
 
 
 def _market_label(leg: dict) -> str:
@@ -400,6 +403,8 @@ def _market_label(leg: dict) -> str:
         return "To win"
     if leg["market"] == "match_result":
         return f"Result: {leg.get('team') or '?'}"
+    if leg["market"] == "result_and_goals":
+        return f"Result & total goals: {leg.get('team') or '?'} and"
     if leg["market"] in FOOTBALL_LABELS:
         return FOOTBALL_LABELS[leg["market"]]
     return leg["market_text"]

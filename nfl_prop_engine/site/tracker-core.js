@@ -199,6 +199,7 @@
   //   type "goals":  side "over"|"under", line (match goals, 90 minutes)
   //   type "btts":   side "yes"|"no"
   //   type "result": pick "home"|"draw"|"away"
+  //   type "result_goals": pick as "result", with side and line as "goals": both must land
   //   type "gibh":   a goal in both halves
   // league is an ESPN slug; null means "search the usual leagues".
 
@@ -353,6 +354,15 @@
       const now = h > a ? "home" : h < a ? "away" : "draw";
       return { ...base, value: total, status: now === leg.pick ? (final ? "won" : "winning") : (final ? "lost" : "losing") };
     }
+    if (leg.type === "result_goals") {
+      const now = h > a ? "home" : h < a ? "away" : "draw", ahead = now === leg.pick;
+      const goals = overUnder(leg.side, total, leg.line, final);
+      let status;
+      if (final) status = ahead && goals === "won" ? "won" : "lost";
+      else if (goals === "lost") status = "lost";   // an under that's gone over can't come back
+      else status = ahead && goals !== "losing" ? "winning" : "losing";
+      return { ...base, value: total, ahead, status };
+    }
     if (leg.type === "gibh") {
       if (!halves) return { ...base, value: total, status: "unknown", note: "half scores loading" };
       const first = halves[0][0] + halves[0][1], second = halves[1][0] + halves[1][1];
@@ -395,6 +405,13 @@
       if (leg.side === "under") return r.value > leg.line ? "gone over" : `${fmt(leg.line - r.value)} to spare`;
       const need = Math.floor(leg.line) + 1 - r.value;
       return need <= 0 ? "landed" : `needs ${need} more goal${need === 1 ? "" : "s"}`;
+    }
+    if (leg.type === "result_goals") {
+      const need = Math.floor(leg.line) + 1, over = r.value >= need;
+      const who = leg.pick === "draw" ? "draw" : `${leg.pick === "home" ? leg.home : leg.away} ahead`;
+      const goals = leg.side === "under" ? (over ? "gone over" : `under ${fmt(leg.line)} ✓`)
+        : over ? `over ${fmt(leg.line)} ✓` : `${r.value} of ${need} goals`;
+      return `${r.ahead ? `${who} ✓` : `${leg.pick === "draw" ? "not level" : `${who.replace(/ ahead$/, "")} not ahead`}`} · ${goals}`;
     }
     if (leg.type === "gibh" && r.halves) {
       const [f, s] = r.halves;

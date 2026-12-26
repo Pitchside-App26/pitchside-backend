@@ -89,6 +89,17 @@ RELAY_FOR = {"eng.1": "ls:eng1", "eng.2": "ls:eng2", "eng.3": "ls:eng3", "eng.4"
              "sco.1": "ls:sco1", "sco.2": "ls:sco2"}
 
 
+def _pick(team: str | None, home: str, away: str) -> str | None:
+    """"home", "away" or "draw" for the side backed; None if it's neither club."""
+    team = (team or "").strip()
+    if not team:
+        return None
+    if team.lower() == "draw":
+        return "draw"
+    h, a = _same_club(team, home), _same_club(team, away)
+    return ("home" if h > a else "away") if max(h, a) >= 0.6 and h != a else None
+
+
 def football_leg(leg: dict) -> tuple[dict | list[dict], str | None]:
     """(tracker leg, YYYYMMDD) for one confirmed football leg. "A goal and N+
     corners in each half" becomes two legs, one per half, so the bet shows at
@@ -121,13 +132,11 @@ def football_leg(leg: dict) -> tuple[dict | list[dict], str | None]:
                 half["league"] = relay
         corners = int(round(float(line)))
         return [{**half, "type": "half_spec", "half": h, "goals": 1, "corners": corners} for h in (1, 2)], day
-    if market == "match_result" and leg.get("team"):
-        team = leg["team"].strip()
-        if team.lower() == "draw":
-            return {**base, "type": "result", "pick": "draw"}, day
-        h, a = _same_club(team, home), _same_club(team, away)
-        if max(h, a) >= 0.6 and h != a:
-            return {**base, "type": "result", "pick": "home" if h > a else "away"}, day
+    pick = _pick(leg.get("team"), home, away)
+    if market == "match_result" and pick:
+        return {**base, "type": "result", "pick": pick}, day
+    if market == "result_and_goals" and pick and side in ("over", "under") and line is not None:
+        return {**base, "type": "result_goals", "pick": pick, "side": side, "line": line}, day
     return {"type": "other", "label": label, "note": "can't be followed live"}, day
 
 

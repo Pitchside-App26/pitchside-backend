@@ -186,6 +186,7 @@
     goals: leg => `${leg.side === "under" ? "Under" : "Over"} ${fmt(leg.line)} goals`,
     btts: leg => `Both teams to score: ${leg.side}`,
     result: leg => (leg.pick === "draw" ? "Draw" : `${leg.pick === "home" ? leg.home : leg.away} to win`),
+    result_goals: leg => `${SOCCER_MARKET.result(leg)} & ${leg.side} ${fmt(leg.line)} goals`,
     gibh: () => "Goal in both halves",
     corners_half: leg => `${leg.min || 3}+ corners each half`,
     half_spec: leg => `${leg.half === 2 ? "2nd" : "1st"} half: ${leg.goals ?? 1}+ goal & ${leg.corners ?? 3}+ corners`,
@@ -252,7 +253,7 @@
             <span class="mark ${l.status}" aria-label="${l.status}">${MARK[l.status] || "?"}</span>
             <span class="leg-name">${esc(legTitle(l.leg))}</span>
             <span class="leg-now">${esc(nowText(l.leg, l))}</span>
-            ${["moneyline", "other", "btts", "result"].includes(l.leg.type) ? "" : `<span class="bar"><i class="${l.status}" style="width:${barWidth(l.leg, l)}%"></i></span>`}
+            ${["moneyline", "other", "btts", "result", "result_goals"].includes(l.leg.type) ? "" : `<span class="bar"><i class="${l.status}" style="width:${barWidth(l.leg, l)}%"></i></span>`}
             <span class="leg-need">${esc(need)}${note}</span>
             <span class="leg-game">${esc(l.match ? matchText(l.match) : gameText(l.game))}</span>
           </li>`;
