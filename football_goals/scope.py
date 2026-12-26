@@ -5,6 +5,7 @@ table, accumulator and track record only use the fixtures in its scope."""
 from __future__ import annotations
 
 import logging
+from datetime import date
 
 from .leagues import LEAGUES
 
@@ -34,6 +35,13 @@ def in_scope(cfg: dict, market: str, league_name: str, kickoff) -> bool:
         ko = "" if kickoff is None or kickoff != kickoff else str(kickoff).strip()  # NaN-safe
         return ko in r["kickoffs"]
     return True
+
+
+def covered(cfg: dict, market: str, league_name: str, kickoff, report_date: str) -> bool:
+    """in_scope for a past report: the kick-off rule only ever applies on Saturdays."""
+    if date.fromisoformat(report_date).weekday() == 5:
+        return in_scope(cfg, market, league_name, kickoff)
+    return league_name not in rules(cfg, market)["exclude_leagues"]
 
 
 def describe(cfg: dict, market: str) -> str:

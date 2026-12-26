@@ -18,7 +18,7 @@ from pathlib import Path
 
 import yaml
 
-from . import history, picks, render, scope
+from . import history, picks, ranking, render, scope
 from .http_cache import FetchError
 from .leagues import LEAGUES
 from .names import best_match
@@ -230,6 +230,8 @@ def analyse_league(league, on, fd_fixtures, cfg):
                 problems.append(msg + " and no published table could confirm it is up to date")
 
     lr = league_rates(results)
+    home_avg = sum(int(m["fthg"]) for m in results) / len(results)
+    away_avg = sum(int(m["ftag"]) for m in results) / len(results)
     rows = []
     for f in fixtures:
         h, a = stats.get(f["home"]), stats.get(f["away"])
@@ -243,6 +245,7 @@ def analyse_league(league, on, fd_fixtures, cfg):
             flags.append("data check failed - see top")
         rows.append({"league": league.key, "league_name": league.name, "home": f["home"], "away": f["away"],
                      "kickoff": f.get("kickoff") or "", "o15": o, "gibh": g, "flags": flags,
+                     "new": ranking.rate(f, h, a, home_avg, away_avg), "priceable": bool(league.fd_code),
                      "low_games": bool(o["flags"]), "data_problem": bool(problems)})
     return {
         "league": league, "results": len(results), "teams": len(stats), "rows": rows, "postponed": postponed,
@@ -310,6 +313,36 @@ def build_acca(rows, cfg, market: str, odds_on: bool):
         r[tag] = "below_line"
     return {"legs": legs, "reserves": reserves, "below_line": below, "message": msg, "pool": n,
             "note": (a.get("note") or "").strip(), "min_pct": pct}
+
+
+TRIAL = "o15_new"  # the trial ranking's name in the picks lock
+
+
+def build_trial(rows, cfg: dict, original: dict) -> dict | None:
+    """The new ranking's Over 1.5 picks: as many legs as the original's, from the
+    same games. Games likely to be priced too short for the boost are set aside."""
+    t = cfg.get("ranking_trial") or {}
+    k = len(original["legs"])
+    if not t.get("enabled") or not k:
+        return None
+    a = cfg["accumulator"]
+    pool = [r for r in rows if r.get("new") and not r["data_problem"] and not (a["require_min_games"] and r["low_games"])]
+    pool.sort(key=lambda r: r["new"]["pct"], reverse=True)
+    top = t.get("max_pct", 100) / 100
+    short = [r for r in pool if r["new"]["pct"] >= top]
+    pool = [r for r in pool if r["new"]["pct"] < top]
+    legs, reserves = pool[:k], pool[k:k + a["reserves"]]
+    for r in legs:
+        r["new_acca"] = "leg"
+    for r in reserves:
+        r["new_acca"] = "reserve"
+    priceable = [r for r in rows if r.get("priceable")]
+    priced = sum((r.get("new") or {}).get("source") == "market" for r in priceable)
+    # Most prices in? If not (an early run), these are a preview and aren't locked.
+    ready = priced >= 0.8 * len(priceable)
+    msg = (f"{len(legs)}-fold with {len(reserves)} reserves." if ready else
+           f"Preview: bookmakers' prices are in for {priced} of {len(priceable)} games so far, so this will change.")
+    return {"legs": legs, "reserves": reserves, "below_line": [], "message": msg, "too_short": short, "ready": ready}
 
 
 TRACK_MIN = 30  # graded fixtures needed before the track record is used for the odds of a fold landing
@@ -393,6 +426,7 @@ def run(on: date, cfg: dict, repick: bool = False) -> dict:
     o15, gibh = market_rows("o15"), market_rows("gibh")
     accas = {"o15": build_acca(o15, cfg, "o15", odds_info["enabled"]),
              "gibh": build_acca(gibh, cfg, "gibh", odds_info["enabled"])}
+    started = games_started(on, [r["kickoff"] for r in rows])
     # Once published near the day, the picks stay put: people bet them, and a
     # later run (a delayed schedule, a tap of Update now) must not swap legs.
     lock = None if repick else picks.load(on)
@@ -401,9 +435,14 @@ def run(on: date, cfg: dict, repick: bool = False) -> dict:
             if mk in lock:
                 accas[mk] = picks.apply(mrows, mk, ACCA[mk][1], lock[mk], accas[mk], lock["locked_at"])
         log.info("Accumulators locked since %s: picks kept", lock["locked_at"])
-    elif picks.should_lock(on, uk_today()) and not games_started(on, [r["kickoff"] for r in rows]):
+    elif picks.should_lock(on, uk_today()) and not started:
         if picks.save(on, accas):
             log.info("Accumulators locked for %s", on.isoformat())
+    trial = build_trial(o15, cfg, accas["o15"])
+    if trial and lock and TRIAL in lock:
+        trial = picks.apply(o15, "o15", "new_acca", lock[TRIAL], trial, lock[TRIAL]["locked_at"])
+    elif trial and trial["ready"] and picks.should_lock(on, uk_today()) and not started:
+        picks.add(on, TRIAL, trial)
 
     hist_rows = []
     for res in loaded:
@@ -418,8 +457,10 @@ def run(on: date, cfg: dict, repick: bool = False) -> dict:
                 "gibh_league_rate": round(100 * res["rates"]["gibh"], 1),
                 "acca": r.get("acca", ""), "gibh_acca": r.get("gibh_acca", ""), "price": (r.get("price") or {}).get("price"),
                 "flags": "; ".join(r["flags"]),
+                "o15_new": round(100 * r["new"]["pct"], 1) if r["new"] else None,
+                "o15_new_source": r["new"]["source"] if r["new"] else "", "new_acca": r.get("new_acca", ""),
             })
-    frozen = games_started(on, [r["kickoff"] for r in rows]) and (history.load()["report_date"] == on.isoformat()).any()
+    frozen = started and (history.load()["report_date"] == on.isoformat()).any()
     if frozen:
         log.warning("%s's games have started and are already recorded: history left as it was, so the legs "
                     "recorded before kick-off stand", on.isoformat())
@@ -431,7 +472,7 @@ def run(on: date, cfg: dict, repick: bool = False) -> dict:
         a["chance"] = acca_chance(a, history.load(), cfg, mk)
     return {
         "date": on, "generated": datetime.now(timezone.utc), "loaded": loaded, "failed": failed,
-        "o15": o15, "gibh": gibh, "accas": accas, "odds": odds_info, "fixtures_meta": fx_meta,
+        "o15": o15, "gibh": gibh, "accas": accas, "trial": trial, "odds": odds_info, "fixtures_meta": fx_meta,
         "postponed": [dict(p, league=res["league"].name) for res in loaded for p in res["postponed"]],
         "hit_rates": hit_rates, "config": cfg, "fixtures_total": len(rows), "history_frozen": frozen,
         "results_html": render.results_section(history.load(), hit_rates, cfg),

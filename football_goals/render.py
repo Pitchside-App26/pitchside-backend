@@ -7,10 +7,11 @@ Sunday grading run can replace just that part of the published page."""
 from __future__ import annotations
 
 import csv as _csv
+import math
 from html import escape
 from zoneinfo import ZoneInfo
 
-from . import betslip, prices, scope, update_button
+from . import betslip, history, prices, ranking, scope, update_button
 
 UK = ZoneInfo("Europe/London")
 MARKETS = (("o15", "Over 1.5 goals", "over_1_5_highlight"), ("gibh", "Goal in both halves", "gibh_highlight"))
@@ -128,6 +129,53 @@ def _key(report, r) -> str:
 
 
 # ---------------------------------------------------------------- accumulator
+def _fair(report, r) -> str:
+    """'Fair 1/4 · too short below 2/13', from the trial ranking's estimate."""
+    x = r.get("new")
+    if not x or not report.get("trial"):
+        return ""
+    fair = 1 / x["pct"]
+    if x["source"] != "market":  # rougher: no bookmaker's price behind it, so no cut-off
+        return f"<small>Fair about {ranking.fraction(fair)}, from goals only</small>"
+    cut = max(1.0, fair * report["config"]["ranking_trial"]["too_short_pct"] / 100)
+    return f"<small>Fair {ranking.fraction(fair)} · too short below {ranking.fraction(cut)}</small>"
+
+
+def _trial(report) -> str:
+    """The new ranking's picks, folded away under the original's card."""
+    t = report.get("trial")
+    if not t or not t["legs"]:
+        return ""
+    current = {id(r) for r in report["accas"]["o15"]["legs"]}
+    shared = sum(id(r) in current for r in t["legs"])
+
+    def li(i, r):
+        tag = "" if id(r) in current else "<span class=tag>not in the original</span>"
+        return (f"<li><span class=num>{i}</span><span class=fxn>{escape(_fixture(r))}<small>"
+                f"{escape(_short(r['league_name']))} · {escape(r['kickoff'] or '–')}{tag}</small>{_fair(report, r)}</span>"
+                f"<b class=pc>{pct(r['new']['pct'], 1) if r.get('new') else '–'}</b></li>")
+
+    def one_in(legs):
+        if not all(r.get("new") for r in legs):
+            return None
+        return f"1 in {max(1, round(1 / math.prod(r['new']['pct'] for r in legs))):,}"
+    ours, theirs = one_in(t["legs"]), one_in(report["accas"]["o15"]["legs"])
+    chance = f"<b>Chance all {len(t['legs'])} land: about {ours}.</b> " if ours else ""
+    if ours and theirs:
+        chance += f"The original's legs, judged the same way: {theirs}. "
+    out = [f"<details class='card trial'><summary>New ranking, on trial · {shared} of {len(t['legs'])} legs the same</summary>"
+           f"<p class=sub>{escape(t['message'])} Ranked by the bookmakers' over 2.5 goals prices, or by goals scored and "
+           f"conceded where there are none. On past seasons its legs landed 80%, against 77% for the original.</p>"
+           f"<p class=sub>{chance}Likelier legs usually have shorter prices, so expect a smaller return.</p>"]
+    if t.get("too_short"):
+        out.append("<p class=sub>Left out, probably too short for the boost: "
+                   + escape(", ".join(_fixture(r) for r in t["too_short"])) + ".</p>")
+    out.append(f"<ol class=legs>{''.join(li(i + 1, r) for i, r in enumerate(t['legs']))}</ol>")
+    if t["reserves"]:
+        out.append(f"<p class=label>Reserves</p><ol class=legs>{''.join(li(i + 1, r) for i, r in enumerate(t['reserves']))}</ol>")
+    return "".join(out) + "</details>"
+
+
 def _acca(report, mk):
     a = report["accas"][mk]
     title = MARKET_META[mk][3]
@@ -143,7 +191,7 @@ def _acca(report, mk):
         return (f"<li data-key='{escape(_key(report, r))}' data-role={role} data-fx='{escape(_fixture(r))}' "
                 f"data-lg='{escape(r['league_name'])}' data-pct='{pct(m['combined_pct'], 1)}'><span class=num>{i}</span>"
                 f"<span class=fxn>{escape(_fixture(r))}<small>{escape(r['league_name'])} · "
-                f"{escape(r['kickoff'] or '–')}{price}{tag}</small></span>"
+                f"{escape(r['kickoff'] or '–')}{price}{tag}</small>{_fair(report, r) if mk == 'o15' else ''}</span>"
                 f"<b class='pc{' hi' if hi else ''}'>{pct(m['combined_pct'], 1)}</b></li>")
     size = f"{len(a['legs'])}-fold" if a["legs"] else "no fold"
     out = [f"<div class='card acca' data-mk={mk} data-date={report['date'].isoformat()} data-title='{escape(title)}'>"
@@ -194,6 +242,9 @@ def _fixture_list(report, mk):
         flag = " · ⚑" if r["flags"] else ""
         p = r.get("price") if odds else None
         price = f"<div><span>Price</span>{p['price']:.2f} ({escape(p['book'])})</div>" if p else ""
+        x = r.get("new") if mk == "o15" and report.get("trial") else None
+        new = (f"<div><span>New ranking</span>{pct(x['pct'], 1)} · {'prices' if x['source'] == 'market' else 'goals'}</div>"
+               f"<div><span>Fair price</span>{ranking.fraction(1 / x['pct'])}</div>") if x else ""
         flags = ("<div class=fl><span>Flags</span>" + "".join(f"<span class=tag>{escape(f)}</span>" for f in r["flags"])
                  + "</div>") if r["flags"] else ""
         items.append(
@@ -204,7 +255,7 @@ def _fixture_list(report, mk):
             f"<div class=fxd><div><span>Home team record</span>{pct(m['home_pct'])} · {m['home_gp']} games</div>"
             f"<div><span>Away team record</span>{pct(m['away_pct'])} · {m['away_gp']} games</div>"
             f"<div><span>League average</span>{pct(m.get('league_pct'))} · {escape(r['league_name'])}</div>"
-            f"<div><span>Venue-split</span>{pct(m['venue_pct'], 1)}</div>"
+            f"<div><span>Venue-split</span>{pct(m['venue_pct'], 1)}</div>{new}"
             f"<div class=sub>The big % is each team's record pulled towards the league average (less so the "
             f"more games it has played): short records run hot by chance.</div>{price}{flags}</div></details>")
     opts = "".join(f"<option value='{escape(lg)}'>{escape(_short(lg))}</option>" for lg in leagues)
@@ -278,6 +329,22 @@ def _track_line(hit_rates, label):
             f"({_p0(o['hit_pct'])}) v league average {_p0(o['league_avg_pct'])} · Results →</span></a>")
 
 
+def _left_out(df, cfg) -> str:
+    """Results: are the Over 1.5 picks any better than the games they beat to the slip?"""
+    rows = history.picks_v_left_out(df, cfg)
+    if not rows:
+        return ""
+    body = "".join(
+        f"<tr><td>{x['label']}<div class=sub>since {x['since']}</div></td><td class=n>{100 * x['hits'] / x['n']:.0f}%"
+        f"<div class=sub>{x['hits']}/{x['n']}</div></td><td class=n>{100 * x['left_hits'] / x['left_n']:.0f}%"
+        f"<div class=sub>{x['left_hits']}/{x['left_n']}</div></td><td class=n>{x['diff']:+.1f}"
+        f"<div class=sub>luck ±{x['luck']:.0f}</div></td></tr>" for x in rows)
+    return ("<h2>Picks v games left out</h2><p class=sub style='margin:0'>If a ranking works, its Over 1.5 picks land more "
+            "often than the games it passed over that day. A gap inside the 'luck' range proves nothing either way.</p>"
+            "<div class='card scroll'><table><thead><tr><th>Ranking</th><th class=n>Picks</th><th class=n>Left out</th>"
+            f"<th class=n>Gap</th></tr></thead><tbody>{body}</tbody></table></div>")
+
+
 # ---------------------------------------------------------------- results
 def results_section(df, hit_rates, cfg: dict | None = None) -> str:
     """Inner HTML of the Results section: last graded weekend + running record."""
@@ -313,7 +380,7 @@ def results_section(df, hit_rates, cfg: dict | None = None) -> str:
                         f"<td class=n>{tick('o15', r.o15_hit, r)}</td><td class=n>{tick('gibh', r.gibh_hit, r)}</td></tr>")
         body = ("<div class='card scroll'><table><thead><tr><th>Fixture</th><th class=n>Score</th><th class=n>O1.5</th>"
                 f"<th class=n>GIBH</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>")
-    return (head + body + prices.section(df) + "<h2>Track record</h2><p class=sub style='margin:0'>'Lg avg' is the season-to-date rate of "
+    return (head + body + (_left_out(df, cfg) if cfg is not None else "") + prices.section(df) + "<h2>Track record</h2><p class=sub style='margin:0'>'Lg avg' is the season-to-date rate of "
             "the same leagues when each report ran: beating it means the selection adds something.</p>" + _track(hit_rates))
 
 
@@ -375,7 +442,10 @@ def _info(report):
                f"so a 9-from-9 team in a 75% league shows 84%, not 100%; the pull fades as games build up. "
                f"Combined % = average of the two teams' estimates. Venue-split = the same from the home team's home "
                f"games and the away team's away games. Teams with fewer "
-               f"than {cfg['thresholds']['min_games']} games are flagged ⚑.</p></div>")
+               f"than {cfg['thresholds']['min_games']} games are flagged ⚑.</p><p class=sub style='margin-bottom:0'>The new "
+               f"ranking, on trial, turns the bookmakers' average over/under 2.5 goals prices into an Over 1.5 chance. Where there "
+               f"are no prices (National League North and South, and early in the week) it uses goals scored and conceded. Both "
+               f"are corrected to match how often such games landed since 2019. Fair price = 1 ÷ that chance.</p></div>")
     return "".join(out)
 
 
@@ -439,7 +509,7 @@ def html(report) -> str:
     secs = []
     for mk in ("o15", "gibh"):
         secs.append(f"<section class=sec id=sec-{mk}>{''.join(banners)}<h2>{MARKET_META[mk][0]}</h2>{_acca(report, mk)}"
-                    f"{track_line(hr, mk)}{_fixture_list(report, mk)}</section>")
+                    f"{_trial(report) if mk == 'o15' else ''}{track_line(hr, mk)}{_fixture_list(report, mk)}</section>")
     secs.append(f"<section class=sec id=sec-results>{betslip.MY_BETS}{RESULTS_START}{report['results_html']}"
                 f"{RESULTS_END}</section>")
     secs.append(f"<section class=sec id=sec-info>{_info(report)}</section>")
@@ -481,15 +551,18 @@ def csv(report, path) -> None:
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = _csv.writer(fh)
         w.writerow(["market", "league", "fixture", "kickoff", "home_pct", "away_pct", "combined_pct", "venue_split_pct",
-                    "home_games", "away_games", "flags", "accumulator", "over_1_5_price"])
+                    "home_games", "away_games", "flags", "accumulator", "over_1_5_price",
+                    "new_ranking_pct", "new_ranking_source", "new_ranking_pick"])
         for mk, label, _ in MARKETS:
             for r in report[mk]:
                 m = r[mk]
                 f = lambda x: "" if x is None else round(100 * x, 1)  # noqa: E731
+                new = r.get("new") or {}
                 w.writerow([label, r["league_name"], _fixture(r), r["kickoff"], f(m["home_pct"]), f(m["away_pct"]),
                             f(m["combined_pct"]), f(m["venue_pct"]), m["home_gp"], m["away_gp"], "; ".join(r["flags"]),
                             r.get("acca" if mk == "o15" else "gibh_acca", ""),
-                            (r.get("price") or {}).get("price", "") if mk == "o15" else ""])
+                            (r.get("price") or {}).get("price", "") if mk == "o15" else "",
+                            *((f(new.get("pct")), new.get("source", ""), r.get("new_acca", "")) if mk == "o15" else ("", "", ""))])
 
 
 def markdown_summary(report) -> str:

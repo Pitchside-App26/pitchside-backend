@@ -11,6 +11,7 @@ HISTORY = Path(__file__).parent / "data" / "history.csv"
 KEY = ["report_date", "league", "home", "away"]
 COLUMNS = KEY + ["league_name", "kickoff", "o15_combined", "o15_venue", "o15_league_rate",
                  "gibh_combined", "gibh_venue", "gibh_league_rate", "acca", "gibh_acca", "price", "flags",
+                 "o15_new", "o15_new_source", "new_acca",  # the ranking on trial (ranking.py)
                  "status", "fthg", "ftag", "hthg", "htag", "o15_hit", "gibh_hit", "graded_at", "result_source"]
 BANDS = [(0, 75, "below 75"), (75, 80, "75-80"), (80, 85, "80-85"), (85, 90, "85-90"), (90, 101, "90+")]
 # GIBH rates run 55-75%, so its picks need their own, lower bands to tell anything apart.
@@ -29,7 +30,8 @@ def load() -> pd.DataFrame:
     else:
         df = pd.DataFrame(columns=COLUMNS)
     # free-text / yes-no columns stay as plain objects so grading can write into them
-    for c in ("o15_hit", "gibh_hit", "status", "graded_at", "result_source", "acca", "gibh_acca", "flags", "kickoff"):
+    for c in ("o15_hit", "gibh_hit", "status", "graded_at", "result_source", "acca", "gibh_acca", "flags", "kickoff",
+              "o15_new_source", "new_acca"):
         df[c] = df[c].astype(object)
     return df
 
@@ -106,6 +108,37 @@ def rated_at_least(df: pd.DataFrame, cfg: dict, mk: str, min_pct: float) -> dict
     g = g.loc[[in_scope(cfg, mk, lg, ko) for lg, ko in zip(g["league_name"], g["kickoff"])]] if len(g) else g
     hits = int(g[hit].astype(str).str.lower().isin(["true", "1", "1.0"]).sum())
     return {"n": len(g), "hits": hits, "since": g["report_date"].min() if len(g) else None}
+
+
+def picks_v_left_out(df: pd.DataFrame, cfg: dict) -> list[dict]:
+    """Did each ranking's Over 1.5 picks land more often than the games it left out
+    (reserves included)? The original ranking over every date, then, once the
+    trial has results, both rankings over the trial's dates."""
+    from .scope import covered
+    g = df[(df["status"] == "graded") & df["o15_combined"].notna()].copy()
+    if g.empty:
+        return []
+    g = g[[covered(cfg, "o15", lg, ko, d) for lg, ko, d in zip(g["league_name"], g["kickoff"], g["report_date"])]]
+    g["hit"] = g["o15_hit"].astype(str).str.lower().isin(["true", "1", "1.0"])
+
+    def compare(label, tag, dates):
+        d = g[g["report_date"].isin(dates)]
+        legs = d[tag] == "leg"
+        a, b = d.loc[legs, "hit"], d.loc[~legs, "hit"]
+        if a.empty or b.empty:
+            return []
+        p = d["hit"].mean()
+        return [{"label": label, "since": d["report_date"].min(), "hits": int(a.sum()), "n": len(a),
+                 "left_hits": int(b.sum()), "left_n": len(b), "diff": 100 * (a.mean() - b.mean()),
+                 "luck": 196 * (p * (1 - p) * (1 / len(a) + 1 / len(b))) ** 0.5}]
+    dates = lambda tag: set(g.loc[g[tag] == "leg", "report_date"])  # noqa: E731
+    trial = dates("new_acca") & dates("acca")
+    out = compare("Original", "acca", dates("acca"))
+    if trial:
+        out += compare("New, on trial", "new_acca", trial)
+        if trial != dates("acca"):
+            out += compare("Original, same dates", "acca", trial)
+    return out
 
 
 def _acca_record(df: pd.DataFrame, mk: str, tag: str):

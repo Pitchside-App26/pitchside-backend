@@ -189,6 +189,33 @@ The two folds are different sizes:
 The GIBH fold is smaller on purpose: GIBH legs land far less often, so each
 extra leg costs far more.
 
+**The new ranking, on trial.** Under the Over 1.5 card, a folded card shows a
+second set of picks, ranked differently:
+- by the bookmakers' average over/under 2.5 goals prices, turned into an Over
+  1.5 chance. They come free in the fixture list we already download, from
+  about the day before;
+- by goals scored and conceded where there are no prices: always for National
+  League North and South, and for every league early in the week.
+
+Both are corrected to match how often such games really landed since 2019-20.
+On 230 past Saturdays, the top 18 landed 80% of the time, against 77% for the
+original ranking (`python -m football_goals.backtest`). North and South aren't in that data.
+
+It picks as many legs as the original, from the same games. Games at 87% or
+more are left out and named: SpreadEx would probably price them at 1/10 or
+shorter. Its picks lock once most prices are in. The original picks,
+their lock and the GIBH card are unaffected. The settings are under
+`ranking_trial` in `config.yaml`; `enabled: false` hides it.
+
+**Fair price.** Each Over 1.5 leg shows the price that would match its chance,
+and the price below which it's too short (94% of fair; SpreadEx usually pays
+about 96%). Legs with only goals behind them show a rough fair price and no cut-off.
+
+**Picks v games left out**, in Results, checks whether either ranking beats the
+games it passed over. The "luck" figure is how big a gap chance alone could easily
+produce. At 18 legs a week it takes more than a season to separate the two
+rankings on results alone, so the backtest is the better guide to which is best.
+
 **Chance all legs land.** Each card shows the realistic odds of the whole fold
 landing, worked out from how often fixtures rated that highly have actually
 landed so far (e.g. 79% for Over 1.5 at 77%+: an 18-fold is then about 1 in 75).
@@ -313,6 +340,8 @@ accepts legs priced above 1.20.
 | `run_report.py` | the weekly report |
 | `grade_results.py` | the Sunday results run |
 | `stats.py` | the calculations |
+| `ranking.py` | the new Over 1.5 ranking and fair prices |
+| `backtest.py` | tests the rankings on past seasons and refits the new one's corrections |
 | `validate.py` | the data checks |
 | `sources/` | one file per data source |
 | `render.py` | HTML, CSV and Actions summary |
