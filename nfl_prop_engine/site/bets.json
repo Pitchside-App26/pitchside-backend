@@ -11,34 +11,64 @@
       ],
       "legs": [
         {
-          "type": "other",
-          "label": "MK Dons v Leyton Orient \u00b7 Full Time Result and O/U 1.5 Goals",
-          "note": "can't be followed live"
+          "sport": "soccer",
+          "date": "20261226",
+          "home": "MK Dons",
+          "away": "Leyton Orient",
+          "type": "result_goals",
+          "pick": "home",
+          "side": "over",
+          "line": 1.5
         },
         {
-          "type": "other",
-          "label": "Luton v Bromley \u00b7 Full Time Result and O/U 1.5 Goals",
-          "note": "can't be followed live"
+          "sport": "soccer",
+          "date": "20261226",
+          "home": "Luton",
+          "away": "Bromley",
+          "type": "result_goals",
+          "pick": "home",
+          "side": "over",
+          "line": 1.5
         },
         {
-          "type": "other",
-          "label": "Partick v Queens Park \u00b7 Full Time Result and O/U 1.5 Goals",
-          "note": "can't be followed live"
+          "sport": "soccer",
+          "date": "20261226",
+          "home": "Partick",
+          "away": "Queens Park",
+          "type": "result_goals",
+          "pick": "home",
+          "side": "over",
+          "line": 1.5
         },
         {
-          "type": "other",
-          "label": "Huddersfield v Blackpool \u00b7 Full Time Result and O/U 1.5 Goals",
-          "note": "can't be followed live"
+          "sport": "soccer",
+          "date": "20261226",
+          "home": "Huddersfield",
+          "away": "Blackpool",
+          "type": "result_goals",
+          "pick": "home",
+          "side": "over",
+          "line": 1.5
         },
         {
-          "type": "other",
-          "label": "Tranmere v Accrington \u00b7 Full Time Result and O/U 1.5 Goals",
-          "note": "can't be followed live"
+          "sport": "soccer",
+          "date": "20261226",
+          "home": "Tranmere",
+          "away": "Accrington",
+          "type": "result_goals",
+          "pick": "home",
+          "side": "over",
+          "line": 1.5
         },
         {
-          "type": "other",
-          "label": "Oldham v York City \u00b7 Full Time Result and O/U 1.5 Goals",
-          "note": "can't be followed live"
+          "sport": "soccer",
+          "date": "20261226",
+          "home": "Oldham",
+          "away": "York City",
+          "type": "result_goals",
+          "pick": "away",
+          "side": "over",
+          "line": 1.5
         }
       ]
     },

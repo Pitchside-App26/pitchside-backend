@@ -340,3 +340,33 @@ test("legs that need corners per half and name no league search every relay leag
   for (const slug of ["ls:sco2", "ls:sco3", "ls:sco4", "ls:eng1", "ls:ned2"]) assert.ok(T.RELAY_SLUGS.includes(slug), slug);
   assert.ok(T.RELAY_SLUGS.every(s => s.startsWith("ls:")));
 });
+
+test("result and total goals: one leg, both parts must land", () => {
+  const at = (hs, as, state, pick, side = "over", line = 1.5) => {
+    const leg = { type: "result_goals", home: "Luton", away: "Bromley", pick, side, line };
+    const m = T.parseSoccerBoard({ events: [match("x", "Luton Town", "Bromley", hs, as, state,
+      state === "post" ? "STATUS_FULL_TIME" : "STATUS_SECOND_HALF")] }, "eng.3")[0];
+    const r = T.evaluateSoccerLeg(leg, m);
+    return [r.status, T.soccerProgress(leg, r)];
+  };
+  assert.deepEqual(at(1, 0, "in", "home"), ["losing", "Luton ahead ✓ · 1 of 2 goals"]);
+  assert.deepEqual(at(1, 1, "in", "home"), ["losing", "Luton not ahead · over 1.5 ✓"]);
+  assert.deepEqual(at(2, 0, "in", "home"), ["winning", "Luton ahead ✓ · over 1.5 ✓"]);
+  assert.equal(at(1, 2, "in", "away")[0], "winning");
+  assert.equal(at(2, 0, "post", "home")[0], "won");
+  assert.equal(at(1, 0, "post", "home")[0], "lost");    // won the match, too few goals
+  assert.equal(at(2, 2, "post", "home")[0], "lost");    // enough goals, no win
+  assert.equal(at(1, 0, "in", "home", "under")[0], "winning");
+  assert.equal(at(1, 0, "post", "home", "under")[0], "won");
+  assert.equal(at(2, 0, "in", "home", "under")[0], "lost");   // gone over: can't come back
+  assert.equal(at(1, 1, "post", "draw")[0], "won");
+});
+
+test("Boxing Day slip's clubs are found under ESPN's names", () => {
+  for (const [h, a, eh, ea] of [["MK Dons", "Leyton Orient", "Milton Keynes Dons", "Leyton Orient"], ["Partick", "Queens Park", "Partick Thistle", "Queen's Park"],
+    ["Huddersfield", "Blackpool", "Huddersfield Town", "Blackpool"], ["Tranmere", "Accrington", "Tranmere Rovers", "Accrington Stanley"],
+    ["Oldham", "York City", "Oldham Athletic", "York City"], ["Luton", "Bromley", "Luton Town", "Bromley"]]) {
+    const board = T.parseSoccerBoard({ events: [match("y", eh, ea, 0, 0, "pre", "STATUS_SCHEDULED")] }, "eng.3");
+    assert.ok(T.findMatch(board, h, a), h);
+  }
+});
