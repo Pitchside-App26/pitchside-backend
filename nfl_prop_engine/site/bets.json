@@ -2,6 +2,137 @@
   "note": "Bets shown on tracker.html. Each leg's game is ESPN's AWAY@HOME abbreviations; stat names are in tracker-core.js.",
   "bets": [
     {
+      "id": "issue-91-slip-1",
+      "book": "Sky Bet",
+      "kind": "Football Accumulator",
+      "odds": "",
+      "dates": [
+        "20261226"
+      ],
+      "legs": [
+        {
+          "sport": "soccer",
+          "date": "20261226",
+          "home": "Cardiff",
+          "away": "Millwall",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "date": "20261226",
+          "home": "Cardiff",
+          "away": "Millwall",
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "date": "20261226",
+          "home": "Leicester",
+          "away": "AFC Wimbledon",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "date": "20261226",
+          "home": "Leicester",
+          "away": "AFC Wimbledon",
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "date": "20261226",
+          "home": "Mansfield",
+          "away": "Barnsley",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "date": "20261226",
+          "home": "Mansfield",
+          "away": "Barnsley",
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "date": "20261226",
+          "home": "Celtic",
+          "away": "Motherwell",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "date": "20261226",
+          "home": "Celtic",
+          "away": "Motherwell",
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "date": "20261226",
+          "home": "Falkirk",
+          "away": "Dundee Utd",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "date": "20261226",
+          "home": "Falkirk",
+          "away": "Dundee Utd",
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "date": "20261226",
+          "home": "Partick",
+          "away": "Queens Park",
+          "type": "half_spec",
+          "half": 1,
+          "goals": 1,
+          "corners": 3
+        },
+        {
+          "sport": "soccer",
+          "date": "20261226",
+          "home": "Partick",
+          "away": "Queens Park",
+          "type": "half_spec",
+          "half": 2,
+          "goals": 1,
+          "corners": 3
+        }
+      ]
+    },
+    {
       "id": "issue-89-slip-1",
       "book": "Spreadex",
       "kind": "Football Accumulator",
