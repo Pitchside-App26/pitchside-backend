@@ -12,6 +12,11 @@ const T = (() => {
   new Function("module", fs.readFileSync(path.join(__dirname, "../tracker-core.js"), "utf8"))(mod);
   return mod.exports;
 })();
+// What My bets says a leg still needs, from its evaluated result.
+const need = (leg, r) => {
+  const [row] = T.betRows([{ ...r, leg: r.match ? { sport: "soccer", ...leg } : leg }]);
+  return T.rowNeed(row).text;
+};
 
 function event(id, away, home, as, hs, state, detail = "") {
   return { id, status: { period: 2, displayClock: "8:36", type: { state, completed: state === "post", shortDetail: detail } },
@@ -73,7 +78,7 @@ test("game totals: overs lock in once passed, unders once the game ends", () => 
 test("player stats read the box score, initials included", () => {
   const purdy = leg({ type: "player", game: "SF@DAL", player: "Brock Purdy", stat: "passingYards", side: "over", line: 260.5 });
   assert.deepEqual([purdy.value, purdy.status], [59, "losing"]);
-  assert.equal(T.progressText({ type: "player", side: "over", line: 260.5 }, purdy), "needs 202 more");
+  assert.equal(need({ type: "player", side: "over", line: 260.5 }, purdy), "202 more");
   assert.equal(leg({ type: "player", game: "SF@DAL", player: "J. Williams", stat: "rushingYards", side: "over", line: 61.5 }).value, 27);
   assert.equal(leg({ type: "player", game: "SF@DAL", player: "Brock Purdy", stat: "completions", side: "over", line: 3.5 }).status, "won");
   assert.equal(leg({ type: "player", game: "SF@DAL", player: "DaRon Bland", stat: "tackles", side: "under", line: 4.5 }).status, "winning");
@@ -133,7 +138,7 @@ test("match goals, BTTS and result settle on the score", () => {
   assert.equal(soccer({ type: "goals", home: "Wimbledon", away: "Blackpool", side: "over", line: 1.5 }).status, "lost");
   assert.equal(soccer({ type: "goals", home: "Man Utd", away: "Wolves", side: "over", line: 1.5 }).status, "won");
   const live = soccer({ type: "goals", home: "Stockport", away: "Bolton", side: "over", line: 1.5 });
-  assert.deepEqual([live.status, T.soccerProgress({ type: "goals", side: "over", line: 1.5 }, live)], ["losing", "needs 2 more goals"]);
+  assert.deepEqual([live.status, need({ type: "goals", side: "over", line: 1.5 }, live)], ["losing", "2 more goals"]);
   assert.equal(soccer({ type: "btts", home: "Man Utd", away: "Wolves", side: "yes" }).status, "won");
   assert.equal(soccer({ type: "result", home: "AFC Wimbledon", away: "Blackpool", pick: "home" }).status, "won");
   assert.equal(soccer({ type: "goals", home: "Exeter", away: "Reading", side: "over", line: 1.5 }).status, "pending");
@@ -215,15 +220,6 @@ test("goals-page legs in those leagues are followed once the relay is set up", (
     home: "Airdrieonians", away: "Queen of the South", type: "goals", side: "over", line: 1.5 });
 });
 
-test("groupLegs: undecided legs first, then lost, won and void, slip order kept within each", () => {
-  const legs = ["won", "pending", "winning", "lost", "losing", "void", "won", "pending"].map((status, i) => ({ status, i }));
-  const g = T.groupLegs(legs);
-  assert.deepEqual(g.open.map(l => l.i), [4, 2, 1, 7]);
-  assert.deepEqual(g.lost.map(l => l.i), [3]);
-  assert.deepEqual(g.won.map(l => l.i), [0, 6]);
-  assert.deepEqual(g.void.map(l => l.i), [5]);
-});
-
 test("bookmaker short names match ESPN's full ones (1 Dec 2026 slip)", () => {
   for (const [slip, espn] of [["Sheff Wed", "Sheffield Wednesday"], ["Sheff Utd", "Sheffield United"],
     ["Inter Milan", "Internazionale"], ["Athletic Bilbao", "Athletic Club"], ["Oxford Utd", "Oxford United"]]) {
@@ -291,7 +287,7 @@ test("3+ corners in each half, from LiveScore's per-half counts (18 Dec 2026 spe
   assert.equal(T.evaluateSoccerLeg(leg, m("post", 2, true), null, [[3, 1], [1, 1]]).status, "lost");
   const r = T.evaluateSoccerLeg(leg, m("in", 2), null, [[2, 2], [1, 1]]);
   assert.deepEqual(r.corners, [4, 2]);
-  assert.match(T.soccerProgress(leg, r), /1st half 4 ✓ · 2nd half 2 \(3\+ each\)/);
+  assert.equal(need(leg, r), "1 corner");
 });
 
 test("the relay turns LiveScore's per-team, per-half stats into corners per half", async () => {
@@ -311,7 +307,7 @@ test("one half of a match: a goal and 3+ corners in that half (18 Dec 2026 speci
   // 1st half in play: a goal, 2 corners so far
   let r = T.evaluateSoccerLeg(h1, m("in", 1), [[1, 0], [0, 0]], [[1, 1], [0, 0]]);
   assert.equal(r.status, "winning");
-  assert.equal(T.soccerProgress(h1, r), "goal ✓ · corners 2 of 3");
+  assert.equal(need(h1, r), "1 corner");
   assert.equal(T.evaluateSoccerLeg(h2, m("in", 1), [[1, 0], [0, 0]], [[1, 1], [0, 0]]).note, "starts after half-time");
   // half-time: 1st half done with a goal and 3 corners
   assert.equal(T.evaluateSoccerLeg(h1, m("in", 1, false, "STATUS_HALFTIME"), [[1, 0], [0, 0]], [[2, 1], [0, 0]]).status, "won");
@@ -347,11 +343,13 @@ test("result and total goals: one leg, both parts must land", () => {
     const m = T.parseSoccerBoard({ events: [match("x", "Luton Town", "Bromley", hs, as, state,
       state === "post" ? "STATUS_FULL_TIME" : "STATUS_SECOND_HALF")] }, "eng.3")[0];
     const r = T.evaluateSoccerLeg(leg, m);
-    return [r.status, T.soccerProgress(leg, r)];
+    return [r.status, need(leg, r)];
   };
-  assert.deepEqual(at(1, 0, "in", "home"), ["losing", "Luton ahead ✓ · 1 of 2 goals"]);
-  assert.deepEqual(at(1, 1, "in", "home"), ["losing", "Luton not ahead · over 1.5 ✓"]);
-  assert.deepEqual(at(2, 0, "in", "home"), ["winning", "Luton ahead ✓ · over 1.5 ✓"]);
+  assert.deepEqual(at(1, 0, "in", "home"), ["losing", "1 more goal"]);
+  assert.deepEqual(at(1, 1, "in", "home"), ["losing", "Needs to win"]);
+  assert.deepEqual(at(2, 0, "in", "home"), ["winning", "On course"]);
+  assert.equal(at(0, 0, "in", "home")[1], "Win, 2 goals");
+  assert.equal(at(0, 1, "in", "home")[1], "Needs to win");   // 2-1 would be over 1.5 anyway
   assert.equal(at(1, 2, "in", "away")[0], "winning");
   assert.equal(at(2, 0, "post", "home")[0], "won");
   assert.equal(at(1, 0, "post", "home")[0], "lost");    // won the match, too few goals
@@ -369,4 +367,71 @@ test("Boxing Day slip's clubs are found under ESPN's names", () => {
     const board = T.parseSoccerBoard({ events: [match("y", eh, ea, 0, 0, "pre", "STATUS_SCHEDULED")] }, "eng.3");
     assert.ok(T.findMatch(board, h, a), h);
   }
+});
+
+// ── How My bets lays a bet out ──
+const row = (status, leg = {}, extra = {}) => ({ status, leg: { sport: "soccer", type: "goals", side: "over", line: 1.5, home: "Luton", away: "Bromley", ...leg }, ...extra });
+const live = (h, a, period = 2) => ({ value: h + a, match: { state: "in", period, name: "", home: { score: h }, away: { score: a } } });
+
+test("kick-off times come from both feeds, and are left out while there isn't one", () => {
+  const event = { ...match("k", "Luton Town", "Bromley", 0, 0, "pre", "STATUS_SCHEDULED"), date: "2026-12-26T15:00Z" };
+  assert.equal(T.parseSoccerBoard({ events: [event] }, "eng.3")[0].kickoff, Date.UTC(2026, 11, 26, 15));
+  event.competitions[0].timeValid = false;   // ESPN's "time to be confirmed"
+  assert.equal(T.parseSoccerBoard({ events: [event] }, "eng.3")[0].kickoff, null);
+  const relay = kickoff => T.parseRelay({ matches: [{ league: "north", id: "1", home: "A", away: "B", status: "NS", kickoff }] })[0].kickoff;
+  assert.equal(relay("20261226150000"), Date.UTC(2026, 11, 26, 15));
+  assert.equal(relay(""), null);
+});
+
+test("the two halves of a goal-and-corners game are one row", () => {
+  const half = (home, n, status, extra) => row(status, { type: "half_spec", home, half: n, goals: 1, corners: 3 }, extra);
+  const status = (a, b) => T.betRows([half("Cardiff", 2, b), half("Cardiff", 1, a)])[0].status;
+  assert.equal(status("winning", "pending"), "losing");   // a goal but not the corners: still needs something
+  assert.equal(status("won", "pending"), "winning");      // half-time, first half done
+  assert.equal(status("won", "losing"), "losing");
+  assert.equal(status("won", "won"), "won");
+  assert.equal(status("lost", "pending"), "lost");
+  assert.equal(status("pending", "pending"), "pending");
+  assert.equal(status("void", "void"), "void");
+  const rows = T.betRows([half("Cardiff", 1, "won"), half("Cardiff", 2, "losing", { ...live(1, 0), halfGoals: 0, halfCorners: 1 }), half("Celtic", 1, "won")]);
+  assert.deepEqual(rows.map(r => r.parts.length), [2, 1]);
+  assert.equal(T.rowNeed({ ...rows[0], match: live(1, 0).match }).text, "1 goal, 2 corners");
+});
+
+test("the count: landed for good, or on course when a leg is only safe at full time", () => {
+  const over = [row("won"), row("losing", {}, live(1, 0)), row("pending"), row("void")];
+  assert.deepEqual(T.betCount(over), { n: 1, of: 3, won: 1, course: false });
+  assert.deepEqual(T.betSay(over, () => "17:30"), { head: "2 to go", detail: "1 needs one goal, 1 not started" });
+  const wins = [row("winning", { type: "result", pick: "home" }, live(1, 0)), row("losing", { type: "result", pick: "home", home: "Derby" }, live(0, 0))];
+  assert.deepEqual(T.betCount(wins), { n: 1, of: 2, won: 0, course: true });
+  assert.deepEqual(T.betSay(wins, () => ""), { head: "on course", detail: "Waiting on Derby" });
+});
+
+test("a bet is named after its legs when they're all the same market", () => {
+  const name = (bet, legs) => T.betName(bet, legs);
+  const acca = { kind: "Football Accumulator" };
+  assert.deepEqual(name(acca, Array(20).fill(row("won"))), { title: "Over 1.5 goals", fold: "20-fold", uniform: true });
+  assert.equal(name(acca, [row("won"), row("won", { line: 2.5 })]).title, "Mixed football acca");
+  assert.deepEqual(name({ kind: "Bet Builder" }, [{ leg: { type: "player" } }, { leg: { type: "anytime_td" } }]),
+    { title: "Bet Builder", fold: "2 legs", uniform: false });
+});
+
+test("rows: short of the line first, then on course; not started by kick-off", () => {
+  const at = t => ({ match: { state: "pre", kickoff: t } });
+  const rows = [row("won"), row("pending", { home: "late" }, at(2)), row("winning", { type: "result", pick: "home", home: "ok" }, live(1, 0)),
+    row("lost"), row("losing", { home: "short" }, live(0, 0)), row("pending", { home: "early" }, at(1)), row("void"), row("unknown", { home: "lost sight" })];
+  const g = T.groupRows(rows);
+  assert.deepEqual(g.play.map(r => r.leg.home), ["short", "ok"]);
+  assert.deepEqual(g.later.map(r => r.leg.home), ["early", "late"]);
+  assert.deepEqual([g.unknown, g.lost, g.won, g.void].map(x => x.length), [1, 1, 1, 1]);
+});
+
+test("at half-time a half-by-half bet says how many games are through, not what's missing", () => {
+  const part = (home, half, status, x = {}) => row(status, { type: "half_spec", home, half, goals: 1, corners: 3 }, { ...live(1, 0, 1), ...x });
+  const ht = r => ({ ...r, match: { ...r.match, name: "STATUS_HALFTIME" } });
+  // The engine already counts the second half from half-time, at 0 goals and 0 corners.
+  const zero = { halfGoals: 0, halfCorners: 0 };
+  const rows = T.betRows([ht(part("Cardiff", 1, "won")), ht(part("Cardiff", 2, "losing", zero)), part("Celtic", 1, "losing", zero), part("Celtic", 2, "pending")]);
+  assert.deepEqual(rows.map(r => T.rowNeed(r)), [{ text: "1st half done", ok: true }, { text: "1 goal, 3 corners", ok: false }]);
+  assert.equal(T.betSay(rows, () => "").detail, "1 of 2 through the 1st half");
 });
