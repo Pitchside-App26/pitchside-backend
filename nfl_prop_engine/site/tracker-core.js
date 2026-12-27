@@ -40,6 +40,12 @@
       .replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim();
   }
 
+  // Kick-off as a timestamp, or null while ESPN hasn't got a time for the game.
+  function espnKickoff(event, comp) {
+    const t = Date.parse(event.date || comp.date || "");
+    return Number.isFinite(t) && comp.timeValid !== false ? t : null;
+  }
+
   // ── Scoreboard ──
   function parseScoreboard(json) {
     const games = {};
@@ -59,6 +65,7 @@
         final: type.state === "post" && type.completed !== false,
         detail: type.shortDetail || type.detail || "",
         period: status.period || 0, clock: status.displayClock || "",
+        halftime: type.name === "STATUS_HALFTIME", kickoff: espnKickoff(event, comp),
       };
     }
     return games;
@@ -180,16 +187,6 @@
     return { bet, legs, status, won: counts("won"), lost: counts("lost"), total: legs.length };
   }
 
-  // What a leg needs, in words: "needs 82 more", "1 more TD", "lead by 7".
-  function progressText(leg, result) {
-    const v = result.value;
-    if (v === null || v === undefined) return "";
-    if (leg.type === "moneyline") return v === 0 ? "level" : v > 0 ? `leading by ${v}` : `trailing by ${-v}`;
-    if (leg.type === "anytime_td") return v > 0 ? `${v} TD` : "no TD yet";
-    if (leg.side === "under") return v > leg.line ? "gone over" : `${fmt(leg.line - v)} to spare`;
-    return v > leg.line ? "landed" : `needs ${fmt(Math.floor(leg.line) + 1 - v)} more`;
-  }
-
   function fmt(n) {
     return Number.isInteger(n) ? String(n) : n.toFixed(1);
   }
@@ -301,7 +298,7 @@
       matches.push({
         id: event.id, slug, home: side.home, away: side.away,
         state: type.state || "pre", name: type.name || "", final: type.state === "post",
-        off: OFF.test(type.name || ""), period: status.period || 0,
+        off: OFF.test(type.name || ""), period: status.period || 0, kickoff: espnKickoff(event, comp),
         detail: type.state === "in" ? (type.name === "STATUS_HALFTIME" ? "HT" : status.displayClock || type.shortDetail)
           : type.shortDetail || "",
       });
@@ -399,35 +396,6 @@
     return { ...base, status: "unknown", note: `unknown leg type ${leg.type}` };
   }
 
-  function soccerProgress(leg, r) {
-    if (r.value === null || r.value === undefined) return "";
-    if (leg.type === "goals") {
-      if (leg.side === "under") return r.value > leg.line ? "gone over" : `${fmt(leg.line - r.value)} to spare`;
-      const need = Math.floor(leg.line) + 1 - r.value;
-      return need <= 0 ? "landed" : `needs ${need} more goal${need === 1 ? "" : "s"}`;
-    }
-    if (leg.type === "result_goals") {
-      const need = Math.floor(leg.line) + 1, over = r.value >= need;
-      const who = leg.pick === "draw" ? "draw" : `${leg.pick === "home" ? leg.home : leg.away} ahead`;
-      const goals = leg.side === "under" ? (over ? "gone over" : `under ${fmt(leg.line)} ✓`)
-        : over ? `over ${fmt(leg.line)} ✓` : `${r.value} of ${need} goals`;
-      return `${r.ahead ? `${who} ✓` : `${leg.pick === "draw" ? "not level" : `${who.replace(/ ahead$/, "")} not ahead`}`} · ${goals}`;
-    }
-    if (leg.type === "gibh" && r.halves) {
-      const [f, s] = r.halves;
-      return `1st half ${f > 0 ? "✓" : "–"} · 2nd half ${s > 0 ? "✓" : "–"}`;
-    }
-    if (leg.type === "half_spec" && r.halfCorners !== undefined) {
-      const needG = leg.goals ?? 1, needC = leg.corners ?? 3, g = r.halfGoals, c = r.halfCorners;
-      return `${g >= needG ? "goal ✓" : "no goal yet"} · corners ${c >= needC ? `${c} ✓` : `${c} of ${needC}`}`;
-    }
-    if (leg.type === "corners_half" && r.corners) {
-      const [f, s] = r.corners, need = leg.min || 3;
-      return `corners: 1st half ${f}${f >= need ? " ✓" : ""} · 2nd half ${s}${s >= need ? " ✓" : ""} (${need}+ each)`;
-    }
-    return "";
-  }
-
   // The relay's matches, in parseSoccerBoard's shape, with the half scores
   // attached (LiveScore sends them with the score, so no summary is needed).
   const LS_DONE = new Set(["FT", "AET", "AP"]);
@@ -437,6 +405,10 @@
     if (LS_DONE.has(s)) return { state: "post", off: false };
     if (!s || s === "NS" || /^\d{1,2}:\d{2}$/.test(s)) return { state: "pre", off: false };
     return { state: "in", off: false };  // "23'", "45+2'", "HT", "ET" ...
+  }
+  function relayKickoff(text) {  // "20261226150000", UTC
+    const m = /^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)/.exec(text || "");
+    return m ? Date.UTC(m[1], m[2] - 1, m[3], m[4], m[5]) : null;
   }
   function parseRelay(json) {
     const matches = [];
@@ -453,7 +425,7 @@
         id: `ls-${r.id}`, slug: `ls:${r.league}`,
         home: { name: r.home, short: short(r.home), score: h90 }, away: { name: r.away, short: short(r.away), score: a90 },
         state, off, final: state === "post", period,
-        name: r.status === "HT" ? "STATUS_HALFTIME" : "",
+        name: r.status === "HT" ? "STATUS_HALFTIME" : "", kickoff: relayKickoff(r.kickoff),
         detail: state === "pre" ? "" : r.status,
         // Before half time LiveScore has no HT score yet: the first half is the score so far.
         halves: ht && firstDone ? [[r.homeHT, r.awayHT], [h90 - r.homeHT, a90 - r.awayHT]]
@@ -485,22 +457,208 @@
     });
   }
 
-  // How a bet's legs are laid out: what's still to be decided at the top (in
-  // play and short of the line, then in play and there, then not started),
-  // then lost legs, then won, then void. Slip order within each group.
-  const LEG_GROUP = { lost: "lost", won: "won", void: "void" };
-  const OPEN_RANK = { losing: 0, winning: 1, unknown: 2, pending: 3 };
-  function groupLegs(legs) {
-    const groups = { open: [], lost: [], won: [], void: [] };
-    for (const l of legs) groups[LEG_GROUP[l.status] || "open"].push(l);
-    groups.open.sort((a, b) => (OPEN_RANK[a.status] ?? 2) - (OPEN_RANK[b.status] ?? 2));
-    return groups;
+  // ── How a bet is shown on My bets ──
+  const SETTLED = new Set(["won", "lost", "void"]);
+  const inPlay = r => ((r.match || r.game || {}).state) === "in";
+  const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+  // One row per match. A "goal and corners in each half" game is two legs (so
+  // each half settles on its own); on the page they are one row with two parts.
+  function betRows(legs) {
+    const rows = [], games = {};
+    for (const l of legs) {
+      const key = l.leg.type === "half_spec" && `${l.leg.date}|${l.leg.home}|${l.leg.away}`;
+      if (key && games[key]) { games[key].push(l); continue; }
+      const parts = [l];
+      if (key) games[key] = parts;
+      rows.push(parts);
+    }
+    return rows.map(parts => {
+      if (parts[0].leg.type !== "half_spec") return { ...parts[0], parts };
+      parts.sort((a, b) => a.leg.half - b.leg.half);
+      return { ...parts[0], parts, status: halvesStatus(parts.map(p => p.status)) };
+    });
+  }
+  function halvesStatus(s) {
+    if (s.includes("lost")) return "lost";
+    if (s.every(x => x === "won" || x === "void")) return s.includes("won") ? "won" : "void";
+    if (s.includes("unknown")) return "unknown";
+    if (s.every(x => x === "pending")) return "pending";
+    // A half in progress that isn't there yet needs something; one that's done
+    // with the other half to come is on course.
+    return s.includes("losing") || s.includes("winning") ? "losing" : "winning";
+  }
+
+  // What an undecided row still needs, in a few words. ok: nothing right now.
+  // have/want: goals so far and goals wanted, for the row's two dots.
+  function rowNeed(r) {
+    const leg = r.leg, v = r.value, m = r.match;
+    if (SETTLED.has(r.status) || r.status === "pending" || r.status === "unknown") return { text: "", ok: r.status === "won" };
+    const good = (text = "On course") => ({ text, ok: true }), short = (text, more) => ({ text, ok: false, ...more });
+    const halfTime = !!m && m.name === "STATUS_HALFTIME", secondHalf = !!m && m.period >= 2 && !halfTime;
+    if (leg.sport === "soccer") {
+      const want = Math.floor(leg.line) + 1, more = want - v;
+      if (leg.type === "goals") {
+        if (leg.side === "under") return good(more > 1 ? `Room for ${more - 1} more` : "No more goals");
+        return short(plural(more, "more goal"), { have: v, want });
+      }
+      if (leg.type === "btts") {
+        if (leg.side === "no") return good();
+        const h = m.home.score > 0, a = m.away.score > 0;
+        return short(h || a ? `${h ? leg.away : leg.home} to score` : "Both to score");
+      }
+      if (leg.type === "result") return r.status === "winning" ? good() : short(leg.pick === "draw" ? "Needs a draw" : "Needs to win");
+      if (leg.type === "result_goals") {
+        if (r.status === "winning") return good();
+        if (leg.side === "under" || more <= 0) return short(leg.pick === "draw" ? "Needs a draw" : "Needs to win");
+        if (r.ahead) return short(plural(more, "more goal"));
+        if (leg.pick === "draw") return short(`Draw, ${plural(more, "goal")}`);
+        // Goals the pick needs just to lead may already take the match over the line.
+        const mine = leg.pick === "home" ? m.home.score : m.away.score, theirs = v - mine;
+        return short(theirs - mine + 1 >= more ? "Needs to win" : `Win, ${plural(more, "goal")}`);
+      }
+      if (leg.type === "gibh") {
+        if (r.halves && r.halves[0] > 0 && !secondHalf) return good("1st half done");
+        return short("Goal this half");
+      }
+      if (leg.type === "half_spec") {
+        const now = !halfTime && r.parts.find(p => p.status === "losing" || p.status === "winning");
+        if (!now) return good(secondHalf ? "On course" : "1st half done");
+        const g = (now.leg.goals ?? 1) - now.halfGoals, c = (now.leg.corners ?? 3) - now.halfCorners;
+        return short([g > 0 && plural(g, "goal"), c > 0 && plural(c, "corner")].filter(Boolean).join(", "));
+      }
+      if (leg.type === "corners_half" && r.corners) {
+        const c = (leg.min || 3) - r.corners[secondHalf ? 1 : 0];
+        return c > 0 ? short(plural(c, "corner")) : good("1st half done");
+      }
+      return short("");
+    }
+    if (leg.type === "moneyline") return v > 0 ? good(`Up by ${v}`) : short(v ? `Down by ${-v}` : "Level");
+    if (leg.type === "anytime_td") return short("Needs a TD");
+    if (leg.side === "under") {
+      const room = Math.ceil(leg.line) - 1 - v;
+      return good(room > 0 ? `Room for ${fmt(room)}` : "No more");
+    }
+    return short(`${fmt(Math.floor(leg.line) + 1 - v)} more`);
+  }
+
+  // For bets judged half by half: is this match's first half in the bag?
+  const BY_HALF = new Set(["half_spec", "gibh", "corners_half"]);
+  function firstHalfDone(r) {
+    if (r.status === "won") return true;
+    if (r.leg.type === "half_spec") return r.leg.half !== 2 && r.parts[0].status === "won";
+    return r.leg.type === "gibh" ? !!r.halves && r.halves[0] > 0 : !!r.corners && r.corners[0] >= (r.leg.min || 3);
+  }
+
+  // How full the row's piece of the bet's strip is, 0 to 1.
+  function rowProgress(r) {
+    if (r.status === "won") return 1;
+    if (!inPlay(r)) return 0;
+    const need = rowNeed(r), leg = r.leg;
+    if (need.want) return r.value / need.want;
+    if (leg.type === "half_spec") {
+      return r.parts.reduce((sum, p) => sum + (p.status === "won" ? 1 : p.halfCorners === undefined ? 0
+        : Math.min(p.halfGoals / (p.leg.goals ?? 1), 1) / 2 + Math.min(p.halfCorners / (p.leg.corners ?? 3), 1) / 2), 0) / r.parts.length;
+    }
+    if (need.ok) return BY_HALF.has(leg.type) ? 0.5 : 1;
+    if ((leg.type === "player" || leg.type === "total") && leg.side !== "under") return Math.min(1, r.value / leg.line);
+    return leg.type === "gibh" || leg.type === "corners_half" ? (r.match.period >= 2 ? 0.5 : 0) : r.ahead || leg.type === "btts" && r.value > 0 ? 0.5 : 0;
+  }
+
+  // Bets whose legs are only safe at the final whistle (a win, an under) count
+  // what's on course; the rest count what has landed for good.
+  const LAST_WHISTLE = new Set(["result", "result_goals", "moneyline"]);
+  const lastWhistle = leg => LAST_WHISTLE.has(leg.type) || leg.side === "under" || (leg.type === "btts" && leg.side === "no");
+  function betCount(rows) {
+    const counted = rows.filter(r => r.status !== "void");
+    const won = counted.filter(r => r.status === "won").length;
+    const course = counted.some(r => lastWhistle(r.leg));
+    const ok = counted.filter(r => inPlay(r) && rowNeed(r).ok).length;
+    return { n: course ? won + ok : won, of: counted.length, won, course: course && won < counted.length };
+  }
+
+  // The bet's name from its legs: "Over 1.5 goals" says more than "Football
+  // Accumulator". uniform: every leg is that same market, so rows needn't repeat it.
+  const MARKET = {
+    goals: leg => `${leg.side === "under" ? "Under" : "Over"} ${fmt(leg.line)} goals`,
+    btts: leg => (leg.side === "no" ? "Both teams to score: no" : "Both teams to score"),
+    result: () => "Match winners",
+    result_goals: leg => `Win and ${leg.side} ${fmt(leg.line)} goals`,
+    gibh: () => "Goal in both halves",
+    corners_half: leg => `${leg.min || 3}+ corners each half`,
+    half_spec: leg => `${(leg.goals ?? 1) === 1 ? "Goal" : `${leg.goals} goals`} and ${leg.corners ?? 3} corners each half`,
+  };
+  function betName(bet, rows) {
+    const names = new Set(rows.map(r => (r.leg.sport === "soccer" && MARKET[r.leg.type] ? MARKET[r.leg.type](r.leg) : null)));
+    const [name] = names;
+    if (names.size === 1 && name) {
+      const n = rows.length;
+      return { title: name, fold: n === 1 ? "single" : n === 2 ? "double" : n === 3 ? "treble" : `${n}-fold`, uniform: true };
+    }
+    const title = bet.kind === "Football Accumulator" ? "Mixed football acca" : bet.kind === "Accumulator" ? "NFL acca" : bet.kind || "Bet";
+    return { title, fold: /accumulator/i.test(bet.kind) ? `${rows.length}-fold` : plural(rows.length, "leg"), uniform: false };
+  }
+
+  // What a row is called in a sentence.
+  function rowName(r) {
+    const leg = r.leg;
+    if (leg.sport === "soccer") {
+      if (leg.type === "result" || leg.type === "result_goals") return leg.pick === "home" ? leg.home : leg.pick === "away" ? leg.away : `${leg.home} v ${leg.away}`;
+      return `${leg.home} v ${leg.away}`;
+    }
+    return leg.player || leg.team || (leg.game || "").replace("@", " @ ") || leg.label || "a leg";
+  }
+  function nameList(rows, most = 2) {
+    if (rows.length > most) return `${rows.length} legs`;
+    return rows.map(rowName).join(" and ");
+  }
+
+  // The line beside the count: what stands between the bet and winning.
+  // clock(timestamp) -> "15:00".
+  function betSay(rows, clock) {
+    const count = betCount(rows), bits = [];
+    const open = rows.filter(r => !SETTLED.has(r.status));
+    const short = open.filter(r => inPlay(r) && r.status !== "unknown" && !rowNeed(r).ok);
+    const early = open.some(r => inPlay(r) && r.match && (r.match.period < 2 || r.match.name === "STATUS_HALFTIME"));
+    if (early && rows.every(r => BY_HALF.has(r.leg.type))) {
+      bits.push(`${rows.filter(r => r.status !== "void" && firstHalfDone(r)).length} of ${count.of} through the 1st half`);
+    } else if (short.length && short.every(r => rowNeed(r).want)) {
+      const by = {};
+      for (const r of short) { const n = rowNeed(r).want - r.value; by[n] = (by[n] || 0) + 1; }
+      const words = ["", "one", "two", "three", "four", "five"];
+      bits.push(Object.keys(by).sort((a, b) => a - b).map((n, i) =>
+        `${by[n]} need${by[n] === 1 ? "s" : ""} ${words[n] || n}${i ? "" : n === "1" ? " goal" : " goals"}`).join(", "));
+    } else if (short.length) bits.push(short.length <= 2 ? `Waiting on ${nameList(short)}` : `${short.length} still need something`);
+    const later = open.filter(r => r.status === "pending");
+    const times = later.map(r => (r.match || r.game || {}).kickoff).filter(Boolean).sort((a, b) => a - b);
+    if (later.length) {
+      bits.push(!times.length ? `${later.length} not started`
+        : times[0] === times[times.length - 1] ? `${later.length} at ${clock(times[0])}` : `${later.length} to start, next ${clock(times[0])}`);
+    }
+    const lostSight = groupRows(open).unknown.length;
+    if (lostSight) bits.push(`${lostSight} to check yourself`);
+    const togo = count.of - count.won;
+    return { head: count.course ? (count.n === count.of ? "all on course" : "on course") : togo ? `${togo} to go` : "landed", detail: bits.slice(0, 2).join(", ") };
+  }
+
+  // Rows by where they stand: in play (short of the line first), can't be
+  // followed, not started (by kick-off), lost, won, void. Slip order within each.
+  function groupRows(rows) {
+    const g = { play: [], unknown: [], later: [], lost: [], won: [], void: [] };
+    for (const r of rows) {
+      g[SETTLED.has(r.status) ? r.status : r.status === "pending" ? "later" : inPlay(r) && r.leg.type !== "other" ? "play" : "unknown"].push(r);
+    }
+    g.play.sort((a, b) => rowNeed(a).ok - rowNeed(b).ok);
+    const at = r => (r.match || r.game || {}).kickoff || Infinity;
+    g.later.sort((a, b) => (at(a) === at(b) ? 0 : at(a) - at(b)));
+    return g;
   }
 
   const api = { STATS, nameKey, parseScoreboard, parseBoxscore, findPlayer, statValue, touchdowns,
-    evaluateLeg, evaluateBet, progressText,
+    evaluateLeg, evaluateBet,
     GOALS_LEAGUES, RELAY_LEAGUES, RELAY_SLUGS, SEARCH_LEAGUES, parseRelay, clubScore, parseSoccerBoard, findMatch, soccerHalves, soccerLegNeedsSummary,
-    evaluateSoccerLeg, soccerProgress, goalsPageBets, groupLegs };
+    evaluateSoccerLeg, goalsPageBets,
+    betRows, rowNeed, rowProgress, betCount, betName, betSay, rowName, nameList, groupRows, inPlay, MARKET };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.TrackerCore = api;
 })(typeof window !== "undefined" ? window : globalThis);

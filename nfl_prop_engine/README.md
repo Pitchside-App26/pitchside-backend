@@ -16,22 +16,27 @@ check it. The projection and ranking still run and are logged, for interest.
 
 ## My bets: the live bet tracker (site/tracker.html)
 
-Dan's one bookmark for bets. The top of the page has the two ways in:
-**Upload a bet slip** (opens the bet-slip issue form; NFL or football, any
-bookmaker) and **Log an Over 1.5 acca** (the goals report). Below them, a
-page that follows placed bets in real time, leg by leg: each leg's live
-figure against its line with a progress bar, the game's score and clock,
-and the bet settled as legs land or fail. Live data comes straight from
-ESPN's public NFL scoreboard and game summary JSON, fetched by the phone
-(no key; the API allows cross-origin requests), every 30 seconds while a
-game is on.
+Dan's one bookmark for bets: a page that follows placed bets in real time,
+one card per bet. Each card counts the legs that have landed (or are on
+course, for wins and unders, which are only safe at full time), says what
+is still needed, and lists only the matches still to be decided, with the
+ones that need something first. Landed legs and matches yet to kick off
+fold into one line; settled bets shrink to one line under "Finished".
+**Add bet** has the ways in: upload a slip (opens the bet-slip issue form;
+NFL or football, any bookmaker), the goals report and the NFL fun slips.
+Live data comes from ESPN's public JSON and LiveScore through the relay
+(`relay/README.md`), every 30 seconds while a game is on. If the feeds
+can't be reached the page says so and shows when its scores are from.
+
+- It follows the phone's light or dark setting, and can be added to the home
+  screen as an app (`tracker.webmanifest`, `icons/`).
 
 - **A confirmed bet slip goes on the tracker by itself** (since 15 Nov):
   replying **confirm** on a bet-slip issue also runs `tracker_bets.py`, which
   writes the slip to `bets.json` and republishes the page (no odds credits).
   Each leg's game comes from the game written on the slip, the team backed,
   or the player's roster team. Legs the tracker can't follow (spreads, first
-  TD scorer, a game it can't find) are kept and shown as "not tracked". A
+  TD scorer, a game it can't find) are kept and listed "to check yourself". A
   re-confirmed slip replaces its earlier version; bets drop off 10 days
   after their last game. The slip reader also handles moneylines, game
   totals, milestones ("60+ yards" = over 59.5) and any bookmaker.
@@ -60,7 +65,7 @@ game is on.
   results log, or the slip reading posted on the issue (the stake x odds vs
   returns check still runs, without naming amounts). The upload form asks
   him to cover them on the screenshot. On My bets he can add a stake per bet
-  ("Add your stake"), saved in that browser only (`my-stakes-v1`).
+  ("Add stake"), saved in that browser only (`my-stakes-v1`).
 - **Football leg prices:** each confirmed football leg's price goes to
   `football_goals/data/placed_legs.csv` (`price_log.py`; no stakes), so the
   goals report can test prices against its ratings. A re-confirm replaces
