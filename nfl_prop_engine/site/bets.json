@@ -2,6 +2,65 @@
   "note": "Bets shown on tracker.html. Each leg's game is ESPN's AWAY@HOME abbreviations; stat names are in tracker-core.js.",
   "bets": [
     {
+      "id": "issue-95-slip-1",
+      "book": "Sky Bet",
+      "kind": "Accumulator",
+      "odds": "",
+      "dates": [
+        "20261227"
+      ],
+      "legs": [
+        {
+          "type": "player",
+          "game": "TB@ATL",
+          "player": "Sean Tucker",
+          "stat": "carries",
+          "side": "over",
+          "line": 19.5
+        },
+        {
+          "type": "player",
+          "game": "ARI@NO",
+          "player": "Chris Olave",
+          "stat": "receptions",
+          "side": "over",
+          "line": 5.5
+        },
+        {
+          "type": "player",
+          "game": "CAR@PIT",
+          "player": "Bryce Young",
+          "stat": "passingYards",
+          "side": "over",
+          "line": 228.5
+        },
+        {
+          "type": "player",
+          "game": "CLE@BAL",
+          "player": "Shedeur Sanders",
+          "stat": "passingYards",
+          "side": "over",
+          "line": 209.5
+        },
+        {
+          "type": "player",
+          "game": "LAC@MIA",
+          "player": "Justin Herbert",
+          "stat": "rushingYards",
+          "side": "over",
+          "line": 20.5
+        },
+        {
+          "type": "player",
+          "game": "NE@NYJ",
+          "player": "Braelon Allen",
+          "stat": "rushingYards",
+          "side": "over",
+          "line": 58.5
+        }
+      ]
+    },
+    {
       "id": "issue-92-slip-1",
       "book": "Sky Bet",
       "kind": "Football Accumulator",
