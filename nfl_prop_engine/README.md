@@ -30,6 +30,11 @@ can't be reached the page says so and shows when its scores are from.
 
 - It follows the phone's light or dark setting, and can be added to the home
   screen as an app (`tracker.webmanifest`, `icons/`).
+- **Alerts (being tried out since 27 Dec):** the bell turns on notifications
+  and runs a delivery test: four alerts over an hour, sent by the relay
+  (`relay/alerts.js`) and shown by `site/alerts-sw.js`, with how late each
+  one arrived. Alerts about bets come next, if a locked phone gets them in
+  time.
 
 - **A confirmed bet slip goes on the tracker by itself** (since 15 Nov):
   replying **confirm** on a bet-slip issue also runs `tracker_bets.py`, which
