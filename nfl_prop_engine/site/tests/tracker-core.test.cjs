@@ -435,3 +435,66 @@ test("at half-time a half-by-half bet says how many games are through, not what'
   assert.deepEqual(rows.map(r => T.rowNeed(r)), [{ text: "1st half done", ok: true }, { text: "1 goal, 3 corners", ok: false }]);
   assert.equal(T.betSay(rows, () => "").detail, "1 of 2 through the 1st half");
 });
+
+// ── Bet builders ──
+// ESPN's match summary, cut down (shape checked on Coventry v Chelsea, 27 Dec 2026).
+function builderSummary() {
+  const player = (name, stats, extra = {}) => ({ starter: true, subbedIn: false, subbedOut: false, athlete: { displayName: name },
+    stats: Object.entries({ totalShots: 0, shotsOnTarget: 0, foulsCommitted: 0, foulsSuffered: 0, totalGoals: 0, goalAssists: 0, ...stats }).map(([k, value]) => ({ name: k, value })), ...extra });
+  const team = (homeAway, corners, yellows) => ({ homeAway, statistics: [{ name: "wonCorners", displayValue: String(corners) }, { name: "yellowCards", displayValue: String(yellows) }, { name: "redCards", displayValue: "0" }] });
+  const off = by => ({ subbedOut: true, subbedOutFor: { athlete: { displayName: by } } });
+  return { boxscore: { teams: [team("home", 5, 1), team("away", 1, 0)] }, rosters: [{ homeAway: "home", roster: [
+    player("João Pedro", { totalShots: 4, shotsOnTarget: 2, goalAssists: 1 }),
+    player("Victor Torp", { foulsCommitted: 1 }, off("Caleb Yirenkyi")),
+    player("Caleb Yirenkyi", {}, { starter: false, subbedIn: true, ...off("Third Man") }),
+    player("Third Man", { foulsCommitted: 1 }, { starter: false, subbedIn: true }),
+    player("Bench Warmer", {}, { starter: false })] }] };
+}
+const builderMatch = (extra = {}) => ({ id: "1", slug: "eng.1", state: "in", period: 2, name: "", final: false, home: { name: "Coventry", score: 1 }, away: { name: "Chelsea", score: 0 }, ...extra });
+const builder = (leg, extra, summary = builderSummary()) => T.evaluateSoccerLeg({ sport: "soccer", side: "over", line: 0.5, home: "Coventry", away: "Chelsea", ...leg },
+  builderMatch(extra), null, null, summary && T.soccerStats(summary));
+const done = { state: "post", final: true };
+
+test("bet builder: player stats, accents and all", () => {
+  const p = (player, stat, line = 0.5, extra = {}) => builder({ type: "player_stat", player, stat, line }, extra);
+  assert.deepEqual([p("Joao Pedro", "sot").status, p("Joao Pedro", "sot").value], ["won", 2]);
+  assert.equal(p("Joao Pedro", "score_assist").status, "won");
+  assert.equal(p("Joao Pedro", "fouls").status, "losing");
+  assert.equal(p("Joao Pedro", "fouls", 0.5, done).status, "lost");
+  assert.equal(p("Someone Else", "shots").note, "not in the squad");
+  assert.equal(p("Bench Warmer", "shots").note, "on the bench");
+  assert.equal(p("Bench Warmer", "shots", 0.5, done).status, "void");
+  assert.equal(need({ type: "player_stat", stat: "shots", side: "over", line: 5.5 }, p("Joao Pedro", "shots", 5.5)), "2 more shots");
+});
+
+test("Sub On Play On carries the bet to the replacement, and the next one; without it the leg is over", () => {
+  const torp = sub => builder({ type: "player_stat", player: "Victor Torp", stat: "fouls", line: 1.5, sub });
+  assert.deepEqual([torp(true).status, torp(true).value, torp(true).sub], ["won", 2, "Third Man"]);
+  assert.deepEqual([torp(false).status, torp(false).value], ["lost", 1]);
+});
+
+test("bet builder: match corners and both teams carded", () => {
+  const corners = (line, extra) => builder({ type: "match_stat", stat: "corners", line }, extra);
+  assert.equal(corners(5.5).status, "won");
+  assert.equal(corners(6).status, "losing");
+  assert.deepEqual([corners(6, done).status, corners(6, done).note], ["lost", "exactly 6"]);
+  const cards = builder({ type: "both_carded" });
+  assert.equal(cards.status, "losing");
+  assert.equal(need({ type: "both_carded", home: "Coventry", away: "Chelsea" }, cards), "Chelsea card");
+});
+
+test("a league whose stats are all zeros is never settled on them (National League, 26 Dec 2026)", () => {
+  const empty = builderSummary();
+  for (const p of empty.rosters[0].roster) for (const s of p.stats) s.value = 0;
+  const leg = { type: "player_stat", player: "Joao Pedro", stat: "shots" };
+  assert.deepEqual([builder(leg, done, empty).status, builder(leg, done, empty).note], ["unknown", "no player stats here"]);
+  assert.equal(builder(leg, { period: 1 }, empty).status, "losing");   // early on, 0 is just 0
+  assert.equal(builder(leg, { slug: "ls:north" }, null).status, "unknown");
+});
+
+test("a bet builder's score is shown once", () => {
+  const leg = home => ({ leg: { sport: "soccer", date: "20261227", home, away: "x" } });
+  assert.equal(T.oneMatch([leg("a"), leg("a")]), true);
+  assert.equal(T.oneMatch([leg("a"), leg("b")]), false);
+  assert.equal(T.oneMatch([leg("a")]), false);
+});

@@ -41,8 +41,21 @@ STATUS_MARKER = "<!-- bet-slip-status -->"
 TEAM_MARKETS = ("moneyline", "game_total")
 # Football (soccer) markets the tracker can follow live.
 FOOTBALL_MARKETS = ("match_goals", "btts", "match_result", "goal_both_halves", "goal_corners_each_half",
-                    "result_and_goals")
-MARKET_KEYS = [*ALL_MARKETS.keys(), "player_anytime_td", *TEAM_MARKETS, *FOOTBALL_MARKETS, "other"]
+                    "result_and_goals", "both_teams_carded", "match_corners", "match_cards")
+# Football player bets, mostly from bet builders: what the tracker calls each stat,
+# and how it reads on the issue.
+FOOTBALL_PLAYER_MARKETS = {
+    "footballer_score_or_assist": ("score_assist", "to score or assist"),
+    "footballer_to_score": ("scorer", "to score"),
+    "footballer_to_assist": ("assist", "to assist"),
+    "footballer_shots": ("shots", "shots"),
+    "footballer_shots_on_target": ("sot", "shots on target"),
+    "footballer_fouls_committed": ("fouls", "fouls committed"),
+    "footballer_fouls_won": ("fouled", "fouls won"),
+    "footballer_carded": ("carded", "to be carded"),
+}
+MARKET_KEYS = [*ALL_MARKETS.keys(), "player_anytime_td", *TEAM_MARKETS, *FOOTBALL_MARKETS,
+               *FOOTBALL_PLAYER_MARKETS, "other"]
 SPORTS = ["nfl", "football"]
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LEG_SIDES = ["over", "under", "yes", "no", "other"]
@@ -77,8 +90,10 @@ LEG_SCHEMA = {
         "line": _nullable("number"),
         "odds": _nullable("string"),
         "bet_builder_group": _nullable("string"),
+        "sub_on": {"type": "boolean"},
     },
-    "required": ["player", "team", "event", "competition", "match_date", "market_text", "market", "side", "line", "odds", "bet_builder_group"],
+    "required": ["player", "team", "event", "competition", "match_date", "market_text", "market", "side", "line", "odds",
+                 "bet_builder_group", "sub_on"],
     "additionalProperties": False,
 }
 
@@ -137,14 +152,19 @@ NFL markets:
 - A milestone such as "60+ receiving yards" or "5+ receptions" is side over with line 0.5 below the number (59.5, 4.5).
 - team and event: fill them in only if the slip shows them. event is the game as written, e.g. "San Francisco 49ers @ Dallas Cowboys"; for a bet builder, the game shown for the group.
 
-Football (soccer) markets. player is "" for all of them; event is the match as written, home team first ("Stockport County v Bolton Wanderers"):
+Football (soccer) markets. player is "" except for the footballer_ ones; event is the match as written, home team first ("Stockport County v Bolton Wanderers"). A bet builder shows its match once, sometimes as two team names on separate lines at the top or bottom (the first is the home team): give every leg that event and date:
 - match_goals: total goals in the match, over/under ("Over 2.5 goals", "Over/Under 1.5"). side over/under, line the number.
 - btts: both teams to score. side yes/no, line null.
 - match_result: full-time result / match odds / 1X2. team is the team backed, or "Draw". side other, line null.
 - goal_both_halves: a goal in both halves / score in both halves (match, not one team). side yes/no, line null.
 - goal_corners_each_half: a goal in each half AND a number of corners in each half, as one selection (e.g. "A Goal in Each Half and 3+ Corners in Each Half"). side yes, line the corners needed in each half (3 for "3+").
 - result_and_goals: the full-time result AND total goals over/under, as one selection (e.g. "Full Time Result and O/U 1.5 Goals", "Arsenal to win & over 2.5 goals"). team is the team backed, or "Draw"; side over/under for the goals; line the goals number. If the slip doesn't show whether it is over or under, take it from the issue title or the bettor's notes; if they don't say either, side other, and say so in the hard-to-read notes.
-- other: anything else (handicaps, team goals, first scorer, cards, corners, half markets, double chance, and so on).
+- both_teams_carded: both teams to receive a card. side yes/no, line null.
+- match_corners, match_cards: total corners or cards in the match. side over/under, line the number exactly as shown ("Over 6 Corners" is line 6, "7+ corners" is line 6.5).
+- footballer_score_or_assist, footballer_to_score (anytime goalscorer), footballer_to_assist, footballer_carded: one player to do it. player is the name as shown, side yes, line null ("2+ goals" is side over, line 1.5).
+- footballer_shots, footballer_shots_on_target, footballer_fouls_committed, footballer_fouls_won (also "to be fouled"): one player's count. player is the name as shown, side over/under, line 0.5 below a "1+" style number (1+ is 0.5, 2+ is 1.5).
+- other: anything else (handicaps, team goals, first or last scorer, tackles, passes, offsides, one team's corners or cards, half markets, double chance, and so on).
+- sub_on: true only when that leg shows a "Sub On Play On", "Super Sub" or similar badge, meaning the bet passes to the player's replacement. false otherwise, and for every NFL leg.
 - competition: the league or cup as shown (e.g. "League One", "Scottish League Two", "National League North"), null if not shown.
 - match_date: the match date as YYYY-MM-DD if the slip shows it (e.g. "Sat 21 Nov", using the upload date to pick the year), or if the bettor's notes or correction give it; null otherwise.
 - For NFL legs, competition and match_date are null.
@@ -340,9 +360,13 @@ def _football_slip(slip_no: int, slip: dict, default_date: str | None, warnings:
         date = leg.get("match_date")
         if not (date and DATE_RE.match(date)):
             date, assumed = default_date, True
+        player = (leg.get("player") or "").strip() if leg["market"] in FOOTBALL_PLAYER_MARKETS else ""
+        if leg["market"] in FOOTBALL_PLAYER_MARKETS and not player:
+            warnings.append(f"Slip {slip_no} leg {leg_no}: couldn't read the player's name.")
         legs.append({
-            "player": "",
-            "player_raw": "",
+            "player": player,
+            "player_raw": player,
+            "sub_on": bool(leg.get("sub_on")) and bool(player),
             "team": leg.get("team"),
             "game": leg["event"],
             "competition": leg.get("competition"),
@@ -388,7 +412,8 @@ def _football_slip(slip_no: int, slip: dict, default_date: str | None, warnings:
 FOOTBALL_LABELS = {"match_goals": "Total goals", "btts": "Both teams to score",
                    "match_result": "Result", "goal_both_halves": "Goal in both halves",
                    "goal_corners_each_half": "Goal & corners in each half",
-                   "result_and_goals": "Result & total goals"}
+                   "result_and_goals": "Result & total goals", "both_teams_carded": "Both teams to be carded",
+                   "match_corners": "Match corners", "match_cards": "Match cards"}
 
 
 def _market_label(leg: dict) -> str:
@@ -411,6 +436,14 @@ def _market_label(leg: dict) -> str:
 
 
 def _bet_label(leg: dict) -> str:
+    if leg["market"] in FOOTBALL_PLAYER_MARKETS:
+        words, line = FOOTBALL_PLAYER_MARKETS[leg["market"]][1], leg["book_line"]
+        if leg["side"] in ("over", "under"):
+            count = "?" if line is None else f"{int(line) + 1}+" if leg["side"] == "over" else f"under {line:g}"
+            words = f"{count} {words}"
+        elif leg["side"] == "no":
+            words = f"not {words}"
+        return f"{leg['player'] or '?'}: {words}" + (" (sub plays on)" if leg.get("sub_on") else "")
     label = _market_label(leg)
     if leg["side"] in ("over", "under"):
         line = "?" if leg["book_line"] is None else f"{leg['book_line']:g}"

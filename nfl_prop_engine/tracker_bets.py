@@ -23,6 +23,7 @@ import re
 from datetime import date, datetime, timedelta
 from difflib import SequenceMatcher
 
+from bet_slips import FOOTBALL_PLAYER_MARKETS
 from config import ODDS_API_TEAM_NAME_TO_ABBR
 
 BETS_PATH = "site/bets.json"
@@ -107,7 +108,7 @@ def football_leg(leg: dict) -> tuple[dict | list[dict], str | None]:
     match = (leg.get("game") or "").strip()
     teams = MATCH_SPLIT.split(match, maxsplit=1)
     day = (leg.get("date") or "").replace("-", "") or None
-    label = " · ".join(x for x in (match, leg.get("market_text") or "") if x)
+    label = " · ".join(x for x in (match, leg.get("player") or "", leg.get("market_text") or "") if x)
     if len(teams) != 2 or not all(t.strip() for t in teams):
         return {"type": "other", "label": label, "note": "match not clear on the slip"}, day
     home, away = (t.strip() for t in teams)
@@ -132,6 +133,14 @@ def football_leg(leg: dict) -> tuple[dict | list[dict], str | None]:
                 half["league"] = relay
         corners = int(round(float(line)))
         return [{**half, "type": "half_spec", "half": h, "goals": 1, "corners": corners} for h in (1, 2)], day
+    if market in FOOTBALL_PLAYER_MARKETS and leg.get("player") and (side == "yes" or (side in ("over", "under") and line is not None)):
+        stat = {**base, "type": "player_stat", "player": leg["player"], "stat": FOOTBALL_PLAYER_MARKETS[market][0],
+                "side": "over" if side == "yes" else side, "line": 0.5 if side == "yes" else line}
+        return ({**stat, "sub": True} if leg.get("sub_on") else stat), day
+    if market == "both_teams_carded" and side == "yes":
+        return {**base, "type": "both_carded"}, day
+    if market in ("match_corners", "match_cards") and side in ("over", "under") and line is not None:
+        return {**base, "type": "match_stat", "stat": market.split("_")[1], "side": side, "line": line}, day
     pick = _pick(leg.get("team"), home, away)
     if market == "match_result" and pick:
         return {**base, "type": "result", "pick": pick}, day

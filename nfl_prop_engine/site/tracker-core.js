@@ -362,7 +362,9 @@
       }
     }
     for (const t of ((summary && summary.boxscore) || {}).teams || []) if (t.statistics && t.statistics.length) teams[t.homeAway] = figures(t.statistics);
-    return { players, teams };
+    // Some leagues (the National League, Dec 2026) list every stat as 0 all match.
+    const counted = Object.values(players).some(p => p.stats && (p.stats.totalShots || p.stats.foulsCommitted));
+    return { players, teams, counted };
   }
   function squadPlayer(players, wanted) {
     const found = findPlayer(players, wanted);
@@ -374,8 +376,10 @@
 
   function evaluateStatLeg(leg, base, stats) {
     const final = base.match.final;
+    if (base.match.slug.startsWith("ls:")) return { ...base, status: "unknown", note: "no player stats here" };
     if (/AET|PEN/.test(base.match.name)) return { ...base, status: "unknown", note: "went to extra time" };
     if (!stats) return { ...base, status: "unknown", note: "stats loading" };
+    if (!stats.counted && (final || base.match.period >= 2)) return { ...base, status: "unknown", note: "no player stats here" };
     const total = (figures, keys) => keys.reduce((sum, k) => sum + (figures[k] || 0), 0);
     if (leg.type === "both_carded") {
       if (!stats.teams.home || !stats.teams.away) return { ...base, status: "unknown", note: "no stats yet" };

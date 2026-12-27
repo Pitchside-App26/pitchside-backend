@@ -4,6 +4,7 @@ from datetime import date
 import pandas as pd
 import pytest
 
+import bet_slips
 from tracker_bets import Schedule, merge, publish, teams_in, tracker_bets
 
 GAMES = pd.DataFrame([
@@ -149,3 +150,39 @@ def test_result_and_goals_is_one_leg_that_needs_both():
     # over or under not shown, or no team: never guessed
     assert football_leg({**base, "team": "York City", "side": "other"})[0]["type"] == "other"
     assert football_leg({**base, "team": ""})[0]["type"] == "other"
+
+
+def _builder_leg(market, player="", side="over", line=None, sub_on=True, text="x"):
+    """One leg as the model returns it, from bet365's Man Utd v Nottm Forest bet builder (27 Dec 2026)."""
+    return {"player": player, "team": None, "event": "Man Utd v Nottm Forest", "competition": None, "match_date": "2026-12-27",
+            "market_text": text, "market": market, "side": side, "line": line, "odds": None, "bet_builder_group": "BB1", "sub_on": sub_on}
+
+
+def test_a_football_bet_builder_goes_from_the_slip_to_the_tracker():
+    legs = [_builder_leg("footballer_score_or_assist", "Bruno Fernandes", "yes"),
+            _builder_leg("footballer_shots_on_target", "Bryan Mbeumo", line=0.5),
+            _builder_leg("footballer_fouls_committed", "Xaver Schlager", line=1.5),
+            _builder_leg("footballer_fouls_won", "Liam Delap", line=0.5, sub_on=False),
+            _builder_leg("both_teams_carded", side="yes", sub_on=False),
+            _builder_leg("match_corners", line=6, sub_on=False),
+            _builder_leg("other", "Marcus Rashford", side="other", text="Player Tackles")]
+    draft = bet_slips.normalize({"is_bet_slip": True, "week": None, "unclear": None, "slips": [{
+        "sport": "football", "bet_type": "bet_builder", "bookmaker": "bet365", "stake_gbp": None, "total_odds": "20/1",
+        "potential_returns_gbp": None, "legs": legs}]}, None, None)
+    comment = bet_slips.render_draft_comment(draft)
+    for text in ("Bruno Fernandes: to score or assist (sub plays on)", "Xaver Schlager: 2+ fouls committed (sub plays on)",
+                 "Liam Delap: 1+ fouls won |", "Match corners over 6"):
+        assert text in comment, text
+    [bet] = tracker_bets(97, draft, SCHEDULE, {})
+    base = {"sport": "soccer", "date": "20261227", "home": "Man Utd", "away": "Nottm Forest"}
+    stat = {**base, "type": "player_stat", "side": "over"}
+    assert bet["kind"] == "Football Bet Builder"
+    assert bet["legs"][:6] == [
+        {**stat, "player": "Bruno Fernandes", "stat": "score_assist", "line": 0.5, "sub": True},
+        {**stat, "player": "Bryan Mbeumo", "stat": "sot", "line": 0.5, "sub": True},
+        {**stat, "player": "Xaver Schlager", "stat": "fouls", "line": 1.5, "sub": True},
+        {**stat, "player": "Liam Delap", "stat": "fouled", "line": 0.5},
+        {**base, "type": "both_carded"},
+        {**base, "type": "match_stat", "stat": "corners", "side": "over", "line": 6},
+    ]
+    assert bet["legs"][6]["type"] == "other"
