@@ -36,6 +36,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Bring in bets uploaded on My bets
+        continue-on-error: true
+        run: python pull_uploads.py nfl
+
       - name: Grade logged props against real results
         # No ODDS_API_KEY needed -- this only pulls real final stats from
         # nflverse to grade against, never calls the odds API.

@@ -497,4 +497,8 @@ test("a bet builder's score is shown once", () => {
   assert.equal(T.oneMatch([leg("a"), leg("a")]), true);
   assert.equal(T.oneMatch([leg("a"), leg("b")]), false);
   assert.equal(T.oneMatch([leg("a")]), false);
+  const other = label => ({ leg: { type: "other", label } });
+  assert.equal(T.oneMatch([other("Leeds v Hull · 2+ tackles"), { leg: { type: "goals", home: "Leeds", away: "Hull" } }]), true);
+  assert.equal(T.oneMatch([other("Leeds v Fulham · 2+ tackles"), { leg: { type: "goals", home: "Leeds", away: "Hull" } }]), false);
+  assert.equal(T.oneMatch([other("Special"), other("Special")]), false);
 });

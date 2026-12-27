@@ -154,6 +154,31 @@ def replace_slips_for_issue(
     return len(slips), n_legs
 
 
+_COMPARED = ("game", "player", "market", "market_text", "side", "book_line", "book_price", "bet_builder_group")
+
+
+def as_logged(slips: list[dict], week: int | None) -> list[tuple]:
+    """What logged_slips() gives back for these slips once they're logged."""
+    return [(week, i, slip["bet_type"], slip.get("total_odds_decimal"), *(leg.get(c) for c in _COMPARED))
+            for i, slip in enumerate(slips, start=1) for leg in slip["legs"]]
+
+
+def logged_slips(first_issue: int, db_path: str = RESULTS_DB_PATH) -> dict[int, list[tuple]]:
+    """{issue number: its logged legs}, for issue numbers from first_issue up."""
+    conn = _connect(db_path)
+    try:
+        rows = conn.execute(
+            f"""SELECT s.source_issue, s.week, s.slip_id, s.bet_type, s.total_odds_decimal, {", ".join("b." + c for c in _COMPARED)}
+                FROM bet_slips s JOIN prop_bets b ON b.acca_id = s.slip_id
+                WHERE s.source_issue >= ? ORDER BY s.source_issue, b.id""", (first_issue,)).fetchall()
+    finally:
+        conn.close()
+    out: dict[int, list[tuple]] = {}
+    for issue, week, slip_id, *rest in rows:
+        out.setdefault(issue, []).append((week, int(slip_id.rsplit("-", 1)[1]), *rest))
+    return out
+
+
 def record_closing_snapshot(
     week: int, closing: dict[tuple[str, str], tuple[float, float]], db_path: str = RESULTS_DB_PATH
 ) -> int:

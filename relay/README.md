@@ -60,10 +60,39 @@ copy. It only ever sends to the browsers' own push services. Pasting
 `lower-leagues-worker.js` by hand no longer works on its own because of this
 second file: deploy from GitHub. Tests: `node --test relay/tests/alerts.test.mjs`.
 
+## Bet slips
+
+`uploads.js` is behind **Add bet** on My bets. It passes the screenshots to
+Claude, streams the reading back, and keeps the bets Dan adds (a second Durable
+Object, free plan) for 60 days. Screenshots aren't kept or logged here. Stakes
+and returns are thrown away if they're ever sent: anyone can read the saved
+bets at `?uploads=1`, as they can `bets.json`.
+
+**Setting it up (once).** Until both secrets are there, My bets shows the
+GitHub upload instead.
+
+1. Make a key at <https://platform.claude.com/settings/keys>, named e.g.
+   `My bets`, and copy it.
+2. In Cloudflare open **Workers & Pages** -> `pitchside-live` -> **Settings**
+   -> **Variables and Secrets** -> **Add**. Add two, both of type **Secret**:
+   - `ANTHROPIC_API_KEY`: the key
+   - `UPLOAD_PASSCODE`: anything of 8 characters or more. My bets asks for it
+     once per phone. It stops strangers spending the Claude credit.
+3. Tap **Deploy**.
+
+Both survive later deploys. Changing the passcode signs every phone out.
+10 wrong passcodes from one address lock it out for an hour, and 60 readings a
+day is the most it will send to Claude.
+
+`slip-prompt.js` (what Claude is told, and the model) is made from
+`nfl_prop_engine/bet_slips.py`, which the GitHub upload uses too: change it
+there, then run `python export_reader.py` in `nfl_prop_engine/`. Tests:
+`node --test relay/tests/uploads.test.mjs`.
+
 ## Notes
 
-- The relay only ever answers the tracker's site
-  (`https://pitchside-app26.github.io`); other websites can't use it.
+- Browsers only let the tracker's site
+  (`https://pitchside-app26.github.io`) use the relay; other websites can't.
 - If LiveScore changes its feed, the tracker shows those legs as "match not
   found on the live feed" rather than anything wrong. The goals report uses
   the same feed for grading (`football_goals/sources/livescore.py`), so a

@@ -23,8 +23,8 @@ is still needed, and lists the legs. Up to 12 legs, each keeps its place from
 the slip and is ticked (or crossed) as it settles; in a longer acca the ones
 that need something come first and landed legs fold into one line. Matches yet
 to kick off are grouped by time; settled bets shrink to one line under "Finished".
-**Add bet** has the ways in: upload a slip (opens the bet-slip issue form;
-NFL or football, any bookmaker), the goals report and the NFL fun slips.
+**Add bet** has the ways in: upload a slip (NFL or football, any
+bookmaker), the goals report and the NFL fun slips.
 Live data comes from ESPN's public JSON and LiveScore through the relay
 (`relay/README.md`), every 30 seconds while a game is on. If the feeds
 can't be reached the page says so and shows when its scores are from.
@@ -37,6 +37,18 @@ can't be reached the page says so and shows when its scores are from.
   one arrived. Alerts about bets come next, if a locked phone gets them in
   time.
 
+- **Uploading on the page (since 27 Dec):** Add bet reads screenshots without
+  leaving My bets. `site/add-bet.js` is the screens; `site/slip-reader.js` turns
+  the reading into tracker legs by the same rules as `bet_slips.py` and
+  `tracker_bets.py` (`tests/slip_cases.json`, made by `tests/test_slip_cases.py`,
+  holds both to the same answers); `relay/uploads.js` passes the screenshots to
+  Claude and keeps the bets. Before a bet can be added, each match is looked up
+  on ESPN or LiveScore and each player in the two squads, and anything doubtful
+  is a question to tap. The stake and return stay on the phone. To change or
+  remove a bet later: tap its stake, then "Fix or remove this bet".
+  `pull_uploads.py` copies the bets into the results logs before each report and
+  grading run. Setup: `relay/README.md`, "Bet slips". The GitHub upload below
+  still works, and is what Add bet offers until the relay is set up.
 - **A confirmed bet slip goes on the tracker by itself** (since 15 Nov):
   replying **confirm** on a bet-slip issue also runs `tracker_bets.py`, which
   writes the slip to `bets.json` and republishes the page (no odds credits).

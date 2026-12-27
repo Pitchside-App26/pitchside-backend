@@ -15,7 +15,8 @@
 // whenever it changes on main; no pasting needed.
 
 import { Alerts } from "./alerts.js";
-export { Alerts };
+import { Uploads, uploads } from "./uploads.js";
+export { Alerts, Uploads };
 
 const ALLOWED_ORIGIN = "https://pitchside-app26.github.io";
 const CACHE_SECONDS = 30;
@@ -68,9 +69,10 @@ export function pickMatches(feed) {
 
 // ESPN pages the tracker reads. Browsers on the tracker's site get no CORS
 // permission from ESPN (seen 18 Dec 2026: every request blocked, though a
-// server's requests are answered), so they come through here. Only these four
-// shapes are passed on: this is not an open proxy.
-const ESPN_PATH = /^(soccer\/[a-z0-9._]{2,40}\/(scoreboard\?dates=\d{8}|summary\?event=\d{1,12})|football\/nfl\/(scoreboard\?dates=\d{8}|summary\?event=\d{1,12}))$/;
+// server's requests are answered), so they come through here. Only these three
+// pages are passed on (a day's scores or the NFL's current week, one match, one
+// club's squad): this is not an open proxy.
+const ESPN_PATH = /^(football\/nfl\/scoreboard$|(soccer\/[a-z0-9._]{2,40}|football\/nfl)\/(scoreboard\?dates=\d{8}|summary\?event=\d{1,12}|teams\/\d{1,8}\/roster)$)/;
 export const espnAllowed = path => ESPN_PATH.test(path);
 
 // [[home, away] 1st half, [home, away] 2nd half] corners, or null before kick-off.
@@ -96,7 +98,7 @@ export default {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: origin === ALLOWED_ORIGIN ? {
         "access-control-allow-origin": ALLOWED_ORIGIN, "access-control-allow-methods": "GET, POST",
-        "access-control-allow-headers": "content-type", "vary": "Origin" } : {} });
+        "access-control-allow-headers": "content-type, authorization", "access-control-max-age": "86400", "vary": "Origin" } : {} });
     }
     // POST ?alerts=1: alerts to the phone (alerts.js), for the tracker's page only.
     if (request.method === "POST" && new URL(request.url).searchParams.has("alerts")) {
@@ -107,6 +109,12 @@ export default {
       try { JSON.parse(text); } catch (e) { return respond({ error: "not JSON" }, 400, origin); }
       const answer = await env.ALERTS.get(env.ALERTS.idFromName("alerts")).fetch("https://alerts/", { method: "POST", body: text });
       return respond(await answer.json(), answer.status, origin, "no-store");
+    }
+    // ?uploads and ?read: bet slips uploaded on My bets (uploads.js).
+    const query = new URL(request.url).searchParams;
+    if (query.has("uploads") || (query.has("read") && request.method === "POST")) {
+      if (request.method === "POST" && origin !== ALLOWED_ORIGIN) return respond({ error: "not from the tracker" }, 403, origin);
+      return uploads(request, env, ctx, origin === ALLOWED_ORIGIN ? { "access-control-allow-origin": ALLOWED_ORIGIN, "vary": "Origin" } : {});
     }
     if (request.method !== "GET") return respond({ error: "GET only" }, 405, origin);
 

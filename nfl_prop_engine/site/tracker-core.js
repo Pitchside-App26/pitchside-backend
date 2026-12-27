@@ -53,7 +53,7 @@
       const comp = (event.competitions || [])[0] || {};
       const side = {};
       for (const c of comp.competitors || []) {
-        side[c.homeAway] = { team: c.team && c.team.abbreviation, score: Number(c.score) || 0 };
+        side[c.homeAway] = { id: c.team && c.team.id, team: c.team && c.team.abbreviation, score: Number(c.score) || 0 };
       }
       if (!side.home || !side.away) continue;
       const status = event.status || comp.status || {};
@@ -105,6 +105,13 @@
       return ps[ps.length - 1] === last && (!initial || ps[0][0] === initial);
     });
     return matches.length === 1 ? players[matches[0]] : null;
+  }
+
+  // A club's squad list, for checking names before a match: { "brock purdy": { name } }.
+  // ESPN groups NFL squads by unit; football squads are one list.
+  function parseSquad(json) {
+    const names = ((json && json.athletes) || []).flatMap(a => (a.items || [a])).map(a => a.displayName || a.fullName).filter(Boolean);
+    return Object.fromEntries(names.map(name => [nameKey(name), { name }]));
   }
 
   function statValue(player, stat) {
@@ -290,7 +297,7 @@
       const side = {};
       for (const c of comp.competitors || []) {
         const t = c.team || {};
-        side[c.homeAway] = { name: t.displayName || "", short: t.abbreviation || t.shortDisplayName || "",
+        side[c.homeAway] = { id: t.id, name: t.displayName || "", short: t.abbreviation || t.shortDisplayName || "",
           score: Number(c.score) || 0 };
       }
       if (!side.home || !side.away) continue;
@@ -711,9 +718,11 @@
   }
 
   // Every leg is on the same match (a bet builder): the score is shown once.
+  // A football leg that can't be followed names its match at the start of its label.
   function oneMatch(rows) {
-    const key = l => l.game || (l.home ? `${l.date}|${l.home}|${l.away}` : "");
-    return rows.length > 1 && !!key(rows[0].leg) && rows.every(r => key(r.leg) === key(rows[0].leg));
+    const key = l => l.game || (l.home ? `${l.date}|${l.home}|${l.away}` : ""), first = (rows.find(r => key(r.leg)) || {}).leg;
+    return rows.length > 1 && !!first && rows.every(({ leg }) => key(leg) === key(first)
+      || (leg.type === "other" && !key(leg) && !!first.home && (leg.label || "").startsWith(`${first.home} v ${first.away} · `)));
   }
 
   // What a row is called in a sentence.
@@ -772,7 +781,7 @@
     return g;
   }
 
-  const api = { STATS, nameKey, parseScoreboard, parseBoxscore, findPlayer, statValue, touchdowns,
+  const api = { STATS, nameKey, parseScoreboard, parseBoxscore, findPlayer, squadPlayer, parseSquad, statValue, touchdowns,
     evaluateLeg, evaluateBet,
     GOALS_LEAGUES, RELAY_LEAGUES, RELAY_SLUGS, SEARCH_LEAGUES, parseRelay, clubScore, parseSoccerBoard, findMatch, soccerHalves, soccerLegNeedsSummary,
     evaluateSoccerLeg, soccerStats, soccerLegNeedsStats, goalsPageBets,
