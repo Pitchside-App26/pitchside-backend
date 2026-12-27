@@ -1,0 +1,306 @@
+{
+ "locked_at": "2026-12-27T17:01+00:00",
+ "o15": {
+  "legs": [
+   [
+    "ENG5",
+    "Sutton",
+    "Southend"
+   ],
+   [
+    "ENG5",
+    "Halifax",
+    "Scunthorpe"
+   ],
+   [
+    "ENG5",
+    "Woking",
+    "Yeovil"
+   ],
+   [
+    "ENG6S",
+    "Braintree Town",
+    "Folkestone Invicta"
+   ],
+   [
+    "ENG6N",
+    "Spennymoor Town",
+    "Hebburn Town"
+   ],
+   [
+    "ENG5",
+    "Fylde",
+    "Gateshead"
+   ],
+   [
+    "ENG5",
+    "Hornchurch",
+    "Boreham Wood"
+   ],
+   [
+    "ENG5",
+    "Carlisle",
+    "Hartlepool"
+   ],
+   [
+    "ENG5",
+    "Tamworth",
+    "Kidderminster"
+   ],
+   [
+    "ENG6S",
+    "Farnham Town",
+    "Dorking Wanderers"
+   ],
+   [
+    "ENG6S",
+    "Torquay United",
+    "Salisbury FC"
+   ],
+   [
+    "ENG5",
+    "Altrincham",
+    "Barrow"
+   ],
+   [
+    "ENG6S",
+    "Maidenhead United",
+    "Walton and Hersham"
+   ],
+   [
+    "ENG6S",
+    "Chesham United",
+    "Slough Town"
+   ],
+   [
+    "ENG6S",
+    "Hampton & Richmond",
+    "Hemel Hempstead"
+   ],
+   [
+    "ENG6S",
+    "Dover Athletic",
+    "Ebbsfleet United"
+   ],
+   [
+    "ENG6N",
+    "Buxton",
+    "Radcliffe"
+   ],
+   [
+    "ENG6S",
+    "AFC Totton",
+    "Farnborough"
+   ]
+  ],
+  "reserves": [
+   [
+    "ENG6S",
+    "Horsham",
+    "Tonbridge Angels"
+   ],
+   [
+    "ENG6N",
+    "Merthyr Town",
+    "Brackley Town"
+   ],
+   [
+    "ENG6N",
+    "Hednesford",
+    "Chorley"
+   ],
+   [
+    "ENG6S",
+    "Billericay",
+    "Chelmsford City"
+   ],
+   [
+    "ENG5",
+    "Worthing",
+    "Aldershot"
+   ],
+   [
+    "ENG6S",
+    "Weston Super Mare",
+    "Truro City"
+   ]
+  ],
+  "below_line": []
+ },
+ "gibh": {
+  "legs": [
+   [
+    "ENG5",
+    "Woking",
+    "Yeovil"
+   ],
+   [
+    "ENG5",
+    "Worthing",
+    "Aldershot"
+   ],
+   [
+    "ENG5",
+    "Carlisle",
+    "Hartlepool"
+   ],
+   [
+    "ENG5",
+    "Hornchurch",
+    "Boreham Wood"
+   ],
+   [
+    "ENG5",
+    "Sutton",
+    "Southend"
+   ],
+   [
+    "ENG5",
+    "Halifax",
+    "Scunthorpe"
+   ]
+  ],
+  "reserves": [
+   [
+    "ENG5",
+    "Fylde",
+    "Gateshead"
+   ]
+  ],
+  "below_line": [
+   [
+    "ENG5",
+    "Tamworth",
+    "Kidderminster"
+   ]
+  ]
+ },
+ "o15_new": {
+  "legs": [
+   [
+    "ENG5",
+    "Halifax",
+    "Scunthorpe"
+   ],
+   [
+    "ENG5",
+    "Woking",
+    "Yeovil"
+   ],
+   [
+    "ENG5",
+    "Carlisle",
+    "Hartlepool"
+   ],
+   [
+    "ENG6S",
+    "Farnham Town",
+    "Dorking Wanderers"
+   ],
+   [
+    "ENG5",
+    "Hornchurch",
+    "Boreham Wood"
+   ],
+   [
+    "ENG6N",
+    "Buxton",
+    "Radcliffe"
+   ],
+   [
+    "ENG6S",
+    "Chesham United",
+    "Slough Town"
+   ],
+   [
+    "ENG5",
+    "Altrincham",
+    "Barrow"
+   ],
+   [
+    "ENG5",
+    "Sutton",
+    "Southend"
+   ],
+   [
+    "ENG6S",
+    "Braintree Town",
+    "Folkestone Invicta"
+   ],
+   [
+    "ENG6N",
+    "Hednesford",
+    "Chorley"
+   ],
+   [
+    "ENG6S",
+    "Billericay",
+    "Chelmsford City"
+   ],
+   [
+    "ENG6S",
+    "Maidenhead United",
+    "Walton and Hersham"
+   ],
+   [
+    "ENG6S",
+    "AFC Totton",
+    "Farnborough"
+   ],
+   [
+    "ENG6S",
+    "Dover Athletic",
+    "Ebbsfleet United"
+   ],
+   [
+    "ENG6S",
+    "Weston Super Mare",
+    "Truro City"
+   ],
+   [
+    "ENG5",
+    "Tamworth",
+    "Kidderminster"
+   ],
+   [
+    "ENG6N",
+    "Merthyr Town",
+    "Brackley Town"
+   ]
+  ],
+  "reserves": [
+   [
+    "ENG6N",
+    "Scarborough Athletic",
+    "Worksop Town"
+   ],
+   [
+    "ENG6N",
+    "Spennymoor Town",
+    "Hebburn Town"
+   ],
+   [
+    "ENG6N",
+    "Morecambe",
+    "Marine"
+   ],
+   [
+    "ENG6N",
+    "Bedford Town",
+    "King's Lynn Town"
+   ],
+   [
+    "ENG6S",
+    "Hampton & Richmond",
+    "Hemel Hempstead"
+   ],
+   [
+    "ENG6S",
+    "Horsham",
+    "Tonbridge Angels"
+   ]
+  ],
+  "below_line": [],
+  "locked_at": "2026-12-27T17:01+00:00"
+ }
+}
