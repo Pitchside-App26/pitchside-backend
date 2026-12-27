@@ -298,8 +298,9 @@ def test_a_football_slip_needs_no_nfl_week_and_goes_on_the_tracker_only(gh, tmp_
         pass  # table never created: nothing logged, as intended
     bet = json.load(open(gh.bets_path))["bets"][0]
     assert bet["kind"] == "Football Accumulator" and bet["book"] == "Spreadex" and bet["dates"] == ["20261121"]
+    price = draft["slips"][0]["legs"][0]["book_price"]
     assert bet["legs"][0] == {"sport": "soccer", "date": "20261121", "home": "Forfar Athletic", "away": "Spartans",
-                              "league": "ls:sco4", "type": "goals", "side": "over", "line": 2.5}
+                              "league": "ls:sco4", "type": "goals", "side": "over", "line": 2.5, "price": price}
     assert bet["legs"][1]["type"] == "btts" and bet["legs"][1]["league"] == "eng.3"
     assert "stake" not in bet and "returns" not in bet
     import csv

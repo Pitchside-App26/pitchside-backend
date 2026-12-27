@@ -32,7 +32,7 @@ export function missing(env) {
 const text = max => v => (typeof v === "string" ? v.slice(0, max) : null);
 const number = v => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const LEG = { sport: text(10), type: text(20), date: text(8), home: text(80), away: text(80), league: text(40), side: text(10), line: number,
-  pick: text(10), player: text(80), stat: text(30), sub: v => (v === true ? true : null), half: number, goals: number, corners: number,
+  pick: text(10), player: text(80), stat: text(30), sub: v => (v === true ? true : null), half: number, goals: number, corners: number, price: number,
   game: text(12), team: text(80), label: text(200), note: text(80) };
 const DRAFT_LEG = { player: text(80), player_raw: text(80), sub_on: v => v === true, team: text(80), game: text(170), competition: text(80), date: text(10),
   market: text(40), market_text: text(200), side: text(10), book_line: number, odds_text: text(20), book_price: number, bet_builder_group: text(20) };

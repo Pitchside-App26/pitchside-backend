@@ -116,6 +116,12 @@
   .lines .r b { color: var(--text); font-weight: 700; margin-left: 8px; }
   .note { border-top: 1px solid var(--line); padding: 12px 16px; font-size: 0.875rem; color: var(--sub); }
 
+  .chance { display: flex; align-items: center; gap: 12px; margin-top: 13px; }
+  .chance > b { font-size: 1.5rem; line-height: 1.1; font-weight: 750; font-stretch: 108%; letter-spacing: -0.02em; white-space: nowrap; }
+  .chance span { color: var(--sub); font-size: 0.8125rem; line-height: 1.35; display: block; }
+  .chance span b { color: var(--text); font-weight: 650; display: block; }
+  .pc { display: block; color: var(--sub); font-weight: 500; }
+
   .label { font-size: 0.9375rem; font-weight: 700; margin: 22px 4px 9px; }
   .past > summary { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 0 10px; align-items: center; padding: 13px 16px; cursor: pointer; list-style: none; }
   .past { margin-bottom: 8px; border-radius: 16px; }
@@ -230,7 +236,8 @@
   <div id="warn" role="status"></div>
   <main id="bets"></main>
   <footer>
-    Live scores from ESPN and LiveScore, every 30 seconds while a game is on. Football settles on 90 minutes.
+    Live scores from ESPN and LiveScore, every 15 seconds while a game is on. Football settles on 90 minutes.
+    The chance of winning is an estimate from the odds before kick-off, the score, red cards and the time left.
     This page is a guide: your bookmaker's rules decide.
   </footer>
 </div>
@@ -280,18 +287,18 @@
 
 <!-- A fresh copy of the script on every load: GitHub Pages lets browsers keep files for
      10 minutes, which held back fixes during live games (1 Dec 2026). -->
-<script>const SCRIPTS = ["tracker-core", "slip-reader", "add-bet"]; for (const f of SCRIPTS) document.write('<script src="' + f + '.js?v=' + Date.now() + '"><\/script>');</script>
+<script>const SCRIPTS = ["tracker-core", "chance", "slip-reader", "add-bet"]; for (const f of SCRIPTS) document.write('<script src="' + f + '.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 (function () {
   "use strict";
-  const T = window.TrackerCore;
+  const T = window.TrackerCore, C = window.Chance;
   const ESPN = "https://site.api.espn.com/apis/site/v2/sports/football/nfl";
   const ESPN_SOCCER = "https://site.api.espn.com/apis/site/v2/sports/soccer";
   // The Cloudflare relay for National League North/South and Scottish League
   // One/Two (relay/README.md). Set it to "" to switch it off: those legs then
   // show "no live feed".
   const LOWER_LEAGUE_RELAY = "https://pitchside-live.hello-pitchside.workers.dev/";
-  const POLL_MS = 30000;
+  const POLL_MS = 15000;
   const SHOW_DAYS = 5;        // settled bets older than this drop off the page
   const NEWS_MS = 100e3;      // how long a goal or a landed leg stays picked out
   const isSoccer = leg => leg.sport === "soccer";
@@ -341,13 +348,13 @@
     try { const json = await getJsonOnce(url); now.ok++; return json; }
     catch (e) { now.failed++; throw e; }
   }
+  const viaRelay = url => (LOWER_LEAGUE_RELAY ? `${LOWER_LEAGUE_RELAY}?espn=${encodeURIComponent(url.slice(ESPN_ROOT.length))}` : url);
   async function getJsonOnce(url) {
     if (LOWER_LEAGUE_RELAY && url.startsWith(ESPN_ROOT)) {
-      const viaRelay = `${LOWER_LEAGUE_RELAY}?espn=${encodeURIComponent(url.slice(ESPN_ROOT.length))}`;
-      try { return await fetchJson(viaRelay); }
+      try { return await fetchJson(viaRelay(url)); }
       catch (e) {   // one more try a moment later before giving up on this round
         await new Promise(r => setTimeout(r, 1500));
-        try { return await fetchJson(viaRelay); } catch (e2) { /* fall through to ESPN */ }
+        try { return await fetchJson(viaRelay(url)); } catch (e2) { /* fall through to ESPN */ }
       }
     }
     return fetchJson(url);
@@ -423,7 +430,7 @@
     const pips = need.want && need.want <= 5 ? `<span class="pips" aria-hidden="true">${Array.from({ length: need.want }, (_, i) => `<i${i < need.have ? ' class="on"' : ""}></i>`).join("")}</span>` : "";
     const bar = (leg.type === "player" || leg.type === "total" || leg.type === "match_stat") && !pips && leg.side !== "under" && T.inPlay(r) && !landed
       ? `<span class="bar" aria-hidden="true"><i style="width:${Math.round(T.rowProgress(r) * 100)}%"></i></span>` : "";
-    const say = ICON[r.status] || esc(need.text || r.note || "");
+    const say = (ICON[r.status] || esc(need.text || r.note || "")) + legChance(r);
     return `<li class="leg ${cls}${news.fresh ? " new" : ""}">
         ${solo ? "" : `<span class="min${g.state === "in" ? "" : " done"}">${news.goal && !isPerson(leg) && !landed ? '<span class="tag">GOAL</span>' : ""}${minute(r)}</span>`}
         <span class="teams">${teams}</span><span class="score">${score}</span>
@@ -440,7 +447,7 @@
     const note = leg.type === "other" ? "Not followed live" : r.match || r.game ? r.note || "" : "Not on the live feed";
     if (r.status === "unknown") return `<li><span>${name}</span><span class="r">${esc(note)}</span></li>`;
     const score = r.status === "void" ? "Void" : g.state && g.state !== "pre" ? (isPerson(leg) || (solo && leg.type === "match_stat") ? (Number.isFinite(r.value) ? fmt(r.value) : "") : x ? `${x[1]}–${y[1]}` : "") : "";
-    return `<li><span>${name}</span><span class="r">${bits}${score !== "" ? `<b>${score}</b>` : ""}${r.status === "won" ? ICON.won : ""}</span></li>`;
+    return `<li><span>${name}</span><span class="r">${bits}${legChance(r, true)}${score !== "" ? `<b>${score}</b>` : ""}${r.status === "won" ? ICON.won : ""}</span></li>`;
   }
 
   // ── Folding ──
@@ -554,10 +561,72 @@
     const on = g.state === "in" || g.state === "post";
     return `<div class="match"><span>${esc(x[0])} ${on ? `${x[1]}–${y[1]}` : isSoccer(r.leg) ? "v" : "@"} ${esc(y[0])}</span>${on ? `<span class="min${g.state === "in" ? "" : " done"}">${minute(r).replace("<br>", " ")}</span>` : ""}</div>`;
   }
+  // ── The chance of winning from here (chance.js) ──
+  const odds = {};      // match id -> its odds before kick-off, or null if ESPN doesn't have them
+  const goalsFor = {};  // the goals to expect of each side, worked out once per set of odds
+  const asking = new Set(), failed = new Set();
+  function expectedGoals(leg, match) {
+    const o = odds[match.id], key = o ? JSON.stringify(o) : leg.price ? `${leg.type}|${leg.side}|${leg.line}|${leg.pick}|${leg.price}` : "";
+    return key ? (goalsFor[key] ??= C.fromOdds(o) || C.fromPrice(leg, leg.price)) : null;
+  }
+  // ESPN drops a match's odds from its scoreboard at kick-off but keeps them in the match's own page:
+  // asked for once per match, after the scores are up.
+  async function loadOdds(results) {
+    const wanted = new Map();
+    for (const { rows, status } of results) for (const r of rows) {
+      const m = r.match;
+      if (!m || !C.rated(r.leg)) continue;
+      if (m.odds) odds[m.id] = m.odds;
+      else if (m.state === "pre" || m.slug.startsWith("ls:")) odds[m.id] ??= null;
+      else if ((!odds[m.id] && failed.has(m.id)) || (odds[m.id] === undefined && !asking.has(m.id))) {
+        if (status !== "won" && status !== "lost") wanted.set(m.id, m);
+      }
+    }
+    if (!wanted.size) return;
+    for (const id of wanted.keys()) asking.add(id);
+    await inTurn(wanted.values(), 4, async m => {
+      try {
+        odds[m.id] = T.matchOdds((await fetchJson(viaRelay(`${ESPN_SOCCER}/${m.slug}/summary?event=${m.id}`))).pickcenter);
+        failed.delete(m.id);
+      } catch (e) { odds[m.id] = null; failed.add(m.id); }   // an average match for now; asked again next time
+      asking.delete(m.id);
+    });
+    addChances(lastResults);   // a newer refresh may have been drawn since
+    render();
+  }
+  function addChances(results) {
+    for (const result of results) {
+      result.chance = null;
+      for (const r of result.rows) r.chance = null;
+      if (result.status === "won" || result.status === "lost") continue;
+      if (result.rows.some(r => r.match && asking.has(r.match.id))) { result.chance = { wait: true }; continue; }
+      const c = C.ofBet(result.rows, expectedGoals);
+      if (!c) continue;
+      result.chance = c;
+      for (const l of c.legs) l.row.chance = l.now;
+    }
+  }
+  const percent = p => (p >= 0.995 ? "99%+" : p < 0.01 ? "Under 1%" : `${Math.round(p * 100)}%`);
+  // A long acca's chance: "1 in 140" says more than "under 1%".
+  function betChance(p, long = p < 0.01) {
+    if (!long) return percent(p);
+    const n = 1 / p, step = 10 ** Math.max(0, Math.floor(Math.log10(n)) - 1);
+    return n > 1e4 ? "Under 1 in 10,000" : `1 in ${(Math.round(n / step) * step).toLocaleString("en-GB")}`;
+  }
+  const legChance = (r, inline) => (!Number.isFinite(r.chance) ? "" : inline ? `<b class="pct">${percent(r.chance)}</b>` : `<span class="pc">${percent(r.chance)} chance</span>`);
+  function chanceHtml({ chance: c, rows }) {
+    if (!c) return "";
+    if (c.wait) return '<div class="chance"><span>Working out the chance of winning</span></div>';
+    const begun = rows.some(r => r.status !== "void" && (gameOf(r).state === "in" || gameOf(r).state === "post")), least = c.legs[0];
+    const bits = [begun && c.start !== null ? `${betChance(c.start, c.start < 0.01 || (c.now < 0.01 && c.start < 0.1))} at kick-off` : "",
+      c.legs.length > 1 ? `Least likely: ${esc(T.rowName(least.row))}, ${percent(least.now)}` : "",
+      c.rough ? `${c.rough} game${c.rough === 1 ? "" : "s"} without odds, taken as average` : ""].filter(Boolean);
+    return `<div class="chance"><b>${betChance(c.now)}</b><span><b>chance of winning${begun ? " from here" : ""}</b>${bits.join(". ")}</span></div>`;
+  }
   function betHtml(result) {
     return `<article class="bet" data-bet="${esc(result.bet.id)}"><div class="head">
         <div class="names"><div><h2>${esc(result.name.title)}</h2><div class="sub">${subHtml(result)}</div></div>${moneyHtml(result.bet)}</div>
-        ${heroHtml(result)}${stripHtml(result.rows)}${matchHtml(result)}</div>${legsHtml(result)}</article>`;
+        ${heroHtml(result)}${stripHtml(result.rows)}${chanceHtml(result)}${matchHtml(result)}</div>${legsHtml(result)}</article>`;
   }
   // A settled bet is one line until it's opened.
   function pastHtml(result) {
@@ -647,9 +716,11 @@
     for (const stage of stages) {
       const wanted = new Set();
       for (const leg of legs) {
-        const slugs = searchStages(leg)[stage];
-        if (!slugs || (stage > 0 && matchOf(leg))) continue;
-        for (const slug of slugs) wanted.add(`${slug}|${leg.date}`);
+        const slugs = searchStages(leg)[stage], found = matchOf(leg);
+        if (!slugs || (stage > 0 && found)) continue;
+        // Once every first-choice league has been looked through, only the one with the match is asked for again.
+        const known = found && slugs.every(slug => soccerBoards[`${slug}|${leg.date}`]);
+        for (const slug of known ? [found.slug] : slugs) wanted.add(`${slug}|${leg.date}`);
       }
       await inTurn([...wanted], 6, loadBoard);
     }
@@ -726,6 +797,8 @@
       const order = { live: 0, check: 1, pending: 2 };
       results.sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3) || (betDay(b.bet) || 0) - (betDay(a.bet) || 0));
       noteNews(results);
+      loadOdds(results);
+      addChances(results);
       lastResults = results;
       drawnFresh = true;
       render();

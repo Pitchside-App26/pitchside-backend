@@ -32,7 +32,7 @@ function relay(secrets = { ANTHROPIC_API_KEY: "sk-test ", UPLOAD_PASSCODE: "corr
   };
   return { env, storage, call, json: async (...a) => { const r = await call(...a); return { ...(await r.json()), status: r.status }; }, settle: () => Promise.all(waiting) };
 }
-const leg = { type: "goals", sport: "soccer", date: "20261228", home: "Leeds", away: "Hull", side: "over", line: 1.5 };
+const leg = { type: "goals", sport: "soccer", date: "20261228", home: "Leeds", away: "Hull", side: "over", line: 1.5, price: 1.222 };
 const draftLeg = { player: "", player_raw: "", sub_on: false, team: null, game: "Leeds v Hull", competition: null, date: "2026-12-28", market: "match_goals",
   market_text: "Over 1.5", side: "over", book_line: 1.5, odds_text: "2/9", book_price: 1.222, bet_builder_group: null };
 const bet = (more = {}) => ({ do: "save", bets: [{ book: "Sky Bet", kind: "Football Single", odds: "2/9", dates: ["20261228"], legs: [leg] }],

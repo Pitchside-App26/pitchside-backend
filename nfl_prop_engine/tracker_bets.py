@@ -116,14 +116,17 @@ def football_leg(leg: dict) -> tuple[dict | list[dict], str | None]:
     league = football_league(leg.get("competition"))
     if league:
         base["league"] = league
+    # The leg's own price, for working out its chance when nothing better is known.
+    price = leg.get("book_price")
+    priced = {**base, "price": price} if price and price > 1 and not leg.get("bet_builder_group") else base
     market, side, line = leg.get("market"), leg.get("side"), leg.get("book_line")
 
     if market == "match_goals" and side in ("over", "under") and line is not None:
-        return {**base, "type": "goals", "side": side, "line": line}, day
+        return {**priced, "type": "goals", "side": side, "line": line}, day
     if market == "btts" and side in ("yes", "no"):
-        return {**base, "type": "btts", "side": side}, day
+        return {**priced, "type": "btts", "side": side}, day
     if market == "goal_both_halves" and side == "yes":
-        return {**base, "type": "gibh"}, day
+        return {**priced, "type": "gibh"}, day
     if market == "goal_corners_each_half" and side == "yes" and line is not None:
         half = dict(base)
         if league:   # corners per half are on the relay: its name for the league, or let the tracker search the relay
@@ -143,9 +146,9 @@ def football_leg(leg: dict) -> tuple[dict | list[dict], str | None]:
         return {**base, "type": "match_stat", "stat": market.split("_")[1], "side": side, "line": line}, day
     pick = _pick(leg.get("team"), home, away)
     if market == "match_result" and pick:
-        return {**base, "type": "result", "pick": pick}, day
+        return {**priced, "type": "result", "pick": pick}, day
     if market == "result_and_goals" and pick and side in ("over", "under") and line is not None:
-        return {**base, "type": "result_goals", "pick": pick, "side": side, "line": line}, day
+        return {**priced, "type": "result_goals", "pick": pick, "side": side, "line": line}, day
     return {"type": "other", "label": label, "note": "can't be followed live"}, day
 
 

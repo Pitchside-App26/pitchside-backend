@@ -122,6 +122,16 @@ def test_football_legs_become_live_legs_or_are_kept_as_not_tracked():
     assert football_leg({**base, "game": "Stockport", "market": "btts", "side": "yes"})[0]["type"] == "other"
 
 
+def test_a_legs_own_price_is_kept_for_its_chance_but_never_a_bet_builders():
+    from tracker_bets import football_leg
+    base = {"game": "Leeds v Hull", "competition": None, "date": "2026-12-28", "team": "Leeds", "book_line": 1.5, "market_text": "x", "book_price": 1.25}
+    for market, side in (("match_goals", "over"), ("btts", "yes"), ("goal_both_halves", "yes"), ("match_result", "other"), ("result_and_goals", "over")):
+        leg = {**base, "market": market, "side": side}
+        assert football_leg(leg)[0]["price"] == 1.25, market
+        assert "price" not in football_leg({**leg, "bet_builder_group": "BB1"})[0], market
+        assert "price" not in football_leg({**leg, "book_price": None})[0], market
+
+
 def test_a_goal_and_corners_in_each_half_becomes_one_leg_per_half_on_the_relay():
     from tracker_bets import football_leg
     base = {"game": "Arbroath v Inverness CT", "date": "2026-12-23", "market": "goal_corners_each_half",
