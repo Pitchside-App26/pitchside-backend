@@ -237,6 +237,8 @@
     "tur.1", "sco.3", "sco.4",
     // Last: ESPN's all-leagues board, for anything not listed above (it may not list every game).
     "all"];
+  // Periods 3 and 4 are extra time, 5 is penalties. ESPN keeps adding their goals to the score.
+  const beyond90 = match => match.period > 2 || /AET|PEN/.test(match.name);
   const OFF = /POSTPONED|CANCEL|ABANDON|SUSPENDED|FORFEIT/;
 
   // Club names differ between sources ("Man Utd" / "Manchester United"); a
@@ -384,7 +386,7 @@
   function evaluateStatLeg(leg, base, stats) {
     const final = base.match.final;
     if (base.match.slug.startsWith("ls:")) return { ...base, status: "unknown", note: "no player stats here" };
-    if (/AET|PEN/.test(base.match.name)) return { ...base, status: "unknown", note: "went to extra time" };
+    if (beyond90(base.match)) return { ...base, status: "unknown", note: "went to extra time" };
     if (!stats) return { ...base, status: "unknown", note: "stats loading" };
     if (!stats.counted && (final || base.match.period >= 2)) return { ...base, status: "unknown", note: "no player stats here" };
     const total = (figures, keys) => keys.reduce((sum, k) => sum + (figures[k] || 0), 0);
@@ -423,7 +425,7 @@
     return !!match && match.state !== "pre" && !match.off && STAT_LEGS.has(leg.type) && !match.slug.startsWith("ls:");
   }
   function soccerLegNeedsSummary(leg, match) {
-    return !!match && match.state !== "pre" && (leg.type === "gibh" || /AET|PEN/.test(match.name));
+    return !!match && match.state !== "pre" && (leg.type === "gibh" || beyond90(match));
   }
 
   function evaluateSoccerLeg(leg, match, halves, corners, stats) {
@@ -432,13 +434,14 @@
     if (match.off) return { ...base, status: "void", note: "postponed or abandoned" };
     if (match.state === "pre") return { ...base, status: "pending", value: null };
     if (STAT_LEGS.has(leg.type)) return evaluateStatLeg(leg, base, stats);
-    // Bets settle on 90 minutes: after extra time, use the two halves.
+    // Bets settle on 90 minutes: from extra time on, use the two halves.
     let h = match.home.score, a = match.away.score;
-    if (/AET|PEN/.test(match.name)) {
+    const over90 = beyond90(match);
+    if (over90) {
       if (!halves) return { ...base, status: "unknown", note: "went to extra time: half scores loading" };
       h = halves[0][0] + halves[1][0]; a = halves[0][1] + halves[1][1];
     }
-    const final = match.final, total = h + a;
+    const final = match.final || over90, total = h + a;
     if (leg.type === "goals") return { ...base, value: total, status: overUnder(leg.side, total, leg.line, final) };
     if (leg.type === "btts") {
       const both = h > 0 && a > 0;
@@ -513,7 +516,7 @@
     for (const r of (json && json.matches) || []) {
       const { state, off } = relayState(r.status);
       const minute = parseInt(r.status, 10);
-      const period = r.status === "HT" ? 1 : state === "post" || minute > 45 ? 2 : 1;
+      const period = r.status === "HT" ? 1 : state === "post" || minute > 45 || /^(ET|PEN)/i.test(r.status) ? 2 : 1;
       const short = n => String(n || "").replace(/[^A-Za-z ]/g, "").slice(0, 3).toUpperCase();
       // 90-minute score: after extra time LiveScore keeps it in the *FT90 fields.
       const h90 = r.homeFT90 ?? r.homeGoals ?? 0, a90 = r.awayFT90 ?? r.awayGoals ?? 0;

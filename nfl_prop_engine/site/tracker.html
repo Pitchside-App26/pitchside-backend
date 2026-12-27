@@ -280,7 +280,7 @@
 
 <!-- A fresh copy of the script on every load: GitHub Pages lets browsers keep files for
      10 minutes, which held back fixes during live games (1 Dec 2026). -->
-<script>for (const f of ["tracker-core", "slip-reader", "add-bet"]) document.write('<script src="' + f + '.js?v=' + Date.now() + '"><\/script>');</script>
+<script>const SCRIPTS = ["tracker-core", "slip-reader", "add-bet"]; for (const f of SCRIPTS) document.write('<script src="' + f + '.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 (function () {
   "use strict";
@@ -687,15 +687,22 @@
       return T.evaluateSoccerLeg(leg, m, m && (halves[m.id] || m.halves), m && cornerCounts[m.id], m && matchStats[m.id]); } };
   }
 
+  const nflBoards = {};   // date -> its games, kept for when a request fails
+  let updates = 0;
   async function update() {
+    const mine = ++updates, overtaken = () => mine !== updates;   // a newer update knows about more bets: let it draw
     $("refresh").classList.add("busy");
     round = { ok: 0, failed: 0, stale: false };
     try {
       const active = allBets().concat(goalsBets()).filter(recent);
       const nflBets = active.filter(b => b.legs.some(l => !isSoccer(l) && l.type !== "other"));
       const dates = [...new Set(nflBets.flatMap(b => b.dates || (b.date ? [b.date] : [])))];
-      const boards = await Promise.all(dates.map(d => getJson(`${ESPN}/scoreboard?dates=${d}`)));
-      const games = Object.assign({}, ...boards.map(T.parseScoreboard));
+      const now = round;
+      await Promise.all(dates.map(async d => {
+        try { nflBoards[d] = T.parseScoreboard(await getJson(`${ESPN}/scoreboard?dates=${d}`)); }
+        catch (e) { now.stale = true; }   // the other bets are still shown, with a warning
+      }));
+      const games = Object.assign({}, ...dates.map(d => nflBoards[d] || {}));
 
       // Box scores only for games a player leg needs, once they've started.
       const needed = new Set();
@@ -710,6 +717,7 @@
       }));
 
       const soccer = await soccerResults(active);
+      if (overtaken()) return;
       const results = active.map(b => {
         const result = T.evaluateBet(b, games, boxscores, soccer.evaluate);
         const rows = T.betRows(result.legs);
@@ -728,6 +736,7 @@
       $("warn").innerHTML = "";
       schedule(anyLive);
     } catch (e) {
+      if (overtaken()) return;
       state = { ...state, bad: true };
       $("warn").innerHTML = `<div class="warn">Can't reach the live scores right now (${esc(e.message)}). Trying again.</div>`;
       schedule(true);
@@ -923,15 +932,19 @@
   // kind of bet (27 Dec 2026). It looks for a newer copy of itself and moves to it.
   const codeOf = doc => [...doc.querySelectorAll("style, script:not([src])")].map(e => e.textContent).join("\n");
   const myCode = codeOf(document);
-  let lookedAt = 0;
+  let lookedAt = 0, myScripts = null;   // the script files as they were when the page opened
   async function moveToLatest(force) {
     if (!force && Date.now() - lookedAt < 5 * 60e3) return;
     lookedAt = Date.now();
     try {
-      const r = await fetch(`tracker.html?_=${Date.now()}`, { cache: "no-store" });
-      if (!r.ok) return;
-      const code = codeOf(new DOMParser().parseFromString(await r.text(), "text/html"));
-      if (!code || code === myCode || document.querySelector("dialog[open]")) return;
+      const [html, ...files] = await Promise.all(["tracker.html", ...SCRIPTS.map(f => `${f}.js`)].map(async f => {
+        const r = await fetch(`${f}?_=${Date.now()}`, { cache: "no-store" });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.text();
+      }));
+      const scripts = files.join("\n"), page = codeOf(new DOMParser().parseFromString(html, "text/html")), code = page + scripts;
+      myScripts ??= scripts;
+      if (!page || code === myCode + myScripts || document.querySelector("dialog[open]")) return;
       let hash = 0;
       for (let i = 0; i < code.length; i++) hash = (hash * 31 + code.charCodeAt(i)) | 0;
       const v = (hash >>> 0).toString(36);

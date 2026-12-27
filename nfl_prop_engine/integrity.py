@@ -24,6 +24,11 @@ from results_log import UNIQUE_KEYS, _connect
 VOLUME_STATS = ("receiving_yards", "receptions", "rushing_yards", "carries", "passing_yards", "completions")
 FULL_TIME_SNAP_PCT = 0.5
 MAX_FULL_TIME_ZERO_SHARE = 0.10
+# Weeks over that limit that turned out to be real. Without this one such week
+# keeps every later run red, and the next real problem looks the same.
+ZEROS_CONFIRMED = {
+    (2026, 8),   # Baker Mayfield 0/3 passing, 310 rushing yards from Irving and Gainwell: all 33 zeros match ESPN (27 Dec 2026)
+}
 # Above this share of a week's props void, the snap-sheet matching is broken
 # (a normal week voids 0-2% -- the odd late scratch).
 MAX_VOID_SHARE = 0.05
@@ -73,7 +78,7 @@ def _week_shares(df: pd.DataFrame) -> list[Problem]:
                          & (settled["snap_pct"] >= FULL_TIME_SNAP_PCT)]
         if len(played) >= 20:
             zero_share = (played["actual_value"] == 0).mean()
-            if zero_share > MAX_FULL_TIME_ZERO_SHARE:
+            if zero_share > MAX_FULL_TIME_ZERO_SHARE and (season, week) not in ZEROS_CONFIRMED:
                 problems.append(Problem("error", f"{season} week {week}: {zero_share:.0%} of full-time players graded 0 "
                                                  "on a volume stat (normal is ~5%) -- the stats feed is losing players"))
         missing_snaps = ((settled["void"] == 0) & settled["snap_pct"].isna()).sum()

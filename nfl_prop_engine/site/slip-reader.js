@@ -239,8 +239,9 @@
   }
   // games: ["SF@DAL", ...], the likeliest first. The leg's game, or null.
   function nflGame(leg, games) {
-    const named = nflTeams(leg.game), both = named.length > 1 && games.find(g => named.slice(0, 2).every(t => g.split("@").includes(t)));
-    if (both) return both;
+    const named = nflTeams(leg.game);
+    // Both teams named: it's that game or none. Either team's next game would be a different bet.
+    if (named.length > 1) return games.find(g => named.slice(0, 2).every(t => g.split("@").includes(t))) || null;
     for (const team of [...named, ...nflTeams(leg.team)]) {
       const game = games.find(g => g.split("@").includes(team));
       if (game) return game;

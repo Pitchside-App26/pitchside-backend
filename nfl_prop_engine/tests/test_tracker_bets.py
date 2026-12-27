@@ -57,6 +57,12 @@ def test_a_slip_becomes_a_tracker_bet_with_espn_games():
     ]
 
 
+def test_a_game_that_isnt_this_week_is_never_swapped_for_another_of_that_teams_games():
+    leg = {**_leg("", "moneyline"), "team": "Cowboys", "game": "Cowboys @ Rams"}
+    [bet] = tracker_bets(1, _draft(leg), SCHEDULE, ROSTER)
+    assert bet["legs"][0]["note"] == "game not found" and bet["dates"] == []
+
+
 def test_legs_the_tracker_cant_follow_are_kept_as_not_tracked():
     [bet] = tracker_bets(1, _draft(
         _leg("Brock Purdy", "other", text="First TD scorer"),

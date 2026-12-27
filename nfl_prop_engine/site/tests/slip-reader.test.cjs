@@ -99,3 +99,11 @@ test("an answer sets the leg, and a leg with something missing says what", () =>
     assert.equal(made.type !== "other", S.gap(l, slip.sport) === "", `${l.market} ${l.side} ${l.book_line} ${l.team} ${l.game}`);
   }
 });
+
+test("an NFL leg goes on the game the slip names, or none: never another game of the same team", () => {
+  const games = ["JAX@DAL", "LAR@SEA"];
+  assert.equal(S.nflGame({ game: "Jaguars @ Cowboys", team: "Cowboys" }, games), "JAX@DAL");
+  assert.equal(S.nflGame({ game: null, team: "Cowboys" }, games), "JAX@DAL");
+  assert.equal(S.nflGame({ game: "Cowboys @ Rams", team: "Cowboys" }, games), null);
+  assert.equal(S.nflGame({ game: "DAL@LAR", team: "Cowboys" }, games), null);
+});

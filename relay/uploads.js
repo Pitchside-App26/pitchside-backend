@@ -77,6 +77,7 @@ export class Uploads {
   async refuse(pass, from) {
     const now = Date.now(), all = (await this.storage.get("wrong")) || {};
     const wrong = Object.fromEntries(Object.entries(all).filter(([, w]) => now - w.since < HOUR).slice(-300));
+    from = from.includes(":") ? from.split(":").slice(0, 4).join(":") : from;   // one IPv6 connection has billions of addresses
     const mine = wrong[from] || { n: 0, since: now };
     if (mine.n >= WRONG_TRIES) return say({ error: "Too many wrong passcodes. Try again in an hour.", why: "locked" }, 429);
     if (await same(String(pass || "").trim(), secret(this.env.UPLOAD_PASSCODE))) return null;
@@ -109,7 +110,9 @@ export class Uploads {
     if (ask.do === "save") {
       const bet = clean(ask);
       if (!bet) return say({ error: "That bet couldn't be saved: something in it doesn't add up." }, 400);
-      const old = Number.isInteger(ask.n) ? await this.storage.get(`bet:${ask.n}`) : null;
+      // A save with a key seen before is the same one again (its answer got lost, or the browser resent it).
+      const key = text(40)(ask.key), sent = (await this.storage.get("sent")) || {}, was = Number.isInteger(ask.n) ? ask.n : key && sent[key];
+      const old = was ? await this.storage.get(`bet:${was}`) : null;
       if (ask.n && !old) return say({ error: "That bet isn't here any more." }, 404);
       // Numbered by the second it was saved, so the results log can tell uploads from GitHub issues.
       let n = old ? old.n : Math.floor(Date.now() / 1000);
@@ -117,6 +120,7 @@ export class Uploads {
       const bets = bet.bets.map((b, i) => ({ id: `app-${n}-${i + 1}`, ...b }));
       const upload = { n, saved: old ? old.saved : Date.now(), bets, draft: bet.draft };
       await this.storage.put(`bet:${n}`, upload);
+      if (key) await this.storage.put("sent", Object.fromEntries([...Object.entries(sent).filter(([k]) => k !== key), [key, n]].slice(-20)));
       return say({ upload });
     }
     if (ask.do === "remove") return say({ removed: await this.storage.delete(`bet:${Number(ask.n)}`) });

@@ -158,3 +158,26 @@ test("only the ESPN pages the site uses are passed on", async () => {
     }
   } finally { globalThis.fetch = real; claude.restore(); }
 });
+
+test("the same save arriving twice is one bet, and a retry can carry a correction", async () => {
+  const r = relay(), one = bet({ key: "a1b2-c3" });
+  const [first, second] = await Promise.all([r.json("uploads=1", one), r.json("uploads=1", one)]);
+  assert.equal(first.upload.n, second.upload.n);
+  const fixed = bet({ key: "a1b2-c3" }); fixed.bets[0].legs[0] = { ...leg, line: 2.5 };
+  assert.equal((await r.json("uploads=1", fixed)).upload.n, first.upload.n);
+  const { uploads } = await r.json("uploads=1");
+  assert.deepEqual(uploads.map(u => u.bets[0].legs[0].line), [2.5]);
+  assert.doesNotMatch(JSON.stringify(uploads), /a1b2/);
+  assert.notEqual((await r.json("uploads=1", bet({ key: "d4e5-f6" }))).upload.n, first.upload.n);
+  // Removed, then saved again: it's a new bet.
+  await r.json("uploads=1", { do: "remove", n: first.upload.n });
+  assert.equal((await r.json("uploads=1", one)).status, 200);
+  assert.equal((await r.json("uploads=1")).uploads.length, 2);
+});
+
+test("wrong passcodes are counted per IPv6 connection, not per address", async () => {
+  const r = relay();
+  for (let i = 0; i < 10; i++) assert.equal((await r.json("uploads=1", { do: "check" }, { pass: "nope nope", from: `2a00:23c5:1:2:${i}::1` })).status, 401);
+  assert.equal((await r.json("uploads=1", { do: "check" }, { from: "2a00:23c5:1:2:ffff::1" })).why, "locked");
+  assert.equal((await r.json("uploads=1", { do: "check" }, { from: "2a00:23c5:1:3::1" })).ok, true);
+});

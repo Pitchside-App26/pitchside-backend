@@ -43,6 +43,14 @@ def test_too_many_full_time_players_on_zero_fails(tmp_path):
     assert report(problems) == 1
 
 
+def test_a_week_of_zeros_checked_by_hand_doesnt_fail_every_later_run(tmp_path):
+    assert (2026, 8) in integrity.ZEROS_CONFIRMED
+    assert find_problems(_db(tmp_path, _healthy_week(zeros=8, week=8)), NOW) == []
+    (tmp_path / "both").mkdir()
+    both = find_problems(_db(tmp_path / "both", _healthy_week(zeros=8, week=8) + _healthy_week(zeros=8, week=7)), NOW)
+    assert ["week 7" in p.message for p in both] == [True]
+
+
 def test_too_many_voids_fails(tmp_path):
     problems = find_problems(_db(tmp_path, _healthy_week(voids=5)), NOW)
     assert any("snap-count matching" in p.message for p in problems)
