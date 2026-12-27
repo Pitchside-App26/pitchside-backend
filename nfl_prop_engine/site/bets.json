@@ -2,6 +2,153 @@
   "note": "Bets shown on tracker.html. Each leg's game is ESPN's AWAY@HOME abbreviations; stat names are in tracker-core.js.",
   "bets": [
     {
+      "id": "manual-bet365-20261227-manutd-forest",
+      "book": "bet365",
+      "kind": "Football Bet Builder",
+      "odds": "20/1",
+      "dates": [
+        "20261227"
+      ],
+      "legs": [
+        {
+          "sport": "soccer",
+          "date": "20261227",
+          "home": "Man Utd",
+          "away": "Nottm Forest",
+          "league": "eng.1",
+          "type": "player_stat",
+          "player": "Bruno Fernandes",
+          "stat": "score_assist",
+          "side": "over",
+          "line": 0.5,
+          "sub": true
+        },
+        {
+          "sport": "soccer",
+          "date": "20261227",
+          "home": "Man Utd",
+          "away": "Nottm Forest",
+          "league": "eng.1",
+          "type": "player_stat",
+          "player": "Bryan Mbeumo",
+          "stat": "sot",
+          "side": "over",
+          "line": 0.5,
+          "sub": true
+        },
+        {
+          "sport": "soccer",
+          "date": "20261227",
+          "home": "Man Utd",
+          "away": "Nottm Forest",
+          "league": "eng.1",
+          "type": "player_stat",
+          "player": "Dan Ndoye",
+          "stat": "sot",
+          "side": "over",
+          "line": 0.5,
+          "sub": true
+        },
+        {
+          "sport": "soccer",
+          "date": "20261227",
+          "home": "Man Utd",
+          "away": "Nottm Forest",
+          "league": "eng.1",
+          "type": "player_stat",
+          "player": "Morgan Gibbs-White",
+          "stat": "sot",
+          "side": "over",
+          "line": 0.5,
+          "sub": true
+        },
+        {
+          "sport": "soccer",
+          "date": "20261227",
+          "home": "Man Utd",
+          "away": "Nottm Forest",
+          "league": "eng.1",
+          "type": "player_stat",
+          "player": "Patrick Dorgu",
+          "stat": "fouls",
+          "side": "over",
+          "line": 0.5,
+          "sub": true
+        },
+        {
+          "sport": "soccer",
+          "date": "20261227",
+          "home": "Man Utd",
+          "away": "Nottm Forest",
+          "league": "eng.1",
+          "type": "player_stat",
+          "player": "Xaver Schlager",
+          "stat": "fouls",
+          "side": "over",
+          "line": 1.5,
+          "sub": true
+        },
+        {
+          "sport": "soccer",
+          "date": "20261227",
+          "home": "Man Utd",
+          "away": "Nottm Forest",
+          "league": "eng.1",
+          "type": "player_stat",
+          "player": "Liam Delap",
+          "stat": "fouled",
+          "side": "over",
+          "line": 0.5,
+          "sub": true
+        },
+        {
+          "sport": "soccer",
+          "date": "20261227",
+          "home": "Man Utd",
+          "away": "Nottm Forest",
+          "league": "eng.1",
+          "type": "player_stat",
+          "player": "Patrick Dorgu",
+          "stat": "fouled",
+          "side": "over",
+          "line": 0.5,
+          "sub": true
+        },
+        {
+          "sport": "soccer",
+          "date": "20261227",
+          "home": "Man Utd",
+          "away": "Nottm Forest",
+          "league": "eng.1",
+          "type": "both_carded"
+        },
+        {
+          "sport": "soccer",
+          "date": "20261227",
+          "home": "Man Utd",
+          "away": "Nottm Forest",
+          "league": "eng.1",
+          "type": "match_stat",
+          "stat": "corners",
+          "side": "over",
+          "line": 6
+        },
+        {
+          "sport": "soccer",
+          "date": "20261227",
+          "home": "Man Utd",
+          "away": "Nottm Forest",
+          "league": "eng.1",
+          "type": "player_stat",
+          "player": "Marcus Rashford",
+          "stat": "shots",
+          "side": "over",
+          "line": 1.5,
+          "sub": true
+        }
+      ]
+    },
+    {
       "id": "issue-95-slip-1",
       "book": "Sky Bet",
       "kind": "Accumulator",

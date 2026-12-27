@@ -35,7 +35,7 @@
   ];
 
   function nameKey(name) {
-    return String(name || "").toLowerCase()
+    return String(name || "").toLowerCase().replace(/[øæßłđðþœı]/g, c => LETTERS[c]).normalize("NFKD")
       .replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, "")
       .replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim();
   }
@@ -325,15 +325,102 @@
     return [0, 1].map(i => [by.home[i] || 0, by.away[i] || 0]);
   }
 
+  // ── Bet builders: player and team stats, from ESPN's match summary ──
+  // Each stat is one or more of ESPN's figures added together.
+  const PLAYER_STATS = {
+    score_assist: { keys: ["totalGoals", "goalAssists"], label: "goal or assist" },
+    scorer: { keys: ["totalGoals"], label: "goal" },
+    assist: { keys: ["goalAssists"], label: "assist" },
+    shots: { keys: ["totalShots"], label: "shot" },
+    sot: { keys: ["shotsOnTarget"], label: "shot", after: " on target" },
+    fouls: { keys: ["foulsCommitted"], label: "foul", after: " committed" },
+    fouled: { keys: ["foulsSuffered"], label: "foul", after: " won" },
+    carded: { keys: ["yellowCards", "redCards"], label: "card" },
+  };
+  const MATCH_STATS = {
+    corners: { keys: ["wonCorners"], label: "corner" },
+    cards: { keys: ["yellowCards", "redCards"], label: "card" },
+    shots: { keys: ["totalShots"], label: "shot" },
+    sot: { keys: ["shotsOnTarget"], label: "shot", after: " on target" },
+    fouls: { keys: ["foulsCommitted"], label: "foul" },
+  };
+  const STAT_LEGS = new Set(["player_stat", "match_stat", "both_carded"]);
+  const statCount = (spec, n) => `${n} ${spec.label === "goal or assist" ? (n === 1 ? spec.label : "goals or assists") : `${spec.label}${n === 1 ? "" : "s"}`}${spec.after || ""}`;
+  const statSpec = leg => (leg.type === "player_stat" ? PLAYER_STATS : MATCH_STATS)[leg.stat];
+
+  // { players: { name key: { name, stats, on, off, by } }, teams: { home: {...}, away: {...} } }
+  function soccerStats(summary) {
+    const figures = list => Object.fromEntries((list || []).map(s => [s.name, Number(s.value ?? s.displayValue) || 0]));
+    const players = {}, teams = {};
+    for (const team of (summary && summary.rosters) || []) {
+      for (const p of team.roster || []) {
+        const name = p.athlete && p.athlete.displayName;
+        if (!name) continue;
+        const by = p.subbedOut === true && p.subbedOutFor && p.subbedOutFor.athlete;
+        const stats = p.stats && p.stats.length ? figures(p.stats) : null;
+        players[nameKey(name)] = { name, stats, played: !!p.starter || p.subbedIn === true, off: p.subbedOut === true, by: by ? by.displayName : "" };
+      }
+    }
+    for (const t of ((summary && summary.boxscore) || {}).teams || []) if (t.statistics && t.statistics.length) teams[t.homeAway] = figures(t.statistics);
+    return { players, teams };
+  }
+  function squadPlayer(players, wanted) {
+    const found = findPlayer(players, wanted);
+    if (found) return found;
+    // A nickname or a different first name: fine if only one player has the surname.
+    const last = nameKey(wanted).split(" ").pop(), same = Object.keys(players).filter(k => k.split(" ").pop() === last);
+    return same.length === 1 ? players[same[0]] : null;
+  }
+
+  function evaluateStatLeg(leg, base, stats) {
+    const final = base.match.final;
+    if (/AET|PEN/.test(base.match.name)) return { ...base, status: "unknown", note: "went to extra time" };
+    if (!stats) return { ...base, status: "unknown", note: "stats loading" };
+    const total = (figures, keys) => keys.reduce((sum, k) => sum + (figures[k] || 0), 0);
+    if (leg.type === "both_carded") {
+      if (!stats.teams.home || !stats.teams.away) return { ...base, status: "unknown", note: "no stats yet" };
+      const [h, a] = ["home", "away"].map(s => total(stats.teams[s], MATCH_STATS.cards.keys) > 0);
+      return { ...base, value: h + a, carded: [h, a], status: h && a ? "won" : final ? "lost" : "losing" };
+    }
+    const spec = statSpec(leg);
+    if (!spec) return { ...base, status: "unknown", note: "not followed" };
+    if (leg.type === "match_stat") {
+      if (!stats.teams.home || !stats.teams.away) return { ...base, status: "unknown", note: "no stats yet" };
+      const value = total(stats.teams.home, spec.keys) + total(stats.teams.away, spec.keys);
+      const status = overUnder(leg.side, value, leg.line, final);
+      // "Over 6" is sold with an "exactly 6" beside it, so landing on 6 loses.
+      return status === "void" ? { ...base, value, status: "lost", note: `exactly ${leg.line}` } : { ...base, value, status };
+    }
+    const player = squadPlayer(stats.players, leg.player);
+    if (!player) return Object.keys(stats.players).length ? { ...base, status: "unknown", note: "not in the squad" } : { ...base, status: "unknown", note: "no line-ups yet" };
+    if (!player.stats) return { ...base, status: "unknown", note: "no player stats" };
+    let value = total(player.stats, spec.keys), sub = "";
+    // Sub On Play On: whoever comes on for him carries the bet on, and so on.
+    for (let now = player, i = 0; leg.sub && now.off && now.by && value <= leg.line && i < 5; i++) {
+      now = squadPlayer(stats.players, now.by);
+      if (!now || !now.stats) break;
+      value += total(now.stats, spec.keys);
+      sub = now.name;
+    }
+    if (final && !player.played) return { ...base, value: null, status: "void", note: "didn't play" };
+    const finished = final || (player.off && !leg.sub);
+    return { ...base, value, sub, status: overUnder(leg.side, value, leg.line, finished),
+      note: player.played ? "" : "on the bench" };
+  }
+
+  function soccerLegNeedsStats(leg, match) {
+    return !!match && match.state !== "pre" && !match.off && STAT_LEGS.has(leg.type) && !match.slug.startsWith("ls:");
+  }
   function soccerLegNeedsSummary(leg, match) {
     return !!match && match.state !== "pre" && (leg.type === "gibh" || /AET|PEN/.test(match.name));
   }
 
-  function evaluateSoccerLeg(leg, match, halves, corners) {
+  function evaluateSoccerLeg(leg, match, halves, corners, stats) {
     if (!match) return { status: "unknown", note: "match not found on the live feed" };
     const base = { match };
     if (match.off) return { ...base, status: "void", note: "postponed or abandoned" };
     if (match.state === "pre") return { ...base, status: "pending", value: null };
+    if (STAT_LEGS.has(leg.type)) return evaluateStatLeg(leg, base, stats);
     // Bets settle on 90 minutes: after extra time, use the two halves.
     let h = match.home.score, a = match.away.score;
     if (/AET|PEN/.test(match.name)) {
@@ -498,6 +585,15 @@
     const halfTime = !!m && m.name === "STATUS_HALFTIME", secondHalf = !!m && m.period >= 2 && !halfTime;
     if (leg.sport === "soccer") {
       const want = Math.floor(leg.line) + 1, more = want - v;
+      if (leg.type === "both_carded") {
+        const [h, a] = r.carded;
+        return short(h || a ? `${h ? leg.away : leg.home} card` : "A card each");
+      }
+      if (STAT_LEGS.has(leg.type)) {
+        if (leg.side === "under") return good(more > 1 ? `Room for ${more - 1}` : "No more");
+        const text = statCount(statSpec(leg), more);
+        return short(more === want ? text : text.replace(/^(\d+)/, "$1 more"), { have: v, want });
+      }
       if (leg.type === "goals") {
         if (leg.side === "under") return good(more > 1 ? `Room for ${more - 1} more` : "No more goals");
         return short(plural(more, "more goal"), { have: v, want });
@@ -586,22 +682,40 @@
     result_goals: leg => `Win and ${leg.side} ${fmt(leg.line)} goals`,
     gibh: () => "Goal in both halves",
     corners_half: leg => `${leg.min || 3}+ corners each half`,
+    both_carded: () => "Both teams to be carded",
+    match_stat: leg => {
+      const spec = statSpec(leg), words = statCount(spec, 2).slice(2);
+      return leg.side === "under" ? `Under ${fmt(leg.line)} ${words}` : `${Math.floor(leg.line) + 1}+ ${words}`;
+    },
+    player_stat: leg => {
+      const n = Math.floor(leg.line) + 1, words = statCount(statSpec(leg), leg.side === "under" ? 2 : n).replace(/^\d+ /, "");
+      if (leg.side === "under") return `Under ${fmt(leg.line)} ${words}`;
+      return ["score_assist", "scorer", "assist"].includes(leg.stat) && n === 1 ? { score_assist: "To score or assist", scorer: "To score", assist: "To assist" }[leg.stat] : `${n}+ ${words}`;
+    },
     half_spec: leg => `${(leg.goals ?? 1) === 1 ? "Goal" : `${leg.goals} goals`} and ${leg.corners ?? 3} corners each half`,
   };
   function betName(bet, rows) {
-    const names = new Set(rows.map(r => (r.leg.sport === "soccer" && MARKET[r.leg.type] ? MARKET[r.leg.type](r.leg) : null)));
+    const names = new Set(rows.map(r => (r.leg.sport === "soccer" && MARKET[r.leg.type] && r.leg.type !== "player_stat" ? MARKET[r.leg.type](r.leg) : null)));
     const [name] = names;
     if (names.size === 1 && name) {
       const n = rows.length;
       return { title: name, fold: n === 1 ? "single" : n === 2 ? "double" : n === 3 ? "treble" : `${n}-fold`, uniform: true };
     }
-    const title = bet.kind === "Football Accumulator" ? "Mixed football acca" : bet.kind === "Accumulator" ? "NFL acca" : bet.kind || "Bet";
+    const title = bet.kind === "Football Accumulator" ? "Mixed football acca" : bet.kind === "Accumulator" ? "NFL acca"
+      : /bet builder/i.test(bet.kind || "") ? "Bet builder" : bet.kind || "Bet";
     return { title, fold: /accumulator/i.test(bet.kind) ? `${rows.length}-fold` : plural(rows.length, "leg"), uniform: false };
+  }
+
+  // Every leg is on the same match (a bet builder): the score is shown once.
+  function oneMatch(rows) {
+    const key = l => l.game || (l.home ? `${l.date}|${l.home}|${l.away}` : "");
+    return rows.length > 1 && !!key(rows[0].leg) && rows.every(r => key(r.leg) === key(rows[0].leg));
   }
 
   // What a row is called in a sentence.
   function rowName(r) {
     const leg = r.leg;
+    if (STAT_LEGS.has(leg.type)) return leg.player || (leg.type === "both_carded" ? "the cards" : `the ${statSpec(leg).label}s`);
     if (leg.sport === "soccer") {
       if (leg.type === "result" || leg.type === "result_goals") return leg.pick === "home" ? leg.home : leg.pick === "away" ? leg.away : `${leg.home} v ${leg.away}`;
       return `${leg.home} v ${leg.away}`;
@@ -622,7 +736,7 @@
     const early = open.some(r => inPlay(r) && r.match && (r.match.period < 2 || r.match.name === "STATUS_HALFTIME"));
     if (early && rows.every(r => BY_HALF.has(r.leg.type))) {
       bits.push(`${rows.filter(r => r.status !== "void" && firstHalfDone(r)).length} of ${count.of} through the 1st half`);
-    } else if (short.length && short.every(r => rowNeed(r).want)) {
+    } else if (short.length && short.every(r => r.leg.type === "goals" && rowNeed(r).want)) {
       const by = {};
       for (const r of short) { const n = rowNeed(r).want - r.value; by[n] = (by[n] || 0) + 1; }
       const words = ["", "one", "two", "three", "four", "five"];
@@ -657,8 +771,8 @@
   const api = { STATS, nameKey, parseScoreboard, parseBoxscore, findPlayer, statValue, touchdowns,
     evaluateLeg, evaluateBet,
     GOALS_LEAGUES, RELAY_LEAGUES, RELAY_SLUGS, SEARCH_LEAGUES, parseRelay, clubScore, parseSoccerBoard, findMatch, soccerHalves, soccerLegNeedsSummary,
-    evaluateSoccerLeg, goalsPageBets,
-    betRows, rowNeed, rowProgress, betCount, betName, betSay, rowName, nameList, groupRows, inPlay, MARKET };
+    evaluateSoccerLeg, soccerStats, soccerLegNeedsStats, goalsPageBets,
+    betRows, rowNeed, rowProgress, betCount, betName, betSay, oneMatch, rowName, nameList, groupRows, inPlay, MARKET };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.TrackerCore = api;
 })(typeof window !== "undefined" ? window : globalThis);

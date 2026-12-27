@@ -413,7 +413,7 @@ test("a bet is named after its legs when they're all the same market", () => {
   assert.deepEqual(name(acca, Array(20).fill(row("won"))), { title: "Over 1.5 goals", fold: "20-fold", uniform: true });
   assert.equal(name(acca, [row("won"), row("won", { line: 2.5 })]).title, "Mixed football acca");
   assert.deepEqual(name({ kind: "Bet Builder" }, [{ leg: { type: "player" } }, { leg: { type: "anytime_td" } }]),
-    { title: "Bet Builder", fold: "2 legs", uniform: false });
+    { title: "Bet builder", fold: "2 legs", uniform: false });
 });
 
 test("rows: short of the line first, then on course; not started by kick-off", () => {
