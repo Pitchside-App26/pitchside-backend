@@ -442,7 +442,7 @@
 
     countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "prop" : "props"} · chances are the US books' fair price, with their margin taken out`;
     if (filtered.length === 0) {
-      list.innerHTML = '<div class="empty">No props match this search.</div>';
+      list.innerHTML = `<div class="empty">${state.props.length ? "No props match this search." : "No props this week."}</div>`;
       return;
     }
 

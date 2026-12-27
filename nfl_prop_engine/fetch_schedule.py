@@ -5,7 +5,8 @@ to scope step 3's opponent-adjustment pool) and gives spread_line/total_line
 context for output.py.
 """
 import logging
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 import nfl_data_py as nfl
 import pandas as pd
@@ -113,19 +114,24 @@ def window_map(games: pd.DataFrame) -> dict[str, str | None]:
     return mapping
 
 
+def kickoff_time(row) -> datetime | None:
+    """A game's kickoff, from nflverse's Eastern-time gameday and gametime. None if either isn't known."""
+    gameday, gametime = row.get("gameday"), row.get("gametime")
+    if not isinstance(gameday, str) or not isinstance(gametime, str):
+        return None
+    return datetime.fromisoformat(f"{gameday}T{gametime}").replace(tzinfo=ZoneInfo("America/New_York"))
+
+
 def window_uk_kickoffs(games: pd.DataFrame) -> dict[str, str]:
     """window key -> UK kickoff time(s), e.g. "21:05/21:25", converted from
     the real date rather than assumed: UK and US clocks change a week apart
     in late October/early November."""
-    from datetime import datetime
-    from zoneinfo import ZoneInfo
-
     times: dict[str, set[str]] = {}
     for _, row in games.iterrows():
         window = game_window(row.get("weekday"), row.get("gametime"))
-        if window is None or not isinstance(row.get("gameday"), str):
+        et = kickoff_time(row)
+        if window is None or et is None:
             continue
-        et = datetime.fromisoformat(f"{row['gameday']}T{row['gametime']}").replace(tzinfo=ZoneInfo("America/New_York"))
         times.setdefault(window, set()).add(et.astimezone(ZoneInfo("Europe/London")).strftime("%H:%M"))
     return {w: "/".join(sorted(t)) for w, t in times.items()}
 
