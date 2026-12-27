@@ -821,14 +821,39 @@
     setInterval(() => { if (!document.hidden) drawAlerts(); }, 5000);
   }
 
+  // ── Keeping up with new versions ──
+  // The page stays open for hours, and GitHub Pages lets phones keep an old
+  // copy for 10 minutes, so an old page could sit there unable to follow a new
+  // kind of bet (27 Dec 2026). It looks for a newer copy of itself and moves to it.
+  const codeOf = doc => [...doc.querySelectorAll("style, script:not([src])")].map(e => e.textContent).join("\n");
+  const myCode = codeOf(document);
+  let lookedAt = 0;
+  async function moveToLatest(force) {
+    if (!force && Date.now() - lookedAt < 5 * 60e3) return;
+    lookedAt = Date.now();
+    try {
+      const r = await fetch(`tracker.html?_=${Date.now()}`, { cache: "no-store" });
+      if (!r.ok) return;
+      const code = codeOf(new DOMParser().parseFromString(await r.text(), "text/html"));
+      if (!code || code === myCode || document.querySelector("dialog[open]")) return;
+      let hash = 0;
+      for (let i = 0; i < code.length; i++) hash = (hash * 31 + code.charCodeAt(i)) | 0;
+      const v = (hash >>> 0).toString(36);
+      // Already sent here for this version and still different: leave it, don't go round in circles.
+      if (new URLSearchParams(location.search).get("v") !== v) location.replace(`tracker.html?v=${v}`);
+    } catch (e) { /* offline: try again later */ }
+  }
+
   function schedule(live) {
     clearTimeout(timer);
     if (document.hidden) return;  // picks up again when the tab is shown
     timer = setTimeout(update, live ? POLL_MS : POLL_MS * 4);
   }
 
-  $("refresh").addEventListener("click", update);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) update(); });
+  $("refresh").addEventListener("click", () => { update(); moveToLatest(true); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { update(); moveToLatest(); } });
+  setInterval(() => { if (!document.hidden) moveToLatest(); }, 60e3);
+  moveToLatest(true);
 
   getJson("bets.json?_=" + Date.now())
     .then(data => { bets = data.bets || []; update(); })
