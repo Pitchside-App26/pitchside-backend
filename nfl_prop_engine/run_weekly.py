@@ -11,6 +11,7 @@ projection/ranking layered on top. --raw does exactly that.
 """
 import argparse
 import logging
+from datetime import datetime, timezone
 
 import nfl_data_py as nfl
 import pandas as pd
@@ -39,6 +40,7 @@ from fetch_schedule import (
     fetch_week_games,
     game_window,
     kickoff_map,
+    kickoff_time,
     load_schedule_seasons,
     opponent_map,
     team_game_context,
@@ -64,11 +66,12 @@ logger = logging.getLogger(__name__)
 
 
 def build_odds_dataframe(
-    season: int, week: int, use_cache: bool, teams_filter: set[str] | None = None
-) -> tuple[pd.DataFrame, list[dict]]:
-    """Returns (one row per prop, every book's own row). The accumulator
-    report needs the per-book rows for the US consensus line, which the
-    ranking itself collapses to a single book."""
+    season: int, week: int, use_cache: bool, teams_filter: set[str] | None = None, now: datetime | None = None,
+) -> tuple[pd.DataFrame, list[dict], list[str], int]:
+    """Returns (one row per prop, every book's own row, games left out
+    because they'd already kicked off, games priced). The accumulator report
+    needs the per-book rows for the US consensus line, which the ranking
+    itself collapses to a single book."""
     events = list_events()
     games = fetch_week_games(season, week)
     if teams_filter:
@@ -76,6 +79,13 @@ def build_odds_dataframe(
     # Only the early and late Sunday games the slips are built from: the
     # Thursday/Sunday/Monday night and London games cost credits for nothing.
     games = games[[game_window(r.weekday, r.gametime) is not None for r in games.itertuples()]]
+    # GitHub can start this hours late (6 Dec 2026: 45 minutes into the early
+    # games). A game that's under way is left out: its odds are for what's
+    # left of it, and the projections are for the whole of it.
+    now = now or datetime.now(timezone.utc)
+    started = [] if use_cache else [   # --cache replays saved odds, so their games are always over
+        f"{r['away_team']} @ {r['home_team']}" for _, r in games.iterrows() if (at := kickoff_time(r)) and at <= now]
+    games = games[[f"{r.away_team} @ {r.home_team}" not in started for r in games.itertuples()]]
     this_week_teams = teams_playing(games)
     # The Odds API identifies teams by full name ("New York Giants"); nflverse
     # (and so this_week_teams) uses short codes ("NYG") -- translate before
@@ -86,6 +96,13 @@ def build_odds_dataframe(
         if ODDS_API_TEAM_NAME_TO_ABBR.get(e["home_team"]) in this_week_teams
         and ODDS_API_TEAM_NAME_TO_ABBR.get(e["away_team"]) in this_week_teams
     ]
+    # The odds feed's own kickoff time too, in case the schedule's is out of date.
+    if not use_cache:
+        under_way = [e for e in week_events if e.get("commence_time") and datetime.fromisoformat(e["commence_time"]) <= now]
+        week_events = [e for e in week_events if e not in under_way]
+        started += [f"{ODDS_API_TEAM_NAME_TO_ABBR[e['away_team']]} @ {ODDS_API_TEAM_NAME_TO_ABBR[e['home_team']]}" for e in under_way]
+    if started:
+        logger.warning("Left out, already kicked off: %s", ", ".join(started))
     if not week_events:
         logger.warning("No matching events returned by the odds API for this week's schedule.")
     credits = len(week_events) * len(FETCH_MARKETS) * len(REGIONS.split(","))
@@ -112,9 +129,9 @@ def build_odds_dataframe(
 
     df = pd.DataFrame(rows)
     if df.empty:
-        return df, per_book_rows
+        return df, per_book_rows, started, len(week_events)
     df["candidate_teams"] = df.apply(lambda r: {r["home_team"], r["away_team"]}, axis=1)
-    return df, per_book_rows
+    return df, per_book_rows, started, len(week_events)
 
 
 def players_out_by_team(injury_report: dict[str, str], *stat_frames: pd.DataFrame) -> dict[str, list[str]]:
@@ -203,6 +220,17 @@ def run_health(slips: dict, problems: list[str], credits_left: int | None) -> li
         problems.append(f"Only {credits_left} Odds API credits left this month: not enough for another Sunday "
                         f"run (about {LOW_ODDS_CREDITS}).")
     return problems
+
+
+def left_out(started: list[str], n_priced: int) -> list[str]:
+    """What to say about games that had already kicked off when this ran."""
+    if not started:
+        return []
+    if not n_priced:
+        return ["Every early and late game had already kicked off when this ran, so there are no rankings this week."]
+    many = len(started) > 1
+    return [f"{len(started)} game{'s' if many else ''} had already kicked off when this ran and "
+            f"{'are' if many else 'is'} left out: {', '.join(started)}."]
 
 
 def write_job_summary(health: list[str]) -> None:
@@ -299,9 +327,15 @@ def run(
 
     allowed_tables = build_allowed_tables(offense_df, defense_df, [season - 1, season])
 
-    odds_df, per_book_rows = build_odds_dataframe(season, week, use_cache, teams_filter=teams_filter)
+    odds_df, per_book_rows, started, n_priced = build_odds_dataframe(season, week, use_cache, teams_filter=teams_filter)
     if odds_df.empty:
         logger.error("No odds data available -- nothing to rank.")
+        # The page still has to say so. Without this the site is published
+        # with the repo's own data.json, which is week 1's (14 Dec 2026).
+        health = left_out(started, n_priced) or ["No bookmaker prices came back for this week's games, so there's nothing to rank."]
+        write_job_summary(health)
+        if not raw_only:
+            write_json([], season, week, SITE_DATA_PATH, slips={"slips": []}, health=health)
         return
 
     offense_odds = odds_df[odds_df["market"].isin(OFFENSE_MARKETS)]
@@ -430,7 +464,7 @@ def run(
     log_weekly_output(ranked, season, week)
 
     slips, problems = build_fun_slips(acca_contexts, per_book_rows, games, season, week)
-    health = run_health(slips, problems, credits_remaining())
+    health = left_out(started, n_priced) + run_health(slips, problems, credits_remaining())
     for problem in health:
         logger.warning("Run health: %s", problem)
     write_job_summary(health)
