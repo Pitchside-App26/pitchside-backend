@@ -192,9 +192,11 @@
     if (!teams) return other("match not clear on the slip");
     const [home, away] = teams, league = leagueOf(leg.competition);
     const base = { sport: "soccer", date: (leg.date || "").replace(/-/g, ""), home, away, ...(league ? { league } : {}) };
-    if (market === "match_goals" && sided) return [{ ...base, type: "goals", side, line }];
-    if (market === "btts" && (side === "yes" || side === "no")) return [{ ...base, type: "btts", side }];
-    if (market === "goal_both_halves" && side === "yes") return [{ ...base, type: "gibh" }];
+    // The leg's own price, for working out its chance when nothing better is known.
+    const priced = leg.book_price > 1 && !leg.bet_builder_group ? { ...base, price: leg.book_price } : base;
+    if (market === "match_goals" && sided) return [{ ...priced, type: "goals", side, line }];
+    if (market === "btts" && (side === "yes" || side === "no")) return [{ ...priced, type: "btts", side }];
+    if (market === "goal_both_halves" && side === "yes") return [{ ...priced, type: "gibh" }];
     if (market === "goal_corners_each_half" && side === "yes" && line !== null) {
       // Corners in each half come from the relay: use its name for the league, or let the tracker search it.
       const { league: named, ...rest } = base, relay = named && (named.startsWith("ls:") ? named : RELAY_FOR[named]);
@@ -207,8 +209,8 @@
     if (market === "both_teams_carded" && side === "yes") return [{ ...base, type: "both_carded" }];
     if ((market === "match_corners" || market === "match_cards") && sided) return [{ ...base, type: "match_stat", stat: market.split("_")[1], side, line }];
     const pick = pickOf(team, home, away);
-    if (market === "match_result" && pick) return [{ ...base, type: "result", pick }];
-    if (market === "result_and_goals" && pick && sided) return [{ ...base, type: "result_goals", pick, side, line }];
+    if (market === "match_result" && pick) return [{ ...priced, type: "result", pick }];
+    if (market === "result_and_goals" && pick && sided) return [{ ...priced, type: "result_goals", pick, side, line }];
     return other("can't be followed live");
   }
 

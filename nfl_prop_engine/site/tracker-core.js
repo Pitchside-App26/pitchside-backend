@@ -292,6 +292,21 @@
     return Math.min(s, 0.99);
   }
 
+  // A match's odds before kick-off, as decimal prices: { over, under, line, home, draw, away }, or null.
+  // From a scoreboard's `odds`, which go at kick-off, or a match summary's `pickcenter`, which stays as it was then.
+  function matchOdds(list) {
+    const o = (list || [])[0] || {}, total = o.total || {}, win = o.moneyline || {};
+    const price = (side, plain) => {   // American: "+350", -185, "EVEN"
+      const v = (side && side.close && side.close.odds) ?? plain, n = /^even$/i.test(v) ? 100 : Number(v);
+      return n ? Math.round((1 + (n > 0 ? n / 100 : -100 / n)) * 1000) / 1000 : null;
+    };
+    const line = Number(/[\d.]+$/.exec((total.over && total.over.close && total.over.close.line) || "") || o.overUnder);
+    const odds = { over: price(total.over, o.overOdds), under: price(total.under, o.underOdds), line,
+      home: price(win.home, (o.homeTeamOdds || {}).moneyLine), draw: price(win.draw, (o.drawOdds || {}).moneyLine),
+      away: price(win.away, (o.awayTeamOdds || {}).moneyLine) };
+    return Object.values(odds).every(v => v > 0) ? odds : null;
+  }
+
   function parseSoccerBoard(json, slug) {
     const matches = [];
     for (const event of (json && json.events) || []) {
@@ -304,7 +319,9 @@
       }
       if (!side.home || !side.away) continue;
       const status = event.status || {}, type = status.type || {};
+      const reds = side => (comp.details || []).filter(d => d.redCard && d.team && d.team.id === side.id).length;
       matches.push({
+        reds: [reds(side.home), reds(side.away)], odds: type.state === "pre" ? matchOdds(comp.odds) : null,
         id: event.id, slug, home: side.home, away: side.away,
         state: type.state || "pre", name: type.name || "", final: type.state === "post",
         off: OFF.test(type.name || ""), period: status.period || 0, kickoff: espnKickoff(event, comp),
@@ -786,7 +803,7 @@
 
   const api = { STATS, nameKey, parseScoreboard, parseBoxscore, findPlayer, squadPlayer, parseSquad, statValue, touchdowns,
     evaluateLeg, evaluateBet,
-    GOALS_LEAGUES, RELAY_LEAGUES, RELAY_SLUGS, SEARCH_LEAGUES, parseRelay, clubScore, parseSoccerBoard, findMatch, soccerHalves, soccerLegNeedsSummary,
+    GOALS_LEAGUES, RELAY_LEAGUES, RELAY_SLUGS, SEARCH_LEAGUES, parseRelay, clubScore, parseSoccerBoard, matchOdds, findMatch, soccerHalves, soccerLegNeedsSummary,
     evaluateSoccerLeg, soccerStats, soccerLegNeedsStats, goalsPageBets,
     betRows, rowNeed, rowProgress, betCount, betName, betSay, oneMatch, rowName, nameList, groupRows, inPlay, MARKET };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

@@ -2633,6 +2633,7 @@
      "home": "Stockport County",
      "away": "Bolton Wanderers",
      "league": "eng.3",
+     "price": 1.2222,
      "type": "goals",
      "side": "over",
      "line": 1.5
@@ -2643,6 +2644,7 @@
      "home": "Forfar",
      "away": "Stirling Albion",
      "league": "ls:sco4",
+     "price": 2.0,
      "type": "goals",
      "side": "under",
      "line": 3.5
