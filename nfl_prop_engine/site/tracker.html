@@ -163,11 +163,53 @@
   .results .poor { color: var(--need); font-weight: 650; }
   .results .none { color: var(--sub); }
   .sheet p { margin-bottom: 14px; }
-  .clear { display: block; margin: 8px auto 0; padding: 10px 16px; color: var(--sub); font-weight: 600; }
+  .clear { display: block; width: fit-content; margin: 8px auto 0; padding: 10px 16px; color: var(--sub); font-weight: 600; text-decoration: none; }
+
+  /* Add a bet (add-bet.js) */
+  #add-new .sub { margin-bottom: 0; }
+  .hide { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .drop { display: grid; justify-items: center; text-align: center; gap: 3px; padding: 34px 24px 32px; border-radius: 18px; background: var(--bg);
+    box-shadow: inset 0 0 0 1.5px var(--off); cursor: pointer; }
+  .drop:focus-within { outline: 2px solid var(--need-fill); outline-offset: 2px; }
+  .drop b { font-size: 1.125rem; font-weight: 700; margin-top: 9px; }
+  .drop span { color: var(--sub); font-size: 0.875rem; line-height: 1.4; }
+  .drop svg { color: var(--need); }
+  .priv { margin: 12px 2px 0; }
+  .sheet .sub + form { margin-top: 12px; }
+  .shots { display: flex; gap: 10px; margin: 0 -20px 16px; padding: 0 20px; overflow-x: auto; }
+  .shots img { flex: none; height: 172px; max-width: 200px; object-fit: cover; object-position: top; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+  .sheet .found { margin-bottom: 6px; }
+  .found b, .sum b { display: block; font-weight: 700; }
+  .read li { border-top: 1px solid var(--line); padding: 8px 0; }
+  .read li:has(button) { padding: 0; }
+  .read button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
+  .read svg { color: var(--sub); flex: none; }
+  .sk i { display: block; height: 9px; border-radius: 4px; background: var(--off); margin: 5px 0 8px; }
+  .sum { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .sum .r { text-align: right; flex: none; margin: -8px; padding: 8px; }
+  #add section { margin-bottom: 14px; }
+  #add section + section { border-top: 1px solid var(--line); padding-top: 14px; }
+  #add .match { margin: 12px 0; }
+  .when { color: var(--sub); font-weight: 500; font-size: 0.8125rem; align-self: center; white-space: nowrap; }
+  .sum + .read, .sum + .doubt, .sum + .warn { margin-top: 10px; }
+  .doubt { background: var(--goal); border-radius: 14px; padding: 12px 14px 14px; margin-bottom: 8px; }
+  .doubt b { font-weight: 700; }
+  .sheet .doubt p { margin: 2px 0 10px; font-size: 0.875rem; }
+  .doubt div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .doubt button { flex: 1 1 auto; min-height: 44px; padding: 8px 12px; text-align: center; border-radius: 12px; background: var(--panel); font-weight: 700; }
+  .doubt .on { background: var(--text); color: var(--bg); }
+  .dock { position: sticky; bottom: 0; background: var(--panel); padding: 10px 0 calc(6px + env(safe-area-inset-bottom)); }
+  .fields.one { grid-template-columns: 1fr; }
+  .fields .wide { grid-column: 1 / -1; }
+  .fields select { display: block; width: 100%; margin-top: 4px; padding: 12px; font: inherit; font-size: 1rem; font-weight: 650; color: var(--text);
+    background: var(--bg); border: 1.5px solid var(--off); border-radius: 12px; }
+  .fields label { min-width: 0; }
 
   @media (prefers-reduced-motion: no-preference) {
     .new { animation: arrive 1.4s ease-out; }
     @keyframes arrive { 0%, 35% { background: var(--need-fill); color: #131c31; } }
+    .sk i { animation: wait 1.3s ease-in-out infinite alternate; }
+    @keyframes wait { from { opacity: 0.45; } }
     .new.landed { animation-name: land; }
     @keyframes land { 0%, 35% { background: var(--won-fill); color: #131c31; } }
     dialog[open] { animation: rise 0.22s ease-out; }
@@ -193,9 +235,12 @@
   </footer>
 </div>
 
-<dialog id="add" aria-labelledby="add-title">
-  <div class="sheet">
-    <div class="sheet-top"><h2 id="add-title">Add a bet</h2>
+<dialog id="add" aria-label="Add a bet">
+  <!-- The screens of add-bet.js, once the relay can read slips. Until then, and if it can't be
+       reached, the GitHub upload below. -->
+  <div class="sheet" id="add-new" hidden></div>
+  <div class="sheet" id="add-old">
+    <div class="sheet-top"><h2>Add a bet</h2>
       <button class="icon" type="button" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <ol class="steps">
       <li><span>Screenshot the slip and <b>cover the stake and return</b>. The slip is public.</span></li>
@@ -220,7 +265,8 @@
     </div>
     <p class="sub">Saved on this phone only, never on the public page.</p>
     <button class="go" type="submit">Save</button>
-    <button class="clear" type="button" id="stake-clear">Remove</button>
+    <button class="clear" type="button" id="stake-clear">Clear the stake</button>
+    <button class="clear" type="button" id="stake-fix">Fix or remove this bet</button>
   </form>
 </dialog>
 
@@ -234,7 +280,7 @@
 
 <!-- A fresh copy of the script on every load: GitHub Pages lets browsers keep files for
      10 minutes, which held back fixes during live games (1 Dec 2026). -->
-<script>document.write('<script src="tracker-core.js?v=' + Date.now() + '"><\/script>');</script>
+<script>for (const f of ["tracker-core", "slip-reader", "add-bet"]) document.write('<script src="' + f + '.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 (function () {
   "use strict";
@@ -250,7 +296,9 @@
   const NEWS_MS = 100e3;      // how long a goal or a landed leg stays picked out
   const isSoccer = leg => leg.sport === "soccer";
   const $ = id => document.getElementById(id);
-  let bets = [];
+  let bets = [];      // bets.json, from the GitHub upload
+  let uploads = [];   // from Add a bet: { n, bets, draft }, kept by the relay
+  const allBets = () => [...uploads.flatMap(u => u.bets), ...bets];
   let timer = null;
 
   function esc(v) {
@@ -381,11 +429,13 @@
         <span class="teams">${teams}</span><span class="score">${score}</span>
         <span class="need${need.ok || landed ? " ok" : r.status === "lost" ? " missed" : ""}">${ICON[r.status] ? "" : pips + bar}${say}</span>${landed && !news.landed ? "" : halvesHtml(r)}</li>`;
   }
+  // "Leeds v Hull · Joe Rodon · 2+ tackles" without the match, for when it's shown above.
+  const afterMatch = label => (label || "").split(" · ").slice(1).join(", ");
   // A match with nothing to watch right now, on one line.
   function lineHtml(r, uniform, solo) {
     const leg = r.leg, g = gameOf(r), [x, y] = solo || isPerson(leg) || leg.type === "other" ? [] : sides(r);
     const side = s => `<span${s[2] ? "" : ' class="them"'}>${esc(s[0])}</span>`;
-    const name = x ? `${side(x)} <span class="them">${isSoccer(leg) ? "v" : "@"}</span> ${side(y)}` : esc((leg.player || leg.label || market(leg) || "Other selection") + (r.sub ? `, then ${r.sub}` : ""));
+    const name = x ? `${side(x)} <span class="them">${isSoccer(leg) ? "v" : "@"}</span> ${side(y)}` : esc((leg.player || (solo && !leg.game && afterMatch(leg.label)) || leg.label || market(leg) || "Other selection") + (r.sub ? `, then ${r.sub}` : ""));
     const bits = [uniform || (solo && !isPerson(leg)) ? "" : esc(market(leg)), !solo && g.state === "in" || g.state === "post" ? minute(r).replace("<br>", " ") : ""].filter(Boolean).join(" · ");
     const note = leg.type === "other" ? "Not followed live" : r.match || r.game ? r.note || "" : "Not on the live feed";
     if (r.status === "unknown") return `<li><span>${name}</span><span class="r">${esc(note)}</span></li>`;
@@ -500,12 +550,12 @@
   // The score of a bet that's all on one match.
   function matchHtml({ rows, solo }) {
     if (!solo) return "";
-    const r = rows.find(x => x.match || x.game) || rows[0], g = gameOf(r), [x, y] = sides(r);
+    const r = rows.find(x => x.match || x.game) || rows.find(x => x.leg.type !== "other"), g = gameOf(r), [x, y] = sides(r);
     const on = g.state === "in" || g.state === "post";
     return `<div class="match"><span>${esc(x[0])} ${on ? `${x[1]}–${y[1]}` : isSoccer(r.leg) ? "v" : "@"} ${esc(y[0])}</span>${on ? `<span class="min${g.state === "in" ? "" : " done"}">${minute(r).replace("<br>", " ")}</span>` : ""}</div>`;
   }
   function betHtml(result) {
-    return `<article class="bet"><div class="head">
+    return `<article class="bet" data-bet="${esc(result.bet.id)}"><div class="head">
         <div class="names"><div><h2>${esc(result.name.title)}</h2><div class="sub">${subHtml(result)}</div></div>${moneyHtml(result.bet)}</div>
         ${heroHtml(result)}${stripHtml(result.rows)}${matchHtml(result)}</div>${legsHtml(result)}</article>`;
   }
@@ -585,16 +635,16 @@
       if (old && old.length) round.stale = true;   // still showing the last scores
     }
   }
-  async function soccerResults(active) {
-    const legs = active.flatMap(b => b.legs.filter(isSoccer));
-    const matchOf = leg => {
-      for (const slug of searchIn(leg)) {
-        const m = T.findMatch(soccerBoards[`${slug}|${leg.date}`] || [], leg.home, leg.away);
-        if (m) return m;
-      }
-      return null;
-    };
-    for (let stage = 0; stage < 3; stage++) {
+  function matchOf(leg) {
+    for (const slug of searchIn(leg)) {
+      const m = T.findMatch(soccerBoards[`${slug}|${leg.date}`] || [], leg.home, leg.away);
+      if (m) return m;
+    }
+    return null;
+  }
+  const searched = leg => searchIn(leg).some(slug => soccerBoards[`${slug}|${leg.date}`]);
+  async function loadMatches(legs, stages = [0, 1, 2]) {
+    for (const stage of stages) {
       const wanted = new Set();
       for (const leg of legs) {
         const slugs = searchStages(leg)[stage];
@@ -603,6 +653,10 @@
       }
       await inTurn([...wanted], 6, loadBoard);
     }
+  }
+  async function soccerResults(active) {
+    const legs = active.flatMap(b => b.legs.filter(isSoccer));
+    await loadMatches(legs);
     const halves = {};
     await Promise.all(legs.map(async leg => {
       const m = matchOf(leg);
@@ -637,7 +691,7 @@
     $("refresh").classList.add("busy");
     round = { ok: 0, failed: 0, stale: false };
     try {
-      const active = bets.concat(goalsBets()).filter(recent);
+      const active = allBets().concat(goalsBets()).filter(recent);
       const nflBets = active.filter(b => b.legs.some(l => !isSoccer(l) && l.type !== "other"));
       const dates = [...new Set(nflBets.flatMap(b => b.dates || (b.date ? [b.date] : [])))];
       const boards = await Promise.all(dates.map(d => getJson(`${ESPN}/scoreboard?dates=${d}`)));
@@ -716,6 +770,7 @@
       form.elements.stake.value = Number.isFinite(own.stake) ? own.stake : "";
       form.elements.ret.value = Number.isFinite(own.ret) ? own.ret : "";
       $("stake-clear").hidden = !Number.isFinite(own.stake);
+      $("stake-fix").hidden = !uploadOf(stakeFor);
       $("stake").showModal();
     } else el.closest("dialog").close();
   });
@@ -730,6 +785,40 @@
     keepStake(num("stake"), num("ret"));
   });
   $("stake-clear").addEventListener("click", () => keepStake(NaN));
+
+  // ── Bets uploaded here (add-bet.js) ──
+  // The relay keeps them; this phone keeps a copy, so they show at once and without a signal.
+  const UPLOADS_KEY = "my-uploads-v1";
+  const uploadOf = id => uploads.find(u => u.bets.some(b => b.id === id));
+  function keepUploads(list) {
+    const changed = JSON.stringify(list) !== JSON.stringify(uploads);
+    uploads = list;
+    try { localStorage.setItem(UPLOADS_KEY, JSON.stringify(list)); } catch (e) { /* they'll come from the relay */ }
+    return changed;
+  }
+  function nameOf(bet) {   // before it's on the page, and before its matches are loaded
+    return T.betName(bet, T.betRows(T.evaluateBet(bet, {}, {}, () => ({ status: "pending" })).legs));
+  }
+  const adder = window.AddBet && AddBet({ T, S: window.SlipReader, $, esc, money, clock, dayName, market, getJson, loadMatches, matchOf, searched, nameOf, readStakes, saveStake,
+    relay: LOWER_LEAGUE_RELAY, espn: ESPN_ROOT, bets: allBets,
+    async saved(upload) {
+      keepUploads([upload, ...uploads.filter(u => u.n !== upload.n)]);
+      await update();
+      const card = document.querySelector(`[data-bet="${upload.bets[0].id}"]`);
+      if (card) card.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    },
+    removed(n) { keepUploads(uploads.filter(u => u.n !== n)); update(); },
+  });
+  $("stake-fix").addEventListener("click", () => { $("stake").close(); adder.fix(uploadOf(stakeFor)); });
+  async function loadUploads() {
+    if (!LOWER_LEAGUE_RELAY || !adder) return;
+    try {
+      const { missing, uploads: list } = await fetchJson(`${LOWER_LEAGUE_RELAY}?uploads=1`);
+      adder.ready(!missing.length);
+      if (keepUploads(list)) update();
+    } catch (e) { /* the copy on this phone stays up */ }
+  }
+  try { uploads = JSON.parse(localStorage.getItem(UPLOADS_KEY) || "[]"); } catch (e) { /* they'll come from the relay */ }
 
   // ── Alerts ──
   // For now, a test of whether alerts reach a locked phone (relay/alerts.js
@@ -858,13 +947,15 @@
   }
 
   $("refresh").addEventListener("click", () => { update(); moveToLatest(true); });
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) { update(); moveToLatest(); } });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { update(); loadUploads(); moveToLatest(); } });
   setInterval(() => { if (!document.hidden) moveToLatest(); }, 60e3);
   moveToLatest(true);
 
+  loadUploads();
   getJson("bets.json?_=" + Date.now())
     .then(data => { bets = data.bets || []; update(); })
-    .catch(e => { $("bets").innerHTML = `<div class="empty"><h2>Couldn't load your bets</h2><p>${esc(e.message)}</p></div>`; });
+    .catch(e => {
+      if (uploads.length) return update(); $("bets").innerHTML = `<div class="empty"><h2>Couldn't load your bets</h2><p>${esc(e.message)}</p></div>`; });
 })();
 </script>
 </body>

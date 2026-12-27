@@ -48,6 +48,11 @@ jobs:
         if: steps.gate.outputs.go == 'true'
         run: pip install -r football_goals/requirements.txt
 
+      - name: Bring in bets uploaded on My bets
+        if: steps.gate.outputs.go == 'true'
+        continue-on-error: true   # the report matters more than the newest prices
+        run: python nfl_prop_engine/pull_uploads.py football
+
       - name: Grade last weekend's fixtures
         if: steps.gate.outputs.go == 'true'
         env:

@@ -1,0 +1,3382 @@
+{
+ "note": "Made by test_slip_cases.py; see there.",
+ "today": "2026-12-27",
+ "games": {
+  "SF@KC": "20261227",
+  "JAX@DAL": "20261227",
+  "LAR@SEA": "20261227",
+  "WSH@MIN": "20261227",
+  "NYJ@NYG": "20261227",
+  "LAC@MIA": "20261227"
+ },
+ "parsed": {
+  "is_bet_slip": true,
+  "week": null,
+  "unclear": null,
+  "slips": [
+   {
+    "sport": "football",
+    "bet_type": "bet_builder",
+    "bookmaker": "bet365",
+    "stake_gbp": null,
+    "total_odds": "20/1",
+    "potential_returns_gbp": null,
+    "legs": [
+     {
+      "player": "Bruno Fernandes",
+      "team": null,
+      "event": "Man Utd v Nottm Forest",
+      "competition": "Premier League",
+      "match_date": "2026-12-27",
+      "market_text": "footballer score or assist",
+      "market": "footballer_score_or_assist",
+      "side": "yes",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Bruno Fernandes",
+      "team": null,
+      "event": "Man Utd v Nottm Forest",
+      "competition": "Premier League",
+      "match_date": "2026-12-27",
+      "market_text": "footballer to score",
+      "market": "footballer_to_score",
+      "side": "yes",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Bruno Fernandes",
+      "team": null,
+      "event": "Man Utd v Nottm Forest",
+      "competition": "Premier League",
+      "match_date": "2026-12-27",
+      "market_text": "footballer to assist",
+      "market": "footballer_to_assist",
+      "side": "yes",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Bruno Fernandes",
+      "team": null,
+      "event": "Man Utd v Nottm Forest",
+      "competition": "Premier League",
+      "match_date": "2026-12-27",
+      "market_text": "footballer shots",
+      "market": "footballer_shots",
+      "side": "yes",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Bruno Fernandes",
+      "team": null,
+      "event": "Man Utd v Nottm Forest",
+      "competition": "Premier League",
+      "match_date": "2026-12-27",
+      "market_text": "footballer shots on target",
+      "market": "footballer_shots_on_target",
+      "side": "yes",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Bruno Fernandes",
+      "team": null,
+      "event": "Man Utd v Nottm Forest",
+      "competition": "Premier League",
+      "match_date": "2026-12-27",
+      "market_text": "footballer fouls committed",
+      "market": "footballer_fouls_committed",
+      "side": "yes",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Bruno Fernandes",
+      "team": null,
+      "event": "Man Utd v Nottm Forest",
+      "competition": "Premier League",
+      "match_date": "2026-12-27",
+      "market_text": "footballer fouls won",
+      "market": "footballer_fouls_won",
+      "side": "yes",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Bruno Fernandes",
+      "team": null,
+      "event": "Man Utd v Nottm Forest",
+      "competition": "Premier League",
+      "match_date": "2026-12-27",
+      "market_text": "footballer carded",
+      "market": "footballer_carded",
+      "side": "yes",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Dan Ndoye",
+      "team": null,
+      "event": "Man Utd v Nottm Forest",
+      "competition": "Premier League",
+      "match_date": "2026-12-27",
+      "market_text": "footballer score or assist",
+      "market": "footballer_score_or_assist",
+      "side": "over",
+      "line": 1.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": true
+     },
+     {
+      "player": "Dan Ndoye",
+      "team": null,
+      "event": "Man Utd v Nottm Forest",
+      "competition": "Premier League",
+      "match_date": "2026-12-27",
+      "market_text": "footballer to score",
+      "market": "footballer_to_score",
+      "side": "over",
+      "line": 1.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": true
+     },
+     {
+      "player": "Dan Ndoye",
+      "team": null,
+      "event": "Man Utd v Nottm Forest",
+      "competition": "Premier League",
+      "match_date": "2026-12-27",
+      "market_text": "footballer to assist",
+      "market": "footballer_to_assist",
+      "side": "over",
+      "line": 1.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": true
+     },
+     {
+      "player": "Dan Ndoye",
+      "team": null,
+      "event": "Man Utd v Nottm Forest",
+      "competition": "Premier League",
+      "match_date": "2026-12-27",
+      "market_text": "footballer shots",
+      "market": "footballer_shots",
+      "side": "over",
+      "line": 1.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": true
+     },
+     {
+      "player": "Dan Ndoye",
+      "team": null,
+      "event": "Man Utd v Nottm Forest",
+      "competition": "Premier League",
+      "match_date": "2026-12-27",
+      "market_text": "footballer shots on target",
+      "market": "footballer_shots_on_target",
+      "side": "over",
+      "line": 1.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": true
+     },
+     {
+      "player": "Dan Ndoye",
+      "team": null,
+      "event": "Man Utd v Nottm Forest",
+      "competition": "Premier League",
+      "match_date": "2026-12-27",
+      "market_text": "footballer fouls committed",
+      "market": "footballer_fouls_committed",
+      "side": "over",
+      "line": 1.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": true
+     },
+     {
+      "player": "Dan Ndoye",
+      "team": null,
+      "event": "Man Utd v Nottm Forest",
+      "competition": "Premier League",
+      "match_date": "2026-12-27",
+      "market_text": "footballer fouls won",
+      "market": "footballer_fouls_won",
+      "side": "over",
+      "line": 1.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": true
+     },
+     {
+      "player": "Dan Ndoye",
+      "team": null,
+      "event": "Man Utd v Nottm Forest",
+      "competition": "Premier League",
+      "match_date": "2026-12-27",
+      "market_text": "footballer carded",
+      "market": "footballer_carded",
+      "side": "over",
+      "line": 1.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": true
+     },
+     {
+      "player": "Liam Delap",
+      "team": null,
+      "event": "Man Utd v Nottm Forest",
+      "competition": "Premier League",
+      "match_date": "2026-12-27",
+      "market_text": "footballer shots",
+      "market": "footballer_shots",
+      "side": "under",
+      "line": 2.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Liam Delap",
+      "team": null,
+      "event": "Man Utd v Nottm Forest",
+      "competition": "Premier League",
+      "match_date": "2026-12-27",
+      "market_text": "footballer shots",
+      "market": "footballer_shots",
+      "side": "over",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Man Utd v Nottm Forest",
+      "competition": "Premier League",
+      "match_date": "2026-12-27",
+      "market_text": "footballer to score",
+      "market": "footballer_to_score",
+      "side": "yes",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "X",
+      "team": null,
+      "event": "Man Utd v Nottm Forest",
+      "competition": "Premier League",
+      "match_date": "2026-12-27",
+      "market_text": "footballer carded",
+      "market": "footballer_carded",
+      "side": "no",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     }
+    ]
+   },
+   {
+    "sport": "football",
+    "bet_type": "accumulator",
+    "bookmaker": "bet365",
+    "stake_gbp": null,
+    "total_odds": "5.5",
+    "potential_returns_gbp": null,
+    "legs": [
+     {
+      "player": "",
+      "team": null,
+      "event": "Stockport County v Bolton Wanderers",
+      "competition": "League One",
+      "match_date": null,
+      "market_text": "match goals",
+      "market": "match_goals",
+      "side": "over",
+      "line": 1.5,
+      "odds": "2/9",
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Forfar - Stirling Albion",
+      "competition": "Scottish League Two",
+      "match_date": null,
+      "market_text": "match goals",
+      "market": "match_goals",
+      "side": "under",
+      "line": 3.5,
+      "odds": "evens",
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Barrow vs. Crewe",
+      "competition": null,
+      "match_date": null,
+      "market_text": "match goals",
+      "market": "match_goals",
+      "side": "over",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Barrow",
+      "competition": null,
+      "match_date": null,
+      "market_text": "match goals",
+      "market": "match_goals",
+      "side": "over",
+      "line": 2.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": null,
+      "competition": null,
+      "match_date": null,
+      "market_text": "match goals",
+      "market": "match_goals",
+      "side": "over",
+      "line": 2.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Arsenal v Chelsea",
+      "competition": "EPL",
+      "match_date": null,
+      "market_text": "btts",
+      "market": "btts",
+      "side": "yes",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Arsenal v Chelsea",
+      "competition": "Premier League",
+      "match_date": null,
+      "market_text": "btts",
+      "market": "btts",
+      "side": "no",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Arsenal v Chelsea",
+      "competition": null,
+      "match_date": null,
+      "market_text": "btts",
+      "market": "btts",
+      "side": "other",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Hearts v Celtic",
+      "competition": "Premiership",
+      "match_date": null,
+      "market_text": "goal both halves",
+      "market": "goal_both_halves",
+      "side": "yes",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Hearts v Celtic",
+      "competition": null,
+      "match_date": null,
+      "market_text": "goal both halves",
+      "market": "goal_both_halves",
+      "side": "no",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Leeds v Hull",
+      "competition": "Championship",
+      "match_date": null,
+      "market_text": "goal corners each half",
+      "market": "goal_corners_each_half",
+      "side": "yes",
+      "line": 3,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Raith v Ayr",
+      "competition": "Scottish Championship",
+      "match_date": null,
+      "market_text": "goal corners each half",
+      "market": "goal_corners_each_half",
+      "side": "yes",
+      "line": 3,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Buxton v Chorley",
+      "competition": "National League North",
+      "match_date": null,
+      "market_text": "goal corners each half",
+      "market": "goal_corners_each_half",
+      "side": "yes",
+      "line": 4,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Ajax v PSV",
+      "competition": "Eredivisie",
+      "match_date": null,
+      "market_text": "goal corners each half",
+      "market": "goal_corners_each_half",
+      "side": "yes",
+      "line": 3,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Ajax v PSV",
+      "competition": null,
+      "match_date": null,
+      "market_text": "goal corners each half",
+      "market": "goal_corners_each_half",
+      "side": "yes",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Leeds v Hull",
+      "competition": null,
+      "match_date": null,
+      "market_text": "both teams carded",
+      "market": "both_teams_carded",
+      "side": "yes",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Leeds v Hull",
+      "competition": null,
+      "match_date": null,
+      "market_text": "both teams carded",
+      "market": "both_teams_carded",
+      "side": "no",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Leeds v Hull",
+      "competition": null,
+      "match_date": null,
+      "market_text": "match corners",
+      "market": "match_corners",
+      "side": "over",
+      "line": 6,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Leeds v Hull",
+      "competition": null,
+      "match_date": null,
+      "market_text": "match cards",
+      "market": "match_cards",
+      "side": "under",
+      "line": 4.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Leeds v Hull",
+      "competition": null,
+      "match_date": null,
+      "market_text": "Double chance",
+      "market": "other",
+      "side": "yes",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Someone",
+      "team": null,
+      "event": null,
+      "competition": null,
+      "match_date": null,
+      "market_text": "Special",
+      "market": "other",
+      "side": "other",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     }
+    ]
+   },
+   {
+    "sport": "football",
+    "bet_type": "other",
+    "bookmaker": null,
+    "stake_gbp": null,
+    "total_odds": null,
+    "potential_returns_gbp": null,
+    "legs": [
+     {
+      "player": "",
+      "team": "Man United",
+      "event": "Manchester United v Newcastle",
+      "competition": "Premier League",
+      "match_date": null,
+      "market_text": "match result",
+      "market": "match_result",
+      "side": "other",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": "Draw",
+      "event": "Leeds v Hull",
+      "competition": "FA Cup",
+      "match_date": null,
+      "market_text": "match result",
+      "market": "match_result",
+      "side": "other",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": "Hull",
+      "event": "Leeds v Hull City",
+      "competition": "EFL Cup",
+      "match_date": null,
+      "market_text": "match result",
+      "market": "match_result",
+      "side": "other",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": "Wolves",
+      "event": "Wolverhampton v Everton",
+      "competition": "Carabao Cup",
+      "match_date": null,
+      "market_text": "match result",
+      "market": "match_result",
+      "side": "other",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": "Spurs",
+      "event": "Tottenham v Everton",
+      "competition": "Champions League",
+      "match_date": null,
+      "market_text": "match result",
+      "market": "match_result",
+      "side": "other",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Leeds v Hull",
+      "competition": "Europa League",
+      "match_date": null,
+      "market_text": "match result",
+      "market": "match_result",
+      "side": "other",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": "QPR",
+      "event": "Queens Park Rangers v Swansea",
+      "competition": "Conference League",
+      "match_date": null,
+      "market_text": "match result",
+      "market": "match_result",
+      "side": "other",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": "Sheff Wed",
+      "event": "Sheffield Wednesday v Sheffield United",
+      "competition": "National League",
+      "match_date": null,
+      "market_text": "match result",
+      "market": "match_result",
+      "side": "other",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": "Notts Co",
+      "event": "Notts County v Barnet",
+      "competition": "National League South",
+      "match_date": null,
+      "market_text": "match result",
+      "market": "match_result",
+      "side": "other",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": "",
+      "event": "Leeds v Hull",
+      "competition": "Scottish League One",
+      "match_date": null,
+      "market_text": "match result",
+      "market": "match_result",
+      "side": "other",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": "Zzz",
+      "event": "Leeds v Hull",
+      "competition": "SPFL Premiership",
+      "match_date": null,
+      "market_text": "match result",
+      "market": "match_result",
+      "side": "other",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": "Hull",
+      "event": "Leeds v Hull City",
+      "competition": null,
+      "match_date": null,
+      "market_text": "result and goals",
+      "market": "result_and_goals",
+      "side": "over",
+      "line": 1.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": "Hull",
+      "event": "Leeds v Hull City",
+      "competition": null,
+      "match_date": null,
+      "market_text": "result and goals",
+      "market": "result_and_goals",
+      "side": "other",
+      "line": 1.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     }
+    ]
+   },
+   {
+    "sport": "nfl",
+    "bet_type": "accumulator",
+    "bookmaker": "bet365",
+    "stake_gbp": null,
+    "total_odds": null,
+    "potential_returns_gbp": null,
+    "legs": [
+     {
+      "player": "Christian McCaffrey",
+      "team": null,
+      "event": "San Francisco 49ers @ Kansas City Chiefs",
+      "competition": null,
+      "match_date": null,
+      "market_text": "player pass yds",
+      "market": "player_pass_yds",
+      "side": "over",
+      "line": 57.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Christian McCaffrey",
+      "team": null,
+      "event": "San Francisco 49ers @ Kansas City Chiefs",
+      "competition": null,
+      "match_date": null,
+      "market_text": "player pass tds",
+      "market": "player_pass_tds",
+      "side": "over",
+      "line": 57.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Christian McCaffrey",
+      "team": null,
+      "event": "San Francisco 49ers @ Kansas City Chiefs",
+      "competition": null,
+      "match_date": null,
+      "market_text": "player pass completions",
+      "market": "player_pass_completions",
+      "side": "over",
+      "line": 57.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Christian McCaffrey",
+      "team": null,
+      "event": "San Francisco 49ers @ Kansas City Chiefs",
+      "competition": null,
+      "match_date": null,
+      "market_text": "player pass interceptions",
+      "market": "player_pass_interceptions",
+      "side": "over",
+      "line": 57.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Christian McCaffrey",
+      "team": null,
+      "event": "San Francisco 49ers @ Kansas City Chiefs",
+      "competition": null,
+      "match_date": null,
+      "market_text": "player rush yds",
+      "market": "player_rush_yds",
+      "side": "over",
+      "line": 57.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Christian McCaffrey",
+      "team": null,
+      "event": "San Francisco 49ers @ Kansas City Chiefs",
+      "competition": null,
+      "match_date": null,
+      "market_text": "player rush attempts",
+      "market": "player_rush_attempts",
+      "side": "over",
+      "line": 57.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Christian McCaffrey",
+      "team": null,
+      "event": "San Francisco 49ers @ Kansas City Chiefs",
+      "competition": null,
+      "match_date": null,
+      "market_text": "player reception yds",
+      "market": "player_reception_yds",
+      "side": "over",
+      "line": 57.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Christian McCaffrey",
+      "team": null,
+      "event": "San Francisco 49ers @ Kansas City Chiefs",
+      "competition": null,
+      "match_date": null,
+      "market_text": "player receptions",
+      "market": "player_receptions",
+      "side": "over",
+      "line": 57.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Christian McCaffrey",
+      "team": null,
+      "event": "San Francisco 49ers @ Kansas City Chiefs",
+      "competition": null,
+      "match_date": null,
+      "market_text": "player tackles assists",
+      "market": "player_tackles_assists",
+      "side": "over",
+      "line": 57.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Christian McCaffrey",
+      "team": null,
+      "event": "San Francisco 49ers @ Kansas City Chiefs",
+      "competition": null,
+      "match_date": null,
+      "market_text": "player sacks",
+      "market": "player_sacks",
+      "side": "over",
+      "line": 57.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Noah Gray",
+      "team": null,
+      "event": "49ers at Chiefs",
+      "competition": null,
+      "match_date": null,
+      "market_text": "player anytime td",
+      "market": "player_anytime_td",
+      "side": "yes",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Noah Gray",
+      "team": null,
+      "event": "49ers at Chiefs",
+      "competition": null,
+      "match_date": null,
+      "market_text": "player anytime td",
+      "market": "player_anytime_td",
+      "side": "no",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": "Washington Commanders",
+      "event": null,
+      "competition": null,
+      "match_date": null,
+      "market_text": "moneyline",
+      "market": "moneyline",
+      "side": "other",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": "Rams",
+      "event": "LA Rams @ Seahawks",
+      "competition": null,
+      "match_date": null,
+      "market_text": "moneyline",
+      "market": "moneyline",
+      "side": "other",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": "New York Jets",
+      "event": null,
+      "competition": null,
+      "match_date": null,
+      "market_text": "moneyline",
+      "market": "moneyline",
+      "side": "other",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": "Packers",
+      "event": null,
+      "competition": null,
+      "match_date": null,
+      "market_text": "moneyline",
+      "market": "moneyline",
+      "side": "other",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Jaguars @ Cowboys",
+      "competition": null,
+      "match_date": null,
+      "market_text": "moneyline",
+      "market": "moneyline",
+      "side": "other",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Jaguars @ Cowboys",
+      "competition": null,
+      "match_date": null,
+      "market_text": "game total",
+      "market": "game_total",
+      "side": "under",
+      "line": 47.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": null,
+      "event": "Jaguars @ Cowboys",
+      "competition": null,
+      "match_date": null,
+      "market_text": "game total",
+      "market": "game_total",
+      "side": "over",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
+      "team": "Chargers",
+      "event": null,
+      "competition": null,
+      "match_date": null,
+      "market_text": "-3.5 spread",
+      "market": "other",
+      "side": "other",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Nobody Known",
+      "team": null,
+      "event": null,
+      "competition": null,
+      "match_date": null,
+      "market_text": "player rush yds",
+      "market": "player_rush_yds",
+      "side": "over",
+      "line": 60.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "Bijan",
+      "team": null,
+      "event": "Jaguars @ Cowboys",
+      "competition": null,
+      "match_date": null,
+      "market_text": "player rush yds",
+      "market": "player_rush_yds",
+      "side": "over",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     }
+    ]
+   },
+   {
+    "sport": "nfl",
+    "bet_type": "single",
+    "bookmaker": "bet365",
+    "stake_gbp": null,
+    "total_odds": "+120",
+    "potential_returns_gbp": null,
+    "legs": [
+     {
+      "player": "Christian McCaffrey",
+      "team": null,
+      "event": "San Francisco 49ers @ Kansas City Chiefs",
+      "competition": null,
+      "match_date": null,
+      "market_text": "player pass yds",
+      "market": "player_pass_yds",
+      "side": "over",
+      "line": 57.5,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     }
+    ]
+   }
+  ]
+ },
+ "draft": [
+  {
+   "sport": "football",
+   "bet_type": "bet_builder",
+   "bookmaker": "bet365",
+   "total_odds_text": "20/1",
+   "total_odds_decimal": 21.0,
+   "legs": [
+    {
+     "player": "Bruno Fernandes",
+     "player_raw": "Bruno Fernandes",
+     "sub_on": false,
+     "team": null,
+     "game": "Man Utd v Nottm Forest",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "footballer_score_or_assist",
+     "market_text": "footballer score or assist",
+     "side": "yes",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Bruno Fernandes",
+     "player_raw": "Bruno Fernandes",
+     "sub_on": false,
+     "team": null,
+     "game": "Man Utd v Nottm Forest",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "footballer_to_score",
+     "market_text": "footballer to score",
+     "side": "yes",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Bruno Fernandes",
+     "player_raw": "Bruno Fernandes",
+     "sub_on": false,
+     "team": null,
+     "game": "Man Utd v Nottm Forest",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "footballer_to_assist",
+     "market_text": "footballer to assist",
+     "side": "yes",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Bruno Fernandes",
+     "player_raw": "Bruno Fernandes",
+     "sub_on": false,
+     "team": null,
+     "game": "Man Utd v Nottm Forest",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "footballer_shots",
+     "market_text": "footballer shots",
+     "side": "yes",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Bruno Fernandes",
+     "player_raw": "Bruno Fernandes",
+     "sub_on": false,
+     "team": null,
+     "game": "Man Utd v Nottm Forest",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "footballer_shots_on_target",
+     "market_text": "footballer shots on target",
+     "side": "yes",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Bruno Fernandes",
+     "player_raw": "Bruno Fernandes",
+     "sub_on": false,
+     "team": null,
+     "game": "Man Utd v Nottm Forest",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "footballer_fouls_committed",
+     "market_text": "footballer fouls committed",
+     "side": "yes",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Bruno Fernandes",
+     "player_raw": "Bruno Fernandes",
+     "sub_on": false,
+     "team": null,
+     "game": "Man Utd v Nottm Forest",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "footballer_fouls_won",
+     "market_text": "footballer fouls won",
+     "side": "yes",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Bruno Fernandes",
+     "player_raw": "Bruno Fernandes",
+     "sub_on": false,
+     "team": null,
+     "game": "Man Utd v Nottm Forest",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "footballer_carded",
+     "market_text": "footballer carded",
+     "side": "yes",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Dan Ndoye",
+     "player_raw": "Dan Ndoye",
+     "sub_on": true,
+     "team": null,
+     "game": "Man Utd v Nottm Forest",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "footballer_score_or_assist",
+     "market_text": "footballer score or assist",
+     "side": "over",
+     "book_line": 1.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Dan Ndoye",
+     "player_raw": "Dan Ndoye",
+     "sub_on": true,
+     "team": null,
+     "game": "Man Utd v Nottm Forest",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "footballer_to_score",
+     "market_text": "footballer to score",
+     "side": "over",
+     "book_line": 1.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Dan Ndoye",
+     "player_raw": "Dan Ndoye",
+     "sub_on": true,
+     "team": null,
+     "game": "Man Utd v Nottm Forest",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "footballer_to_assist",
+     "market_text": "footballer to assist",
+     "side": "over",
+     "book_line": 1.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Dan Ndoye",
+     "player_raw": "Dan Ndoye",
+     "sub_on": true,
+     "team": null,
+     "game": "Man Utd v Nottm Forest",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "footballer_shots",
+     "market_text": "footballer shots",
+     "side": "over",
+     "book_line": 1.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Dan Ndoye",
+     "player_raw": "Dan Ndoye",
+     "sub_on": true,
+     "team": null,
+     "game": "Man Utd v Nottm Forest",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "footballer_shots_on_target",
+     "market_text": "footballer shots on target",
+     "side": "over",
+     "book_line": 1.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Dan Ndoye",
+     "player_raw": "Dan Ndoye",
+     "sub_on": true,
+     "team": null,
+     "game": "Man Utd v Nottm Forest",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "footballer_fouls_committed",
+     "market_text": "footballer fouls committed",
+     "side": "over",
+     "book_line": 1.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Dan Ndoye",
+     "player_raw": "Dan Ndoye",
+     "sub_on": true,
+     "team": null,
+     "game": "Man Utd v Nottm Forest",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "footballer_fouls_won",
+     "market_text": "footballer fouls won",
+     "side": "over",
+     "book_line": 1.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Dan Ndoye",
+     "player_raw": "Dan Ndoye",
+     "sub_on": true,
+     "team": null,
+     "game": "Man Utd v Nottm Forest",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "footballer_carded",
+     "market_text": "footballer carded",
+     "side": "over",
+     "book_line": 1.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Liam Delap",
+     "player_raw": "Liam Delap",
+     "sub_on": false,
+     "team": null,
+     "game": "Man Utd v Nottm Forest",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "footballer_shots",
+     "market_text": "footballer shots",
+     "side": "under",
+     "book_line": 2.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Liam Delap",
+     "player_raw": "Liam Delap",
+     "sub_on": false,
+     "team": null,
+     "game": "Man Utd v Nottm Forest",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "footballer_shots",
+     "market_text": "footballer shots",
+     "side": "over",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": "Man Utd v Nottm Forest",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "footballer_to_score",
+     "market_text": "footballer to score",
+     "side": "yes",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "X",
+     "player_raw": "X",
+     "sub_on": false,
+     "team": null,
+     "game": "Man Utd v Nottm Forest",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "footballer_carded",
+     "market_text": "footballer carded",
+     "side": "no",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    }
+   ]
+  },
+  {
+   "sport": "football",
+   "bet_type": "accumulator",
+   "bookmaker": "bet365",
+   "total_odds_text": "5.5",
+   "total_odds_decimal": 5.5,
+   "legs": [
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": "Stockport County v Bolton Wanderers",
+     "competition": "League One",
+     "date": "2026-12-27",
+     "market": "match_goals",
+     "market_text": "match goals",
+     "side": "over",
+     "book_line": 1.5,
+     "odds_text": "2/9",
+     "book_price": 1.2222,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": "Forfar - Stirling Albion",
+     "competition": "Scottish League Two",
+     "date": "2026-12-27",
+     "market": "match_goals",
+     "market_text": "match goals",
+     "side": "under",
+     "book_line": 3.5,
+     "odds_text": "evens",
+     "book_price": 2.0,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": "Barrow vs. Crewe",
+     "competition": null,
+     "date": "2026-12-27",
+     "market": "match_goals",
+     "market_text": "match goals",
+     "side": "over",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": "Barrow",
+     "competition": null,
+     "date": "2026-12-27",
+     "market": "match_goals",
+     "market_text": "match goals",
+     "side": "over",
+     "book_line": 2.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": null,
+     "competition": null,
+     "date": "2026-12-27",
+     "market": "match_goals",
+     "market_text": "match goals",
+     "side": "over",
+     "book_line": 2.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": "Arsenal v Chelsea",
+     "competition": "EPL",
+     "date": "2026-12-27",
+     "market": "btts",
+     "market_text": "btts",
+     "side": "yes",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": "Arsenal v Chelsea",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "btts",
+     "market_text": "btts",
+     "side": "no",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": "Arsenal v Chelsea",
+     "competition": null,
+     "date": "2026-12-27",
+     "market": "btts",
+     "market_text": "btts",
+     "side": "other",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": "Hearts v Celtic",
+     "competition": "Premiership",
+     "date": "2026-12-27",
+     "market": "goal_both_halves",
+     "market_text": "goal both halves",
+     "side": "yes",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": "Hearts v Celtic",
+     "competition": null,
+     "date": "2026-12-27",
+     "market": "goal_both_halves",
+     "market_text": "goal both halves",
+     "side": "no",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": "Leeds v Hull",
+     "competition": "Championship",
+     "date": "2026-12-27",
+     "market": "goal_corners_each_half",
+     "market_text": "goal corners each half",
+     "side": "yes",
+     "book_line": 3,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": "Raith v Ayr",
+     "competition": "Scottish Championship",
+     "date": "2026-12-27",
+     "market": "goal_corners_each_half",
+     "market_text": "goal corners each half",
+     "side": "yes",
+     "book_line": 3,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": "Buxton v Chorley",
+     "competition": "National League North",
+     "date": "2026-12-27",
+     "market": "goal_corners_each_half",
+     "market_text": "goal corners each half",
+     "side": "yes",
+     "book_line": 4,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": "Ajax v PSV",
+     "competition": "Eredivisie",
+     "date": "2026-12-27",
+     "market": "goal_corners_each_half",
+     "market_text": "goal corners each half",
+     "side": "yes",
+     "book_line": 3,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": "Ajax v PSV",
+     "competition": null,
+     "date": "2026-12-27",
+     "market": "goal_corners_each_half",
+     "market_text": "goal corners each half",
+     "side": "yes",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": "Leeds v Hull",
+     "competition": null,
+     "date": "2026-12-27",
+     "market": "both_teams_carded",
+     "market_text": "both teams carded",
+     "side": "yes",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": "Leeds v Hull",
+     "competition": null,
+     "date": "2026-12-27",
+     "market": "both_teams_carded",
+     "market_text": "both teams carded",
+     "side": "no",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": "Leeds v Hull",
+     "competition": null,
+     "date": "2026-12-27",
+     "market": "match_corners",
+     "market_text": "match corners",
+     "side": "over",
+     "book_line": 6,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": "Leeds v Hull",
+     "competition": null,
+     "date": "2026-12-27",
+     "market": "match_cards",
+     "market_text": "match cards",
+     "side": "under",
+     "book_line": 4.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": "Leeds v Hull",
+     "competition": null,
+     "date": "2026-12-27",
+     "market": "other",
+     "market_text": "Double chance",
+     "side": "yes",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Someone",
+     "player_raw": "Someone",
+     "sub_on": false,
+     "team": null,
+     "game": null,
+     "competition": null,
+     "date": "2026-12-27",
+     "market": "other",
+     "market_text": "Special",
+     "side": "other",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    }
+   ]
+  },
+  {
+   "sport": "football",
+   "bet_type": "other",
+   "bookmaker": null,
+   "total_odds_text": null,
+   "total_odds_decimal": null,
+   "legs": [
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": "Man United",
+     "game": "Manchester United v Newcastle",
+     "competition": "Premier League",
+     "date": "2026-12-27",
+     "market": "match_result",
+     "market_text": "match result",
+     "side": "other",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": "Draw",
+     "game": "Leeds v Hull",
+     "competition": "FA Cup",
+     "date": "2026-12-27",
+     "market": "match_result",
+     "market_text": "match result",
+     "side": "other",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": "Hull",
+     "game": "Leeds v Hull City",
+     "competition": "EFL Cup",
+     "date": "2026-12-27",
+     "market": "match_result",
+     "market_text": "match result",
+     "side": "other",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": "Wolves",
+     "game": "Wolverhampton v Everton",
+     "competition": "Carabao Cup",
+     "date": "2026-12-27",
+     "market": "match_result",
+     "market_text": "match result",
+     "side": "other",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": "Spurs",
+     "game": "Tottenham v Everton",
+     "competition": "Champions League",
+     "date": "2026-12-27",
+     "market": "match_result",
+     "market_text": "match result",
+     "side": "other",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": null,
+     "game": "Leeds v Hull",
+     "competition": "Europa League",
+     "date": "2026-12-27",
+     "market": "match_result",
+     "market_text": "match result",
+     "side": "other",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": "QPR",
+     "game": "Queens Park Rangers v Swansea",
+     "competition": "Conference League",
+     "date": "2026-12-27",
+     "market": "match_result",
+     "market_text": "match result",
+     "side": "other",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": "Sheff Wed",
+     "game": "Sheffield Wednesday v Sheffield United",
+     "competition": "National League",
+     "date": "2026-12-27",
+     "market": "match_result",
+     "market_text": "match result",
+     "side": "other",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": "Notts Co",
+     "game": "Notts County v Barnet",
+     "competition": "National League South",
+     "date": "2026-12-27",
+     "market": "match_result",
+     "market_text": "match result",
+     "side": "other",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": "",
+     "game": "Leeds v Hull",
+     "competition": "Scottish League One",
+     "date": "2026-12-27",
+     "market": "match_result",
+     "market_text": "match result",
+     "side": "other",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": "Zzz",
+     "game": "Leeds v Hull",
+     "competition": "SPFL Premiership",
+     "date": "2026-12-27",
+     "market": "match_result",
+     "market_text": "match result",
+     "side": "other",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": "Hull",
+     "game": "Leeds v Hull City",
+     "competition": null,
+     "date": "2026-12-27",
+     "market": "result_and_goals",
+     "market_text": "result and goals",
+     "side": "over",
+     "book_line": 1.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "sub_on": false,
+     "team": "Hull",
+     "game": "Leeds v Hull City",
+     "competition": null,
+     "date": "2026-12-27",
+     "market": "result_and_goals",
+     "market_text": "result and goals",
+     "side": "other",
+     "book_line": 1.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    }
+   ]
+  },
+  {
+   "sport": "nfl",
+   "bet_type": "accumulator",
+   "bookmaker": "bet365",
+   "total_odds_text": null,
+   "total_odds_decimal": null,
+   "legs": [
+    {
+     "player": "Christian McCaffrey",
+     "player_raw": "Christian McCaffrey",
+     "team": null,
+     "game": "San Francisco 49ers @ Kansas City Chiefs",
+     "market": "player_pass_yds",
+     "market_text": "player pass yds",
+     "side": "over",
+     "book_line": 57.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Christian McCaffrey",
+     "player_raw": "Christian McCaffrey",
+     "team": null,
+     "game": "San Francisco 49ers @ Kansas City Chiefs",
+     "market": "player_pass_tds",
+     "market_text": "player pass tds",
+     "side": "over",
+     "book_line": 57.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Christian McCaffrey",
+     "player_raw": "Christian McCaffrey",
+     "team": null,
+     "game": "San Francisco 49ers @ Kansas City Chiefs",
+     "market": "player_pass_completions",
+     "market_text": "player pass completions",
+     "side": "over",
+     "book_line": 57.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Christian McCaffrey",
+     "player_raw": "Christian McCaffrey",
+     "team": null,
+     "game": "San Francisco 49ers @ Kansas City Chiefs",
+     "market": "player_pass_interceptions",
+     "market_text": "player pass interceptions",
+     "side": "over",
+     "book_line": 57.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Christian McCaffrey",
+     "player_raw": "Christian McCaffrey",
+     "team": null,
+     "game": "San Francisco 49ers @ Kansas City Chiefs",
+     "market": "player_rush_yds",
+     "market_text": "player rush yds",
+     "side": "over",
+     "book_line": 57.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Christian McCaffrey",
+     "player_raw": "Christian McCaffrey",
+     "team": null,
+     "game": "San Francisco 49ers @ Kansas City Chiefs",
+     "market": "player_rush_attempts",
+     "market_text": "player rush attempts",
+     "side": "over",
+     "book_line": 57.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Christian McCaffrey",
+     "player_raw": "Christian McCaffrey",
+     "team": null,
+     "game": "San Francisco 49ers @ Kansas City Chiefs",
+     "market": "player_reception_yds",
+     "market_text": "player reception yds",
+     "side": "over",
+     "book_line": 57.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Christian McCaffrey",
+     "player_raw": "Christian McCaffrey",
+     "team": null,
+     "game": "San Francisco 49ers @ Kansas City Chiefs",
+     "market": "player_receptions",
+     "market_text": "player receptions",
+     "side": "over",
+     "book_line": 57.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Christian McCaffrey",
+     "player_raw": "Christian McCaffrey",
+     "team": null,
+     "game": "San Francisco 49ers @ Kansas City Chiefs",
+     "market": "player_tackles_assists",
+     "market_text": "player tackles assists",
+     "side": "over",
+     "book_line": 57.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Christian McCaffrey",
+     "player_raw": "Christian McCaffrey",
+     "team": null,
+     "game": "San Francisco 49ers @ Kansas City Chiefs",
+     "market": "player_sacks",
+     "market_text": "player sacks",
+     "side": "over",
+     "book_line": 57.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Noah Gray",
+     "player_raw": "Noah Gray",
+     "team": null,
+     "game": "49ers at Chiefs",
+     "market": "player_anytime_td",
+     "market_text": "player anytime td",
+     "side": "yes",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Noah Gray",
+     "player_raw": "Noah Gray",
+     "team": null,
+     "game": "49ers at Chiefs",
+     "market": "player_anytime_td",
+     "market_text": "player anytime td",
+     "side": "no",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "team": "Washington Commanders",
+     "game": null,
+     "market": "moneyline",
+     "market_text": "moneyline",
+     "side": "other",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "team": "Rams",
+     "game": "LA Rams @ Seahawks",
+     "market": "moneyline",
+     "market_text": "moneyline",
+     "side": "other",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "team": "New York Jets",
+     "game": null,
+     "market": "moneyline",
+     "market_text": "moneyline",
+     "side": "other",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "team": "Packers",
+     "game": null,
+     "market": "moneyline",
+     "market_text": "moneyline",
+     "side": "other",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "team": null,
+     "game": "Jaguars @ Cowboys",
+     "market": "moneyline",
+     "market_text": "moneyline",
+     "side": "other",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "team": null,
+     "game": "Jaguars @ Cowboys",
+     "market": "game_total",
+     "market_text": "game total",
+     "side": "under",
+     "book_line": 47.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "team": null,
+     "game": "Jaguars @ Cowboys",
+     "market": "game_total",
+     "market_text": "game total",
+     "side": "over",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
+     "team": "Chargers",
+     "game": null,
+     "market": "other",
+     "market_text": "-3.5 spread",
+     "side": "other",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Nobody Known",
+     "player_raw": "Nobody Known",
+     "team": null,
+     "game": null,
+     "market": "player_rush_yds",
+     "market_text": "player rush yds",
+     "side": "over",
+     "book_line": 60.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "Bijan",
+     "player_raw": "Bijan",
+     "team": null,
+     "game": "Jaguars @ Cowboys",
+     "market": "player_rush_yds",
+     "market_text": "player rush yds",
+     "side": "over",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    }
+   ]
+  },
+  {
+   "sport": "nfl",
+   "bet_type": "single",
+   "bookmaker": "bet365",
+   "total_odds_text": "+120",
+   "total_odds_decimal": 2.2,
+   "legs": [
+    {
+     "player": "Christian McCaffrey",
+     "player_raw": "Christian McCaffrey",
+     "team": null,
+     "game": "San Francisco 49ers @ Kansas City Chiefs",
+     "market": "player_pass_yds",
+     "market_text": "player pass yds",
+     "side": "over",
+     "book_line": 57.5,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    }
+   ]
+  }
+ ],
+ "bets": [
+  {
+   "book": "bet365",
+   "kind": "Football Bet Builder",
+   "odds": "20/1",
+   "dates": [
+    "20261227"
+   ],
+   "legs": [
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Man Utd",
+     "away": "Nottm Forest",
+     "league": "eng.1",
+     "type": "player_stat",
+     "player": "Bruno Fernandes",
+     "stat": "score_assist",
+     "side": "over",
+     "line": 0.5
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Man Utd",
+     "away": "Nottm Forest",
+     "league": "eng.1",
+     "type": "player_stat",
+     "player": "Bruno Fernandes",
+     "stat": "scorer",
+     "side": "over",
+     "line": 0.5
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Man Utd",
+     "away": "Nottm Forest",
+     "league": "eng.1",
+     "type": "player_stat",
+     "player": "Bruno Fernandes",
+     "stat": "assist",
+     "side": "over",
+     "line": 0.5
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Man Utd",
+     "away": "Nottm Forest",
+     "league": "eng.1",
+     "type": "player_stat",
+     "player": "Bruno Fernandes",
+     "stat": "shots",
+     "side": "over",
+     "line": 0.5
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Man Utd",
+     "away": "Nottm Forest",
+     "league": "eng.1",
+     "type": "player_stat",
+     "player": "Bruno Fernandes",
+     "stat": "sot",
+     "side": "over",
+     "line": 0.5
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Man Utd",
+     "away": "Nottm Forest",
+     "league": "eng.1",
+     "type": "player_stat",
+     "player": "Bruno Fernandes",
+     "stat": "fouls",
+     "side": "over",
+     "line": 0.5
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Man Utd",
+     "away": "Nottm Forest",
+     "league": "eng.1",
+     "type": "player_stat",
+     "player": "Bruno Fernandes",
+     "stat": "fouled",
+     "side": "over",
+     "line": 0.5
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Man Utd",
+     "away": "Nottm Forest",
+     "league": "eng.1",
+     "type": "player_stat",
+     "player": "Bruno Fernandes",
+     "stat": "carded",
+     "side": "over",
+     "line": 0.5
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Man Utd",
+     "away": "Nottm Forest",
+     "league": "eng.1",
+     "type": "player_stat",
+     "player": "Dan Ndoye",
+     "stat": "score_assist",
+     "side": "over",
+     "line": 1.5,
+     "sub": true
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Man Utd",
+     "away": "Nottm Forest",
+     "league": "eng.1",
+     "type": "player_stat",
+     "player": "Dan Ndoye",
+     "stat": "scorer",
+     "side": "over",
+     "line": 1.5,
+     "sub": true
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Man Utd",
+     "away": "Nottm Forest",
+     "league": "eng.1",
+     "type": "player_stat",
+     "player": "Dan Ndoye",
+     "stat": "assist",
+     "side": "over",
+     "line": 1.5,
+     "sub": true
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Man Utd",
+     "away": "Nottm Forest",
+     "league": "eng.1",
+     "type": "player_stat",
+     "player": "Dan Ndoye",
+     "stat": "shots",
+     "side": "over",
+     "line": 1.5,
+     "sub": true
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Man Utd",
+     "away": "Nottm Forest",
+     "league": "eng.1",
+     "type": "player_stat",
+     "player": "Dan Ndoye",
+     "stat": "sot",
+     "side": "over",
+     "line": 1.5,
+     "sub": true
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Man Utd",
+     "away": "Nottm Forest",
+     "league": "eng.1",
+     "type": "player_stat",
+     "player": "Dan Ndoye",
+     "stat": "fouls",
+     "side": "over",
+     "line": 1.5,
+     "sub": true
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Man Utd",
+     "away": "Nottm Forest",
+     "league": "eng.1",
+     "type": "player_stat",
+     "player": "Dan Ndoye",
+     "stat": "fouled",
+     "side": "over",
+     "line": 1.5,
+     "sub": true
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Man Utd",
+     "away": "Nottm Forest",
+     "league": "eng.1",
+     "type": "player_stat",
+     "player": "Dan Ndoye",
+     "stat": "carded",
+     "side": "over",
+     "line": 1.5,
+     "sub": true
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Man Utd",
+     "away": "Nottm Forest",
+     "league": "eng.1",
+     "type": "player_stat",
+     "player": "Liam Delap",
+     "stat": "shots",
+     "side": "under",
+     "line": 2.5
+    },
+    {
+     "type": "other",
+     "label": "Man Utd v Nottm Forest · Liam Delap · footballer shots",
+     "note": "can't be followed live"
+    },
+    {
+     "type": "other",
+     "label": "Man Utd v Nottm Forest · footballer to score",
+     "note": "can't be followed live"
+    },
+    {
+     "type": "other",
+     "label": "Man Utd v Nottm Forest · X · footballer carded",
+     "note": "can't be followed live"
+    }
+   ]
+  },
+  {
+   "book": "bet365",
+   "kind": "Football Accumulator",
+   "odds": "5.5",
+   "dates": [
+    "20261227"
+   ],
+   "legs": [
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Stockport County",
+     "away": "Bolton Wanderers",
+     "league": "eng.3",
+     "type": "goals",
+     "side": "over",
+     "line": 1.5
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Forfar",
+     "away": "Stirling Albion",
+     "league": "ls:sco4",
+     "type": "goals",
+     "side": "under",
+     "line": 3.5
+    },
+    {
+     "type": "other",
+     "label": "Barrow vs. Crewe · match goals",
+     "note": "can't be followed live"
+    },
+    {
+     "type": "other",
+     "label": "Barrow · match goals",
+     "note": "match not clear on the slip"
+    },
+    {
+     "type": "other",
+     "label": "match goals",
+     "note": "match not clear on the slip"
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Arsenal",
+     "away": "Chelsea",
+     "type": "btts",
+     "side": "yes"
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Arsenal",
+     "away": "Chelsea",
+     "league": "eng.1",
+     "type": "btts",
+     "side": "no"
+    },
+    {
+     "type": "other",
+     "label": "Arsenal v Chelsea · btts",
+     "note": "can't be followed live"
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Hearts",
+     "away": "Celtic",
+     "league": "sco.1",
+     "type": "gibh"
+    },
+    {
+     "type": "other",
+     "label": "Hearts v Celtic · goal both halves",
+     "note": "can't be followed live"
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Leeds",
+     "away": "Hull",
+     "league": "ls:eng2",
+     "type": "half_spec",
+     "half": 1,
+     "goals": 1,
+     "corners": 3
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Leeds",
+     "away": "Hull",
+     "league": "ls:eng2",
+     "type": "half_spec",
+     "half": 2,
+     "goals": 1,
+     "corners": 3
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Raith",
+     "away": "Ayr",
+     "league": "ls:sco2",
+     "type": "half_spec",
+     "half": 1,
+     "goals": 1,
+     "corners": 3
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Raith",
+     "away": "Ayr",
+     "league": "ls:sco2",
+     "type": "half_spec",
+     "half": 2,
+     "goals": 1,
+     "corners": 3
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Buxton",
+     "away": "Chorley",
+     "league": "ls:north",
+     "type": "half_spec",
+     "half": 1,
+     "goals": 1,
+     "corners": 4
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Buxton",
+     "away": "Chorley",
+     "league": "ls:north",
+     "type": "half_spec",
+     "half": 2,
+     "goals": 1,
+     "corners": 4
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Ajax",
+     "away": "PSV",
+     "type": "half_spec",
+     "half": 1,
+     "goals": 1,
+     "corners": 3
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Ajax",
+     "away": "PSV",
+     "type": "half_spec",
+     "half": 2,
+     "goals": 1,
+     "corners": 3
+    },
+    {
+     "type": "other",
+     "label": "Ajax v PSV · goal corners each half",
+     "note": "can't be followed live"
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Leeds",
+     "away": "Hull",
+     "type": "both_carded"
+    },
+    {
+     "type": "other",
+     "label": "Leeds v Hull · both teams carded",
+     "note": "can't be followed live"
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Leeds",
+     "away": "Hull",
+     "type": "match_stat",
+     "stat": "corners",
+     "side": "over",
+     "line": 6
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Leeds",
+     "away": "Hull",
+     "type": "match_stat",
+     "stat": "cards",
+     "side": "under",
+     "line": 4.5
+    },
+    {
+     "type": "other",
+     "label": "Leeds v Hull · Double chance",
+     "note": "can't be followed live"
+    },
+    {
+     "type": "other",
+     "label": "Someone · Special",
+     "note": "match not clear on the slip"
+    }
+   ]
+  },
+  {
+   "book": "bet365",
+   "kind": "Football Bet",
+   "odds": "",
+   "dates": [
+    "20261227"
+   ],
+   "legs": [
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Manchester United",
+     "away": "Newcastle",
+     "league": "eng.1",
+     "type": "result",
+     "pick": "home"
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Leeds",
+     "away": "Hull",
+     "league": "eng.fa",
+     "type": "result",
+     "pick": "draw"
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Leeds",
+     "away": "Hull City",
+     "league": "eng.league_cup",
+     "type": "result",
+     "pick": "away"
+    },
+    {
+     "type": "other",
+     "label": "Wolverhampton v Everton · match result",
+     "note": "can't be followed live"
+    },
+    {
+     "type": "other",
+     "label": "Tottenham v Everton · match result",
+     "note": "can't be followed live"
+    },
+    {
+     "type": "other",
+     "label": "Leeds v Hull · match result",
+     "note": "can't be followed live"
+    },
+    {
+     "type": "other",
+     "label": "Queens Park Rangers v Swansea · match result",
+     "note": "can't be followed live"
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Sheffield Wednesday",
+     "away": "Sheffield United",
+     "league": "eng.5",
+     "type": "result",
+     "pick": "home"
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Notts County",
+     "away": "Barnet",
+     "league": "ls:south",
+     "type": "result",
+     "pick": "home"
+    },
+    {
+     "type": "other",
+     "label": "Leeds v Hull · match result",
+     "note": "can't be followed live"
+    },
+    {
+     "type": "other",
+     "label": "Leeds v Hull · match result",
+     "note": "can't be followed live"
+    },
+    {
+     "sport": "soccer",
+     "date": "20261227",
+     "home": "Leeds",
+     "away": "Hull City",
+     "type": "result_goals",
+     "pick": "away",
+     "side": "over",
+     "line": 1.5
+    },
+    {
+     "type": "other",
+     "label": "Leeds v Hull City · result and goals",
+     "note": "can't be followed live"
+    }
+   ]
+  },
+  {
+   "book": "bet365",
+   "kind": "Accumulator",
+   "odds": "",
+   "dates": [
+    "20261227"
+   ],
+   "legs": [
+    {
+     "type": "player",
+     "game": "SF@KC",
+     "player": "Christian McCaffrey",
+     "stat": "passingYards",
+     "side": "over",
+     "line": 57.5
+    },
+    {
+     "type": "player",
+     "game": "SF@KC",
+     "player": "Christian McCaffrey",
+     "stat": "passingTouchdowns",
+     "side": "over",
+     "line": 57.5
+    },
+    {
+     "type": "player",
+     "game": "SF@KC",
+     "player": "Christian McCaffrey",
+     "stat": "completions",
+     "side": "over",
+     "line": 57.5
+    },
+    {
+     "type": "player",
+     "game": "SF@KC",
+     "player": "Christian McCaffrey",
+     "stat": "interceptions",
+     "side": "over",
+     "line": 57.5
+    },
+    {
+     "type": "player",
+     "game": "SF@KC",
+     "player": "Christian McCaffrey",
+     "stat": "rushingYards",
+     "side": "over",
+     "line": 57.5
+    },
+    {
+     "type": "player",
+     "game": "SF@KC",
+     "player": "Christian McCaffrey",
+     "stat": "carries",
+     "side": "over",
+     "line": 57.5
+    },
+    {
+     "type": "player",
+     "game": "SF@KC",
+     "player": "Christian McCaffrey",
+     "stat": "receivingYards",
+     "side": "over",
+     "line": 57.5
+    },
+    {
+     "type": "player",
+     "game": "SF@KC",
+     "player": "Christian McCaffrey",
+     "stat": "receptions",
+     "side": "over",
+     "line": 57.5
+    },
+    {
+     "type": "player",
+     "game": "SF@KC",
+     "player": "Christian McCaffrey",
+     "stat": "tackles",
+     "side": "over",
+     "line": 57.5
+    },
+    {
+     "type": "player",
+     "game": "SF@KC",
+     "player": "Christian McCaffrey",
+     "stat": "sacks",
+     "side": "over",
+     "line": 57.5
+    },
+    {
+     "type": "anytime_td",
+     "game": "SF@KC",
+     "player": "Noah Gray"
+    },
+    {
+     "type": "other",
+     "game": "SF@KC",
+     "label": "Noah Gray player anytime td",
+     "note": "can't be followed live"
+    },
+    {
+     "type": "moneyline",
+     "game": "WSH@MIN",
+     "team": "WSH"
+    },
+    {
+     "type": "moneyline",
+     "game": "LAR@SEA",
+     "team": "LAR"
+    },
+    {
+     "type": "moneyline",
+     "game": "NYJ@NYG",
+     "team": "NYJ"
+    },
+    {
+     "type": "other",
+     "label": "Packers moneyline",
+     "note": "game not found"
+    },
+    {
+     "type": "other",
+     "game": "JAX@DAL",
+     "label": "moneyline",
+     "note": "can't be followed live"
+    },
+    {
+     "type": "total",
+     "game": "JAX@DAL",
+     "side": "under",
+     "line": 47.5
+    },
+    {
+     "type": "other",
+     "game": "JAX@DAL",
+     "label": "game total",
+     "note": "can't be followed live"
+    },
+    {
+     "type": "other",
+     "game": "LAC@MIA",
+     "label": "Chargers -3.5 spread",
+     "note": "can't be followed live"
+    },
+    {
+     "type": "other",
+     "label": "Nobody Known player rush yds",
+     "note": "game not found"
+    },
+    {
+     "type": "other",
+     "game": "JAX@DAL",
+     "label": "Bijan player rush yds",
+     "note": "can't be followed live"
+    }
+   ]
+  },
+  {
+   "book": "bet365",
+   "kind": "Single",
+   "odds": "+120",
+   "dates": [
+    "20261227"
+   ],
+   "legs": [
+    {
+     "type": "player",
+     "game": "SF@KC",
+     "player": "Christian McCaffrey",
+     "stat": "passingYards",
+     "side": "over",
+     "line": 57.5
+    }
+   ]
+  }
+ ],
+ "odds": [
+  [
+   "2/9",
+   1.2222
+  ],
+  [
+   "evens",
+   2.0
+  ],
+  [
+   "EVS",
+   2.0
+  ],
+  [
+   "1.83",
+   1.83
+  ],
+  [
+   "+120",
+   2.2
+  ],
+  [
+   "-150",
+   1.6667
+  ],
+  [
+   "1/0",
+   null
+  ],
+  [
+   "SP",
+   null
+  ],
+  [
+   "",
+   null
+  ],
+  [
+   "0.5",
+   null
+  ],
+  [
+   "11/10",
+   2.1
+  ],
+  [
+   "40/85",
+   1.4706
+  ],
+  [
+   " 5/2 ",
+   3.5
+  ],
+  [
+   "1",
+   null
+  ]
+ ],
+ "leagues": [
+  [
+   "Carabao Cup",
+   "eng.league_cup"
+  ],
+  [
+   "Champions League",
+   "uefa.champions"
+  ],
+  [
+   "Championship",
+   "eng.2"
+  ],
+  [
+   "Conference League",
+   "uefa.europa.conf"
+  ],
+  [
+   "EFL Cup",
+   "eng.league_cup"
+  ],
+  [
+   "EPL",
+   null
+  ],
+  [
+   "Eredivisie",
+   null
+  ],
+  [
+   "Europa League",
+   "uefa.europa"
+  ],
+  [
+   "FA Cup",
+   "eng.fa"
+  ],
+  [
+   "League One",
+   "eng.3"
+  ],
+  [
+   "National League",
+   "eng.5"
+  ],
+  [
+   "National League North",
+   "ls:north"
+  ],
+  [
+   "National League South",
+   "ls:south"
+  ],
+  [
+   "Premier League",
+   "eng.1"
+  ],
+  [
+   "Premiership",
+   "sco.1"
+  ],
+  [
+   "SPFL Premiership",
+   "sco.1"
+  ],
+  [
+   "Scottish Championship",
+   "sco.2"
+  ],
+  [
+   "Scottish League One",
+   "ls:sco3"
+  ],
+  [
+   "Scottish League Two",
+   "ls:sco4"
+  ]
+ ],
+ "instruction": "Transcribe the placed bet(s) in these screenshots.\n\nThe screenshots were uploaded on 2026-12-27.",
+ "markets": [
+  "both_teams_carded",
+  "btts",
+  "footballer_carded",
+  "footballer_fouls_committed",
+  "footballer_fouls_won",
+  "footballer_score_or_assist",
+  "footballer_shots",
+  "footballer_shots_on_target",
+  "footballer_to_assist",
+  "footballer_to_score",
+  "game_total",
+  "goal_both_halves",
+  "goal_corners_each_half",
+  "match_cards",
+  "match_corners",
+  "match_goals",
+  "match_result",
+  "moneyline",
+  "player_anytime_td",
+  "player_pass_completions",
+  "player_pass_interceptions",
+  "player_pass_tds",
+  "player_pass_yds",
+  "player_reception_yds",
+  "player_receptions",
+  "player_rush_attempts",
+  "player_rush_yds",
+  "player_sacks",
+  "player_tackles_assists",
+  "result_and_goals"
+ ],
+ "teams": [
+  [
+   "Arizona Cardinals",
+   "ARI"
+  ],
+  [
+   "Atlanta Falcons",
+   "ATL"
+  ],
+  [
+   "Baltimore Ravens",
+   "BAL"
+  ],
+  [
+   "Buffalo Bills",
+   "BUF"
+  ],
+  [
+   "Carolina Panthers",
+   "CAR"
+  ],
+  [
+   "Chicago Bears",
+   "CHI"
+  ],
+  [
+   "Cincinnati Bengals",
+   "CIN"
+  ],
+  [
+   "Cleveland Browns",
+   "CLE"
+  ],
+  [
+   "Dallas Cowboys",
+   "DAL"
+  ],
+  [
+   "Denver Broncos",
+   "DEN"
+  ],
+  [
+   "Detroit Lions",
+   "DET"
+  ],
+  [
+   "Green Bay Packers",
+   "GB"
+  ],
+  [
+   "Houston Texans",
+   "HOU"
+  ],
+  [
+   "Indianapolis Colts",
+   "IND"
+  ],
+  [
+   "Jacksonville Jaguars",
+   "JAX"
+  ],
+  [
+   "Kansas City Chiefs",
+   "KC"
+  ],
+  [
+   "Las Vegas Raiders",
+   "LV"
+  ],
+  [
+   "Los Angeles Chargers",
+   "LAC"
+  ],
+  [
+   "Los Angeles Rams",
+   "LAR"
+  ],
+  [
+   "Miami Dolphins",
+   "MIA"
+  ],
+  [
+   "Minnesota Vikings",
+   "MIN"
+  ],
+  [
+   "New England Patriots",
+   "NE"
+  ],
+  [
+   "New Orleans Saints",
+   "NO"
+  ],
+  [
+   "New York Giants",
+   "NYG"
+  ],
+  [
+   "New York Jets",
+   "NYJ"
+  ],
+  [
+   "Philadelphia Eagles",
+   "PHI"
+  ],
+  [
+   "Pittsburgh Steelers",
+   "PIT"
+  ],
+  [
+   "San Francisco 49ers",
+   "SF"
+  ],
+  [
+   "Seattle Seahawks",
+   "SEA"
+  ],
+  [
+   "Tampa Bay Buccaneers",
+   "TB"
+  ],
+  [
+   "Tennessee Titans",
+   "TEN"
+  ],
+  [
+   "Washington Commanders",
+   "WSH"
+  ]
+ ]
+}

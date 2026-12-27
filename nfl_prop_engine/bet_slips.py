@@ -163,7 +163,7 @@ Football (soccer) markets. player is "" except for the footballer_ ones; event i
 - match_corners, match_cards: total corners or cards in the match. side over/under, line the number exactly as shown ("Over 6 Corners" is line 6, "7+ corners" is line 6.5).
 - footballer_score_or_assist, footballer_to_score (anytime goalscorer), footballer_to_assist, footballer_carded: one player to do it. player is the name as shown, side yes, line null ("2+ goals" is side over, line 1.5).
 - footballer_shots, footballer_shots_on_target, footballer_fouls_committed, footballer_fouls_won (also "to be fouled"): one player's count. player is the name as shown, side over/under, line 0.5 below a "1+" style number (1+ is 0.5, 2+ is 1.5).
-- other: anything else (handicaps, team goals, first or last scorer, tackles, passes, offsides, one team's corners or cards, half markets, double chance, and so on).
+- other: anything else (handicaps, team goals, first or last scorer, tackles, passes, offsides, one team's corners or cards, half markets, double chance, and so on). player is the footballer's name if the bet is on one, "" otherwise.
 - sub_on: true only when that leg shows a "Sub On Play On", "Super Sub" or similar badge, meaning the bet passes to the player's replacement. false otherwise, and for every NFL leg.
 - competition: the league or cup as shown (e.g. "League One", "Scottish League Two", "National League North"), null if not shown.
 - match_date: the match date as YYYY-MM-DD if the slip shows it (e.g. "Sat 21 Nov", using the upload date to pick the year), or if the bettor's notes or correction give it; null otherwise.
@@ -360,7 +360,7 @@ def _football_slip(slip_no: int, slip: dict, default_date: str | None, warnings:
         date = leg.get("match_date")
         if not (date and DATE_RE.match(date)):
             date, assumed = default_date, True
-        player = (leg.get("player") or "").strip() if leg["market"] in FOOTBALL_PLAYER_MARKETS else ""
+        player = (leg.get("player") or "").strip() if leg["market"] in FOOTBALL_PLAYER_MARKETS or leg["market"] == "other" else ""
         if leg["market"] in FOOTBALL_PLAYER_MARKETS and not player:
             warnings.append(f"Slip {slip_no} leg {leg_no}: couldn't read the player's name.")
         legs.append({

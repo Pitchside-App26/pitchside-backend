@@ -6,6 +6,9 @@ got. The goals report reads it to test whether the bookmaker's price picks
 legs that land better than its own ratings do. No stake, returns or bet
 reference is ever written: the repo is public.
 
+Bets uploaded on My bets come in through pull_uploads.py, numbered by the
+second they were saved instead of by issue.
+
 A re-confirmed issue replaces that issue's rows. Rows with an issue number
 of 0 or below are hand-entered seeds and are never touched here.
 """
@@ -65,6 +68,15 @@ def record(issue: int, draft: dict, path: str | None = None, now: datetime | Non
         writer.writeheader()
         writer.writerows(kept + new)
     return len(new)
+
+
+def issues(path: str | None = None) -> set[int]:
+    """Every issue number with a row in the file."""
+    try:
+        with open(path or PATH, newline="") as f:
+            return {int(row["issue"]) for row in csv.DictReader(f)}
+    except FileNotFoundError:
+        return set()
 
 
 def _count(path: str) -> int:
