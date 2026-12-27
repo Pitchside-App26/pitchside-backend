@@ -58,6 +58,15 @@ can't be reached the page says so and shows when its scores are from.
   `LOWER_LEAGUE_RELAY`; "" switches it off). Football settles on 90
   minutes (extra time is taken off using the half scores); a postponed
   match is void. Bets drop off the page 5 days after their date.
+- **Football bet builders (since 27 Dec):** player legs (score, assist,
+  score or assist, shots, shots on target, fouls committed, fouls won,
+  carded), both teams carded, and match corners or cards are followed from
+  ESPN's match summary. "Sub On Play On" legs (`sub: true`) carry on with the
+  replacement, his figures added to the first player's. "Over 6 corners" needs 7.
+  ESPN has these stats for the Premier League to League Two, the top two
+  Scottish divisions and the main European leagues; the National League's
+  are all zeros, so those legs say "no player stats here". Tackles, passes
+  and offsides aren't followed.
 - **Football slips (ad-hoc bets, since 16 Nov):** a football slip uploaded on
   a bet-slip issue (BTTS, over/under goals, match result, goal in both
   halves; anything else is shown as "not tracked") goes on the tracker only:
