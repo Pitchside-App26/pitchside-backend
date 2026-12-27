@@ -19,9 +19,10 @@ check it. The projection and ranking still run and are logged, for interest.
 Dan's one bookmark for bets: a page that follows placed bets in real time,
 one card per bet. Each card counts the legs that have landed (or are on
 course, for wins and unders, which are only safe at full time), says what
-is still needed, and lists only the matches still to be decided, with the
-ones that need something first. Landed legs and matches yet to kick off
-fold into one line; settled bets shrink to one line under "Finished".
+is still needed, and lists the legs. Up to 12 legs, each keeps its place from
+the slip and is ticked (or crossed) as it settles; in a longer acca the ones
+that need something come first and landed legs fold into one line. Matches yet
+to kick off are grouped by time; settled bets shrink to one line under "Finished".
 **Add bet** has the ways in: upload a slip (opens the bet-slip issue form;
 NFL or football, any bookmaker), the goals report and the NFL fun slips.
 Live data comes from ESPN's public JSON and LiveScore through the relay

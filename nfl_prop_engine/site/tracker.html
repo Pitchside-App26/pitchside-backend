@@ -87,6 +87,9 @@
   .goal .tag { display: block; font-size: 0.6875rem; font-weight: 750; font-stretch: 90%; }
   .need { text-align: right; text-wrap: balance; font-size: 0.8125rem; font-weight: 650; line-height: 1.25; }
   .need.ok { color: var(--won); }
+  .need > svg { display: block; margin-left: auto; color: var(--won); }
+  .need.missed > svg { color: var(--lost); }
+  .lines .r > svg { width: 17px; height: 17px; margin-left: 8px; vertical-align: -4px; color: var(--won); }
   .pips { display: flex; gap: 4px; justify-content: flex-end; margin-bottom: 4px; }
   .pips i { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1.75px var(--need-fill); }
   .pips .on { background: var(--need-fill); }
@@ -119,8 +122,8 @@
   .past h2 { font-size: 0.9375rem; font-weight: 650; }
   .past .res { font-weight: 750; text-align: right; }
   .past.won { background: var(--landed); }
-  .past.won .res, .past.won svg { color: var(--won); }
-  .past.lost svg { color: var(--lost); }
+  .past.won .res, .past.won > summary svg { color: var(--won); }
+  .past.lost > summary svg { color: var(--lost); }
   .past .head { padding-top: 2px; }
   .past .money.none, .past .money { margin-left: auto; }
   .past .foot { display: flex; padding: 10px 16px 12px; border-top: 1px solid var(--line); }
@@ -372,11 +375,11 @@
     const pips = need.want && need.want <= 5 ? `<span class="pips" aria-hidden="true">${Array.from({ length: need.want }, (_, i) => `<i${i < need.have ? ' class="on"' : ""}></i>`).join("")}</span>` : "";
     const bar = (leg.type === "player" || leg.type === "total" || leg.type === "match_stat") && !pips && leg.side !== "under" && T.inPlay(r) && !landed
       ? `<span class="bar" aria-hidden="true"><i style="width:${Math.round(T.rowProgress(r) * 100)}%"></i></span>` : "";
-    const say = landed ? "Landed" : r.status === "lost" ? "Lost" : esc(need.text || r.note || "");
+    const say = ICON[r.status] || esc(need.text || r.note || "");
     return `<li class="leg ${cls}${news.fresh ? " new" : ""}">
         ${solo ? "" : `<span class="min${g.state === "in" ? "" : " done"}">${news.goal && !isPerson(leg) && !landed ? '<span class="tag">GOAL</span>' : ""}${minute(r)}</span>`}
         <span class="teams">${teams}</span><span class="score">${score}</span>
-        <span class="need${need.ok || landed ? " ok" : ""}">${landed ? "" : pips + bar}${say}</span>${halvesHtml(r)}</li>`;
+        <span class="need${need.ok || landed ? " ok" : r.status === "lost" ? " missed" : ""}">${ICON[r.status] ? "" : pips + bar}${say}</span>${landed && !news.landed ? "" : halvesHtml(r)}</li>`;
   }
   // A match with nothing to watch right now, on one line.
   function lineHtml(r, uniform, solo) {
@@ -387,7 +390,7 @@
     const note = leg.type === "other" ? "Not followed live" : r.match || r.game ? r.note || "" : "Not on the live feed";
     if (r.status === "unknown") return `<li><span>${name}</span><span class="r">${esc(note)}</span></li>`;
     const score = r.status === "void" ? "Void" : g.state && g.state !== "pre" ? (isPerson(leg) || (solo && leg.type === "match_stat") ? (Number.isFinite(r.value) ? fmt(r.value) : "") : x ? `${x[1]}–${y[1]}` : "") : "";
-    return `<li><span>${name}</span><span class="r">${bits}${score !== "" ? `<b>${score}</b>` : ""}</span></li>`;
+    return `<li><span>${name}</span><span class="r">${bits}${score !== "" ? `<b>${score}</b>` : ""}${r.status === "won" ? ICON.won : ""}</span></li>`;
   }
 
   // ── Folding ──
@@ -476,8 +479,12 @@
     const { bet: b, rows, name, status, solo } = result, g = T.groupRows(rows), u = name.uniform && !solo;
     const news = r => newsOf(b, r), over = status === "won" || status === "lost";
     const justLanded = over ? [] : g.won.filter(r => news(r).landed);
-    const won = g.won.filter(r => !justLanded.includes(r));
-    const main = [...g.lost, ...justLanded, ...g.play].map(r => legHtml(r, u, news(r), solo)).join("");
+    // A bet this short keeps every leg where it was on the slip, ticked as it
+    // lands. In a long acca, landed legs fold away so the rest are easy to see.
+    const stay = rows.length <= 12;
+    const won = stay ? [] : g.won.filter(r => !justLanded.includes(r));
+    const shown = [...g.lost, ...(stay ? g.won : justLanded), ...g.play];
+    const main = (stay ? rows.filter(r => shown.includes(r)) : shown).map(r => legHtml(r, u, news(r), solo)).join("");
     const unseen = g.unknown.length ? fold(`${b.id}|unseen`, g.unknown.length <= 3, "", `${g.unknown.length} to check yourself`,
       g.unknown.map(r => lineHtml(r, u, solo)).join("")) : "";
     const byTime = {};
