@@ -2,6 +2,62 @@
   "note": "Bets shown on tracker.html. Each leg's game is ESPN's AWAY@HOME abbreviations; stat names are in tracker-core.js.",
   "bets": [
     {
+      "id": "issue-101-slip-1",
+      "book": "bet365",
+      "kind": "Bet Builder",
+      "odds": "20/1",
+      "dates": [
+        "20261227"
+      ],
+      "legs": [
+        {
+          "type": "player",
+          "game": "SF@KC",
+          "player": "Christian McCaffrey",
+          "stat": "rushingYards",
+          "side": "over",
+          "line": 57.5
+        },
+        {
+          "type": "player",
+          "game": "SF@KC",
+          "player": "Keenan Allen",
+          "stat": "receivingYards",
+          "side": "over",
+          "line": 44.5
+        },
+        {
+          "type": "player",
+          "game": "SF@KC",
+          "player": "Brock Purdy",
+          "stat": "passingYards",
+          "side": "over",
+          "line": 257.5
+        },
+        {
+          "type": "player",
+          "game": "SF@KC",
+          "player": "Nick Bolton",
+          "stat": "tackles",
+          "side": "over",
+          "line": 9.5
+        },
+        {
+          "type": "anytime_td",
+          "game": "SF@KC",
+          "player": "Christian McCaffrey"
+        },
+        {
+          "type": "player",
+          "game": "SF@KC",
+          "player": "Noah Gray",
+          "stat": "receptions",
+          "side": "over",
+          "line": 1.5
+        }
+      ]
+    },
+    {
       "id": "manual-bet365-20261227-manutd-forest",
       "book": "bet365",
       "kind": "Football Bet Builder",
