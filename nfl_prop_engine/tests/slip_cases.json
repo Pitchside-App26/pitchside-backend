@@ -1076,6 +1076,20 @@
      },
      {
       "player": "",
+      "team": "Cowboys",
+      "event": "Cowboys @ Rams",
+      "competition": null,
+      "match_date": null,
+      "market_text": "moneyline",
+      "market": "moneyline",
+      "side": "other",
+      "line": null,
+      "odds": null,
+      "bet_builder_group": null,
+      "sub_on": false
+     },
+     {
+      "player": "",
       "team": "Chargers",
       "event": null,
       "competition": null,
@@ -2293,6 +2307,19 @@
     {
      "player": "",
      "player_raw": "",
+     "team": "Cowboys",
+     "game": "Cowboys @ Rams",
+     "market": "moneyline",
+     "market_text": "moneyline",
+     "side": "other",
+     "book_line": null,
+     "odds_text": null,
+     "book_price": null,
+     "bet_builder_group": null
+    },
+    {
+     "player": "",
+     "player_raw": "",
      "team": "Chargers",
      "game": null,
      "market": "other",
@@ -3041,6 +3068,11 @@
      "game": "JAX@DAL",
      "label": "game total",
      "note": "can't be followed live"
+    },
+    {
+     "type": "other",
+     "label": "Cowboys moneyline",
+     "note": "game not found"
     },
     {
      "type": "other",

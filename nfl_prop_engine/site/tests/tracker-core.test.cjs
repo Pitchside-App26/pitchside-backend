@@ -502,3 +502,22 @@ test("a bet builder's score is shown once", () => {
   assert.equal(T.oneMatch([other("Leeds v Fulham · 2+ tackles"), { leg: { type: "goals", home: "Leeds", away: "Hull" } }]), false);
   assert.equal(T.oneMatch([other("Special"), other("Special")]), false);
 });
+
+test("a cup tie settles on 90 minutes as soon as extra time starts, not at the end of it", () => {
+  // 1-1 after 90 minutes, 2-1 in extra time (West Ham v QPR, FA Cup, 11 Jan 2026).
+  const match = { id: "1", slug: "eng.fa", home: { score: 2 }, away: { score: 1 }, state: "in", final: false, off: false, name: "STATUS_FIRST_HALF_EXTRA_TIME", period: 3 };
+  const halves = T.soccerHalves({ header: { competitions: [{ competitors: [{ homeAway: "home", linescores: ["1", "0", "1"].map(displayValue => ({ displayValue })) },
+    { homeAway: "away", linescores: ["0", "1", "0"].map(displayValue => ({ displayValue })) }] }] } });
+  const status = leg => T.evaluateSoccerLeg({ sport: "soccer", home: "West Ham", away: "QPR", ...leg }, match, halves).status;
+  assert.ok(T.soccerLegNeedsSummary({ type: "goals" }, match));
+  assert.deepEqual([status({ type: "result", pick: "home" }), status({ type: "result", pick: "draw" }), status({ type: "goals", side: "over", line: 2.5 }), status({ type: "goals", side: "under", line: 2.5 }),
+    status({ type: "btts", side: "yes" }), status({ type: "gibh" })], ["lost", "won", "lost", "won", "won", "won"]);
+  assert.equal(T.evaluateSoccerLeg({ type: "goals", side: "over", line: 2.5 }, match, null).status, "unknown");
+  assert.equal(status({ type: "player_stat", player: "X", stat: "sot", side: "over", line: 0.5 }), "unknown");
+  assert.equal(T.evaluateSoccerLeg({ type: "goals", side: "over", line: 2.5 }, { ...match, period: 2, name: "STATUS_SECOND_HALF" }, halves).status, "won");
+  const [relay] = T.parseRelay({ matches: [{ id: 1, league: "other", home: "A", away: "B", status: "ET", homeGoals: 2, awayGoals: 1, homeFT90: 1, awayFT90: 1, homeHT: 1, awayHT: 0 }] });
+  assert.deepEqual([relay.period, relay.halves], [2, [[1, 0], [0, 1]]]);
+  // LiveScore sends a "90-minute score" for every match, so having one doesn't mean the first half is over.
+  const [early] = T.parseRelay({ matches: [{ id: 2, league: "eng3", home: "A", away: "B", status: "23'", homeGoals: 1, awayGoals: 0, homeFT90: 1, awayFT90: 0, homeHT: null, awayHT: null }] });
+  assert.deepEqual([early.period, early.state, early.halves], [1, "in", [[1, 0], [0, 0]]]);
+});

@@ -204,6 +204,8 @@ def tracker_leg(leg: dict, schedule: Schedule, team_of_player: dict[str, str]) -
     backed = teams_in(leg.get("team"))
     player = (leg.get("player") or "").strip()
     found = schedule.game_for(*named, *backed, team_of_player.get(player))
+    if len(named) > 1 and schedule.game_for(named[0]) != schedule.game_for(named[1]):
+        found = None   # both teams named, but they don't meet this week: either one's own game would be the wrong bet
     label = " ".join(x for x in (player or (leg.get("team") or ""), leg.get("market_text") or "") if x).strip()
     if found is None:
         return {"type": "other", "label": label, "note": "game not found"}, None

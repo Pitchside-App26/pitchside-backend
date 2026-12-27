@@ -187,7 +187,8 @@
     }
     async function checkNfl(slip) {
       const load = async url => { Object.assign(nfl, T.parseScoreboard(await app.getJson(`${app.espn}football/nfl/scoreboard${url}`))); };
-      await load("");   // the NFL's current week
+      // The NFL's current week, and the days a bet being changed was already on.
+      await Promise.all(["", ...new Set(slip.legs.map(l => l.date).filter(Boolean).map(d => `?dates=${d.replace(/-/g, "")}`))].map(u => load(u).catch(() => {})));
       // Not in it, or only as a game that's been played: look at the days ahead too.
       const unsure = l => {
         const named = S.nflTeams(l.game).slice(0, 2), key = S.nflGame(l, games());
@@ -364,7 +365,7 @@
       const l = job.leg, v = name => (form.elements[name] ? form.elements[name].value.trim() : null), m = S.MARKETS[l.market] || {};
       if (v("home") !== null) l.game = v("home") && v("away") ? `${v("home")} v ${v("away")}` : v("home") || v("away") || null;
       if (v("game") !== null) l.game = v("game") || null;
-      if (v("date")) S.setField(l, "match_date", v("date"));
+      if (v("date") && v("date") !== l.date) S.setField(l, "match_date", v("date"));   // left alone, a guessed date stays a guess
       if (v("player") !== null) l.player = v("player");
       if (v("team") !== null) l.team = v("team") || null;
       if (v("side") !== null) l.side = v("side") || "other";
@@ -427,7 +428,11 @@
         const mine = job;
         job.busy = true; job.error = ""; draw();
         try {
-          const { upload } = await (await ask("uploads", { do: "save", n: job.n, bets: job.slips.map(s => S.trackerBet(s, nflDays())), draft: S.toSave(job.slips) })).json();
+          // The key lets the relay spot the same save arriving twice: on a poor signal the browser sends it again by itself.
+          job.key ||= crypto.randomUUID();
+          const day = today().replace(/-/g, ""), bets = job.slips.map(s => S.trackerBet(s, nflDays()));
+          for (const b of bets) if (!b.dates.length) b.dates = [day];   // no game known: dated today, so it leaves the page in time
+          const { upload } = await (await ask("uploads", { do: "save", n: job.n, key: job.key, bets, draft: S.toSave(job.slips) })).json();
           upload.bets.forEach((b, i) => { const s = mine.slips[i]; if (s.stake) app.saveStake(b.id, s.stake, s.ret ?? NaN); else if (mine.n) app.saveStake(b.id, NaN); });
           restart();
           draw();
@@ -514,8 +519,10 @@
       fix(upload) {
         restart();
         const stakes = app.readStakes();
+        // Each NFL leg stays on the game it was saved with, whatever those teams play next.
+        const gameOf = (s, i, j) => (s.sport === "nfl" && (upload.bets[i].legs[j] || {}).game) || s.legs[j].game;
         job = { ...job, n: upload.n, slips: upload.draft.slips.map((s, i) => ({ ...s, stake: (stakes[`app-${upload.n}-${i + 1}`] || {}).stake || null, ret: (stakes[`app-${upload.n}-${i + 1}`] || {}).ret || null,
-          legs: s.legs.map(l => ({ ...l, question: "", choices: [], assumed: false, fine: true, nameOk: l.player })) })) };
+          legs: s.legs.map((l, j) => ({ ...l, game: gameOf(s, i, j), question: "", choices: [], assumed: false, fine: true, nameOk: l.player })) })) };
         if (!readPass()) { job.step = "pass"; job.then = "check"; draw(true); check(job); } else recheck();
         dialog.showModal();
       },

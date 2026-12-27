@@ -1,0 +1,24 @@
+name: My Bets Tests
+
+# The tracker page, the relay and the slip reader. The reader's rules exist
+# twice (in the browser and in Python), so both sides run whenever either changes.
+on:
+  push:
+    paths: ["nfl_prop_engine/**.py", "nfl_prop_engine/site/**.js", "nfl_prop_engine/site/tracker.html", "nfl_prop_engine/site/tests/**", "nfl_prop_engine/tests/**", "relay/**", ".github/workflows/my-bets-tests.yml"]
+  workflow_dispatch: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: node --test nfl_prop_engine/site/tests/*.cjs relay/tests/*.mjs
+      - run: pip install -r nfl_prop_engine/requirements.txt pytest
+      - run: python -m pytest -q tests
+        working-directory: nfl_prop_engine

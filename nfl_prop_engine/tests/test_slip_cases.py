@@ -62,7 +62,9 @@ def slips() -> list[dict]:
     nfl += [leg("player_anytime_td", "yes", player="Noah Gray", event="49ers at Chiefs"), leg("player_anytime_td", "no", player="Noah Gray", event="49ers at Chiefs"),
             leg("moneyline", team="Washington Commanders"), leg("moneyline", team="Rams", event="LA Rams @ Seahawks"), leg("moneyline", team="New York Jets"),
             leg("moneyline", team="Packers"), leg("moneyline", event="Jaguars @ Cowboys"), leg("game_total", "under", 47.5, event="Jaguars @ Cowboys"),
-            leg("game_total", "over", None, event="Jaguars @ Cowboys"), leg("other", team="Chargers", market_text="-3.5 spread"),
+            leg("game_total", "over", None, event="Jaguars @ Cowboys"),
+            leg("moneyline", team="Cowboys", event="Cowboys @ Rams"),   # both play this week, but not each other
+            leg("other", team="Chargers", market_text="-3.5 spread"),
             leg("player_rush_yds", "over", 60.5, player="Nobody Known"), leg("player_rush_yds", "over", None, player="Bijan", event="Jaguars @ Cowboys")]
     return [slip("football", builder, "bet_builder", total_odds="20/1"), slip("football", markets, total_odds="5.5"), slip("football", results, "other", bookmaker=None),
             slip("nfl", nfl), slip("nfl", nfl[:1], "single", total_odds="+120")]
