@@ -74,6 +74,8 @@
     padding: 9px 16px; border-top: 1px solid var(--line); }
   .leg.goal { background: var(--goal); }
   .leg.landed { background: var(--landed); }
+  .solo .leg { grid-template-columns: minmax(0, 1fr) auto 108px; }
+  .match { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font-weight: 700; }
   .min { color: var(--need); font-weight: 650; font-size: 0.8125rem; line-height: 1.25; }
   .min.done { color: var(--sub); }
   .teams { font-weight: 600; font-stretch: 94%; line-height: 1.4; }
@@ -323,7 +325,7 @@
     const [away, home] = String(leg.game || "").split("@");
     return [[away, g.away && g.away.score, !leg.team || leg.team === away], [home, g.home && g.home.score, !leg.team || leg.team === home]];
   }
-  const isPerson = leg => leg.type === "player" || leg.type === "anytime_td";
+  const isPerson = leg => leg.type === "player" || leg.type === "anytime_td" || leg.type === "player_stat";
   function market(leg) {
     if (isSoccer(leg)) {
       if (leg.type === "result") return leg.pick === "draw" ? "Draw" : `${leg.pick === "home" ? leg.home : leg.away} to win`;
@@ -347,16 +349,20 @@
     }).join("")}</div>`;
   }
   // A match in play (or one that needs explaining): clock, teams, score, what's needed.
-  function legHtml(r, uniform, news) {
+  function legHtml(r, uniform, news, solo) {
     const leg = r.leg, g = gameOf(r), need = T.rowNeed(r);
     const landed = r.status === "won", cls = news.landed ? "landed" : news.goal ? "goal" : "";
     const known = !!(r.match || r.game), what = uniform ? "" : market(leg);
     let teams, score;
     if (leg.type === "other") {
       teams = `${esc(leg.label || "Other selection")}`; score = "";
+    } else if (solo) {
+      const extra = [isPerson(leg) ? what : "", r.sub ? `now ${r.sub}` : "", need.text ? r.note : ""].filter(Boolean).map(esc).join(", ");
+      teams = `${esc(isPerson(leg) ? leg.player : what)}${extra ? `<span class="what">${extra}</span>` : ""}`;
+      score = Number.isFinite(r.value) && (isPerson(leg) || ["match_stat", "goals", "total"].includes(leg.type)) ? fmt(r.value) : "";
     } else if (isPerson(leg)) {
       const [a, h] = sides(r);
-      teams = `${esc(leg.player)}<span class="what">${esc(what)}<br>${known && g.state !== "pre" ? `${esc(a[0])} ${a[1]}–${h[1]} ${esc(h[0])}` : esc(String(leg.game || "").replace("@", " @ "))}</span>`;
+      teams = `${esc(leg.player)}${r.sub ? `, now ${esc(r.sub)}` : ""}<span class="what">${esc(what)}<br>${known && g.state !== "pre" ? `${esc(a[0])} ${a[1]}–${h[1]} ${esc(h[0])}` : isSoccer(leg) ? `${esc(leg.home)} v ${esc(leg.away)}` : esc(String(leg.game || "").replace("@", " @ "))}</span>`;
       score = r.value === null || r.value === undefined ? "" : fmt(r.value);
     } else {
       const s = sides(r);
@@ -364,23 +370,23 @@
       score = known && g.state !== "pre" ? s.map(x => x[1]).join("<br>") + (what ? '<span class="what">&nbsp;</span>' : "") : "";
     }
     const pips = need.want && need.want <= 5 ? `<span class="pips" aria-hidden="true">${Array.from({ length: need.want }, (_, i) => `<i${i < need.have ? ' class="on"' : ""}></i>`).join("")}</span>` : "";
-    const bar = (leg.type === "player" || leg.type === "total") && leg.side !== "under" && T.inPlay(r) && !landed
+    const bar = (leg.type === "player" || leg.type === "total" || leg.type === "match_stat") && !pips && leg.side !== "under" && T.inPlay(r) && !landed
       ? `<span class="bar" aria-hidden="true"><i style="width:${Math.round(T.rowProgress(r) * 100)}%"></i></span>` : "";
     const say = landed ? "Landed" : r.status === "lost" ? "Lost" : esc(need.text || r.note || "");
     return `<li class="leg ${cls}${news.fresh ? " new" : ""}">
-        <span class="min${g.state === "in" ? "" : " done"}">${news.goal && !isPerson(leg) && !landed ? '<span class="tag">GOAL</span>' : ""}${minute(r)}</span>
+        ${solo ? "" : `<span class="min${g.state === "in" ? "" : " done"}">${news.goal && !isPerson(leg) && !landed ? '<span class="tag">GOAL</span>' : ""}${minute(r)}</span>`}
         <span class="teams">${teams}</span><span class="score">${score}</span>
         <span class="need${need.ok || landed ? " ok" : ""}">${landed ? "" : pips + bar}${say}</span>${halvesHtml(r)}</li>`;
   }
   // A match with nothing to watch right now, on one line.
-  function lineHtml(r, uniform) {
-    const leg = r.leg, g = gameOf(r), [x, y] = isPerson(leg) || leg.type === "other" ? [] : sides(r);
+  function lineHtml(r, uniform, solo) {
+    const leg = r.leg, g = gameOf(r), [x, y] = solo || isPerson(leg) || leg.type === "other" ? [] : sides(r);
     const side = s => `<span${s[2] ? "" : ' class="them"'}>${esc(s[0])}</span>`;
-    const name = x ? `${side(x)} <span class="them">${isSoccer(leg) ? "v" : "@"}</span> ${side(y)}` : esc(leg.player || leg.label || "Other selection");
-    const bits = [uniform ? "" : esc(market(leg)), g.state === "in" || g.state === "post" ? minute(r).replace("<br>", " ") : ""].filter(Boolean).join(" · ");
+    const name = x ? `${side(x)} <span class="them">${isSoccer(leg) ? "v" : "@"}</span> ${side(y)}` : esc((leg.player || leg.label || market(leg) || "Other selection") + (r.sub ? `, then ${r.sub}` : ""));
+    const bits = [uniform || (solo && !isPerson(leg)) ? "" : esc(market(leg)), !solo && g.state === "in" || g.state === "post" ? minute(r).replace("<br>", " ") : ""].filter(Boolean).join(" · ");
     const note = leg.type === "other" ? "Not followed live" : r.match || r.game ? r.note || "" : "Not on the live feed";
     if (r.status === "unknown") return `<li><span>${name}</span><span class="r">${esc(note)}</span></li>`;
-    const score = r.status === "void" ? "Void" : g.state && g.state !== "pre" ? (isPerson(leg) ? (Number.isFinite(r.value) ? fmt(r.value) : "") : x ? `${x[1]}–${y[1]}` : "") : "";
+    const score = r.status === "void" ? "Void" : g.state && g.state !== "pre" ? (isPerson(leg) || (solo && leg.type === "match_stat") ? (Number.isFinite(r.value) ? fmt(r.value) : "") : x ? `${x[1]}–${y[1]}` : "") : "";
     return `<li><span>${name}</span><span class="r">${bits}${score !== "" ? `<b>${score}</b>` : ""}</span></li>`;
   }
 
@@ -425,12 +431,12 @@
   // A landed leg folds away with the others, so it stays in view for a while first.
   const seen = {}, goalAt = {}, landedAt = {};
   let freshAt = 0;
-  const rowKey = (b, r) => `${b.id}|${r.leg.game || r.leg.home}|${r.leg.away || r.leg.player || r.leg.type}|${r.leg.type}`;
+  const rowKey = (b, r) => `${b.id}|${r.leg.game || r.leg.home}|${r.leg.away}|${r.leg.type}|${r.leg.player}|${r.leg.stat}`;
   function noteNews(results) {
     freshAt = Date.now();
     for (const { bet, rows } of results) for (const r of rows) {
       const key = rowKey(bet, r), was = seen[key], g = r.match;
-      const goals = g && g.state !== "pre" ? g.home.score + g.away.score : 0;
+      const goals = g && !isPerson(r.leg) && r.leg.type !== "match_stat" && r.leg.type !== "both_carded" && g.state !== "pre" ? g.home.score + g.away.score : 0;
       if (was && goals > was.goals) goalAt[key] = freshAt;
       if (was && was.status !== "won" && r.status === "won") landedAt[key] = freshAt;
       seen[key] = { goals, status: r.status };
@@ -467,27 +473,34 @@
     return `<div class="hero">${big}<div class="say"><b>${esc(say.head)}</b><span>${esc(say.detail)}</span></div></div>`;
   }
   function legsHtml(result) {
-    const { bet: b, rows, name, status } = result, g = T.groupRows(rows), u = name.uniform;
+    const { bet: b, rows, name, status, solo } = result, g = T.groupRows(rows), u = name.uniform && !solo;
     const news = r => newsOf(b, r), over = status === "won" || status === "lost";
     const justLanded = over ? [] : g.won.filter(r => news(r).landed);
     const won = g.won.filter(r => !justLanded.includes(r));
-    const main = [...g.lost, ...justLanded, ...g.play].map(r => legHtml(r, u, news(r))).join("");
+    const main = [...g.lost, ...justLanded, ...g.play].map(r => legHtml(r, u, news(r), solo)).join("");
     const unseen = g.unknown.length ? fold(`${b.id}|unseen`, g.unknown.length <= 3, "", `${g.unknown.length} to check yourself`,
-      g.unknown.map(r => lineHtml(r, u)).join("")) : "";
+      g.unknown.map(r => lineHtml(r, u, solo)).join("")) : "";
     const byTime = {};
     for (const r of g.later) (byTime[gameOf(r).kickoff || ""] ||= []).push(r);
-    const later = Object.keys(byTime).map(t => fold(`${b.id}|${t}`, g.later.length <= 8, "",
-      `${t ? `${clock(+t)} ${dayName(+t)}` : "Not started"}, ${byTime[t].length} game${byTime[t].length === 1 ? "" : "s"}`,
-      byTime[t].map(r => lineHtml(r, u)).join(""))).join("");
-    const landed = won.length ? fold(`${b.id}|won`, status === "won", "won", `${won.length} landed`, won.map(r => lineHtml(r, u)).join("")) : "";
+    const later = Object.keys(byTime).map(t => fold(`${b.id}|${t}`, solo || g.later.length <= 8, "",
+      `${t ? `${clock(+t)} ${dayName(+t)}` : "Not started"}, ${byTime[t].length} ${solo ? "leg" : "game"}${byTime[t].length === 1 ? "" : "s"}`,
+      byTime[t].map(r => lineHtml(r, u, solo)).join(""))).join("");
+    const landed = won.length ? fold(`${b.id}|won`, status === "won", "won", `${won.length} landed`, won.map(r => lineHtml(r, u, solo)).join("")) : "";
     const off = g.void.length ? `<div class="note">${esc(listed(g.void.map(T.rowName)))} void${g.void.some(r => gameOf(r).off) ? " (postponed)" : ""}</div>` : "";
-    return `${main ? `<ol>${main}</ol>` : ""}${later}${unseen}${landed}${off}`;
+    return `${main ? `<ol${solo ? ' class="solo"' : ""}>${main}</ol>` : ""}${later}${unseen}${landed}${off}`;
   }
   const subHtml = ({ bet: b, name }) => `${esc([b.book, name.fold].filter(Boolean).join(" "))}${b.odds ? `, ${esc(b.odds)}` : ""}`;
+  // The score of a bet that's all on one match.
+  function matchHtml({ rows, solo }) {
+    if (!solo) return "";
+    const r = rows.find(x => x.match || x.game) || rows[0], g = gameOf(r), [x, y] = sides(r);
+    const on = g.state === "in" || g.state === "post";
+    return `<div class="match"><span>${esc(x[0])} ${on ? `${x[1]}–${y[1]}` : isSoccer(r.leg) ? "v" : "@"} ${esc(y[0])}</span>${on ? `<span class="min${g.state === "in" ? "" : " done"}">${minute(r).replace("<br>", " ")}</span>` : ""}</div>`;
+  }
   function betHtml(result) {
     return `<article class="bet"><div class="head">
         <div class="names"><div><h2>${esc(result.name.title)}</h2><div class="sub">${subHtml(result)}</div></div>${moneyHtml(result.bet)}</div>
-        ${heroHtml(result)}${stripHtml(result.rows)}</div>${legsHtml(result)}</article>`;
+        ${heroHtml(result)}${stripHtml(result.rows)}${matchHtml(result)}</div>${legsHtml(result)}</article>`;
   }
   // A settled bet is one line until it's opened.
   function pastHtml(result) {
@@ -498,7 +511,7 @@
     const key = `${b.id}|bet`;
     return `<details class="bet past ${status}" data-fold="${esc(key)}"${isOpen(key, false) ? " open" : ""}>
         <summary>${ICON[status]}<div><h2>${esc(result.name.title)}</h2><div class="sub">${subHtml(result)}${day ? `, ${esc(dayName(day))}` : ""}</div>${why ? `<div class="sub">${esc(why)}</div>` : ""}</div><span class="res">${res}</span></summary>
-        <div class="head">${stripHtml(rows)}</div>${legsHtml(result)}${moneyHtml(b) ? `<div class="foot">${moneyHtml(b)}</div>` : ""}</details>`;
+        <div class="head">${stripHtml(rows)}${matchHtml(result)}</div>${legsHtml(result)}${moneyHtml(b) ? `<div class="foot">${moneyHtml(b)}</div>` : ""}</details>`;
   }
 
   // Bets on this page: bets.json (NFL, from bet-slip issues) plus the
@@ -517,6 +530,7 @@
   // looked for across the usual leagues.
   const soccerBoards = {};  // "slug|date" -> matches, refreshed while live
   const cornerCounts = {};  // relay match id -> [[home, away] 1st half, [home, away] 2nd half]
+  const matchStats = {};    // ESPN match id -> player and team stats (T.soccerStats)
   const relayCalls = {};    // date -> this round's single relay request
   function relayDay(date) {
     if (!relayCalls[date]) {
@@ -597,9 +611,19 @@
       try { cornerCounts[m.id] = (await getJson(`${LOWER_LEAGUE_RELAY}?stats=${m.id.slice(3)}`)).corners || cornerCounts[m.id]; }
       catch (e) { /* leg shows "corner count loading" */ }
     }));
+    // Player and team stats, for bet builders.
+    const stats = {};
+    await Promise.all(legs.map(async leg => {
+      const m = matchOf(leg);
+      if (!T.soccerLegNeedsStats(leg, m) || stats[m.id]) return;
+      stats[m.id] = matchStats[m.id] || {};
+      if (m.final && matchStats[m.id] && matchStats[m.id].final) return;   // finished: keep the last figures
+      try { matchStats[m.id] = { ...T.soccerStats(await getJson(`${ESPN_SOCCER}/${m.slug}/summary?event=${m.id}`)), final: m.final }; }
+      catch (e) { /* the last figures stay up, or "stats loading" */ }
+    }));
     const live = Object.values(soccerBoards).some(ms => ms.some(m => m.state === "in"));
     return { live, evaluate: leg => { const m = matchOf(leg);
-      return T.evaluateSoccerLeg(leg, m, m && (halves[m.id] || m.halves), m && cornerCounts[m.id]); } };
+      return T.evaluateSoccerLeg(leg, m, m && (halves[m.id] || m.halves), m && cornerCounts[m.id], m && matchStats[m.id]); } };
   }
 
   async function update() {
@@ -628,7 +652,7 @@
       const results = active.map(b => {
         const result = T.evaluateBet(b, games, boxscores, soccer.evaluate);
         const rows = T.betRows(result.legs);
-        return { ...result, rows, name: T.betName(b, rows) };
+        return { ...result, rows, name: T.betName(b, rows), solo: T.oneMatch(rows) };
       });
       const order = { live: 0, check: 1, pending: 2 };
       results.sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3) || (betDay(b.bet) || 0) - (betDay(a.bet) || 0));
