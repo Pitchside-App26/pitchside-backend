@@ -14,6 +14,9 @@
 // Setup: see relay/README.md. Cloudflare rebuilds the Worker from this folder
 // whenever it changes on main; no pasting needed.
 
+import { Alerts } from "./alerts.js";
+export { Alerts };
+
 const ALLOWED_ORIGIN = "https://pitchside-app26.github.io";
 const CACHE_SECONDS = 30;
 const LEAGUES = {
@@ -78,8 +81,8 @@ export function halfCorners(json) {
   return [[cos(teams[0], "1"), cos(teams[1], "1")], [cos(teams[0], "2"), cos(teams[1], "2")]];
 }
 
-function respond(body, status, origin) {
-  const headers = { "content-type": "application/json; charset=utf-8", "cache-control": `max-age=${CACHE_SECONDS}` };
+function respond(body, status, origin, cache = `max-age=${CACHE_SECONDS}`) {
+  const headers = { "content-type": "application/json; charset=utf-8", "cache-control": cache };
   if (origin === ALLOWED_ORIGIN) {
     headers["access-control-allow-origin"] = ALLOWED_ORIGIN;
     headers["vary"] = "Origin";
@@ -92,7 +95,18 @@ export default {
     const origin = request.headers.get("Origin");
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: origin === ALLOWED_ORIGIN ? {
-        "access-control-allow-origin": ALLOWED_ORIGIN, "access-control-allow-methods": "GET", "vary": "Origin" } : {} });
+        "access-control-allow-origin": ALLOWED_ORIGIN, "access-control-allow-methods": "GET, POST",
+        "access-control-allow-headers": "content-type", "vary": "Origin" } : {} });
+    }
+    // POST ?alerts=1: alerts to the phone (alerts.js), for the tracker's page only.
+    if (request.method === "POST" && new URL(request.url).searchParams.has("alerts")) {
+      if (origin !== ALLOWED_ORIGIN) return respond({ error: "not from the tracker" }, 403, origin);
+      if (!env.ALERTS) return respond({ error: "alerts aren't set up" }, 503, origin);
+      const text = await request.text();
+      if (text.length > 4000) return respond({ error: "too long" }, 413, origin);
+      try { JSON.parse(text); } catch (e) { return respond({ error: "not JSON" }, 400, origin); }
+      const answer = await env.ALERTS.get(env.ALERTS.idFromName("alerts")).fetch("https://alerts/", { method: "POST", body: text });
+      return respond(await answer.json(), answer.status, origin, "no-store");
     }
     if (request.method !== "GET") return respond({ error: "GET only" }, 405, origin);
 

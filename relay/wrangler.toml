@@ -5,3 +5,13 @@ name = "pitchside-live"
 main = "lower-leagues-worker.js"
 compatibility_date = "2026-11-01"
 workers_dev = true
+
+# Alerts to the phone (alerts.js): one object keeps the signing keys and the
+# queue of alerts to send, and wakes itself when one is due. Free plan.
+[[durable_objects.bindings]]
+name = "ALERTS"
+class_name = "Alerts"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Alerts"]

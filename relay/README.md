@@ -50,6 +50,16 @@ Saturday uses a few hundred.
    `nfl_prop_engine/site/tracker.html`, and from then on legs in those four
    leagues are followed live on the tracker, half-time scores included.
 
+## Alerts
+
+`alerts.js` sends notifications to Dan's phone (Web Push), asked for with
+`POST ?alerts=1` from the tracker's page only. For now that's a delivery
+test. A Durable Object (free plan) keeps the queue and the signing keys,
+which are made on first use; there's nothing to set up and no secret to
+copy. It only ever sends to the browsers' own push services. Pasting
+`lower-leagues-worker.js` by hand no longer works on its own because of this
+second file: deploy from GitHub. Tests: `node --test relay/tests/alerts.test.mjs`.
+
 ## Notes
 
 - The relay only ever answers the tracker's site

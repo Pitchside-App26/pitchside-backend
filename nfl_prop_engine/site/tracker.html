@@ -150,6 +150,14 @@
   .fields input { display: block; width: 100%; margin-top: 4px; padding: 12px; font: inherit; font-size: 1.125rem; font-weight: 650; color: var(--text);
     background: var(--bg); border: 1.5px solid var(--off); border-radius: 12px; }
   .sheet .sub { margin-bottom: 16px; }
+  .go:disabled { opacity: 0.5; }
+  .results { margin: 0 0 16px; }
+  .results li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .results li:last-child { border-bottom: 1px solid var(--line); }
+  .results .good { color: var(--won); font-weight: 650; }
+  .results .poor { color: var(--need); font-weight: 650; }
+  .results .none { color: var(--sub); }
+  .sheet p { margin-bottom: 14px; }
   .clear { display: block; margin: 8px auto 0; padding: 10px 16px; color: var(--sub); font-weight: 600; }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -168,6 +176,7 @@
   <header>
     <div class="title"><h1>My bets</h1>
       <div class="fresh" id="fresh"><i></i><span id="fresh-text">Loading</span></div></div>
+    <button class="icon" id="bell" type="button" data-open="alerts" aria-label="Alerts" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6M10 20h4"/></svg></button>
     <button class="icon" id="refresh" type="button" aria-label="Refresh"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button>
     <button class="add" type="button" data-open="add">Add bet</button>
   </header>
@@ -208,6 +217,14 @@
     <button class="go" type="submit">Save</button>
     <button class="clear" type="button" id="stake-clear">Remove</button>
   </form>
+</dialog>
+
+<dialog id="alerts" aria-labelledby="alerts-title">
+  <div class="sheet">
+    <div class="sheet-top"><h2 id="alerts-title">Alerts</h2>
+      <button class="icon" type="button" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="alerts-body"></div>
+  </div>
 </dialog>
 
 <!-- A fresh copy of the script on every load: GitHub Pages lets browsers keep files for
@@ -682,6 +699,103 @@
     keepStake(num("stake"), num("ret"));
   });
   $("stake-clear").addEventListener("click", () => keepStake(NaN));
+
+  // ── Alerts ──
+  // For now, a test of whether alerts reach a locked phone (relay/alerts.js
+  // sends them, alerts-sw.js shows them). The results stay on this phone.
+  const TEST_KEY = "alert-test-v1";
+  const canAlert = !!LOWER_LEAGUE_RELAY && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  let alertBusy = "", alertError = "";
+  async function askAlerts(body) {
+    const r = await fetch(`${LOWER_LEAGUE_RELAY}?alerts=1`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    const answer = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(answer.error || `HTTP ${r.status}`);
+    return answer;
+  }
+  const readTest = () => { try { return JSON.parse(localStorage.getItem(TEST_KEY)) || []; } catch (e) { return []; } };
+  async function subscription() {
+    const reg = await navigator.serviceWorker.getRegistration("alerts-sw.js");
+    return reg ? reg.pushManager.getSubscription() : null;
+  }
+  async function arrivals() {
+    const kept = await caches.open("alert-log").then(c => c.matchAll());
+    return Promise.all(kept.map(r => r.json()));
+  }
+  function took(ms) {
+    const s = Math.max(0, Math.round(ms / 1000));
+    return s < 5 ? "on time" : s < 60 ? `${s} seconds late` : `${Math.floor(s / 60)}m ${s % 60}s late`;
+  }
+  async function alertsHtml() {
+    if (Notification.permission === "denied") {
+      return `<p>Alerts are blocked for this site. In Chrome, tap the icon to the left of the address, then Permissions, then turn Notifications on.</p>`;
+    }
+    const sub = Notification.permission === "granted" ? await subscription() : null;
+    const error = alertError ? `<div class="warn">${esc(alertError)}</div>` : "";
+    if (!sub) {
+      return `<p>First, a check that alerts reach this phone while it's locked. Alerts about your bets come next, once this works.</p>${error}
+        <button class="go" type="button" data-alerts="on"${alertBusy ? " disabled" : ""}>${alertBusy || "Turn on alerts"}</button>`;
+    }
+    const test = readTest(), arrived = test.length ? await arrivals() : [];
+    let sent = [];
+    if (test.some(t => t.at < Date.now() && !arrived.some(a => a.id === t.id))) {
+      try { ({ sent } = await askAlerts({ do: "log", endpoint: sub.endpoint })); } catch (e) { /* shown as not arrived yet */ }
+    }
+    const rows = test.map(t => {
+      const got = arrived.find(a => a.id === t.id), left = sent.find(x => x.id === t.id);
+      const [cls, text] = got ? [got.arrived - got.sent < 60e3 ? "good" : "poor", `Arrived ${took(got.arrived - got.sent)}`]
+        : left && !(left.status >= 200 && left.status < 300) ? ["poor", `Couldn't be sent (${left.status || "no answer"})`]
+        : left ? ["poor", "Sent, not here yet"] : t.at < Date.now() - 60e3 ? ["poor", "Not here yet"] : ["none", "To come"];
+      return `<li><span>${clock(t.at)}</span><span class="${cls}">${text}</span></li>`;
+    }).join("");
+    const running = test.some(t => t.at > Date.now());
+    return `<p>${running ? "Lock your phone and leave it alone. The later alerts matter most: phones sleep deeper the longer they're left."
+        : test.length ? "The test is over. Send me a screenshot of this." : "Alerts are on. The test sends four over the next hour: after 1, 10, 30 and 60 minutes."}</p>
+      ${rows ? `<ul class="results">${rows}</ul>` : ""}${error}
+      <button class="go" type="button" data-alerts="test"${alertBusy ? " disabled" : ""}>${alertBusy || (test.length ? "Start the test again" : "Start the test")}</button>
+      <button class="clear" type="button" data-alerts="off">Turn off alerts</button>`;
+  }
+  async function drawAlerts() {
+    if ($("alerts").open) $("alerts-body").innerHTML = await alertsHtml();
+  }
+  const ALERT_ACTIONS = {
+    async on() {
+      const allowed = await Notification.requestPermission();   // first: it must follow straight from the tap
+      if (allowed !== "granted") return;
+      await navigator.serviceWorker.register("alerts-sw.js");
+      const reg = await navigator.serviceWorker.ready;
+      const { key } = await askAlerts({ do: "key" });
+      const raw = Uint8Array.from(atob(key.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+      await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: raw });
+    },
+    async test() {
+      const { due } = await askAlerts({ do: "test", subscription: await subscription() });
+      await caches.delete("alert-log");
+      localStorage.setItem(TEST_KEY, JSON.stringify(due));
+    },
+    async off() {
+      const sub = await subscription();
+      if (sub) {
+        await askAlerts({ do: "stop", subscription: sub }).catch(() => {});
+        await sub.unsubscribe();
+      }
+      localStorage.removeItem(TEST_KEY);
+    },
+  };
+  $("alerts").addEventListener("click", async e => {
+    const button = e.target.closest("[data-alerts]");
+    if (!button || alertBusy) return;
+    alertBusy = "One moment"; alertError = "";
+    button.disabled = true;
+    try { await ALERT_ACTIONS[button.dataset.alerts](); }
+    catch (err) { alertError = `That didn't work (${err.message}). Try again in a minute.`; }
+    alertBusy = "";
+    drawAlerts();
+  });
+  if (canAlert) {
+    $("bell").hidden = false;
+    $("bell").addEventListener("click", () => setTimeout(drawAlerts));
+    setInterval(() => { if (!document.hidden) drawAlerts(); }, 5000);
+  }
 
   function schedule(live) {
     clearTimeout(timer);
