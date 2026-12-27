@@ -2,13 +2,16 @@ name: NFL Prop Rankings (weekly)
 
 on:
   schedule:
-    # Sunday 10:17 UTC, with a backup at 11:47. GitHub starts scheduled runs
-    # late when it's busy, worst on the hour: the 11:00 slot ran 4.5 hours
-    # late on 27 Sep and 4 Oct and hadn't started after 2 hours on 11 Oct.
-    # Off-the-hour times are GitHub's own advice. Whichever slot actually
-    # runs first does the work; the check job below makes the other skip.
-    - cron: "17 10 * * 0"
-    - cron: "47 11 * * 0"
+    # Sunday 03:17 UTC, with a backup at 04:47, for games from 17:00-18:00 UTC.
+    # GitHub starts scheduled runs late: the 10:17 slot used until 27 Dec 2026
+    # ran 4 to 8.5 hours late, after the first kick-offs on 29 Nov and 6 Dec,
+    # and nearly 16 hours late on 13 Dec, so week 14 got no rankings. Only the
+    # Sunday 1pm and 4pm (Eastern) games are priced, so a Saturday night game
+    # still being played at 03:17 doesn't matter. Off-the-hour times are
+    # GitHub's own advice. Whichever slot actually runs first does the work;
+    # the check job below makes the other skip.
+    - cron: "17 3 * * 0"
+    - cron: "47 4 * * 0"
   workflow_dispatch:
     inputs:
       teams:

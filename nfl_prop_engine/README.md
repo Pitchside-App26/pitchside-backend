@@ -895,8 +895,8 @@ Not built yet:
 
 ## Scheduling
 
-`.github/workflows/nfl-prop-rankings.yml` runs this every Sunday at 11:00
-UTC via GitHub Actions (add `ODDS_API_KEY` as a repo secret). Since each
+`.github/workflows/nfl-prop-rankings.yml` runs this every Sunday at 03:17
+UTC via GitHub Actions, early because GitHub usually starts it 4 to 8 hours late (add `ODDS_API_KEY` as a repo secret). Since each
 workflow run starts from a fresh checkout, the SQLite results log has no
 durability of its own across runs -- the workflow's last step commits
 `results_log.sqlite3` back to the branch after each run so the grading data
