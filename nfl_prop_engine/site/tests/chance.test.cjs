@@ -46,6 +46,7 @@ test("the clock is read the way ESPN and LiveScore write it", () => {
   assert.equal(C.place(match(0, 0, "90'+4'")), C.place(match(0, 0, "90+4'")));
   assert.ok(C.place(match(0, 0, "45'+2'")) < 48 && C.place(match(0, 0, "46'")) > 48);
   assert.equal(C.place(match(0, 0, "")), 0);
+  for (const m of [1, 30, 45, 46, 60, 90]) assert.equal(C.place({ ...match(0, 0, "1'"), guess: m }), C.place(match(0, 0, `${m}'`)));
 });
 
 test("a red card hurts that side and helps the other", () => {

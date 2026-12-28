@@ -528,7 +528,18 @@
     const m = /^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)/.exec(text || "");
     return m ? Date.UTC(m[1], m[2] - 1, m[3], m[4], m[5]) : null;
   }
-  function parseRelay(json) {
+  // For some non-league games LiveScore sends no running clock: the status stays
+  // on 1' until there's a goal, then on that minute (7 of 23 on 28 Dec 2026).
+  // Those games come without the 90-minute score fields. Their minute is worked
+  // out from the kick-off time: 45, about 18 minutes of stoppages and half time, 45.
+  function guessMinute(r, now) {
+    const start = relayKickoff(r.kickoff), said = r.status === "HT" ? 45 : parseInt(r.status, 10);
+    if ((r.homeFT90 ?? null) !== null || start === null || !said) return null;
+    const gone = Math.floor((now - start) / 60e3), second = gone - 18;
+    if (r.status === "HT" && second <= 45) return null;
+    return Math.min(90, Math.max(said, second > 45 ? second : Math.min(gone, 45)));
+  }
+  function parseRelay(json, now = Date.now()) {
     const matches = [];
     for (const r of (json && json.matches) || []) {
       const { state, off } = relayState(r.status);
@@ -544,7 +555,7 @@
         home: { name: r.home, short: short(r.home), score: h90 }, away: { name: r.away, short: short(r.away), score: a90 },
         state, off, final: state === "post", period,
         name: r.status === "HT" ? "STATUS_HALFTIME" : "", kickoff: relayKickoff(r.kickoff),
-        detail: state === "pre" ? "" : r.status,
+        detail: state === "pre" ? "" : r.status, guess: state === "in" ? guessMinute(r, now) : null,
         // Before half time LiveScore has no HT score yet: the first half is the score so far.
         halves: ht && firstDone ? [[r.homeHT, r.awayHT], [h90 - r.homeHT, a90 - r.awayHT]]
           : state === "in" ? [[h90, a90], [0, 0]] : null,

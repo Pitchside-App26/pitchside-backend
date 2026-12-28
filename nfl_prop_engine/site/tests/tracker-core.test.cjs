@@ -521,3 +521,15 @@ test("a cup tie settles on 90 minutes as soon as extra time starts, not at the e
   const [early] = T.parseRelay({ matches: [{ id: 2, league: "eng3", home: "A", away: "B", status: "23'", homeGoals: 1, awayGoals: 0, homeFT90: 1, awayFT90: 0, homeHT: null, awayHT: null }] });
   assert.deepEqual([early.period, early.state, early.halves], [1, "in", [[1, 0], [0, 0]]]);
 });
+
+test("a game the feed sends no clock for has its minute worked out from kick-off (AFC Totton v Farnborough, 28 Dec 2026)", () => {
+  const at = (after, status, more = {}) => T.parseRelay({ matches: [{ id: "1824202", league: "south", home: "AFC Totton", away: "Farnborough", kickoff: "20261228150000",
+    status, homeGoals: 0, awayGoals: 0, homeHT: 0, awayHT: 0, homeFT90: null, awayFT90: null, ...more }] }, Date.UTC(2026, 11, 28, 15, after))[0];
+  assert.deepEqual([1, 11, 45, 50, 63, 64, 80, 108, 125].map(m => at(m, "1'").guess), [1, 11, 45, 45, 45, 46, 62, 90, 90]);
+  assert.equal(at(11, "1'", { homeFT90: 0, awayFT90: 0 }).guess, null);   // a running clock: a late start, not a missing clock
+  assert.equal(at(70, "61'").guess, 61);                                  // never behind the minute it does give
+  assert.deepEqual([at(55, "HT").guess, at(70, "HT").guess], [null, 52]);
+  assert.deepEqual(["15:00", "NS", "FT", "Postp."].map(s => at(30, s).guess), [null, null, null, null]);
+  // Only the clock is worked out: which half it's in, and so the half-by-half legs, still go by the feed.
+  assert.deepEqual([at(80, "1'").period, at(80, "1'").halves], [1, [[0, 0], [0, 0]]]);
+});
