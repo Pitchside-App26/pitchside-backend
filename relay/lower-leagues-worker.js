@@ -8,8 +8,8 @@
 // LiveScore refuses requests made from a web page, so the tracker can't call
 // it directly; this Worker calls it from Cloudflare's servers instead, keeps
 // only those leagues, and lets the tracker's site (and nobody else's) read
-// the answer. Each date is cached for 15 seconds, so however often the page
-// refreshes, LiveScore sees at most four requests a minute.
+// the answer. Each date is cached for 8 seconds, so however often the page
+// refreshes, LiveScore sees at most eight requests a minute.
 //
 // Setup: see relay/README.md. Cloudflare rebuilds the Worker from this folder
 // whenever it changes on main; no pasting needed.
@@ -19,8 +19,8 @@ import { Uploads, uploads } from "./uploads.js";
 export { Alerts, Uploads };
 
 const ALLOWED_ORIGIN = "https://pitchside-app26.github.io";
-const CACHE_SECONDS = 15;
-const ESPN_SECONDS = 10;   // ESPN's own copy is only a few seconds old
+const CACHE_SECONDS = 8;
+const ESPN_SECONDS = 5;   // ESPN's own copy is only a few seconds old
 const LEAGUES = {
   "England|National League: North": "north",
   "England|National League: South": "south",
@@ -32,7 +32,7 @@ const LEAGUES = {
   "England|Premier League": "eng1", "England|Championship": "eng2",
   "England|League One": "eng3", "England|League 1": "eng3", "England|League Two": "eng4", "England|League 2": "eng4",
   "Scotland|Premiership": "sco1", "Scotland|Championship": "sco2",
-  // ESPN had a National League goal about 4 minutes late (28 Dec 2026): passed on to compare the two.
+  // ESPN had a National League goal about 4 minutes late (28 Dec 2026): the page shows a goal as soon as either has it.
   "England|National League": "eng5",
 };
 
@@ -121,7 +121,7 @@ export default {
     }
     if (request.method !== "GET") return respond({ error: "GET only" }, 405, origin);
 
-    // ?espn=<path after /apis/site/v2/sports/>: ESPN's scoreboard or match summary, cached 10 s.
+    // ?espn=<path after /apis/site/v2/sports/>: ESPN's scoreboard or match summary, cached 5 s.
     const espn = new URL(request.url).searchParams.get("espn") || "";
     if (espn) {
       if (!espnAllowed(espn)) return respond({ error: "not an ESPN page the tracker reads" }, 400, origin);
@@ -168,7 +168,7 @@ export default {
     const date = new URL(request.url).searchParams.get("date") || "";
     if (!/^\d{8}$/.test(date)) return respond({ error: "add ?date=YYYYMMDD" }, 400, origin);
 
-    // One LiveScore request per date per 15 seconds, whoever is asking.
+    // One LiveScore request per date per 8 seconds, whoever is asking.
     const cacheKey = new Request(`https://relay.cache/${date}`);
     const cache = caches.default;
     let body = await (await cache.match(cacheKey))?.json?.();

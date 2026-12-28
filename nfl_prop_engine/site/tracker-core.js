@@ -568,6 +568,31 @@
     return matches;
   }
 
+  // Leagues both ESPN and LiveScore follow: ESPN slug -> the relay's.
+  const TWINS = { "eng.1": "ls:eng1", "eng.2": "ls:eng2", "eng.3": "ls:eng3", "eng.4": "ls:eng4", "eng.5": "ls:eng5",
+    "sco.1": "ls:sco1", "sco.2": "ls:sco2" };
+  // ESPN's board, with a goal, a kick-off or a final whistle LiveScore already has
+  // (ESPN had Yeovil's goal at Woking about 4 minutes late, 28 Dec 2026).
+  // LiveScore's score is shown unless ESPN has a goal it never had: a score it has
+  // moved on from is ESPN catching up, or a goal since ruled out. seen: { match id:
+  // LiveScore's scores so far }, kept by the page.
+  function fresher(board, twins, seen = {}) {
+    const total = m => m.home.score + m.away.score, score = m => `${m.home.score}-${m.away.score}`;
+    const rank = m => (m.state === "pre" ? 0 : m.final ? 4 : m.name === "STATUS_HALFTIME" ? 2 : m.period < 2 ? 1 : 3);
+    return board.map(m => {
+      const t = m.off ? null : findMatch(twins, m.home.name, m.away.name);
+      if (!t || t.off || t.state === "pre") return m;
+      const had = seen[m.id] = seen[m.id] || new Set();
+      had.add(score(t));
+      const out = rank(t) > rank(m) ? { ...m, state: t.state, final: t.final, period: t.period, name: t.name, detail: t.detail || "FT", guess: t.guess } : { ...m };
+      if (total(m) > total(t) && !had.has(score(m))) return out;
+      out.home = { ...m.home, score: t.home.score };
+      out.away = { ...m.away, score: t.away.score };
+      if (rank(t) >= rank(m) && !t.guess) out.halves = t.halves;   // else its clock has stopped, and it can't say which half the goals were in
+      return out;
+    });
+  }
+
   // Bets logged on the goals page ("My bets", kept in this browser):
   // { id, date: "YYYY-MM-DD", mk: "o15"|"gibh", title, bookie, stake, ret,
   //   legs: [{ key, fx: "Home v Away", lg: league name, role }] }
@@ -818,7 +843,7 @@
 
   const api = { STATS, nameKey, parseScoreboard, parseBoxscore, findPlayer, squadPlayer, parseSquad, statValue, touchdowns,
     evaluateLeg, evaluateBet,
-    GOALS_LEAGUES, RELAY_LEAGUES, RELAY_SLUGS, SEARCH_LEAGUES, parseRelay, clubScore, parseSoccerBoard, matchOdds, findMatch, soccerHalves, soccerLegNeedsSummary,
+    GOALS_LEAGUES, RELAY_LEAGUES, RELAY_SLUGS, SEARCH_LEAGUES, TWINS, parseRelay, fresher, clubScore, parseSoccerBoard, matchOdds, findMatch, soccerHalves, soccerLegNeedsSummary,
     evaluateSoccerLeg, soccerStats, soccerLegNeedsStats, goalsPageBets,
     betRows, rowNeed, rowProgress, betCount, betName, betSay, oneMatch, rowName, nameList, groupRows, inPlay, MARKET };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

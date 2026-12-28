@@ -8,7 +8,7 @@ page, so the tracker can't read it directly.
 `lower-leagues-worker.js` is a small relay that runs on Cloudflare's free
 Workers plan. It fetches LiveScore from Cloudflare's servers, keeps only those
 four leagues, and lets only the tracker's site read the answer. Each date is
-cached for 15 seconds, so LiveScore sees at most four requests a minute however
+cached for 8 seconds, so LiveScore sees at most eight requests a minute however
 often the page refreshes. The free plan allows 100,000 requests a day; My bets
 left open while games are on uses about 2,000 an hour.
 

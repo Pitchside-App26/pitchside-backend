@@ -236,7 +236,7 @@
   <div id="warn" role="status"></div>
   <main id="bets"></main>
   <footer>
-    Live scores from ESPN and LiveScore, every 15 seconds while a game is on. Football settles on 90 minutes.
+    Live scores from ESPN and LiveScore, every 10 seconds while a game is on. Football settles on 90 minutes.
     The chance of winning is an estimate from the odds before kick-off, the score, red cards and the time left.
     This page is a guide: your bookmaker's rules decide.
   </footer>
@@ -298,7 +298,7 @@
   // One/Two (relay/README.md). Set it to "" to switch it off: those legs then
   // show "no live feed".
   const LOWER_LEAGUE_RELAY = "https://pitchside-live.hello-pitchside.workers.dev/";
-  const POLL_MS = 15000;
+  const POLL_MS = 10000;
   const SHOW_DAYS = 5;        // settled bets older than this drop off the page
   const NEWS_MS = 100e3;      // how long a goal or a landed leg stays picked out
   const isSoccer = leg => leg.sport === "soccer";
@@ -663,6 +663,7 @@
   const cornerCounts = {};  // relay match id -> [[home, away] 1st half, [home, away] 2nd half]
   const matchStats = {};    // ESPN match id -> player and team stats (T.soccerStats)
   const relayCalls = {};    // date -> this round's single relay request
+  const scoresSeen = {};    // ESPN match id -> the scores LiveScore has had for it
   const clocks = {};        // relay match id -> its clock when last seen, to tell which are running
   function relayDay(date) {
     if (!relayCalls[date]) {
@@ -702,7 +703,10 @@
         // One relay request per date covers all its leagues.
         board = T.parseRelay(await relayDay(date), Date.now(), clocks).filter(m => m.slug === slug);
       } else {
-        board = T.parseSoccerBoard(await getJson(`${ESPN_SOCCER}/${slug}/scoreboard?dates=${date}`), slug);
+        const twin = LOWER_LEAGUE_RELAY && T.TWINS[slug];
+        const [espn, live] = await Promise.all([getJson(`${ESPN_SOCCER}/${slug}/scoreboard?dates=${date}`),
+          twin ? relayDay(date).catch(() => null) : null]);   // without LiveScore, ESPN's will do
+        board = T.fresher(T.parseSoccerBoard(espn, slug), T.parseRelay(live, Date.now(), clocks).filter(m => m.slug === twin), scoresSeen);
       }
       soccerBoards[key] = board;
       if (!board.length) emptyAt[key] = Date.now();
@@ -737,7 +741,7 @@
     const halves = {};
     await Promise.all(legs.map(async leg => {
       const m = matchOf(leg);
-      if (!T.soccerLegNeedsSummary(leg, m) || halves[m.id] || m.slug.startsWith("ls:")) return;
+      if (!T.soccerLegNeedsSummary(leg, m) || halves[m.id] || m.halves) return;
       try { halves[m.id] = T.soccerHalves(await getJson(`${ESPN_SOCCER}/${m.slug}/summary?event=${m.id}`)); }
       catch (e) { /* leg shows "half scores loading" */ }
     }));
@@ -761,10 +765,13 @@
     }));
     const live = Object.values(soccerBoards).some(ms => ms.some(m => m.state === "in"));
     return { live, evaluate: leg => { const m = matchOf(leg);
-      return T.evaluateSoccerLeg(leg, m, m && (halves[m.id] || m.halves), m && cornerCounts[m.id], m && matchStats[m.id]); } };
+      return T.evaluateSoccerLeg(leg, m, m && (m.halves || halves[m.id]), m && cornerCounts[m.id], m && matchStats[m.id]); } };
   }
 
   const nflBoards = {};   // date -> its games, kept for when a request fails
+  const boxes = {};       // game id -> its box score, likewise
+  const checked = {};     // date or game id -> when it was last asked for with everything in it finished
+  const settled = key => Date.now() - (checked[key] || 0) < 5 * 60e3;   // no need to ask again yet
   let updates = 0;
   async function update() {
     const mine = ++updates, overtaken = () => mine !== updates;   // a newer update knows about more bets: let it draw
@@ -776,7 +783,11 @@
       const dates = [...new Set(nflBets.flatMap(b => b.dates || (b.date ? [b.date] : [])))];
       const now = round;
       await Promise.all(dates.map(async d => {
-        try { nflBoards[d] = T.parseScoreboard(await getJson(`${ESPN}/scoreboard?dates=${d}`)); }
+        if (settled(d)) return;
+        try {
+          nflBoards[d] = T.parseScoreboard(await getJson(`${ESPN}/scoreboard?dates=${d}`));
+          if (Object.values(nflBoards[d]).every(g => g.state === "post")) checked[d] = Date.now();
+        }
         catch (e) { now.stale = true; }   // the other bets are still shown, with a warning
       }));
       const games = Object.assign({}, ...dates.map(d => nflBoards[d] || {}));
@@ -787,16 +798,19 @@
         const g = games[leg.game];
         if (g && g.state !== "pre" && (leg.type === "player" || leg.type === "anytime_td")) needed.add(g.id);
       }
-      const boxscores = {};
+      const over = new Set(Object.values(games).filter(g => g.state === "post").map(g => g.id));
       await Promise.all([...needed].map(async id => {
-        try { boxscores[id] = T.parseBoxscore(await getJson(`${ESPN}/summary?event=${id}`)); }
-        catch (e) { /* leg shows "box score not loaded yet" */ }
+        if (settled(id)) return;
+        try {
+          boxes[id] = T.parseBoxscore(await getJson(`${ESPN}/summary?event=${id}`));
+          if (over.has(id)) checked[id] = Date.now();
+        } catch (e) { /* the last figures stay up, or "box score not loaded yet" */ }
       }));
 
       const soccer = await soccerResults(active);
       if (overtaken()) return;
       const results = active.map(b => {
-        const result = T.evaluateBet(b, games, boxscores, soccer.evaluate);
+        const result = T.evaluateBet(b, games, boxes, soccer.evaluate);
         const rows = T.betRows(result.legs);
         return { ...result, rows, name: T.betName(b, rows), solo: T.oneMatch(rows) };
       });
