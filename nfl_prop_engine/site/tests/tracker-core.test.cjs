@@ -540,3 +540,28 @@ test("a game whose clock isn't running has its minute worked out from kick-off (
   // Only the clock is worked out: which half it's in, and so the half-by-half legs, still go by the feed.
   assert.deepEqual([look(80, "1'").period, look(80, "1'").halves], [1, [[0, 0], [0, 0]]]);
 });
+
+test("a goal shows as soon as ESPN or LiveScore has it (Yeovil at Woking, 28 Dec 2026: ESPN was 4 minutes late)", () => {
+  const espn = (h, a, more = {}) => [{ id: "9", slug: "eng.5", state: "in", final: false, off: false, period: 2, name: "STATUS_SECOND_HALF", detail: "81'", reds: [0, 0],
+    home: { id: "1", name: "Woking", score: h }, away: { id: "2", name: "Yeovil Town", score: a }, ...more }];
+  const live = (h, a, status = "81'", more = {}) => T.parseRelay({ matches: [{ id: 5, league: "eng5", home: "Woking", away: "Yeovil Town", status, homeGoals: h, awayGoals: a,
+    homeHT: 0, awayHT: 0, homeFT90: h, awayFT90: a, ...more }] });
+  const shown = (e, l, seen) => { const [m] = T.fresher(e, l, seen); return `${m.home.score}-${m.away.score} ${m.detail}`; };
+  assert.equal(shown(espn(1, 0), live(1, 1)), "1-1 81'");
+  assert.equal(shown(espn(1, 1), live(1, 0)), "1-1 81'");                 // ESPN first
+  assert.equal(shown(espn(1, 0), []), "1-0 81'");                         // LiveScore down, or without this game
+  // Ruled out: LiveScore takes it back, and ESPN's late copy of it isn't believed. A real goal ESPN has first still is.
+  const seen = {};
+  assert.deepEqual([[[1, 0], [1, 1]], [[1, 0], [1, 0]], [[1, 1], [1, 0]], [[1, 0], [1, 0]], [[2, 0], [1, 0]]].map(([e, l]) => shown(espn(...e), live(...l), seen)),
+    ["1-1 81'", "1-0 81'", "1-0 81'", "1-0 81'", "2-0 81'"]);
+  // It can also be first with the kick-off, half time and the final whistle, but never takes a match backwards.
+  const at = (e, l) => { const [m] = T.fresher(e, l); return [m.state, m.final, m.period, m.detail]; };
+  assert.deepEqual(at(espn(0, 0, { state: "pre", period: 0, name: "", detail: "Sat 3pm" }), live(0, 0, "2'")), ["in", false, 1, "2'"]);
+  assert.deepEqual(at(espn(1, 1, { period: 1, detail: "45'+2'" }), live(1, 1, "HT")), ["in", false, 1, "HT"]);
+  assert.deepEqual(at(espn(1, 1), live(1, 1, "FT")), ["post", true, 2, "FT"]);
+  assert.deepEqual(at(espn(1, 1, { state: "post", final: true, detail: "FT" }), live(1, 1, "88'")), ["post", true, 2, "FT"]);
+  // Which half its goals came in is LiveScore's to say, unless its clock is behind ESPN's.
+  assert.deepEqual(T.fresher(espn(1, 0), live(1, 1))[0].halves, [[0, 0], [1, 1]]);
+  assert.equal(T.fresher(espn(1, 0), live(1, 1, "1'"))[0].halves, undefined);
+  assert.equal(T.fresher(espn(1, 0), live(0, 0))[0].halves, undefined);
+});
