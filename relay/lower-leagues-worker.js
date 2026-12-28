@@ -32,6 +32,8 @@ const LEAGUES = {
   "England|Premier League": "eng1", "England|Championship": "eng2",
   "England|League One": "eng3", "England|League 1": "eng3", "England|League Two": "eng4", "England|League 2": "eng4",
   "Scotland|Premiership": "sco1", "Scotland|Championship": "sco2",
+  // ESPN had a National League goal about 4 minutes late (28 Dec 2026): passed on to compare the two.
+  "England|National League": "eng5",
 };
 
 // European football ESPN doesn't carry at all (13 Dec 2026: Anorthosis v AEL
