@@ -373,6 +373,7 @@
   function minute(r) {
     const g = gameOf(r);
     if (g.state !== "in") return g.final ? "FT" : "";
+    if (g.guess) return `<span title="About: the score feed has no clock for this game">~${g.guess}'</span>`;
     if (g.halftime || g.name === "STATUS_HALFTIME") return "HT";
     if (r.match) return esc(String(g.detail).replace(/['’]\+/, "+"));   // ESPN writes 90'+4'
     return `${g.period > 4 ? "OT" : `Q${g.period}`}<br>${esc(g.clock)}`;

@@ -23,6 +23,7 @@
   // Where a match has got to, as a place in STEPS. detail: "67'", "45'+2'", "90'+4'" or "HT".
   function place(match) {
     if (!match || match.state === "pre") return 0;
+    if (match.guess) return match.guess - 0.5 + (match.guess > 45 ? FIRST.length - 45 : 0);   // no clock on the feed: see guessMinute in tracker-core.js
     if (match.name === "STATUS_HALFTIME" || match.detail === "HT") return FIRST.length;
     const [, m, extra] = /^(\d+)\D*(\d+)?/.exec(String(match.detail || "")) || [];
     if (!m) return match.period >= 2 ? FIRST.length : 0;
