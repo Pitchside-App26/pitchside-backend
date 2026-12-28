@@ -530,16 +530,20 @@
   }
   // For some non-league games LiveScore sends no running clock: the status stays
   // on 1' until there's a goal, then on that minute (7 of 23 on 28 Dec 2026).
-  // Those games come without the 90-minute score fields. Their minute is worked
-  // out from the kick-off time: 45, about 18 minutes of stoppages and half time, 45.
-  function guessMinute(r, now) {
-    const start = relayKickoff(r.kickoff), said = r.status === "HT" ? 45 : parseInt(r.status, 10);
-    if ((r.homeFT90 ?? null) !== null || start === null || !said) return null;
-    const gone = Math.floor((now - start) / 60e3), second = gone - 18;
-    if (r.status === "HT" && second <= 45) return null;
-    return Math.min(90, Math.max(said, second > 45 ? second : Math.min(gone, 45)));
+  // A game well behind its kick-off time whose clock isn't ticking has its minute
+  // worked out: 45, about 18 minutes of stoppages and half time, 45. One that
+  // started late does tick, so it keeps its own. clocks: { match id: what was last
+  // seen }, kept by the page from one look to the next.
+  function guessMinute(r, now, clocks) {
+    const start = relayKickoff(r.kickoff), half = r.status === "HT", said = half ? 45 : parseInt(r.status, 10);
+    if (start === null || !said) return null;
+    const last = clocks[r.id] || { said, ticked: 0 };
+    clocks[r.id] = { said, ticked: said > last.said && said <= last.said + 2 ? now : last.ticked };
+    if (now - clocks[r.id].ticked < 3 * 60e3) return null;
+    const gone = Math.floor((now - start) / 60e3), second = gone - 18, guess = second > 45 ? Math.min(second, 90) : Math.min(gone, 45);
+    return guess - said >= (guess > 45 ? 10 : 5) ? guess : null;
   }
-  function parseRelay(json, now = Date.now()) {
+  function parseRelay(json, now = Date.now(), clocks = {}) {
     const matches = [];
     for (const r of (json && json.matches) || []) {
       const { state, off } = relayState(r.status);
@@ -555,7 +559,7 @@
         home: { name: r.home, short: short(r.home), score: h90 }, away: { name: r.away, short: short(r.away), score: a90 },
         state, off, final: state === "post", period,
         name: r.status === "HT" ? "STATUS_HALFTIME" : "", kickoff: relayKickoff(r.kickoff),
-        detail: state === "pre" ? "" : r.status, guess: state === "in" ? guessMinute(r, now) : null,
+        detail: state === "pre" ? "" : r.status, guess: state === "in" ? guessMinute(r, now, clocks) : null,
         // Before half time LiveScore has no HT score yet: the first half is the score so far.
         halves: ht && firstDone ? [[r.homeHT, r.awayHT], [h90 - r.homeHT, a90 - r.awayHT]]
           : state === "in" ? [[h90, a90], [0, 0]] : null,

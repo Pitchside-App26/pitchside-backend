@@ -663,6 +663,7 @@
   const cornerCounts = {};  // relay match id -> [[home, away] 1st half, [home, away] 2nd half]
   const matchStats = {};    // ESPN match id -> player and team stats (T.soccerStats)
   const relayCalls = {};    // date -> this round's single relay request
+  const clocks = {};        // relay match id -> its clock when last seen, to tell which are running
   function relayDay(date) {
     if (!relayCalls[date]) {
       relayCalls[date] = getJson(`${LOWER_LEAGUE_RELAY}?date=${date}`);
@@ -699,7 +700,7 @@
       let board;
       if (slug.startsWith("ls:")) {
         // One relay request per date covers all its leagues.
-        board = T.parseRelay(await relayDay(date)).filter(m => m.slug === slug);
+        board = T.parseRelay(await relayDay(date), Date.now(), clocks).filter(m => m.slug === slug);
       } else {
         board = T.parseSoccerBoard(await getJson(`${ESPN_SOCCER}/${slug}/scoreboard?dates=${date}`), slug);
       }

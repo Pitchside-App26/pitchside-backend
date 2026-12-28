@@ -522,14 +522,21 @@ test("a cup tie settles on 90 minutes as soon as extra time starts, not at the e
   assert.deepEqual([early.period, early.state, early.halves], [1, "in", [[1, 0], [0, 0]]]);
 });
 
-test("a game the feed sends no clock for has its minute worked out from kick-off (AFC Totton v Farnborough, 28 Dec 2026)", () => {
-  const at = (after, status, more = {}) => T.parseRelay({ matches: [{ id: "1824202", league: "south", home: "AFC Totton", away: "Farnborough", kickoff: "20261228150000",
-    status, homeGoals: 0, awayGoals: 0, homeHT: 0, awayHT: 0, homeFT90: null, awayFT90: null, ...more }] }, Date.UTC(2026, 11, 28, 15, after))[0];
-  assert.deepEqual([1, 11, 45, 50, 63, 64, 80, 108, 125].map(m => at(m, "1'").guess), [1, 11, 45, 45, 45, 46, 62, 90, 90]);
-  assert.equal(at(11, "1'", { homeFT90: 0, awayFT90: 0 }).guess, null);   // a running clock: a late start, not a missing clock
-  assert.equal(at(70, "61'").guess, 61);                                  // never behind the minute it does give
-  assert.deepEqual([at(55, "HT").guess, at(70, "HT").guess], [null, 52]);
-  assert.deepEqual(["15:00", "NS", "FT", "Postp."].map(s => at(30, s).guess), [null, null, null, null]);
+test("a game whose clock isn't running has its minute worked out from kick-off (AFC Totton and Braintree, 28 Dec 2026)", () => {
+  const look = (after, status, clocks) => T.parseRelay({ matches: [{ id: "1824202", league: "south", home: "AFC Totton", away: "Farnborough", kickoff: "20261228150000",
+    status, homeGoals: 0, awayGoals: 0, homeHT: 0, awayHT: 0, homeFT90: null, awayFT90: null }] }, Date.UTC(2026, 11, 28, 15, 0, after * 60), clocks)[0];
+  assert.deepEqual([1, 5, 6, 45, 50, 63, 64, 80, 108, 125].map(m => look(m, "1'").guess), [null, null, 6, 45, 45, 45, 46, 62, 90, 90]);
+  assert.deepEqual([look(13, "9'").guess, look(16, "9'").guess], [null, 16]);        // stuck on the minute of a goal
+  assert.deepEqual([look(65, "HT").guess, look(74, "HT").guess], [null, 56]);        // a long half time, then one that never ended
+  assert.deepEqual([look(47, "45+2'").guess, look(112, "90+3'").guess], [null, null]);
+  assert.deepEqual(["15:00", "NS", "FT", "Postp."].map(s => look(30, s).guess), [null, null, null, null]);
+  // Eight minutes late starting: right as soon as the page has seen the clock tick, and for as long as it does.
+  const clocks = {};
+  assert.deepEqual([[20, "12'"], [20.4, "12'"], [21, "13'"], [22, "14'"], [24, "16'"]].map(([m, s]) => look(m, s, clocks).guess), [20, 20, null, null, null]);
+  assert.equal(look(28, "16'", clocks).guess, 28);                                   // and it can stop
+  // A goal moves a stopped clock, but that isn't ticking.
+  const stopped = {}; look(20, "1'", stopped);
+  assert.equal(look(30, "22'", stopped).guess, 30);
   // Only the clock is worked out: which half it's in, and so the half-by-half legs, still go by the feed.
-  assert.deepEqual([at(80, "1'").period, at(80, "1'").halves], [1, [[0, 0], [0, 0]]]);
+  assert.deepEqual([look(80, "1'").period, look(80, "1'").halves], [1, [[0, 0], [0, 0]]]);
 });
