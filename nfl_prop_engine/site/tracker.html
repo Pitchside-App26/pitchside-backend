@@ -332,8 +332,12 @@
     return min < 1440 ? `in ${Math.floor(min / 60)}h ${min % 60 ? `${min % 60}m` : ""}`.trim() : "";
   }
 
+  // A request that never gets an answer (the phone lost signal, or put the page
+  // to sleep) is given up on: without that, the round it belongs to never ended
+  // and nor did the page's refreshing (28 Dec 2026).
+  const ANSWER_MS = 8000;
   async function fetchJson(url) {
-    const r = await fetch(url, { cache: "no-store" });
+    const r = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(ANSWER_MS) });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return r.json();
   }
@@ -1011,7 +1015,7 @@
     lookedAt = Date.now();
     try {
       const [html, ...files] = await Promise.all(["tracker.html", ...SCRIPTS.map(f => `${f}.js`)].map(async f => {
-        const r = await fetch(`${f}?_=${Date.now()}`, { cache: "no-store" });
+        const r = await fetch(`${f}?_=${Date.now()}`, { cache: "no-store", signal: AbortSignal.timeout(ANSWER_MS * 2) });
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.text();
       }));
