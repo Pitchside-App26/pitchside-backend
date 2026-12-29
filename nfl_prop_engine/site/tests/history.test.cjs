@@ -51,3 +51,28 @@ test("months, newest first, with bets that have no stake counted but left out of
   assert.deepEqual([m[1].won, m[1].of, m[1].staked, m[1].profit, m[1].back, m[1].unknown], [1, 3, 10, 21.5, 31.5, 1]);
   assert.deepEqual([m[0].profit, m[0].back], [-2, 0]);
 });
+
+test("a winner with a void pick pays less than its slip said", () => {
+  const legs = [2, 1.5, 1.4], priced = (status, price) => row(status, { leg: { sport: "soccer", type: "goals", side: "over", line: 1.5, home: "A", away: "B", price } });
+  const kept = {};
+  H.record(kept, [result("a", "won", [priced("won", 2), priced("void", 1.5), priced("won", 1.4)])]);
+  assert.deepEqual([kept.a.void.n, kept.a.of, kept.a.void.off], [1, 2, 1.5]);
+  const full = 10 * legs.reduce((a, b) => a * b, 1);
+  assert.equal(H.paid(kept.a, { stake: 10, ret: full }), 28);           // 10 at 2 x 1.4
+  assert.equal(H.made(kept.a, { stake: 10, ret: full }), 18);
+  assert.equal(H.made(kept.a, { stake: 10, ret: 50 }), null);           // boosted, so it can't be worked out
+  assert.equal(H.made(kept.a, { stake: 10, ret: 33.5, paid: true }), 23.5);   // until he says what it paid
+  H.record(kept, [result("b", "won", [priced("won", 2), priced("void", undefined)])]);
+  assert.equal(H.made(kept.b, { stake: 10, ret: 30 }), null);           // a price is missing
+  H.record(kept, [result("c", "won", [priced("void", 2), priced("void", undefined)])]);
+  assert.equal(H.made(kept.c, { stake: 10, ret: 30 }), 0);              // every pick void: the stake back
+  const [month] = H.months({ a: kept.a, b: kept.b }, () => ({ stake: 10, ret: full }));
+  assert.deepEqual([month.profit, month.unknown], [18, 1]);
+});
+
+test("a bet with no void picks is written down as it always was", () => {
+  const kept = {};
+  H.record(kept, [result("a", "won", [row("won")]), result("b", "lost", [row("lost"), row("void")])]);
+  assert.ok(!("void" in kept.a) && !("void" in kept.b));
+  assert.equal(H.made(kept.a, { stake: 5, ret: 100 }), 95);
+});

@@ -38,6 +38,7 @@
     const slip = { six: null, o15: null };          // { picks: ids, out: ids not wanted, none: why there's nothing good, edited }
     let byKey = {};
     let busy = "", part = 0, problem = "", note = "", retry = null, needPass = false;
+    const waiting = [];                             // what he's asked for while prices were being checked
 
     const keep = kind => save(SLIPS[kind].store + data.date, slip[kind]);
     const find = id => { const [key, bet] = id.split("#"), g = byKey[key]; return g ? B.quote(g, bet, got[key], Date.now()) : null; };
@@ -89,7 +90,7 @@
       const leagues = [...new Set(want.filter(g => !(got[g.key] || {}).id).map(g => g.league))];
       const ask = async l => { listed[l] = (await P.ask({ do: "games", league: l })).games; };
       if (leagues.length) { await ask(leagues[0]); await P.pool(leagues.slice(1), ask); }   // one first, so a wrong passcode is one wrong try
-      let done = 0, failed = 0, why = null;
+      let done = 0, failed = 0, old = 0, why = null;
       await P.pool(want, async g => {
         const had = got[g.key] || {}, theirs = had.id ? had : P.findGame(listed[g.league] || [], { date: data.date, home: g.home, away: g.away }, T);
         try {
@@ -99,25 +100,36 @@
             if (both) Object.assign(bets, (await P.ask({ do: "corners", id: theirs.id })).bets);
             got[g.key] = { at: Date.now(), id: theirs.id, start: theirs.start, bets, corners: both };
           }
-        } catch (e) { delete got[g.key]; failed++; why = e; }
+        } catch (e) {   // the last price will do while it's recent enough
+          if (got[g.key] && Date.now() - got[g.key].at <= USABLE) old++; else delete got[g.key];
+          failed++; why = e;
+        }
         part = ++done / want.length;
         if (want.length > 12) { busy = `Checking SpreadEx: ${done} of ${want.length} games`; paint(); }
       });
       save(PRICES, { date: data.date, got });
       if (failed === want.length) throw why;
-      if (failed) note = `Couldn't price ${failed} game${failed === 1 ? "" : "s"}, so ${failed === 1 ? "it's" : "they're"} left out.`;
+      const none = failed - old, some = n => `${n} game${n === 1 ? "" : "s"}`;
+      note = [old ? `Couldn't recheck ${some(old)}, so ${old === 1 ? "it has its" : "they have their"} last price.` : "",
+        none ? `Couldn't price ${some(none)}, so ${none === 1 ? "it" : "they"} can't be picked yet.` : ""].filter(Boolean).join(" ");
     }
 
-    // Prices first, then something with them.
+    // Prices first, then something with them. One check at a time: anything he taps meanwhile is done after it.
+    const carryOn = () => { const next = waiting.shift(); if (next) next(); };
     async function run(list, { corners = false, age = USABLE }, then) {
-      if (busy || !list.length) return;
+      if (busy) {
+        if (then) { waiting.push(() => run(list, { corners, age }, then)); app.toast("Prices are still coming in. I'll do that next."); }
+        return;
+      }
+      if (!list.length) return carryOn();
       problem = note = ""; needPass = false;
       retry = () => run(list, { corners, age }, then);
       if (!P.pass()) { needPass = true; return paint(); }
       busy = "Checking SpreadEx"; part = 0; paint();
       try { await price(list, corners, age); if (then) then(); retry = null; }
-      catch (e) { problem = e.message; if (e.why === "passcode") { P.keepPass(""); needPass = true; } }
+      catch (e) { waiting.length = 0; problem = e.message; if (e.why === "passcode") { P.keepPass(""); needPass = true; } }
       busy = ""; paint();
+      carryOn();
     }
 
     // ── Choosing ──
@@ -169,16 +181,19 @@
       s.picks = s.picks.filter(x => x !== id);
       keep(kind);
     }
-    function swap(kind, id) {
+    function swap(kind, id, looked) {
       const s = slip[kind], q = find(id);
       if (kind === "o15") {
-        const now = picks("o15").map(x => x.id), next = spares().find(x => !now.includes(x.id) && !s.out.includes(x.id) && x.priced && !P.tooShort(x.price));
+        const now = picks("o15").map(x => x.id), spare = spares().filter(x => !now.includes(x.id) && !s.out.includes(x.id)), next = spare.find(x => x.priced && !P.tooShort(x.price));
+        if (!now.includes(id)) return;              // tapped twice, or gone since
+        if (!next && !looked && spare.some(x => !x.checked)) return run(left(), {}, () => swap(kind, id, true));
         if (!next) return app.toast("There are no more picks to swap in.");
         s.picks = now.map(x => (x === id ? next.id : x)); s.out.push(id); s.edited = true;
         keep(kind); return paint();
       }
       s.out.push(id);
       run(games(), { corners: usesCorners() }, () => {
+        if (!s.picks.includes(id)) return;
         const kept = picks("six").filter(x => x.id !== id && x.priced);
         const r = B.fill(pool().filter(x => x.game.key !== q.game.key), Math.max(s.picks.length, kept.length + 1), target(), kept);
         if (r.picks.length <= kept.length) return app.toast("There's nothing left to swap in.");
@@ -385,7 +400,7 @@
       const bet = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), date: data.date, mk: SLIPS[kind].mk, title: SLIPS[kind].title, bookie: "SpreadEx",
         stake, ret: returns(kind, s), logged: new Date().toISOString(),
         legs: list.map(q => { const game = `${q.game.home} v ${q.game.away}`;
-          return { key: kind === "o15" ? q.game.key : q.id, bet: q.bet, home: q.game.home, away: q.game.away, fx: kind === "o15" ? game : `${title(q)} (${game})`, lg: q.game.league, pct: `${Math.round(q.chance * 100)}%`, role: "leg" }; }) };
+          return { key: kind === "o15" ? q.game.key : q.id, bet: q.bet, home: q.game.home, away: q.game.away, fx: kind === "o15" ? game : `${title(q)} (${game})`, lg: q.game.league, price: Math.round(P.decimal(q.price) * 1e4) / 1e4, pct: `${Math.round(q.chance * 100)}%`, role: "leg" }; }) };
       save(PENDING, { at: Date.now(), kind, pays: s.boosted, bet });
       setTimeout(ask, 700);                         // once SpreadEx has opened over the top
     }
@@ -477,6 +492,13 @@
       ask();
       if (!data || data.date < ukToday() || Date.now() - loadedAt > 60 * MIN) fetchDay(); else show(app.view());
     });
+
+    // Prices go out of date and games kick off while a slip is left open. If he's typing, only the bar is redrawn.
+    setInterval(() => {
+      if (document.hidden || !data) return;
+      const el = document.activeElement;
+      if (el && el.matches("input")) drawBar(); else paint();
+    }, 20e3);
 
     fetchDay();
     ask();

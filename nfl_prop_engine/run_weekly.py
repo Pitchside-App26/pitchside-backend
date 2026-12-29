@@ -301,6 +301,11 @@ def run(
             "catches up; not attempting to rank props with zero real player data.",
             season - 1, season,
         )
+        # Say so on the page, or it's published with the repo's own data.json, which is week 1's.
+        health = ["The players' stats for this season haven't loaded, so there are no rankings this week."]
+        write_job_summary(health)
+        if not raw_only:
+            write_json([], season, week, SITE_DATA_PATH, slips={"slips": []}, health=health)
         return
     # Map from nflverse's fine-grained `position` column (QB/RB/WR/TE/CB/...),
     # not its own coarser `position_group` column (DB/DL/LB/OL/...) -- the

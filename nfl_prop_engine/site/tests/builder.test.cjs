@@ -93,7 +93,7 @@ test("the boost: six picks 20%, on winnings only, lost to a short price or corne
   const corner = B.sums([...six.slice(1), { ...six[0], bet: "C9.5" }]), short = B.sums([...six.slice(1), bet("s", 0.95, 1.05)]);
   assert.deepEqual([corner.boost, corner.lost, corner.boosted === corner.dec], [0, 20, true]);
   assert.deepEqual([short.boost, short.lost, short.short.length], [0, 20, 1]);
-  assert.deepEqual([B.toOne(21), B.toOne(21.96), B.toOne(4.44), B.toOne(4)], ["20/1", "20/1", "3.4/1", "3/1"]);   // never rounded up past what it pays at big odds
+  assert.deepEqual([21, 21.96, 6.97, 4.44, 4, 3.3, 1.15].map(B.toOne), ["20/1", "20/1", "5.9/1", "3.4/1", "3/1", "2.3/1", "0.15/1"]);   // never rounded up past what it pays at big odds
 });
 
 test("a set is only called good when it needs no long shot and pays what was asked", () => {

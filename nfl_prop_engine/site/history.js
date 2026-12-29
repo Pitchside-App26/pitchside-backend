@@ -8,6 +8,9 @@
   const T = root.TrackerCore || (typeof require !== "undefined" ? require("./tracker-core.js") : null);
   const over = s => s === "won" || s === "lost";
 
+  // The rows' prices multiplied together, or null if any isn't known.
+  const product = rows => rows.reduce((t, r) => (t && r.leg.price > 1 ? t * r.leg.price : null), 1);
+
   // Writes down the settled ones. One already written down is let go only if every game was
   // found and nothing failed to load (`sure`): scores that went missing aren't news.
   // `kept` is { bet id -> entry } and is changed in place. Returns whether anything was.
@@ -22,6 +25,8 @@
         entry = { status, won: count.won, of: count.of, title: name.title, fold: name.fold, book: bet.book || "", 
           day: (bet.dates || (bet.date ? [bet.date] : [])).slice().sort()[0] || new Date().toISOString().slice(0, 10).replace(/-/g, ""),
           why: lost.length ? `Lost on ${T.nameList(lost)}` : "" };
+        const off = rows.filter(r => r.status === "void");
+        if (status === "won" && off.length) entry.void = { n: off.length, odds: product(rows), off: product(off) };
       }
       if (JSON.stringify(entry) === JSON.stringify(old || null)) continue;
       if (!entry && !(sure && rows.every(r => r.match || r.game || r.leg.type === "other"))) continue;
@@ -31,11 +36,27 @@
     return changed;
   }
 
-  // What a settled bet made: null when the stake (or a winner's return) isn't known.
+  // What a winner paid. The return on the slip is for every pick coming in, so a void one
+  // means less: its price drops out. That can be worked out if the slip's sums are just the
+  // prices multiplied; with a boost, or a price missing, it's null until Dan says what it
+  // paid (`paid`: he typed the return after it settled).
+  function paid(entry, money) {
+    const v = entry.void;
+    if (!money) return null;
+    if (v && !money.paid) {
+      if (!entry.won) return money.stake > 0 ? money.stake : null;   // every pick void: the stake back
+      if (!v.odds || !v.off || !(money.ret > 0) || Math.abs(money.stake * v.odds - money.ret) / money.ret > 0.02) return null;
+      return Math.round(money.ret / v.off * 100) / 100;
+    }
+    return money.ret > 0 ? money.ret : null;
+  }
+
+  // What a settled bet made: null when the stake (or what a winner paid) isn't known.
   function made(entry, money) {
     if (!money || !(money.stake > 0)) return null;
     if (entry.status === "lost") return -money.stake;
-    return money.ret > 0 ? money.ret - money.stake : null;
+    const back = paid(entry, money);
+    return back === null ? null : back - money.stake;
   }
 
   // The newest month first, and within it the newest bet. `moneyOf(id)` gives { stake, ret } or null.
@@ -50,7 +71,7 @@
     });
   }
 
-  const api = { record, made, months };
+  const api = { record, paid, made, months };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.BetHistory = api;
 })(typeof window !== "undefined" ? window : globalThis);

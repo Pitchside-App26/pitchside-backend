@@ -2,7 +2,7 @@ import sqlite3
 
 import pytest
 
-from prop_bets_log import line_clv, log_placed_legs, record_closing_snapshot, settle_week
+from prop_bets_log import line_clv, log_placed_legs, open_legs, record_closing_snapshot, settle_legs
 
 
 def _leg(player, market="player_pass_yds", side="over", book_line=214.5, book_price=1.9, **extra):
@@ -43,50 +43,47 @@ def test_record_closing_snapshot_only_updates_matches(tmp_path):
     assert other == (None,)
 
 
-def test_settle_week_win_loss_push_and_void(tmp_path):
+def _ids(db_path):
+    return {leg["player"]: leg["id"] for leg in open_legs(db_path)}
+
+
+def test_settle_legs_win_loss_push_and_void(tmp_path):
     db_path = str(tmp_path / "test.sqlite3")
     log_placed_legs([
         _leg("Winner", book_line=200.0),   # over 200, actual 250 -> win
         _leg("Loser", book_line=200.0),    # over 200, actual 150 -> loss
         _leg("Pusher", book_line=200.0),   # over 200, actual 200.0 -> push
         _leg("DidNotPlay", book_line=200.0),  # actual=None -> void
+        _leg("Scorer", "player_anytime_td", side="yes", book_line=None),
+        _leg("NonScorer", "player_anytime_td", side="yes", book_line=None),
+        _leg("", "moneyline", side="other", book_line=None),   # won by 3
     ], week=4, acca_id="a1", db_path=db_path)
-
-    count = settle_week(4, {
-        ("Winner", "player_pass_yds"): 250.0,
-        ("Loser", "player_pass_yds"): 150.0,
-        ("Pusher", "player_pass_yds"): 200.0,
-        ("DidNotPlay", "player_pass_yds"): None,
-    }, db_path=db_path)
-    assert count == 4
+    ids = _ids(db_path)
+    values = {"Winner": 250.0, "Loser": 150.0, "Pusher": 200.0, "DidNotPlay": None, "Scorer": 2.0, "NonScorer": 0.0, "": 3.0}
+    assert settle_legs({ids[p]: v for p, v in values.items()}, db_path) == 7
 
     conn = sqlite3.connect(db_path)
     results = dict(conn.execute("SELECT player, result FROM prop_bets").fetchall())
     conn.close()
-    assert results == {"Winner": "win", "Loser": "loss", "Pusher": "push", "DidNotPlay": "void"}
+    assert results == {"Winner": "win", "Loser": "loss", "Pusher": "push", "DidNotPlay": "void", "Scorer": "win", "NonScorer": "loss", "": "win"}
 
 
-def test_settle_week_leaves_unfinished_games_unsettled(tmp_path):
+def test_settle_legs_leaves_unfinished_and_unsettleable_legs_open(tmp_path):
     db_path = str(tmp_path / "test.sqlite3")
-    log_placed_legs([_leg("StillPlaying")], week=4, acca_id="a1", db_path=db_path)
-
-    count = settle_week(4, {}, db_path=db_path)  # no actuals yet -- game hasn't finished
-    assert count == 0
-
-    conn = sqlite3.connect(db_path)
-    result = conn.execute("SELECT result FROM prop_bets WHERE player='StillPlaying'").fetchone()
-    conn.close()
-    assert result == (None,)
+    log_placed_legs([_leg("StillPlaying"), _leg("Spread", "other", side="other", book_line=None)], week=4, acca_id="a1", db_path=db_path)
+    assert settle_legs({}, db_path) == 0                                   # no actuals yet -- game hasn't finished
+    assert settle_legs({_ids(db_path)["Spread"]: 7.0}, db_path) == 0       # nothing a number can settle
+    assert set(_ids(db_path)) == {"StillPlaying", "Spread"}
 
 
-def test_settle_week_never_resettles_a_graded_leg(tmp_path):
+def test_settle_legs_never_resettles_a_graded_leg(tmp_path):
     db_path = str(tmp_path / "test.sqlite3")
     log_placed_legs([_leg("Winner", book_line=200.0)], week=4, acca_id="a1", db_path=db_path)
-    settle_week(4, {("Winner", "player_pass_yds"): 250.0}, db_path=db_path)
+    leg = _ids(db_path)["Winner"]
+    settle_legs({leg: 250.0}, db_path)
 
     # A second settle call with a DIFFERENT (wrong) actual must not overwrite the first result
-    count = settle_week(4, {("Winner", "player_pass_yds"): 50.0}, db_path=db_path)
-    assert count == 0
+    assert settle_legs({leg: 50.0}, db_path) == 0
 
     conn = sqlite3.connect(db_path)
     result, actual = conn.execute("SELECT result, actual_stat FROM prop_bets WHERE player='Winner'").fetchone()

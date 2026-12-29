@@ -174,3 +174,21 @@ def test_a_run_with_nothing_to_rank_says_so_on_the_page(monkeypatch, tmp_path, s
     data = json.loads(page.read_text())
     assert (data["week"], data["props"], data["slips"]) == (13, [], {"slips": []})
     assert len(data["health"]) == 1 and data["health"][0].startswith(says)
+
+
+def test_a_run_without_player_stats_says_so_on_the_page(monkeypatch, tmp_path):
+    # Otherwise the site is published with the repo's own data.json, from week 1.
+    import json
+
+    import run_weekly
+
+    page = tmp_path / "data.json"
+    monkeypatch.setattr(run_weekly, "SITE_DATA_PATH", str(page))
+    monkeypatch.setattr(run_weekly, "fetch_week_games", lambda season, week: SUNDAY)
+    monkeypatch.setattr(run_weekly, "team_game_context", lambda *a: {})
+    monkeypatch.setattr(run_weekly, "fetch_injury_report", lambda *a: {})
+    monkeypatch.setattr(run_weekly, "fetch_all_stats", lambda season: {"offense": pd.DataFrame(), "defense": pd.DataFrame()})
+    run_weekly.run(2026, None, use_cache=False)
+    data = json.loads(page.read_text())
+    assert (data["week"], data["props"], data["slips"]) == (13, [], {"slips": []})
+    assert len(data["health"]) == 1 and "haven't loaded" in data["health"][0]

@@ -601,3 +601,45 @@ test("a game whose scores haven't come yet is loading, not one to check by hand"
   assert.equal(T.betSay([late], () => "").detail, "1 still loading");
   assert.equal(T.betSay([late, lost], () => "").detail, "1 still loading, 1 to check yourself");
 });
+
+test("a player with no stats when it's over is left to check, not marked won or lost", () => {
+  const games = T.parseScoreboard(SB), box = { "1": { "josh allen": { name: "Josh Allen", cats: { rushing: { rushingYards: "0" } } } }, "2": {} };
+  const over = { type: "player", game: "KC@ATL", player: "Nobody Here", stat: "receptions", side: "over", line: 2.5 };
+  const leg = l => T.evaluateLeg(l, games, box);
+  for (const l of [over, { ...over, side: "under" }, { type: "anytime_td", game: "KC@ATL", player: "Nobody Here" }]) {
+    const r = leg(l);
+    assert.deepEqual([r.status, r.check], ["unknown", true]);
+    assert.match(r.note, /void if he didn't play/);
+  }
+  assert.equal(leg({ ...over, player: "Josh Allen" }).status, "lost");    // he played, without catching one
+  const won = { type: "moneyline", game: "KC@ATL", team: "KC" };
+  assert.equal(T.evaluateBet({ legs: [won, over] }, games, box).status, "check");
+  assert.equal(T.evaluateBet({ legs: [{ ...won, team: "ATL" }, over] }, games, box).status, "lost");
+});
+
+test("a match stopped part-way may carry on, and isn't void", () => {
+  const HOUR = 3600e3, start = Date.UTC(2026, 11, 28, 15), over15 = { sport: "soccer", type: "goals", side: "over", line: 1.5 };
+  const relay = (status, now, home = 1, away = 0) => T.parseRelay({ matches: [{ id: 1, league: "north", home: "A", away: "B", homeGoals: home, awayGoals: away, homeHT: 1, awayHT: 0, status, kickoff: "20261228150000" }] }, now)[0];
+  const espn = now => T.parseSoccerBoard({ events: [{ id: "9", date: "2026-12-28T15:00Z", status: { period: 1, type: { name: "STATUS_SUSPENDED", state: "post", completed: false } },
+    competitions: [{ competitors: [{ homeAway: "home", score: "1", team: { displayName: "A" } }, { homeAway: "away", score: "0", team: { displayName: "B" } }] }] }] }, "eng.3", now)[0];
+  for (const m of [relay("Int.", start + 2 * HOUR), relay("Susp.", start + 2 * HOUR), espn(start + 2 * HOUR)]) {
+    assert.deepEqual([m.state, m.final, m.off, m.detail], ["in", false, false, "On hold"]);
+    assert.equal(T.evaluateSoccerLeg(over15, m).status, "losing");
+  }
+  for (const m of [relay("Int.", start + 30 * HOUR), espn(start + 30 * HOUR)]) {   // the next day: called off for good
+    assert.deepEqual([m.state, m.final], ["post", false]);
+    const r = T.evaluateSoccerLeg(over15, m);
+    assert.deepEqual([r.status, r.check], ["unknown", true]);
+    assert.equal(T.evaluateBet({ legs: [over15] }, {}, {}, () => r).status, "check");
+  }
+  assert.equal(T.evaluateSoccerLeg(over15, relay("Int.", start + 30 * HOUR, 2, 1)).status, "won");   // already decided
+  assert.equal(T.evaluateSoccerLeg(over15, relay("Postp.", start)).status, "void");
+  assert.equal(T.evaluateSoccerLeg(over15, relay("Aband.", start)).status, "void");
+  const [back] = T.fresher([espn(start + 30 * HOUR)], [relay("FT", start + 30 * HOUR, 1, 1)]);      // ESPN never caught up
+  assert.deepEqual([back.final, !!back.stopped], [true, false]);
+});
+
+test("a logged pick keeps its price", () => {
+  const [bet] = T.goalsPageBets([{ id: "x", date: "2026-12-29", mk: "o15", stake: 5, ret: 80, paid: true, legs: [{ fx: "A v B", lg: "League One", price: 1.125 }, { fx: "C v D", lg: "League One" }] }]);
+  assert.deepEqual([bet.legs[0].price, "price" in bet.legs[1], bet.paid], [1.125, false, true]);
+});

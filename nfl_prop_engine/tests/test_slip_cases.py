@@ -70,6 +70,13 @@ def slips() -> list[dict]:
             slip("nfl", nfl), slip("nfl", nfl[:1], "single", total_odds="+120")]
 
 
+# A slip's own figures: (bet type, legs, total odds, stake, return, what it is).
+SUMS = [("accumulator", 2, 4.0, 10, 40.0, "adds up"), ("accumulator", 2, 4.0, 10, 70.0, "a double isn't boosted"),
+        ("accumulator", 6, 21.69, 10, 258.28, "a 20% boost on the winnings"), ("accumulator", 18, 14.88, 10, 259.84, "an 80% boost"),
+        ("accumulator", 6, 21.69, 10, 450.0, "more than any boost"), ("accumulator", 6, 21.69, 10, 21.69, "less than the odds pay"),
+        ("bet_builder", 6, 21.0, 10, 300.0, "only accas are boosted"), ("accumulator", 6, None, 10, 300.0, "no total to go by")]
+
+
 def expected() -> dict:
     parsed = {"is_bet_slip": True, "week": None, "unclear": None, "slips": slips()}
     draft = bet_slips.normalize(parsed, 16, None, default_date=TODAY)
@@ -86,6 +93,8 @@ def expected() -> dict:
         "odds": [[o, bet_slips.odds_to_decimal(o)] for o in odds],
         "leagues": sorted([c, tracker_bets.football_league(c)] for c in competitions),
         "instruction": bet_slips._correction_text(None, None, None, TODAY),
+        "sums": [{"bet_type": kind, "legs": n, "total": total, "stake": stake, "returns": returns, "why": why,
+                  "wrong": bet_slips._sums_wrong(kind, n, stake, total, returns)} for kind, n, total, stake, returns, why in SUMS],
         "markets": sorted(m for m in bet_slips.MARKET_KEYS if m != "other"),
         "teams": sorted([full, tracker_bets.espn(abbr)] for full, abbr in tracker_bets.ODDS_API_TEAM_NAME_TO_ABBR.items()),
     }
@@ -94,6 +103,11 @@ def expected() -> dict:
 def test_the_browsers_cases_are_up_to_date():
     with open(PATH, encoding="utf-8") as f:
         assert json.load(f) == json.loads(json.dumps(expected())), "run: python tests/test_slip_cases.py"
+
+
+def test_only_a_boost_explains_a_return_above_the_odds():
+    wrong = {why for *figures, why in SUMS if bet_slips._sums_wrong(figures[0], figures[1], figures[3], figures[2], figures[4])}
+    assert wrong == {"a double isn't boosted", "more than any boost", "less than the odds pay", "only accas are boosted"}
 
 
 def test_the_relay_has_the_current_reading_rules():

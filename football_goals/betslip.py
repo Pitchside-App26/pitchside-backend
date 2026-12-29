@@ -56,9 +56,9 @@ MY_BETS = ("<div id=my-bets><h2 style='margin-top:14px'>My bets</h2>"
 BACKUP_CARD = """
 <h2>My bets backup</h2>
 <div class='card setup'>
- <p class=sub style='margin-top:0'>Logged bets are kept in this browser only (the site is public, so they're
- never uploaded). On an iPhone the home-screen icon, Safari and in-app browsers each have their own copy, so
- always open the page the same way. Clearing browser data deletes them, so back up now and then. A backup file also moves them to
+ <p class=sub style='margin-top:0'>Logged bets, and the stakes and results in the app, are kept in this browser only
+ (the site is public, so they're never uploaded). On an iPhone the home-screen icon, Safari and in-app browsers each have their own copy, so
+ always open the page the same way. Clearing browser data deletes them, so back up now and then. The file holds all of them, and moves them to
  another phone or browser.</p>
  <div class=row><button class=btn id=bets-backup>Back up</button><button class='btn ghost' id=bets-restore-btn>Restore</button>
  <input type=file id=bets-restore accept='application/json,.json' hidden></div>
@@ -69,7 +69,7 @@ SHARED = "<script src='../tracker-core.js'></script><script src='../prices.js'><
 
 SCRIPT_TEMPLATE = """<script>
 (function(){
-  var CFG=__CFG__, BETS='goals-bets-v1';
+  var CFG=__CFG__, BETS='goals-bets-v1', STAKES='my-stakes-v1', RESULTS='bet-results-v1';   // the last two are the app's
   function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
   function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
@@ -180,7 +180,7 @@ SCRIPT_TEMPLATE = """<script>
     box.textContent='';
     if(!all.length){box.appendChild(el('div','card')).appendChild(el('p','sub',
       'Bets you log from an accumulator card appear here. They are kept on this phone only.'));return}
-    var staked=all.reduce(function(s,b){return s+b.stake},0);
+    var staked=all.reduce(function(s,b){return s+(b.stake||0)},0);
     box.appendChild(el('p','sub',all.length+' bet'+(all.length===1?'':'s')+' logged · '+money(staked)+' staked. '+
       'Won, lost and profit are under History in the app.'));
     all.forEach(function(b){
@@ -199,21 +199,31 @@ SCRIPT_TEMPLATE = """<script>
   }
   showBets();
 
+  function several(n,word){return n+' '+word+(n===1?'':'s')}
+  function addMissing(key,from,ok){   // what the phone already has is never replaced; -1 if it can't be saved
+    var have=load(key,{}), n=0;
+    Object.keys(from&&typeof from==='object'?from:{}).forEach(function(id){if(!Object.prototype.hasOwnProperty.call(have,id)&&ok(from[id])){have[id]=from[id];n++}});
+    return !n||save(key,have)?n:-1}
   var bk=document.getElementById('bets-backup'), rb=document.getElementById('bets-restore-btn'),
       ri=document.getElementById('bets-restore'), msg=document.getElementById('bets-backup-msg');
   if(bk)bk.onclick=function(){
-    var data=JSON.stringify({kind:'goals-bets',version:1,exported:new Date().toISOString(),bets:bets()},null,1);
+    var all=bets(), stakes=load(STAKES,{}), results=load(RESULTS,{});
+    var data=JSON.stringify({kind:'goals-bets',version:2,exported:new Date().toISOString(),bets:all,stakes:stakes,results:results},null,1);
     var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
     a.download='goals-bets-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
-    msg.textContent='Backup of '+bets().length+' bet(s) downloaded.'};
+    msg.textContent='Backup downloaded: '+several(all.length,'logged bet')+', '+several(Object.keys(stakes).length,'other stake')+' and '+several(Object.keys(results).length,'result')+'.'};
   if(rb)rb.onclick=function(){ri.click()};
   if(ri)ri.onchange=function(){
     var f=ri.files[0];if(!f)return;var r=new FileReader();
     r.onload=function(){try{var j=JSON.parse(r.result);if(j.kind!=='goals-bets'||!Array.isArray(j.bets))throw 0;
         var all=bets(), ids={};all.forEach(function(b){ids[b.id]=1});
-        var added=j.bets.filter(function(b){return b&&b.id&&!ids[b.id]&&b.legs&&b.stake>0});
-        save(BETS,all.concat(added));msg.textContent='Restored '+added.length+' bet(s) ('+(j.bets.length-added.length)+' already here).';
+        var added=j.bets.filter(function(b){return b&&b.id&&!ids[b.id]&&Array.isArray(b.legs)});   // with a stake or without
+        var stakes=addMissing(STAKES,j.stakes,function(s){return s&&s.stake>0});
+        var results=addMissing(RESULTS,j.results,function(r){return r&&(r.status==='won'||r.status==='lost')&&r.day});
+        if(!save(BETS,all.concat(added))||stakes<0||results<0)msg.textContent='This browser blocked saving.';
+        else msg.textContent=added.length+stakes+results?'Restored '+several(added.length,'logged bet')+', '+several(stakes,'other stake')+' and '+several(results,'result')+'. Anything already here was left as it is.'
+          :'Everything in that file is already here.';
         showBets()}catch(e){msg.textContent="That file isn't a bets backup."}
       ri.value=''};
     r.readAsText(f)};

@@ -3251,6 +3251,80 @@
   ]
  ],
  "instruction": "Transcribe the placed bet(s) in these screenshots.\n\nThe screenshots were uploaded on 2026-12-27.",
+ "sums": [
+  {
+   "bet_type": "accumulator",
+   "legs": 2,
+   "total": 4.0,
+   "stake": 10,
+   "returns": 40.0,
+   "why": "adds up",
+   "wrong": false
+  },
+  {
+   "bet_type": "accumulator",
+   "legs": 2,
+   "total": 4.0,
+   "stake": 10,
+   "returns": 70.0,
+   "why": "a double isn't boosted",
+   "wrong": true
+  },
+  {
+   "bet_type": "accumulator",
+   "legs": 6,
+   "total": 21.69,
+   "stake": 10,
+   "returns": 258.28,
+   "why": "a 20% boost on the winnings",
+   "wrong": false
+  },
+  {
+   "bet_type": "accumulator",
+   "legs": 18,
+   "total": 14.88,
+   "stake": 10,
+   "returns": 259.84,
+   "why": "an 80% boost",
+   "wrong": false
+  },
+  {
+   "bet_type": "accumulator",
+   "legs": 6,
+   "total": 21.69,
+   "stake": 10,
+   "returns": 450.0,
+   "why": "more than any boost",
+   "wrong": true
+  },
+  {
+   "bet_type": "accumulator",
+   "legs": 6,
+   "total": 21.69,
+   "stake": 10,
+   "returns": 21.69,
+   "why": "less than the odds pay",
+   "wrong": true
+  },
+  {
+   "bet_type": "bet_builder",
+   "legs": 6,
+   "total": 21.0,
+   "stake": 10,
+   "returns": 300.0,
+   "why": "only accas are boosted",
+   "wrong": true
+  },
+  {
+   "bet_type": "accumulator",
+   "legs": 6,
+   "total": null,
+   "stake": 10,
+   "returns": 300.0,
+   "why": "no total to go by",
+   "wrong": false
+  }
+ ],
  "markets": [
   "both_teams_carded",
   "btts",

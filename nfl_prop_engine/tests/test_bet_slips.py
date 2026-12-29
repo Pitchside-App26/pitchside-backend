@@ -15,7 +15,7 @@ from bet_slips import (
     status_comment,
     strip_images,
 )
-from prop_bets_log import AlreadySettledError, replace_slips_for_issue, settle_week
+from prop_bets_log import AlreadySettledError, open_legs, replace_slips_for_issue, settle_legs
 
 BOT = {"login": "github-actions[bot]", "type": "Bot"}
 DAN = {"login": "Pitchside-App26", "type": "User"}
@@ -267,23 +267,20 @@ def test_other_issues_are_untouched_by_a_replace(tmp_path):
 def test_a_settled_bet_cannot_be_replaced(tmp_path):
     db = str(tmp_path / "log.sqlite3")
     replace_slips_for_issue(7, 4, _draft()["slips"], db_path=db)
-    settle_week(4, {("Drake Maye", "player_pass_yds"): 250.0}, db_path=db)
+    settle_legs({leg["id"]: 250.0 for leg in open_legs(db) if leg["player"] == "Drake Maye"}, db)
     with pytest.raises(AlreadySettledError):
         replace_slips_for_issue(7, 4, _draft(line=200.5)["slips"], db_path=db)
     assert _counts(db) == (1, 2)
 
 
 def test_settlement_skips_legs_it_cannot_grade(tmp_path):
-    # Before this fix, an anytime-TD "yes" leg fell through to the under branch.
+    # An over with no line can't be settled; anytime touchdown is settled on touchdowns.
     db = str(tmp_path / "log.sqlite3")
     legs = [_leg("Johnny Mundt", "player_anytime_td", side="yes", line=None, odds="7/1"),
             _leg("Johnny Mundt", "player_receptions", side="over", line=None, odds="5/6")]
     replace_slips_for_issue(9, 4, normalize(_parsed(legs, bet_type="single", total=None, returns=None), 4, None)["slips"], db_path=db)
-    count = settle_week(4, {("Johnny Mundt", "player_anytime_td"): 1.0, ("Johnny Mundt", "player_receptions"): 3.0}, db_path=db)
-    assert count == 0
-    conn = sqlite3.connect(db)
-    assert conn.execute("SELECT COUNT(*) FROM prop_bets WHERE result IS NOT NULL").fetchone()[0] == 0
-    conn.close()
+    assert settle_legs({leg["id"]: 3.0 for leg in open_legs(db)}, db) == 1
+    assert [leg["market"] for leg in open_legs(db)] == ["player_receptions"]
 
 
 def test_stakes_and_returns_never_reach_the_draft_or_its_comment():

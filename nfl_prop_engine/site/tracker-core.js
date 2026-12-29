@@ -131,6 +131,7 @@
 
   // ── Legs ──
   // status: "won" | "lost" | "void" | "winning" | "losing" | "pending" | "unknown"
+  // check: an "unknown" that won't settle itself; only the bookmaker can say.
   function overUnder(side, value, line, final) {
     if (side === "under") {
       if (value > line) return "lost";
@@ -163,6 +164,8 @@
     const box = boxscores[game.id];
     if (!box) return { ...base, status: "unknown", note: "box score not loaded yet" };
     const player = findPlayer(box, leg.player);
+    // Out of the game (void) or on the field without a stat (0)? The box score looks the same either way.
+    if (final && !player) return { ...base, player, status: "unknown", check: true, note: "No stats: void if he didn't play" };
     if (leg.type === "anytime_td") {
       const tds = touchdowns(player);
       return { ...base, player, value: tds, status: tds > 0 ? "won" : final ? "lost" : "losing",
@@ -172,7 +175,7 @@
       // Not in the box score yet means he hasn't recorded the stat: 0 so far.
       const value = statValue(player, leg.stat);
       const out = { ...base, player, value, status: overUnder(leg.side, value, leg.line, final),
-        note: player ? "" : (final ? "not in the box score (did he play?)" : "no stats yet") };
+        note: player ? "" : "no stats yet" };
       return out;
     }
     return { ...base, status: "unknown", note: `unknown leg type ${leg.type}` };
@@ -188,7 +191,7 @@
     if (counts("lost")) status = "lost";
     else if (legs.every(settled)) status = "won";
     // Everything the tracker can follow has landed; the rest is down to you.
-    else if (legs.every(l => settled(l) || l.leg.type === "other")) status = "check";
+    else if (legs.every(l => settled(l) || l.leg.type === "other" || l.check)) status = "check";
     else if (legs.some(l => (l.game && l.game.state === "in") || (l.match && l.match.state === "in"))) status = "live";
     else status = legs.some(l => l.status === "won") ? "live" : "pending";
     return { bet, legs, status, won: counts("won"), lost: counts("lost"), total: legs.length };
@@ -238,8 +241,11 @@
     // Last: ESPN's all-leagues board, for anything not listed above (it may not list every game).
     "all"];
   // Periods 3 and 4 are extra time, 5 is penalties. ESPN keeps adding their goals to the score.
-  const beyond90 = match => match.period > 2 || /AET|PEN/.test(match.name);
-  const OFF = /POSTPONED|CANCEL|ABANDON|SUSPENDED|FORFEIT/;
+  const beyond90 = match => match.period > 2 || /AET|_PEN/.test(match.name);
+  const OFF = /POSTPONED|CANCEL|ABANDON|FORFEIT/;
+  // Stopped part-way, and may yet carry on: still in play until a day after kick-off.
+  const STOPPED = /SUSPENDED|INTERRUPTED/;
+  const stoppedState = (kickoff, now) => (kickoff && now - kickoff > 24 * 3600e3 ? "post" : "in");
 
   // Club names differ between sources ("Man Utd" / "Manchester United"); a
   // port of football_goals/names.py.
@@ -307,7 +313,7 @@
     return Object.values(odds).every(v => v > 0) ? odds : null;
   }
 
-  function parseSoccerBoard(json, slug) {
+  function parseSoccerBoard(json, slug, now = Date.now()) {
     const matches = [];
     for (const event of (json && json.events) || []) {
       const comp = (event.competitions || [])[0] || {};
@@ -318,14 +324,14 @@
           score: Number(c.score) || 0 };
       }
       if (!side.home || !side.away) continue;
-      const status = event.status || {}, type = status.type || {};
+      const status = event.status || {}, type = status.type || {}, kickoff = espnKickoff(event, comp), stopped = STOPPED.test(type.name || "");
       const reds = side => (comp.details || []).filter(d => d.redCard && d.team && d.team.id === side.id).length;
       matches.push({
         reds: [reds(side.home), reds(side.away)], odds: type.state === "pre" ? matchOdds(comp.odds) : null,
-        id: event.id, slug, home: side.home, away: side.away,
-        state: type.state || "pre", name: type.name || "", final: type.state === "post",
-        off: OFF.test(type.name || ""), period: status.period || 0, kickoff: espnKickoff(event, comp),
-        detail: type.state === "in" ? (type.name === "STATUS_HALFTIME" ? "HT" : status.displayClock || type.shortDetail)
+        id: event.id, slug, home: side.home, away: side.away, stopped,
+        state: stopped ? stoppedState(kickoff, now) : type.state || "pre", name: type.name || "", final: type.state === "post" && !stopped,
+        off: OFF.test(type.name || ""), period: status.period || 0, kickoff,
+        detail: stopped ? "On hold" : type.state === "in" ? (type.name === "STATUS_HALFTIME" ? "HT" : status.displayClock || type.shortDetail)
           : type.shortDetail || "",
       });
     }
@@ -446,6 +452,12 @@
   }
 
   function evaluateSoccerLeg(leg, match, halves, corners, stats) {
+    const r = judgeSoccerLeg(leg, match, halves, corners, stats);
+    // Never finished: void with most bookmakers unless it was already decided, but they differ.
+    if (match && match.stopped && match.state === "post" && !SETTLED.has(r.status)) return { ...r, status: "unknown", check: true, note: "Stopped early: see how it was settled" };
+    return r;
+  }
+  function judgeSoccerLeg(leg, match, halves, corners, stats) {
     if (!match) return { status: "unknown", note: "match not found on the live feed" };
     const base = { match };
     if (match.off) return { ...base, status: "void", note: "postponed or abandoned" };
@@ -519,7 +531,8 @@
   const LS_DONE = new Set(["FT", "AET", "AP"]);
   function relayState(status) {
     const s = String(status || "").trim();
-    if (/post|canc|aband|susp|award|int/i.test(s)) return { state: "post", off: true };
+    if (/post|canc|aband|award/i.test(s)) return { state: "post", off: true };
+    if (/susp|int/i.test(s)) return { state: "in", off: false, stopped: true };
     if (LS_DONE.has(s)) return { state: "post", off: false };
     if (!s || s === "NS" || /^\d{1,2}:\d{2}$/.test(s)) return { state: "pre", off: false };
     return { state: "in", off: false };  // "23'", "45+2'", "HT", "ET" ...
@@ -546,23 +559,24 @@
   function parseRelay(json, now = Date.now(), clocks = {}) {
     const matches = [];
     for (const r of (json && json.matches) || []) {
-      const { state, off } = relayState(r.status);
+      const said = relayState(r.status), { off, stopped = false } = said, kickoff = relayKickoff(r.kickoff);
+      const state = stopped ? stoppedState(kickoff, now) : said.state;
       const minute = parseInt(r.status, 10);
-      const period = r.status === "HT" ? 1 : state === "post" || minute > 45 || /^(ET|PEN)/i.test(r.status) ? 2 : 1;
       const short = n => String(n || "").replace(/[^A-Za-z ]/g, "").slice(0, 3).toUpperCase();
       // 90-minute score: after extra time LiveScore keeps it in the *FT90 fields.
       const h90 = r.homeFT90 ?? r.homeGoals ?? 0, a90 = r.awayFT90 ?? r.awayGoals ?? 0;
       const ht = r.homeHT !== null && r.homeHT !== undefined && r.awayHT !== null && r.awayHT !== undefined;
+      const period = r.status === "HT" ? 1 : stopped ? (ht ? 2 : 1) : state === "post" || minute > 45 || /^(ET|PEN)/i.test(r.status) ? 2 : 1;
       const firstDone = state === "post" || period === 2;
       matches.push({
         id: `ls-${r.id}`, slug: `ls:${r.league}`,
         home: { name: r.home, short: short(r.home), score: h90 }, away: { name: r.away, short: short(r.away), score: a90 },
-        state, off, final: state === "post", period,
-        name: r.status === "HT" ? "STATUS_HALFTIME" : "", kickoff: relayKickoff(r.kickoff),
-        detail: state === "pre" ? "" : r.status, guess: state === "in" ? guessMinute(r, now, clocks) : null,
+        state, off, stopped, final: state === "post" && !stopped, period,
+        name: r.status === "HT" ? "STATUS_HALFTIME" : "", kickoff,
+        detail: stopped ? "On hold" : state === "pre" ? "" : r.status, guess: state === "in" && !stopped ? guessMinute(r, now, clocks) : null,
         // Before half time LiveScore has no HT score yet: the first half is the score so far.
         halves: ht && firstDone ? [[r.homeHT, r.awayHT], [h90 - r.homeHT, a90 - r.awayHT]]
-          : state === "in" ? [[h90, a90], [0, 0]] : null,
+          : state === "in" || stopped ? [[h90, a90], [0, 0]] : null,
       });
     }
     return matches;
@@ -584,7 +598,7 @@
       if (!t || t.off || t.state === "pre") return m;
       const had = seen[m.id] = seen[m.id] || new Set();
       had.add(score(t));
-      const out = rank(t) > rank(m) ? { ...m, state: t.state, final: t.final, period: t.period, name: t.name, detail: t.detail || "FT", guess: t.guess } : { ...m };
+      const out = rank(t) > rank(m) ? { ...m, state: t.state, final: t.final, stopped: t.stopped, period: t.period, name: t.name, detail: t.detail || "FT", guess: t.guess } : { ...m };
       if (total(m) > total(t) && !had.has(score(m))) return out;
       out.home = { ...m.home, score: t.home.score };
       out.away = { ...m.away, score: t.away.score };
@@ -613,12 +627,12 @@
       const date = String(b.date || "").replace(/-/g, "");
       return {
         id: `goals-${b.id}`, book: b.bookie || "", kind: b.mk === "build" ? "Football Accumulator" : `${b.legs.length}-fold ${b.mk === "gibh" ? "Goal in both halves" : "Over 1.5 goals"}`,
-        odds: "", stake: b.stake, returns: b.ret, dates: date ? [date] : [], source: "goals page",
+        odds: "", stake: b.stake, returns: b.ret, paid: !!b.paid, dates: date ? [date] : [], source: "goals page",
         legs: b.legs.map(l => {
           const [home, away] = l.home ? [l.home, l.away] : String(l.fx || "").split(" v ");
           const league = GOALS_LEAGUES[l.lg] || (relay ? RELAY_LEAGUES[l.lg] : undefined);
           if (!league) return { type: "other", label: `${l.fx} (${l.lg})`, note: "no live feed for this league" };
-          const leg = { sport: "soccer", league, date, home, away };
+          const leg = { sport: "soccer", league, date, home, away, ...(l.price > 1 ? { price: l.price } : {}) };
           if (b.mk === "build") {
             const made = builtLeg(l.bet);
             return made ? { ...leg, ...made } : { type: "other", label: l.fx, note: "log it again to follow it live" };

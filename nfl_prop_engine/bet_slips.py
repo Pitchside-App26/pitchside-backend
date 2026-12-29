@@ -324,7 +324,7 @@ def normalize(parsed: dict, week: int | None, roster_names: list[str] | None, ov
                     f"Slip {slip_no}: the leg odds multiply to {combined:.2f} but the slip's total is {total:.2f}. "
                     "One of them is probably misread."
                 )
-        if stake and total and returns and abs(stake * total - returns) / returns > 0.02:
+        if _sums_wrong(slip["bet_type"], len(slip["legs"]), stake, total, returns):
             warnings.append(_STAKE_MISMATCH.format(slip_no=slip_no))
 
         slips.append({
@@ -340,6 +340,16 @@ def normalize(parsed: dict, week: int | None, roster_names: list[str] | None, ov
         warnings.append("No placed bet found in the screenshot(s).")
 
     return {"version": 1, "week": week, "slips": slips, "warnings": warnings}
+
+
+def _sums_wrong(bet_type: str, legs: int, stake, total, returns) -> bool:
+    """Whether the slip's figures can't be right. Bookmakers boost the winnings of longer
+    accas, by up to as much again, and the odds shown leave that out."""
+    if not (stake and total and returns):
+        return False
+    plain = stake * total
+    most = plain + stake * (total - 1) if bet_type == "accumulator" and legs > 2 else plain
+    return plain - returns > 0.02 * returns or returns - most > 0.02 * returns
 
 
 # Shown on the public issue, so it never names the amounts.
@@ -397,7 +407,7 @@ def _football_slip(slip_no: int, slip: dict, default_date: str | None, warnings:
                 f"Slip {slip_no}: the leg odds multiply to {combined:.2f} but the slip's total is {total:.2f}. "
                 "One of them is probably misread."
             )
-    if stake and total and returns and abs(stake * total - returns) / returns > 0.02:
+    if _sums_wrong(slip["bet_type"], len(slip["legs"]), stake, total, returns):
         warnings.append(_STAKE_MISMATCH.format(slip_no=slip_no))
     return {
         "sport": "football",

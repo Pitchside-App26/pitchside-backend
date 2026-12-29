@@ -114,7 +114,8 @@
     const pct = BOOST[Math.min(n, 20)], boost = short.length || corners.length ? 0 : pct;
     return { dec, boosted: 1 + (dec - 1) * (1 + boost / 100), boost, lost: boost ? 0 : pct, short, corners, chance: picks.reduce((t, q) => t * q.chance, 1) };
   }
-  const toOne = dec => `${dec >= 11 ? Math.floor(dec - 1 + 1e-9) : (dec - 1).toFixed(1).replace(/\.0$/, "")}/1`;   // never more than it pays
+  // Rounded down, so it never says more than it pays: 20/1, 5.9/1, 0.15/1.
+  const toOne = dec => { const to = dec - 1, step = to >= 10 ? 1 : to >= 1 ? 10 : 100; return `${Math.floor(to * step + 1e-9) / step}/1`; };
 
   root.GoalsBuilder = { TYPES, USUAL, label, isCorner, fair, quote, rank, fill, long, sums, toOne };
 })(typeof window !== "undefined" ? window : globalThis);

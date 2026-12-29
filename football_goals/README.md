@@ -59,9 +59,9 @@ If the page looks out of date, see "Something went wrong" below.
 
 You don't have to: it runs automatically every Friday at 6pm UK time.
 
-- **↻ (top right of the report):** updates the report for next Saturday. It shows progress at the bottom of the
+- **↻ (top right of the report):** updates the report for the next day with at least six games still to kick off. It shows progress at the bottom of the
   screen and reloads the page when the new report is up (about a minute).
-- **Results → Check results now:** grades last weekend straight away instead of waiting for Sunday 7pm.
+- **Results → Check results now:** marks finished games straight away, instead of waiting for the next morning (midweek) or Sunday 7pm.
 - **Info → Run for another date:** pick a date, then tap **Update report**.
 
 **First time on a phone or browser:** these buttons need a one-time setup (about 2 minutes). Tapping one takes
@@ -375,7 +375,7 @@ accepts legs priced above 1.20.
 |---|---|
 | `config.yaml` | the editable settings |
 | `run_report.py` | the weekly report |
-| `grade_results.py` | the Sunday results run |
+| `grade_results.py` | the results run: mornings after midweek games, and Sunday evening |
 | `stats.py` | the calculations |
 | `ranking.py` | the new Over 1.5 ranking and fair prices |
 | `backtest.py` | tests the rankings on past seasons and refits the new one's corrections |
