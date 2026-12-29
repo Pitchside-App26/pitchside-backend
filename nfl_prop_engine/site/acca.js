@@ -267,7 +267,7 @@
         const spare = ranked().filter(q => !list.some(x => x.id === q.id));
         if (spare.length) out.push(`<h2 class="label">Spares</h2><ol class="card">${spare.map(q => row(q, odds(q) + (q.priced ? small("add", q, PLUS, "Add") : ""))).join("")}</ol>`);
       }
-      if (bettable) out.push(`<p class="sub lead">Prices from ${clock(oldest(list))}. Opening it clears anything already on your SpreadEx slip. If your picks don't appear, press and hold the button and open it in a new tab.</p>`);
+      if (bettable) out.push(`<p class="sub lead">Prices from ${clock(oldest(list))}. Opening it clears anything already on your SpreadEx slip. If your picks aren't on it, press and hold the button and open it in Chrome instead.</p>`);
       put(el, out.join(""));
       drawReturn(kind);
     }

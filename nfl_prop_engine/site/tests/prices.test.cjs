@@ -44,5 +44,5 @@ test("only open prices for games still to start go on the link", () => {
   const plan = P.plan([a, b, c, d, e], { [a.key]: { code: 1, price: "1/5", open: true, start: later }, [b.key]: { code: 2, price: "1/12", open: true, start: later },
     [c.key]: { code: 3, price: "1/5", open: false, start: later }, [d.key]: { code: 4, price: "1/5", open: true, start: at("2026-12-29", "19:00") } }, now);
   assert.deepEqual([plan.ready.map(p => p.code), plan.short.map(p => p.code), plan.missing.map(p => p.why), plan.waiting.length], [[1, 2], [2], ["suspended", "kicked off"], 1]);
-  assert.equal(P.slipLink([1, 2]), "https://www.spreadex.com/sports/mobile/homepage?sel=1,2");
+  assert.equal(P.slipLink([1, 2]), "https://www.spreadex.com/sports/mobile/sportsinapplink/homepage?sel=1,2");
 });

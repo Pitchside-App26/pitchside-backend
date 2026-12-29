@@ -30,8 +30,8 @@ its own address (`#today`, `#build`, `#history`):
 - **History** has every settled bet by month, with the profit or loss.
 
 A slip (`#acca`, `#over15`) shows the total, the return and each pick's form, with
-swap and remove. **Open in SpreadEx** loads the picks there; Dan sets the stake and
-places it. Back in the app, "Is it on?" saves it with the stake and return, and it's
+swap and remove. **Open in SpreadEx** loads the picks in its phone app, or on its
+website without the app; Dan sets the stake and places it. Back in the app, "Is it on?" saves it with the stake and return, and it's
 followed from then on with no screenshot.
 
 - `site/acca.js` is Today's ready-made accas, Build and the slips; `site/builder.js`
