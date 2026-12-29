@@ -27,4 +27,4 @@ jobs:
       - name: Verify configured market keys against a real event
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-        run: python verify_markets.py
+        run: python slip_link_test.py
