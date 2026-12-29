@@ -477,10 +477,11 @@
   const ESPN_ROOT = "https://site.api.espn.com/apis/site/v2/sports/";
   // This round's requests, so the page can own up when its scores are old.
   let round = { ok: 0, failed: 0, stale: false };
+  let misses = 0;                                   // requests that failed since the page opened
   async function getJson(url) {
     const now = round;
     try { const json = await getJsonOnce(url); now.ok++; return json; }
-    catch (e) { now.failed++; throw e; }
+    catch (e) { now.failed++; misses++; throw e; }
   }
   const viaRelay = url => (LOWER_LEAGUE_RELAY ? `${LOWER_LEAGUE_RELAY}?espn=${encodeURIComponent(url.slice(ESPN_ROOT.length))}` : url);
   async function getJsonOnce(url) {
@@ -503,6 +504,7 @@
   function minute(r) {
     const g = gameOf(r);
     if (g.state !== "in") return g.final ? "FT" : "";
+    if (g.stopped) return "On<br>hold";
     if (g.guess) return `<span title="About: the score feed has no clock for this game">~${g.guess}'</span>`;
     if (g.halftime || g.name === "STATUS_HALFTIME") return "HT";
     if (r.match) return esc(String(g.detail).replace(/['’]\+/, "+"));   // ESPN writes 90'+4'
@@ -605,14 +607,14 @@
   function readStakes() {
     try { return JSON.parse(localStorage.getItem(STAKES_KEY) || "{}") || {}; } catch (e) { return {}; }
   }
-  function saveStake(id, stake, ret) {
+  function saveStake(id, stake, ret, paid = false) {   // paid: typed after it settled, so it's what came back
     const all = readStakes();
-    if (Number.isFinite(stake) && stake > 0) all[id] = { stake, ret: Number.isFinite(ret) && ret > 0 ? ret : null };
+    if (Number.isFinite(stake) && stake > 0) all[id] = { stake, ret: Number.isFinite(ret) && ret > 0 ? ret : null, ...(paid ? { paid } : {}) };
     else delete all[id];
     try { localStorage.setItem(STAKES_KEY, JSON.stringify(all)); return true; } catch (e) { return false; }
   }
   function stakeOf(b) {
-    const own = b.source === "goals page" ? { stake: b.stake, ret: b.returns } : readStakes()[b.id];
+    const own = b.source === "goals page" ? { stake: b.stake, ret: b.returns, paid: b.paid } : readStakes()[b.id];
     return own && Number.isFinite(own.stake) ? own : null;
   }
   const LOGGED_KEY = "goals-bets-v1", loggedId = id => (String(id).startsWith("goals-") ? id.slice(6) : null);
@@ -623,10 +625,15 @@
       return true;
     } catch (e) { return false; }
   }
+  // A winner with a void pick pays less than its slip said (history.js); null if he needs to say how much.
+  const cut = id => !!kept[id] && !!kept[id].void && kept[id].status === "won";
+  const returned = (id, own) => (cut(id) ? H.paid(kept[id], own) : own.ret);
+  const asks = (id, own) => cut(id) && !!own && returned(id, own) === null;
+  const voidNote = (id, own) => (cut(id) ? `${kept[id].void.n} void${asks(id, own) ? ". Add what it paid" : ""}` : "");
   function moneyHtml(b) {
-    const own = stakeOf(b);
+    const own = stakeOf(b), ret = own && returned(b.id, own);
     if (!own) return `<button class="money none" type="button" data-stake="${esc(b.id)}">Add stake</button>`;
-    const text = Number.isFinite(own.ret) ? `<b>${money(own.ret)}</b><span class="sub">from ${money(own.stake)}</span>` : `<b>${money(own.stake)}</b><span class="sub">stake</span>`;
+    const text = asks(b.id, own) ? `<b>What did it pay?</b><span class="sub">from ${money(own.stake)}</span>` : Number.isFinite(ret) ? `<b>${money(ret)}</b><span class="sub">from ${money(own.stake)}</span>` : `<b>${money(own.stake)}</b><span class="sub">stake</span>`;
     return `<button class="money" type="button" data-stake="${esc(b.id)}" aria-label="Change stake and return">${text}</button>`;
   }
 
@@ -776,8 +783,8 @@
   function pastHtml(result) {
     const { bet: b, rows, status } = result, count = T.betCount(rows), own = stakeOf(b), day = betDay(b);
     const lost = rows.filter(r => r.status === "lost");
-    const why = status === "won" ? "" : `Lost on ${T.nameList(lost)}`;
-    const res = status === "won" && own && Number.isFinite(own.ret) ? money(own.ret) : `${count.won}/${count.of}`;
+    const why = status === "won" ? voidNote(b.id, own) : `Lost on ${T.nameList(lost)}`, ret = own && returned(b.id, own);
+    const res = status === "won" && Number.isFinite(ret) ? money(ret) : `${count.won}/${count.of}`;
     const key = `${b.id}|bet`;
     return `<details class="bet past ${status}" data-fold="${esc(key)}"${isOpen(key, false) ? " open" : ""}>
         <summary>${ICON[status]}<div><h2>${esc(result.name.title)}</h2><div class="sub">${subHtml(result)}${day ? `, ${esc(dayName(day))}` : ""}</div>${why ? `<div class="sub">${esc(why)}</div>` : ""}</div><span class="res">${res}</span></summary>
@@ -1003,38 +1010,60 @@
   let kept = {}, unsure = [];                       // results by bet id; older bets it couldn't settle
   let looking = 0;
   const lookedUp = new Set();                       // the older bets it has tried since the page opened
+  const unreached = new Set();                      // and those whose scores didn't come: tried again
+  let retryAt = 0, wait = 30e3;
+  // Some of its scores never came, which isn't the same as there being none.
+  const unanswered = r => !r || r.rows.some(x => x.late || /load/i.test(x.note || "")
+    || (!isSoccer(x.leg) && x.leg.game && !x.game && (r.bet.dates || [r.bet.date]).some(d => !nflBoards[d])));
   try { kept = JSON.parse(localStorage.getItem(RESULTS_KEY)) || {}; } catch (e) { /* worked out again */ }
   function keepResults() { try { localStorage.setItem(RESULTS_KEY, JSON.stringify(kept)); } catch (e) { /* they last until the page is closed */ } }
   function forgetResults(ids) { for (const id of ids) delete kept[id]; keepResults(); }
-  // Bets too old for Today that never had their result written down: looked up once, a few at a time.
+  // Bets too old for Today that never had their result written down: looked up once, a few at a time,
+  // and again every so often while the scores can't be reached.
   async function lookBack() {
+    if (looking) return;
+    if (Date.now() >= retryAt) for (const id of unreached) lookedUp.delete(id);
     const old = allBets().concat(goalsBets()).filter(b => !recent(b) && !kept[b.id] && !lookedUp.has(b.id));
     if (!old.length) return;
     for (const b of old) lookedUp.add(b.id);
-    looking++;
+    looking = old.length;
     for (let i = 0; i < old.length; i += 4) {
-      const some = old.slice(i, i + 4);
+      const some = old.slice(i, i + 4), before = misses;
+      let got = null;
       try {
-        const got = await evaluate(some, () => false);
-        if (H.record(kept, got.results)) keepResults();
+        got = await evaluate(some, () => false);
+        if (H.record(kept, got.results, misses === before)) keepResults();
       } catch (e) { /* asked about below */ }
-      unsure.push(...some.filter(b => !kept[b.id]));
-      if (i + 4 >= old.length) looking--;
+      for (const b of some) {
+        unreached.delete(b.id);
+        if (!kept[b.id] && misses > before && unanswered(got && got.results.find(r => r.bet.id === b.id))) unreached.add(b.id);
+      }
+      unsure = unsure.filter(b => !some.some(x => x.id === b.id)).concat(some.filter(b => !kept[b.id]));
+      if (i + 4 >= old.length) looking = 0;
       if (view === "history") drawHistory();
     }
+    if (!unreached.size) return void (wait = 30e3);
+    retryAt = Date.now() + wait;
+    setTimeout(() => { if (view === "history" && !document.hidden) lookBack(); }, wait + 100);
+    wait = Math.min(wait * 2, 10 * 60e3);
   }
   const signed = v => `${v < 0 ? "−" : "+"}${money(Math.abs(Math.round(v * 100) / 100))}`;
   function oldHtml(e, bet) {
-    const own = e.money, day = betDay({ date: e.day }), key = `${e.id}|old`;
-    const res = e.status === "won" && own && Number.isFinite(own.ret) ? money(own.ret) : e.won === null ? (e.status === "won" ? "Won" : "Lost") : `${e.won}/${e.of}`;
+    const own = e.money, day = betDay({ date: e.day }), key = `${e.id}|old`, ret = own && returned(e.id, own), why = e.why || voidNote(e.id, own);
+    const res = e.status === "won" && Number.isFinite(ret) ? money(ret) : e.won === null ? (e.status === "won" ? "Won" : "Lost") : `${e.won}/${e.of}`;
     return `<details class="bet past ${e.status}" data-fold="${esc(key)}"${isOpen(key, false) ? " open" : ""}>
-      <summary>${ICON[e.status]}<div><h2>${esc(e.title)}</h2><div class="sub">${esc([[e.book, e.fold].filter(Boolean).join(" "), day ? dayName(day) : ""].filter(Boolean).join(", "))}</div>${e.why ? `<div class="sub">${esc(e.why)}</div>` : ""}</div><span class="res">${res}</span></summary>
+      <summary>${ICON[e.status]}<div><h2>${esc(e.title)}</h2><div class="sub">${esc([[e.book, e.fold].filter(Boolean).join(" "), day ? dayName(day) : ""].filter(Boolean).join(", "))}</div>${why ? `<div class="sub">${esc(why)}</div>` : ""}</div><span class="res">${res}</span></summary>
       <div class="foot">${e.byHand ? `<button class="text" type="button" data-result="${esc(e.id)}">Undo this result</button>` : ""}${bet ? moneyHtml(bet) : own ? `<span class="money"><b>${money(own.stake)}</b><span class="sub">stake</span></span>` : ""}</div></details>`;
+  }
+  function askHtml(b) {   // Won or Lost, for a bet it can't settle
+    const name = nameOf(b), day = betDay(b);
+    return `<article class="card pad"><h2>${esc(name.title)}</h2><div class="sub">${esc([[b.book, name.fold].filter(Boolean).join(" "), day ? dayName(day) : ""].filter(Boolean).join(", "))}</div>
+        <div class="btns"><button class="go two" type="button" data-result="${esc(b.id)}" data-as="won">Won</button><button class="go two" type="button" data-result="${esc(b.id)}" data-as="lost">Lost</button></div></article>`;
   }
   function drawHistory() {
     const known = Object.fromEntries(allBets().concat(goalsBets()).map(b => [b.id, b])), full = Object.fromEntries((lastResults || []).filter(isPast).map(r => [r.bet.id, r]));
     const months = H.months(kept, id => (known[id] ? stakeOf(known[id]) : readStakes()[id] || null)), out = [];
-    if (looking) out.push('<p class="sub lead" role="status">Looking up older bets</p>');
+    if (looking && !unsure.length) out.push('<p class="sub lead" role="status">Looking up older bets</p>');
     for (const m of months) {
       const on = betDay({ date: `${m.month}01` }), name = on.toLocaleDateString("en-GB", on.getFullYear() === new Date().getFullYear() ? { month: "long" } : { month: "long", year: "numeric" });
       const counted = m.of - m.unknown, bets = n => `${n} bet${n === 1 ? "" : "s"}`;
@@ -1044,10 +1073,9 @@
         ${counted && m.unknown ? `<p class="sub">${bets(m.unknown)} without a stake or return ${m.unknown === 1 ? "isn't" : "aren't"} in the money.</p>` : ""}</article>`);
       out.push(m.bets.map(b => (full[b.id] && !b.byHand ? pastHtml(full[b.id]) : oldHtml(b, known[b.id]))).join(""));
     }
-    if (unsure.length) out.push(`<h2 class="label">How did these finish?</h2><p class="sub lead">Their scores aren't available any more.</p>${unsure.map(b => {
-      const name = nameOf(b), day = betDay(b);
-      return `<article class="card pad"><h2>${esc(name.title)}</h2><div class="sub">${esc([[b.book, name.fold].filter(Boolean).join(" "), day ? dayName(day) : ""].filter(Boolean).join(", "))}</div>
-        <div class="btns"><button class="go two" type="button" data-result="${esc(b.id)}" data-as="won">Won</button><button class="go two" type="button" data-result="${esc(b.id)}" data-as="lost">Lost</button></div></article>`; }).join("")}`);
+    const cutOff = unsure.filter(b => unreached.has(b.id)), gone = unsure.filter(b => !unreached.has(b.id));
+    if (cutOff.length) out.push(`<h2 class="label">Couldn't reach the scores</h2><p class="sub lead">It keeps trying while this is open. You can also mark ${cutOff.length === 1 ? "it" : "them"} yourself.</p>${cutOff.map(askHtml).join("")}`);
+    if (gone.length) out.push(`<h2 class="label">How did these finish?</h2><p class="sub lead">Their scores aren't available here.</p>${gone.map(askHtml).join("")}`);
     const html = out.join("") || `<div class="card pad"><h2>Nothing finished yet</h2><p class="sub">Bets move here once they settle.</p></div>`;
     const el = $("history"), note = '<p class="sub lead">Kept on this phone only. Clearing Chrome\'s data or changing phone loses the stakes.</p>';
     if (el.drawn !== html) { el.drawn = html; el.innerHTML = html + note; }
@@ -1060,6 +1088,7 @@
       const name = nameOf(bet);
       kept[id] = { status: el.dataset.as, byHand: true, won: null, of: bet.legs.length, title: name.title, fold: name.fold, book: bet.book || "", day: (bet.dates || [bet.date]).slice().sort()[0] || "", why: "" };
       unsure = unsure.filter(b => b.id !== id);
+      unreached.delete(id);
     } else { delete kept[id]; if (bet) unsure.push(bet); }
     keepResults(); drawHistory();
   });
@@ -1085,9 +1114,9 @@
     else if (el.dataset.stake) {
       stakeFor = el.dataset.stake;
       const logged = loggedId(stakeFor), bet = allBets().concat(goalsBets()).find(b => b.id === stakeFor);
-      const own = (bet && stakeOf(bet)) || {}, form = $("stake-form");
+      const own = (bet && stakeOf(bet)) || {}, form = $("stake-form"), ret = returned(stakeFor, own);
       form.elements.stake.value = Number.isFinite(own.stake) ? own.stake : "";
-      form.elements.ret.value = Number.isFinite(own.ret) ? own.ret : "";
+      form.elements.ret.value = Number.isFinite(ret) ? ret : "";
       $("stake-clear").hidden = !Number.isFinite(own.stake);
       $("stake-fix").hidden = !uploadOf(stakeFor);
       $("stake-remove").hidden = !logged;
@@ -1096,10 +1125,10 @@
     } else el.closest("dialog").close();
   });
   function keepStake(stake, ret) {
-    const logged = loggedId(stakeFor), sum = v => (Number.isFinite(v) && v > 0 ? v : null);
-    if (!(logged ? changeLogged(logged, b => ({ ...b, stake: sum(stake), ret: sum(ret) })) : saveStake(stakeFor, stake, ret))) return alert("Couldn't save on this phone (private browsing blocks it).");
+    const logged = loggedId(stakeFor), sum = v => (Number.isFinite(v) && v > 0 ? v : null), paid = cut(stakeFor);
+    if (!(logged ? changeLogged(logged, b => ({ ...b, stake: sum(stake), ret: sum(ret), paid })) : saveStake(stakeFor, stake, ret, paid))) return alert("Couldn't save on this phone (private browsing blocks it).");
     $("stake").close();
-    if (logged) for (const r of lastResults || []) if (r.bet.id === stakeFor) Object.assign(r.bet, { stake: sum(stake), returns: sum(ret) });
+    if (logged) for (const r of lastResults || []) if (r.bet.id === stakeFor) Object.assign(r.bet, { stake: sum(stake), returns: sum(ret), paid });
     render();
   }
   $("stake-remove").addEventListener("click", e => {

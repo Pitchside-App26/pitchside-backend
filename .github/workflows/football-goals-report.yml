@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       date:
-        description: "Match date as YYYY-MM-DD. Leave blank for next Saturday."
+        description: "Match date as YYYY-MM-DD. Leave blank for the next day with games."
         required: false
         default: ""
       repick:
@@ -79,7 +79,8 @@ jobs:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           # Via env, so text typed into the date box can't run as shell code.
-          REPORT_DATE: ${{ inputs.date }}
+          # Blank means the next day with games when it's asked for, and Saturday on the Friday schedule.
+          REPORT_DATE: ${{ inputs.date || (github.event_name == 'workflow_dispatch' && 'next' || '') }}
           REPICK: ${{ inputs.repick && '--repick' || '' }}
         run: python -m football_goals.run_report --date "$REPORT_DATE" $REPICK
 

@@ -245,6 +245,10 @@ confidence tier, and `|edge_score|` bucket -- not just one overall number,
 which grading week 1 by hand already proved can be badly misleading on its
 own (see "Week 1 grading" below).
 
+**Bets placed** (`settle_bets.py`, since 29 Dec): the same weekly run settles the
+bets in the log, by the same figures and the same rule. A leg it can't place stays
+open and is tried again the next week.
+
 **Who played** (`participation.py`, since 14 Oct): a prop is settled the
 way a bookmaker settles it, using nflverse's weekly snap counts:
 - the player took a snap (special teams included) -> graded on what he

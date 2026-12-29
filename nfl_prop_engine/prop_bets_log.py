@@ -33,7 +33,8 @@ CREATE TABLE IF NOT EXISTS prop_bets (
     result TEXT,
     acca_id TEXT,
     bet_builder_group TEXT,
-    sources TEXT
+    sources TEXT,
+    team TEXT  -- the team backed, for a team bet
 );
 """
 
@@ -55,13 +56,13 @@ CREATE TABLE IF NOT EXISTS bet_slips (
 );
 """
 
-SETTLEABLE_SIDES = ("over", "under")
-
 
 def _connect(db_path: str = RESULTS_DB_PATH) -> sqlite3.Connection:
     conn = sqlite3.connect(db_path)
     conn.execute(SCHEMA)
     conn.execute(SLIPS_SCHEMA)
+    if "team" not in {row[1] for row in conn.execute("PRAGMA table_info(prop_bets)")}:   # added 29 Dec 2026
+        conn.execute("ALTER TABLE prop_bets ADD COLUMN team TEXT")
     return conn
 
 
@@ -84,14 +85,14 @@ def _insert_legs(conn: sqlite3.Connection, legs: list[dict], week: int, acca_id:
     conn.executemany(
         """INSERT INTO prop_bets
            (week, placed_at, game, player, market, market_text, side, book_line, book_price,
-            consensus_line_at_bet, fair_prob_at_bet, acca_id, bet_builder_group, sources)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            consensus_line_at_bet, fair_prob_at_bet, acca_id, bet_builder_group, sources, team)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         [
             (
                 week, placed_at, leg.get("game"), leg["player"], leg["market"], leg.get("market_text"),
                 leg["side"], leg.get("book_line"), leg.get("book_price"), leg.get("consensus_line_at_bet"),
                 leg.get("fair_prob_at_bet"), acca_id, leg.get("bet_builder_group"),
-                ",".join(leg["sources"]) if leg.get("sources") else None,
+                ",".join(leg["sources"]) if leg.get("sources") else None, leg.get("team"),
             )
             for leg in legs
         ],
@@ -201,46 +202,71 @@ def record_closing_snapshot(
     return count
 
 
-def _settle_side(side: str, line: float, actual: float) -> str:
+def open_legs(db_path: str = RESULTS_DB_PATH) -> list[dict]:
+    """Every leg not settled yet."""
+    conn = _connect(db_path)
+    try:
+        cur = conn.execute("SELECT id, week, placed_at, game, player, team, market, side, book_line FROM prop_bets "
+                           "WHERE result IS NULL ORDER BY id")
+        return [dict(zip([c[0] for c in cur.description], row)) for row in cur.fetchall()]
+    finally:
+        conn.close()
+
+
+def _leg_result(market: str, side: str, line: float | None, actual: float) -> str | None:
+    """None for a leg a number can't settle (a spread, a first scorer...)."""
+    if market == "moneyline":      # actual: the backed team's winning margin
+        side, line = "over", 0.0
+    elif side in ("yes", "no"):    # actual: how many times it happened
+        side, line = "over" if side == "yes" else "under", 0.5
+    if side not in ("over", "under") or line is None:
+        return None
     if actual == line:
         return "push"
-    if side == "over":
-        return "win" if actual > line else "loss"
-    return "win" if actual < line else "loss"
+    return "win" if (actual > line) == (side == "over") else "loss"
 
 
-def settle_week(week: int, actual_stats: dict[tuple[str, str], float | None], db_path: str = RESULTS_DB_PATH) -> int:
-    """actual_stats: {(player, market): value}. A value of None means the
-    player didn't take part -- voided, matching bet365's own void rule,
-    never scored as a loss. A (player, market) missing entirely means
-    that game hasn't finished yet: left unsettled rather than guessed at.
-    Only touches rows with result IS NULL, so a re-run never re-settles
-    (or silently overwrites) an already-graded leg.
-    """
+def settle_legs(values: dict[int, float | None], db_path: str = RESULTS_DB_PATH) -> int:
+    """values: {leg id: what happened}. None means the player didn't take
+    part -- voided, matching the bookmakers' own rule, never scored as a
+    loss. Only touches legs not settled yet, so a re-run never re-settles
+    one. Then settles the bets those legs decide. Returns how many legs."""
     conn = _connect(db_path)
     count = 0
     with conn:
-        # Only over/under legs with a line can be graded from a stat value.
-        # Anything else (anytime TD "yes", a match-result leg) would
-        # otherwise fall through _settle_side's else-branch and be graded as
-        # an under.
-        cur = conn.execute(
-            "SELECT id, player, market, side, book_line FROM prop_bets "
-            "WHERE week=? AND result IS NULL AND side IN (?, ?) AND book_line IS NOT NULL",
-            (week, *SETTLEABLE_SIDES),
-        )
-        for row_id, player, market, side, line in cur.fetchall():
-            if (player, market) not in actual_stats:
+        for row_id, market, side, line in conn.execute(
+                "SELECT id, market, side, book_line FROM prop_bets WHERE result IS NULL").fetchall():
+            if row_id not in values:
                 continue
-            actual = actual_stats[(player, market)]
-            if actual is None:
-                conn.execute("UPDATE prop_bets SET result=? WHERE id=?", ("void", row_id))
-            else:
-                result = _settle_side(side, line, actual)
+            actual = values[row_id]
+            result = "void" if actual is None else _leg_result(market, side, line, actual)
+            if result:
                 conn.execute("UPDATE prop_bets SET actual_stat=?, result=? WHERE id=?", (actual, result, row_id))
-            count += 1
+                count += 1
+        _settle_slips(conn)
     conn.close()
     return count
+
+
+def _settle_slips(conn: sqlite3.Connection) -> None:
+    """A bet is lost with its first lost leg, and won once every leg is in; void and pushed legs drop out."""
+    for (slip_id,) in conn.execute("SELECT slip_id FROM bet_slips WHERE result IS NULL").fetchall():
+        legs = [r for (r,) in conn.execute("SELECT result FROM prop_bets WHERE acca_id=?", (slip_id,))]
+        result = "loss" if "loss" in legs else None if None in legs or not legs else "win" if "win" in legs else "void"
+        if result:
+            conn.execute("UPDATE bet_slips SET result=? WHERE slip_id=?", (result, slip_id))
+
+
+def settled_slips(db_path: str = RESULTS_DB_PATH) -> list[tuple]:
+    """(week, bet type, result, legs won, legs that counted), oldest first."""
+    conn = _connect(db_path)
+    try:
+        return conn.execute(
+            """SELECT s.week, s.bet_type, s.result, SUM(b.result = 'win'), SUM(b.result IS NULL OR b.result NOT IN ('void', 'push'))
+               FROM bet_slips s JOIN prop_bets b ON b.acca_id = s.slip_id
+               WHERE s.result IS NOT NULL GROUP BY s.slip_id ORDER BY s.logged_at, s.slip_id""").fetchall()
+    finally:
+        conn.close()
 
 
 def line_clv(book_line: float, closing_consensus_line: float | None) -> float | None:

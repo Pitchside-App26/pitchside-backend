@@ -82,6 +82,13 @@ test("the slip's own sums show up a misread price", () => {
   assert.match(S.oddsProblem({ ...slip, stake: 10, ret: 90 }), /don't add up/);
 });
 
+test("a boosted acca's return isn't taken for a misread one", () => {
+  for (const c of CASES.sums) {
+    const slip = { bet_type: c.bet_type, legs: Array.from({ length: c.legs }, () => ({ book_price: null })), total_odds_decimal: c.total, stake: c.stake, ret: c.returns };
+    assert.equal(S.oddsProblem(slip) !== "", c.wrong, c.why);
+  }
+});
+
 test("an answer sets the leg, and a leg with something missing says what", () => {
   const leg = { market: "footballer_fouls_committed", player: "Xaver Schlager", side: "over", book_line: null, game: "Man Utd v Nottm Forest" };
   assert.equal(S.gap(leg, "football"), "What's the number on this one?");

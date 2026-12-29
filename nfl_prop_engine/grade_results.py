@@ -25,6 +25,8 @@ import logging
 import nfl_data_py as nfl
 import pandas as pd
 
+import prop_bets_log
+import settle_bets
 from config import RESULTS_DB_PATH
 from fetch_schedule import load_schedule_seasons
 from fetch_stats import fetch_all_stats
@@ -391,6 +393,14 @@ def print_slip_report(db_path: str = RESULTS_DB_PATH) -> None:
     print(f"  Legs reached their milestone {hit:.0%} of the time; their average chance was {legs['chance'].mean():.0%}.")
 
 
+def print_bets(db_path: str = RESULTS_DB_PATH) -> None:
+    bets = prop_bets_log.settled_slips(db_path)
+    print()
+    print("Bets placed:" if bets else "No settled bets yet.")
+    for week, kind, result, won, of in bets:
+        print(f"  week {week} {kind.replace('_', ' ')}: {'won' if result == 'win' else 'lost' if result == 'loss' else 'void'}, {won}/{of} legs")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Grade logged props against real results and report hit rate.")
     parser.add_argument("--report", action="store_true", help="skip grading, just report on what's already graded")
@@ -405,10 +415,15 @@ def main():
     if not args.report:
         n = grade_all_ungraded(regrade=args.regrade)
         logger.info("Graded %d prop(s) this run.", n)
+        try:
+            logger.info("Settled %d leg(s) of the bets placed.", settle_bets.settle())
+        except Exception:   # the props are graded either way; the bets stay open for the next run
+            logger.exception("Couldn't settle the bets placed")
     print_report()
     print_slip_report()
     print_acca_report()
     print_analyst_report()
+    print_bets()
 
 
 if __name__ == "__main__":

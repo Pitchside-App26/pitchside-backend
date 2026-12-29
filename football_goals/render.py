@@ -359,14 +359,14 @@ def results_section(df, hit_rates, cfg: dict | None = None) -> str:
     head = (f"<div class=row style='justify-content:space-between;margin-top:14px'><h2 style='margin:0'>{title}</h2>"
             + update_button.button(update_button.RESULTS_WF, "Check results now", cls="btn ghost") + "</div>")
     if g.empty:
-        body = ("<div class=card><p class=sub>Nothing graded yet. The results run checks last weekend's games on "
-                "Sunday at 7pm (and again Monday 1pm for late results), or tap <i>Check results now</i>.</p></div>")
+        body = ("<div class=card><p class=sub>Nothing graded yet. Midweek games are checked the next morning and "
+                "weekend games on Sunday at 7pm (and again Monday 1pm for late results), or tap <i>Check results now</i>.</p></div>")
     else:
         last = g["report_date"].max()
         wk = g[g["report_date"] == last].sort_values("o15_combined", ascending=False)
 
         def tick(mk, hit, r):  # "–" = that market didn't cover this fixture
-            if cfg is not None and not scope.in_scope(cfg, mk, r.league_name, r.kickoff):
+            if cfg is not None and not scope.covered(cfg, mk, r.league_name, r.kickoff, r.report_date):
                 return "–"
             return "✅" if str(hit).lower() in ("true", "1", "1.0") else "❌"
         rows = []
@@ -415,7 +415,7 @@ def _info(report):
         out.append(f"<div class=card><p class=sub>Prices (best UK price, Over 1.5) for: {escape(', '.join(odds['priced_leagues']) or 'none')}. "
                    f"None for: {escape(', '.join(odds['unpriced_leagues']) or 'none')}.</p></div>")
     out.append("<h2>Run for another date</h2><div class='card setup'><p class=sub style='margin-top:0'>The ↻ button at "
-               "the top always runs next Saturday. Pick a date here for anything else.</p>"
+               "the top runs the next day with games. Pick a date here for anything else.</p>"
                "<input type=date id=run-date aria-label='Match date'><div class=row>"
                + update_button.button(update_button.REPORT_WF, "Update report", date_from="run-date") + "</div></div>")
     out.append(update_button.setup_card())
@@ -516,7 +516,7 @@ def html(report) -> str:
         banners.append(f"<a class=banner href='#info'>⚠️ Data checks flagged {escape(', '.join(r['league'].name for r in flagged))}"
                        f" (kept out of both accumulators) · Info →</a>")
     top = (f"<header class=top><a class='icon back' href='../tracker.html' aria-label='Back to My bets'>{ICONS['back']}</a><div class=t><h1>{d.strftime('%A %d %B')}</h1><p>{summary}</p></div>"
-           + update_button.button(update_button.REPORT_WF, "↻", cls="icon", title="Update now (next Saturday)") + "</header>")
+           + update_button.button(update_button.REPORT_WF, "↻", cls="icon", title="Update now (next day with games)") + "</header>")
     secs = []
     for mk in ("o15", "gibh"):
         secs.append(f"<section class=sec id=sec-{mk}>{''.join(banners)}<h2>{MARKET_META[mk][0]}</h2>{_acca(report, mk)}"

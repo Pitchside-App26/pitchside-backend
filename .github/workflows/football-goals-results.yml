@@ -8,6 +8,9 @@ on:
     - cron: "0 19 * * 0"
     - cron: "0 12 * * 1"
     - cron: "0 13 * * 1"
+    # Tuesday to Saturday mornings, for the day before's games. Nothing is
+    # published unless there are some to mark.
+    - cron: "23 7 * * 2-6"
   workflow_dispatch: {}
 
 permissions:
@@ -24,6 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - uses: actions/checkout@v4
+
       - name: UK time check
         id: gate
         env:
@@ -33,11 +38,12 @@ jobs:
           offset=$(TZ=Europe/London date +%z)
           case "$SCHEDULE|$offset" in
             "0 18 * * 0|+0100"|"0 19 * * 0|+0000"|"0 12 * * 1|+0100"|"0 13 * * 1|+0000") echo "go=true" >> "$GITHUB_OUTPUT" ;;
+            "23 7 * * 2-6|"*)
+              waiting=$(python3 -c "import csv, datetime; print(sum(r['status'] == 'pending' and r['report_date'] < datetime.date.today().isoformat() for r in csv.DictReader(open('football_goals/data/history.csv', encoding='utf-8'))))")
+              echo "$waiting game(s) to mark"
+              if [ "$waiting" -gt 0 ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi ;;
             *) echo "Not the UK slot for this schedule entry; skipping."; echo "go=false" >> "$GITHUB_OUTPUT" ;;
           esac
-
-      - uses: actions/checkout@v4
-        if: steps.gate.outputs.go == 'true'
 
       - uses: actions/setup-python@v5
         if: steps.gate.outputs.go == 'true'
@@ -53,7 +59,7 @@ jobs:
         continue-on-error: true   # the report matters more than the newest prices
         run: python nfl_prop_engine/pull_uploads.py football
 
-      - name: Grade last weekend's fixtures
+      - name: Grade the games played since the last run
         if: steps.gate.outputs.go == 'true'
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}

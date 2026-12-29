@@ -135,7 +135,9 @@
       const product = prices.reduce((a, b) => a * b, 1);
       if (Math.abs(product - total) / total > 0.05) return `The legs' odds multiply to ${product.toFixed(2)}, but the slip says ${total.toFixed(2)}. A price or a leg may be misread.`;
     }
-    if (slip.stake && slip.ret && total && Math.abs(slip.stake * total - slip.ret) / slip.ret > 0.02) return "The stake, odds and return don't add up, so one of them may be misread.";
+    // Bookmakers boost the winnings of longer accas, by up to as much again, and the odds shown leave that out.
+    const plain = slip.stake * total, most = slip.bet_type === "accumulator" && slip.legs.length > 2 ? plain + slip.stake * (total - 1) : plain;
+    if (slip.stake && slip.ret && total && (plain - slip.ret > 0.02 * slip.ret || slip.ret - most > 0.02 * slip.ret)) return "The stake, odds and return don't add up, so one of them may be misread.";
     return "";
   }
 

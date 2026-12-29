@@ -73,7 +73,8 @@ def _summ(g: pd.DataFrame, hit: str, rate: str) -> dict:
 
 def hit_rates(df: pd.DataFrame | None = None, cfg: dict | None = None) -> dict:
     """Running hit rates from graded rows, each set against the league average
-    (the season-to-date league rate at the time of each report)."""
+    (the season-to-date league rate at the time of each report). `cfg` is
+    config.yaml's own, never for_date()'s: covered() knows each day's rule."""
     df = load() if df is None else df
     g = df[df["status"] == "graded"].copy()
     out = {"graded": len(g), "markets": {}}
@@ -84,8 +85,8 @@ def hit_rates(df: pd.DataFrame | None = None, cfg: dict | None = None) -> dict:
         hit, rate, comb = f"{mk}_hit", f"{mk}_league_rate", f"{mk}_combined"
         sub = g.dropna(subset=[comb]).copy()
         if cfg is not None:  # only the fixtures this market's tab would have shown
-            from .scope import in_scope
-            sub = sub[[in_scope(cfg, mk, lg, ko) for lg, ko in zip(sub["league_name"], sub["kickoff"])]]
+            from .scope import covered
+            sub = sub[[covered(cfg, mk, lg, ko, d) for lg, ko, d in zip(sub["league_name"], sub["kickoff"], sub["report_date"])]]
         sub[hit] = sub[hit].astype(str).str.lower().isin(["true", "1", "1.0"])
         bands = MARKET_BANDS[mk]
         sub["band"] = sub[comb].astype(float).map(lambda p: band(p, bands))
@@ -101,11 +102,11 @@ def hit_rates(df: pd.DataFrame | None = None, cfg: dict | None = None) -> dict:
 def rated_at_least(df: pd.DataFrame, cfg: dict, mk: str, min_pct: float) -> dict:
     """How often graded fixtures rated `min_pct`+ for this market actually landed:
     the honest per-leg rate for an accumulator built from that pool."""
-    from .scope import in_scope
+    from .scope import covered
     comb, hit = f"{mk}_combined", f"{mk}_hit"
     g = df[(df["status"] == "graded")].dropna(subset=[comb])
     g = g[g[comb].astype(float) >= min_pct]
-    g = g.loc[[in_scope(cfg, mk, lg, ko) for lg, ko in zip(g["league_name"], g["kickoff"])]] if len(g) else g
+    g = g.loc[[covered(cfg, mk, lg, ko, d) for lg, ko, d in zip(g["league_name"], g["kickoff"], g["report_date"])]] if len(g) else g
     hits = int(g[hit].astype(str).str.lower().isin(["true", "1", "1.0"]).sum())
     return {"n": len(g), "hits": hits, "since": g["report_date"].min() if len(g) else None}
 
