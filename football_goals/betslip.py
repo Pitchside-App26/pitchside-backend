@@ -11,7 +11,7 @@
 
 The repo and the site are public, so logged bets are deliberately kept on
 the phone only (localStorage): stakes and returns never reach GitHub.
-Settling bets (won/lost, profit) comes later, from published results.
+The app (nfl_prop_engine/site/tracker.html) follows these bets live and settles them.
 """
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ CSS = """
 """
 
 MY_BETS = ("<div id=my-bets><h2 style='margin-top:14px'>My bets</h2>"
-           "<p class=sub style='margin:0 0 8px'><a href='../tracker.html'>Follow them live on My bets →</a></p>"
+           "<p class=sub style='margin:0 0 8px'><a href='../tracker.html'>Follow them live in the app →</a></p>"
            "<div id=my-bets-list>"
            "<div class=card><p class=sub style='margin:0'>Bets you log from an accumulator card appear here. "
            "They're kept on this phone only.</p></div></div></div>")
@@ -65,7 +65,7 @@ BACKUP_CARD = """
  <p class=sub id=bets-backup-msg style='margin-bottom:0'></p>
 </div>"""
 
-SHARED = "<script src='../tracker-core.js'></script><script src='../prices.js'></script><script src='../builder.js' defer></script>"   # published at the site's root
+SHARED = "<script src='../tracker-core.js'></script><script src='../prices.js'></script>"   # published at the site's root
 
 SCRIPT_TEMPLATE = """<script>
 (function(){
@@ -182,12 +182,12 @@ SCRIPT_TEMPLATE = """<script>
       'Bets you log from an accumulator card appear here. They are kept on this phone only.'));return}
     var staked=all.reduce(function(s,b){return s+b.stake},0);
     box.appendChild(el('p','sub',all.length+' bet'+(all.length===1?'':'s')+' logged · '+money(staked)+' staked. '+
-      'Won/lost and profit will appear here once settling is added.'));
+      'Won, lost and profit are under History in the app.'));
     all.forEach(function(b){
       var c=el('div','card bet'), m=el('div','meta');
       m.appendChild(el('b',null,b.bookie+' · '+b.legs.length+'-fold '+({o15:'Over 1.5',gibh:'GIBH'}[b.mk]||b.title)));
       m.appendChild(el('span','sub',b.date));c.appendChild(m);
-      c.appendChild(el('div',null,money(b.stake)+' to return '+money(b.ret)));
+      c.appendChild(el('div',null,b.stake?money(b.stake)+(b.ret?' to return '+money(b.ret):''):'No stake saved'));
       var d=el('details'), sm=el('summary','sub','Legs');d.appendChild(sm);
       var ol=el('ol','legs-list');b.legs.forEach(function(l){ol.appendChild(el('li',null,l.fx+' · '+l.pct+(l.role!=='leg'?' (reserve)':'')))});
       d.appendChild(ol);c.appendChild(d);
@@ -197,7 +197,7 @@ SCRIPT_TEMPLATE = """<script>
       c.appendChild(del);box.appendChild(c);
     });
   }
-  showBets();window.GoalsBets={show:showBets};         // builder.js logs its bets here too
+  showBets();
 
   var bk=document.getElementById('bets-backup'), rb=document.getElementById('bets-restore-btn'),
       ri=document.getElementById('bets-restore'), msg=document.getElementById('bets-backup-msg');

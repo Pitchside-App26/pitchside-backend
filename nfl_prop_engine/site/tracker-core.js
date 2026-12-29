@@ -596,7 +596,7 @@
   // Bets logged on the goals page ("My bets", kept in this browser):
   // { id, date: "YYYY-MM-DD", mk: "o15"|"gibh", title, bookie, stake, ret,
   //   legs: [{ key, fx: "Home v Away", lg: league name, role }] }
-  // mk "build" is the Build a bet tab: each leg also has home, away and bet, a
+  // mk "build" is one built in the app: each leg also has home, away and bet, a
   // code from builder.js (H D A, BY BN, O2.5 U2.5, C9.5 c9.5 for corners).
   // relay: true once the Cloudflare relay is set up, so the four leagues ESPN
   // doesn't cover are followed live too.
@@ -612,7 +612,7 @@
     return (Array.isArray(stored) ? stored : []).filter(b => b && Array.isArray(b.legs)).map(b => {
       const date = String(b.date || "").replace(/-/g, "");
       return {
-        id: `goals-${b.id}`, book: b.bookie || "", kind: `${b.legs.length}-fold ${{ gibh: "Goal in both halves", build: "Accumulator" }[b.mk] || "Over 1.5 goals"}`,
+        id: `goals-${b.id}`, book: b.bookie || "", kind: b.mk === "build" ? "Football Accumulator" : `${b.legs.length}-fold ${b.mk === "gibh" ? "Goal in both halves" : "Over 1.5 goals"}`,
         odds: "", stake: b.stake, returns: b.ret, dates: date ? [date] : [], source: "goals page",
         legs: b.legs.map(l => {
           const [home, away] = l.home ? [l.home, l.away] : String(l.fx || "").split(" v ");
@@ -754,7 +754,7 @@
     const counted = rows.filter(r => r.status !== "void");
     const won = counted.filter(r => r.status === "won").length;
     const course = counted.some(r => lastWhistle(r.leg));
-    const ok = counted.filter(r => inPlay(r) && rowNeed(r).ok).length;
+    const ok = counted.filter(r => !SETTLED.has(r.status) && inPlay(r) && rowNeed(r).ok).length;   // one that's landed is already in `won`
     return { n: course ? won + ok : won, of: counted.length, won, course: course && won < counted.length };
   }
 

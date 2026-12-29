@@ -1,5 +1,5 @@
 """Turn a report dict into the phone page (an app-style layout: one section at a
-time, bottom bar for Over 1.5 / GIBH / Build a bet / Results / Info), the CSV, and a short
+time, bottom bar for Over 1.5 / GIBH / Build / Results / Info), the CSV, and a short
 markdown summary for the GitHub Actions run page.
 
 The Results section sits between RESULTS_START / RESULTS_END markers so the
@@ -11,7 +11,7 @@ import math
 from html import escape
 from zoneinfo import ZoneInfo
 
-from . import betslip, builder, history, prices, ranking, scope, update_button
+from . import betslip, history, prices, ranking, scope, update_button
 
 UK = ZoneInfo("Europe/London")
 MARKETS = (("o15", "Over 1.5 goals", "over_1_5_highlight"), ("gibh", "Goal in both halves", "gibh_highlight"))
@@ -37,33 +37,32 @@ def _short(league_name: str) -> str:
 
 
 CSS = """
-:root{--bg:#f4f5f7;--card:#fff;--ink:#15181c;--muted:#626b75;--line:#e3e6ea;--hi:#e6f5ea;--hi-ink:#0f6a32;
---warn-bg:#fff3dc;--warn:#8a4b00;--bad-bg:#fdecec;--bad:#9b1c1c;--accent:#1f5fbf;--chip:#eceff3;--nav:#ffffffee}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1115;--card:#171b21;--ink:#e9ecef;
---muted:#97a0aa;--line:#272d35;--hi:#11301c;--hi-ink:#7fdc9f;--warn-bg:#33270f;--warn:#ffc46b;--bad-bg:#3a1717;
---bad:#ff9b9b;--accent:#7fb0ff;--chip:#232931;--nav:#151a20ee}}
+:root{color-scheme:light dark;--bg:#eef1f7;--card:#fff;--ink:#131c31;--muted:#58657f;--line:#e2e7f1;--hi:#def5e9;--hi-ink:#0b6b44;
+--warn-bg:#fff3d6;--warn:#7d4700;--bad-bg:#fbe3e8;--bad:#b01b36;--accent:#131c31;--on:#fff;--chip:#eef1f7;--nav:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1526;--card:#17213a;--ink:#f2f5fb;
+--muted:#a3b0cb;--line:#2a3654;--hi:#1b4039;--hi-ink:#6fe0aa;--warn-bg:#3b3524;--warn:#ffcf78;--bad-bg:#43202f;
+--bad:#ff8fa2;--accent:#f2f5fb;--on:#0d1526;--chip:#0d1526;--nav:#17213a}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;
  padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 a{color:var(--accent)}
 main{max-width:720px;margin:0 auto;padding:0 12px}
 h2{font-size:1.05rem;margin:1.1rem 0 .4rem}h3{font-size:1rem;margin:.2rem 0 .4rem}
 .sub{color:var(--muted);font-size:.85rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.card{background:var(--card);border-radius:20px;padding:14px 16px;margin:10px 0}
 /* header */
 .top{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;align-items:center;gap:10px;
  padding:calc(10px + env(safe-area-inset-top)) 12px 8px;max-width:720px;margin:0 auto;border-bottom:1px solid var(--line)}
-.top .t{flex:1;min-width:0}.top h1{font-size:1.15rem;margin:0;line-height:1.2}
+.top .t{flex:1;min-width:0}.top h1{font-size:1.3rem;margin:0;line-height:1.2;font-weight:750;font-stretch:108%;letter-spacing:-.01em}
 .top p{margin:0;color:var(--muted);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.icon{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+.icon{width:44px;height:44px;border-radius:13px;border:0;background:var(--card);color:var(--ink);
  font-size:1.25rem;cursor:pointer;flex:none}
-.icon[disabled]{opacity:.5}
+.icon[disabled]{opacity:.5}.icon.back{display:grid;place-items:center}
 .banner{display:block;margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--warn-bg);color:var(--warn);
  text-decoration:none;font-size:.88rem}
 .banner.bad{background:var(--bad-bg);color:var(--bad)}
 /* bottom nav */
-.bnav{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;background:var(--nav);backdrop-filter:blur(10px);
- -webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;background:var(--nav);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 9px;color:var(--muted);
  text-decoration:none;font-size:.72rem;font-weight:600}
 .bnav a svg{width:22px;height:22px}
@@ -88,11 +87,11 @@ ol.legs li:first-child{border-top:0}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;
  font:600 .82rem/1 inherit;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
 select.chip{appearance:none;-webkit-appearance:none;padding-right:28px;
  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
  background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat}
-.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.list{background:var(--card);border-radius:20px;overflow:hidden}
 details.fx{border-top:1px solid var(--line)}details.fx:first-child{border-top:0}
 details.fx>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer}
 details.fx>summary::-webkit-details-marker{display:none}
@@ -110,16 +109,17 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .scroll{overflow-x:auto}
 details.card>summary{cursor:pointer;font-weight:600}
 details.card ul{padding-left:1.1rem;margin:.5rem 0 0}
-""" + update_button.CSS + betslip.CSS + builder.CSS
+""" + update_button.CSS + betslip.CSS
 
 ICONS = {
+    "back": "<svg viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M15 5l-7 7 7 7'/></svg>",
     "o15": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='9'/><path d='M12 3v4M12 17v4M3 12h4M17 12h4'/></svg>",
     "gibh": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='4' width='18' height='16' rx='2'/><path d='M12 4v16'/></svg>",
     "build": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M4 7h10M4 12h7M4 17h7M17 12v8M13 16h8'/></svg>",
     "results": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M4 20V10M10 20V4M16 20v-7M22 20H2'/></svg>",
     "info": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='9'/><path d='M12 11v6M12 7.5v.5'/></svg>",
 }
-SECTIONS = (("o15", "Over 1.5"), ("gibh", "GIBH"), ("build", "Build a bet"), ("results", "Results"), ("info", "Info"))
+SECTIONS = (("o15", "Over 1.5"), ("gibh", "GIBH"), ("results", "Results"), ("info", "Info"))
 MARKET_META = {"o15": ("Over 1.5 goals", "over_1_5_highlight", "Over 1.5", "Over 1.5 accumulator"),
                "gibh": ("Goal in both halves", "gibh_highlight", "Goal in both halves", "GIBH accumulator")}
 
@@ -459,7 +459,8 @@ def _info(report):
 APP_JS = """<script>
 (function(){
   document.documentElement.classList.add('js');
-  var secs=['o15','gibh','build','results','info'];
+  if(location.hash==='#build'){location.replace('../tracker.html#build');return}   // it was a tab here for a day
+  var secs=['o15','gibh','results','info'];
   function show(id,save){
     if(secs.indexOf(id)<0)id='o15';
     secs.forEach(function(s){document.getElementById('sec-'+s).classList.toggle('on',s===id)});
@@ -495,6 +496,10 @@ APP_JS = """<script>
 </script>"""
 
 
+FONT = ("<link rel=preconnect href='https://fonts.googleapis.com'><link rel=preconnect href='https://fonts.gstatic.com' crossorigin>"
+        "<link rel=stylesheet href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap'>")
+
+
 def html(report) -> str:
     d = report["date"]
     hr = report["hit_rates"]
@@ -510,21 +515,21 @@ def html(report) -> str:
     if flagged:
         banners.append(f"<a class=banner href='#info'>⚠️ Data checks flagged {escape(', '.join(r['league'].name for r in flagged))}"
                        f" (kept out of both accumulators) · Info →</a>")
-    top = (f"<header class=top><div class=t><h1>{d.strftime('%A %d %B')}</h1><p>{summary}</p></div>"
+    top = (f"<header class=top><a class='icon back' href='../tracker.html' aria-label='Back to My bets'>{ICONS['back']}</a><div class=t><h1>{d.strftime('%A %d %B')}</h1><p>{summary}</p></div>"
            + update_button.button(update_button.REPORT_WF, "↻", cls="icon", title="Update now (next Saturday)") + "</header>")
     secs = []
     for mk in ("o15", "gibh"):
         secs.append(f"<section class=sec id=sec-{mk}>{''.join(banners)}<h2>{MARKET_META[mk][0]}</h2>{_acca(report, mk)}"
                     f"{_trial(report) if mk == 'o15' else ''}{track_line(hr, mk)}{_fixture_list(report, mk)}</section>")
-    secs.append(f"<section class=sec id=sec-build>{builder.section(report, _short)}</section>")
     secs.append(f"<section class=sec id=sec-results>{betslip.MY_BETS}{RESULTS_START}{report['results_html']}"
                 f"{RESULTS_END}</section>")
     secs.append(f"<section class=sec id=sec-info>{_info(report)}</section>")
-    nav = "<nav class=bnav>" + "".join(
-        f"<a href='#{k}' aria-current=false>{ICONS[k]}{label}</a>" for k, label in SECTIONS) + "</nav>"
+    links = [f"<a href='#{k}' aria-current=false>{ICONS[k]}{label}</a>" for k, label in SECTIONS]
+    links.insert(2, f"<a href='../tracker.html#build'>{ICONS['build']}Build</a>")  # the app's
+    nav = f"<nav class=bnav>{''.join(links)}</nav>"
     return (f"<!doctype html><html lang=en><head><meta charset=utf-8>"
             f"<meta name=viewport content='width=device-width,initial-scale=1,viewport-fit=cover'>"
-            f"<title>Goals {d.strftime('%d %b')}</title><style>{CSS}</style></head><body>{top}"
+            f"<title>Goals {d.strftime('%d %b')}</title>{FONT}<style>{CSS}</style></head><body>{top}"
             f"<main>{''.join(secs)}</main>{nav}{update_button.script()}{APP_JS}"
             f"{betslip.SHARED}{betslip.script(report['config'])}</body></html>")
 

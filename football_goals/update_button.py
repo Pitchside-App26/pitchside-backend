@@ -27,7 +27,7 @@ CSS = """
 .setup input[type=password],.setup input[type=date]{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;
  background:var(--card);color:var(--ink);font:inherit;margin:6px 0}
 .setup ol{padding-left:1.2rem;margin:.4rem 0}.setup li{margin:.25rem 0}
-.btn{border:0;border-radius:10px;padding:10px 14px;font:600 .95rem/1 inherit;cursor:pointer;background:var(--accent);color:#fff}
+.btn{border:0;border-radius:10px;padding:10px 14px;font:600 .95rem/1 inherit;cursor:pointer;background:var(--accent);color:var(--on,#fff)}
 .btn.ghost{background:var(--chip);color:var(--ink)}.btn[disabled]{opacity:.5}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 """

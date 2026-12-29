@@ -246,17 +246,16 @@ so every band compares like with like. The legs that were bet are unchanged.
 ---
 
 
-## Build a bet
+## Building accas
 
-A tab for a shorter accumulator at bigger odds: wins, over and under goals, both
-teams to score and corners. Over 1.5s are left out, as they have their own.
+The app (`nfl_prop_engine/site/tracker.html`, the goals page's **Build** button)
+builds shorter accumulators at bigger odds from this report: wins, over and under
+goals, both teams to score and corners. Over 1.5s are left out, as they have their own.
 
-Set the number of picks and the odds it must reach (6 picks at 20/1 to start
-with), then **Build my acca**. It fetches SpreadEx's live prices, picks the
-likeliest set of bets that pays enough, one per game, and shows the price, the
-chance of the lot landing and what a stake returns with the acca boost. Picks can
-be swapped, removed or added from the lists below, then opened in SpreadEx. The
-passcode, prices and stake are treated as they are on the Over 1.5 card.
+Each run writes `site/today.json` for it: every game's chances and form, and the
+Over 1.5 picks. It has no prices in it. The app fetches SpreadEx's (passcode only)
+and finds the likeliest set of bets, one per game, that pays what Dan wants: six
+picks at 20/1 to start with.
 
 How it decides (`builder.py` for each game's chances and form,
 `nfl_prop_engine/site/builder.js` for the rest):

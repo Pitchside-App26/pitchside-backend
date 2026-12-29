@@ -3,7 +3,7 @@
     python -m football_goals.run_report                 # next Saturday
     python -m football_goals.run_report --date 2026-10-03
 
-Writes site/index.html (the phone report), site/report.csv, adds the
+Writes site/index.html (the phone report), site/today.json (for the app), site/report.csv, adds the
 fixtures to data/history.csv, and prints a summary for the Actions page."""
 from __future__ import annotations
 
@@ -493,6 +493,7 @@ def main(argv=None) -> int:
     site = HERE / "site"
     site.mkdir(exist_ok=True)
     (site / "index.html").write_text(render.html(report), encoding="utf-8")
+    builder.write(report, render._short, site / "today.json")  # for the app's Today and Build tabs
     render.csv(report, site / "report.csv")
     (site / "results.html").write_text(render.REDIRECT, encoding="utf-8")  # old bookmarks
     md = render.markdown_summary(report)

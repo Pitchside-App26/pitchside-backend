@@ -220,13 +220,13 @@ test("goals-page legs in those leagues are followed once the relay is set up", (
     home: "Airdrieonians", away: "Queen of the South", type: "goals", side: "over", line: 1.5 });
 });
 
-test("a Build a bet acca is followed as the bets in it, not as over 1.5s", () => {
+test("an acca built in the app is followed as the bets in it, not as over 1.5s", () => {
   require("../prices.js"); require("../builder.js");
   const game = { home: "AFC Wimbledon", away: "Blackpool", lg: "League One" };
   const legs = codes => T.goalsPageBets([{ id: "b", date: "2026-11-14", mk: "build", bookie: "SpreadEx", stake: 5, ret: 120,
     legs: codes.map(bet => ({ ...game, bet, fx: "AFC Wimbledon to win (AFC Wimbledon v Blackpool)" })) }])[0];
   const bet = legs(["H", "A", "BY", "O2.5", "U3.5", "C9.5", "c9.5"]);
-  assert.equal(bet.kind, "7-fold Accumulator");
+  assert.equal(bet.kind, "Football Accumulator");
   assert.deepEqual(bet.legs[0], { sport: "soccer", league: "eng.3", date: "20261114", home: "AFC Wimbledon", away: "Blackpool", type: "result", pick: "home" });
   assert.deepEqual(bet.legs.slice(1).map(({ type, pick, side, line, stat }) => [type, pick || side, line, stat].filter(x => x !== undefined)),
     [["result", "away"], ["btts", "yes"], ["goals", "over", 2.5], ["goals", "under", 3.5], ["match_stat", "over", 9.5, "corners"], ["match_stat", "under", 9.5, "corners"]]);
@@ -581,4 +581,15 @@ test("a goal shows as soon as ESPN or LiveScore has it (Yeovil at Woking, 28 Dec
   assert.deepEqual(T.fresher(espn(1, 0), live(1, 1))[0].halves, [[0, 0], [1, 1]]);
   assert.equal(T.fresher(espn(1, 0), live(1, 1, "1'"))[0].halves, undefined);
   assert.equal(T.fresher(espn(1, 0), live(0, 0))[0].halves, undefined);
+});
+
+test("a pick that lands while its game is still going counts once, not twice", () => {
+  const match = { state: "in", period: 2, name: "STATUS_SECOND_HALF", home: { score: 2 }, away: { score: 1 } };
+  const base = { sport: "soccer", date: "20261229", home: "Reading", away: "Peterboro" };
+  const rows = [{ status: "won", value: 3, match, leg: { ...base, type: "goals", side: "over", line: 2.5 } },
+    { status: "won", value: 2, match, leg: { ...base, type: "btts", side: "yes" } },
+    { status: "live", ahead: true, value: 1, match, leg: { ...base, type: "result", pick: "home" } }];
+  const c = T.betCount(rows);
+  assert.ok(c.course && c.n <= c.of, JSON.stringify(c));
+  assert.deepEqual([c.n, c.of, c.won], [2 + (T.rowNeed(rows[2]).ok ? 1 : 0), 3, 2]);
 });

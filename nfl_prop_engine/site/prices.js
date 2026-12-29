@@ -65,7 +65,7 @@
     await Promise.all(Array.from({ length: AT_ONCE }, async () => { while (queue.length) await each(queue.shift()); }));
   }
 
-  // Asks for the passcode, keeps it, then calls `done`. builder.js uses this too.
+  // Asks for the passcode, keeps it, then calls `done`.
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   function passForm(done) {
     const form = el("form", "row"), input = el("input");
@@ -74,7 +74,7 @@
     form.onsubmit = e => { e.preventDefault(); if (input.value.trim()) { keepPass(input.value.trim()); done(); } };
     return form;
   }
-  Object.assign(api, { ask, pool, pass, keepPass, passForm });
+  Object.assign(api, { ask, pool, pass, keepPass });
 
   const found = {};        // pick key -> { code, price, open, start }, shared by the cards on the page
   let checked = "";        // when, as "15:42"
