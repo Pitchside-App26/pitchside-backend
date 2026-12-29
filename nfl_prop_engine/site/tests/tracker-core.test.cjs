@@ -593,3 +593,11 @@ test("a pick that lands while its game is still going counts once, not twice", (
   assert.ok(c.course && c.n <= c.of, JSON.stringify(c));
   assert.deepEqual([c.n, c.of, c.won], [2 + (T.rowNeed(rows[2]).ok ? 1 : 0), 3, 2]);
 });
+
+test("a game whose scores haven't come yet is loading, not one to check by hand", () => {
+  const leg = home => ({ type: "goals", home, away: "Away", date: "20261229", over: 1.5 });
+  const late = { leg: leg("Forest Green"), status: "unknown", late: true, note: "Not loaded yet" };
+  const lost = { leg: leg("Nowhere"), status: "unknown", note: "match not found on the live feed" };
+  assert.equal(T.betSay([late], () => "").detail, "1 still loading");
+  assert.equal(T.betSay([late, lost], () => "").detail, "1 still loading, 1 to check yourself");
+});

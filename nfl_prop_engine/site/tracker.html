@@ -266,6 +266,9 @@
   fieldset.chips input { position: absolute; opacity: 0; }
   fieldset.chips :focus-visible + span { outline: 2px solid var(--need-fill); outline-offset: 2px; }
   .lead { margin: 0 4px 10px; }
+  .which { display: flex; background: var(--panel); border-radius: 14px; padding: 4px; margin-bottom: 12px; }
+  .which button { flex: 1; min-height: 44px; border-radius: 11px; text-align: center; font-weight: 650; font-size: 0.875rem; color: var(--sub); }
+  .which [aria-pressed="true"] { background: var(--text); color: var(--bg); }
   .month .hero { flex-wrap: wrap; row-gap: 14px; }
   .month .big { font-size: 3.2rem; }
   .month .strip + .sub { margin-top: 10px; }
@@ -576,7 +579,7 @@
     const side = s => `<span${s[2] ? "" : ' class="them"'}>${esc(s[0])}</span>`;
     const name = x ? `${side(x)} <span class="them">${isSoccer(leg) ? "v" : "@"}</span> ${side(y)}` : esc((leg.player || (solo && !leg.game && afterMatch(leg.label)) || leg.label || market(leg) || "Other selection") + (r.sub ? `, then ${r.sub}` : ""));
     const bits = [uniform || (solo && !isPerson(leg)) ? "" : esc(market(leg)), !solo && g.state === "in" || g.state === "post" ? minute(r).replace("<br>", " ") : ""].filter(Boolean).join(" · ");
-    const note = leg.type === "other" ? "Not followed live" : r.match || r.game ? r.note || "" : "Not on the live feed";
+    const note = leg.type === "other" ? "Not followed live" : r.match || r.game || r.late ? r.note || "" : "Not on the live feed";
     if (r.status === "unknown") return `<li><span>${name}</span><span class="r">${esc(note)}</span></li>`;
     const score = r.status === "void" ? "Void" : g.state && g.state !== "pre" ? (isPerson(leg) || (solo && leg.type === "match_stat") ? (Number.isFinite(r.value) ? fmt(r.value) : "") : x ? `${x[1]}–${y[1]}` : "") : "";
     return `<li><span>${name}</span><span class="r">${bits}${legChance(r, true)}${score !== "" ? `<b>${score}</b>` : ""}${r.status === "won" ? ICON.won : ""}</span></li>`;
@@ -661,15 +664,16 @@
     }).join("")}</div>`;
   }
   function heroHtml(result) {
-    const { rows, status } = result, g = T.groupRows(rows);
+    const { rows, status } = result, g = T.groupRows(rows), late = g.unknown.filter(r => r.late).length, lost = g.unknown.length - late;
     const count = T.betCount(rows), first = g.later.map(r => gameOf(r).kickoff).filter(Boolean).sort((a, b) => a - b)[0];
     let big = `<div class="big">${count.n}<i>/${count.of}</i></div>`, say = T.betSay(rows, clock);
     if (status === "pending" && first) {
       const last = Math.max(...g.later.map(r => gameOf(r).kickoff || 0));
       big = `<div class="big time">${clock(first)}</div>`;
       say = { head: `${last > first ? "First kick-off" : "Kicks off"} ${dayName(first)}`,
-        detail: [until(first), g.unknown.length ? `${g.unknown.length} not on the live feed` : ""].filter(Boolean).join(", ") };
-    } else if (status === "check") say = { head: "check the rest", detail: `${g.unknown.length} leg${g.unknown.length === 1 ? "" : "s"} can't be followed here` };
+        detail: [until(first), late ? `${late} still loading` : "", lost ? `${lost} not on the live feed` : ""].filter(Boolean).join(", ") };
+    } else if (status === "check" && !lost) say = { head: "still loading", detail: `${late} game${late === 1 ? "" : "s"} to come. Trying again.` };
+    else if (status === "check") say = { head: "check the rest", detail: `${g.unknown.length} leg${g.unknown.length === 1 ? "" : "s"} can't be followed here` };
     return `<div class="hero">${big}<div class="say"><b>${esc(say.head)}</b><span>${esc(say.detail)}</span></div></div>`;
   }
   function legsHtml(result) {
@@ -682,7 +686,7 @@
     const won = stay ? [] : g.won.filter(r => !justLanded.includes(r));
     const shown = [...g.lost, ...(stay ? g.won : justLanded), ...g.play];
     const main = (stay ? rows.filter(r => shown.includes(r)) : shown).map(r => legHtml(r, u, news(r), solo)).join("");
-    const unseen = g.unknown.length ? fold(`${b.id}|unseen`, g.unknown.length <= 3, "", `${g.unknown.length} to check yourself`,
+    const unseen = g.unknown.length ? fold(`${b.id}|unseen`, g.unknown.length <= 3, "", g.unknown.every(r => r.late) ? `${g.unknown.length} still loading` : `${g.unknown.length} to check yourself`,
       g.unknown.map(r => lineHtml(r, u, solo)).join("")) : "";
     const byTime = {};
     for (const r of g.later) (byTime[gameOf(r).kickoff || ""] ||= []).push(r);
@@ -856,6 +860,8 @@
     }
     return null;
   }
+  // One of its leagues never answered, so "not found" would be a guess: it's asked again shortly.
+  const unasked = leg => searchIn(leg).some(slug => !soccerBoards[`${slug}|${leg.date}`]);
   const searched = leg => searchIn(leg).some(slug => soccerBoards[`${slug}|${leg.date}`]);
   async function loadMatches(legs, stages = [0, 1, 2]) {
     for (const stage of stages) {
@@ -900,6 +906,7 @@
     }));
     const live = Object.values(soccerBoards).some(ms => ms.some(m => m.state === "in"));
     return { live, evaluate: leg => { const m = matchOf(leg);
+      if (!m && unasked(leg)) return { status: "unknown", late: true, note: "Not loaded yet" };
       return T.evaluateSoccerLeg(leg, m, m && (m.halves || halves[m.id]), m && cornerCounts[m.id], m && matchStats[m.id]); } };
   }
 
@@ -969,7 +976,7 @@
       if (round.stale || (round.failed && !round.ok)) throw new Error("the scores shown may be old");
       state = { at: Date.now(), live: anyLive };
       $("warn").innerHTML = "";
-      schedule(anyLive);
+      schedule(anyLive || results.some(r => r.rows.some(x => x.late)));
     } catch (e) {
       if (overtaken()) return;
       state = { ...state, bad: true };
@@ -1249,7 +1256,7 @@
 
   // ── Tabs ──
   // The address says which: #today, #build, #history, and the slips #acca and #over15.
-  const VIEWS = { today: ["Today", "today"], build: ["Build", "build"], acca: ["Your acca", "slip", "build"], over15: ["Over 1.5 goals", "slip", "today"], history: ["History", "history"] };
+  const VIEWS = { today: ["Today", "today"], build: ["Build", "build"], acca: ["Your acca", "slip", "build"], over15: ["Over 1.5 goals", "slip", "build"], history: ["History", "history"] };
   const places = {};                              // how far down each one was left
   let toastTimer = null;
   function toast(text) {

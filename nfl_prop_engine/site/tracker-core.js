@@ -836,8 +836,9 @@
       bits.push(!times.length ? `${later.length} not started`
         : times[0] === times[times.length - 1] ? `${later.length} at ${clock(times[0])}` : `${later.length} to start, next ${clock(times[0])}`);
     }
-    const lostSight = groupRows(open).unknown.length;
-    if (lostSight) bits.push(`${lostSight} to check yourself`);
+    const lost = groupRows(open).unknown, late = lost.filter(r => r.late).length;   // late: its scores haven't come yet
+    if (late) bits.push(`${late} still loading`);
+    if (lost.length > late) bits.push(`${lost.length - late} to check yourself`);
     const togo = count.of - count.won;
     return { head: count.course ? (count.n === count.of ? "all on course" : "on course") : togo ? `${togo} to go` : "landed", detail: bits.slice(0, 2).join(", ") };
   }
