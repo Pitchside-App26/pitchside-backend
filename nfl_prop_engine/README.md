@@ -19,7 +19,8 @@ check it. The projection and ranking still run and are logged, for interest.
 Dan's one place for bets, on his home screen as "My bets". Three tabs, each with
 its own address (`#today`, `#build`, `#history`):
 
-- **Today** has the bets that are on, one card each, then accas already built for
+- **Today** has the bets that are on, one card each (the pin keeps one above the
+  others until it settles), then accas already built for
   today's games, then what finished today or yesterday. The first ready-made one is
   the likeliest six that pay 20/1 or more (**Change** sets the picks, odds, kick-off
   and bets it can use); the other is the goals report's Over 1.5 acca. If nothing
