@@ -1,9 +1,13 @@
-// SpreadEx's over 1.5 goals prices, and the codes that put them on a bet slip.
+// SpreadEx's prices for the goals page, and the codes that put them on a bet slip.
 //
 //   POST ?prices=1  { do: "games", league: "Championship" }
 //                   -> { games: [ { id, home, away, start } ] }   start: milliseconds
 //   POST ?prices=1  { do: "over15", id: 11662870 }
 //                   -> { id, code, price: "2/5", open: true }     code null: not priced
+//   POST ?prices=1  { do: "bets", id: 11662870 }      for the Build a bet tab
+//                   -> { id, bets: { H: [code, "4/6", 1], D: ..., "O2.5": ... } }
+//                      H D A result, O/U goals, BY/BN both teams to score; 1: open, 0: suspended
+//   POST ?prices=1  { do: "corners", id: 11662870 }   -> the same, C9.5 over and c9.5 under
 //   GET  ?prices=1  -> { ok, leagues }   does SpreadEx answer? Never a price.
 //
 // The POSTs need Dan's passcode: SpreadEx's terms don't let its prices be
@@ -56,6 +60,30 @@ export function over15(json) {
   return { code: over[0].id, price: `${over[0].numerator}/${over[0].denominator}`, open: over[0].status === LIVE };
 }
 
+// Every bet Build a bet uses, with the other side of each: both are needed to
+// take the bookmaker's margin off. Sides of the result come in order, as their
+// names are cut short ("Bla'burn").
+export function bets(json) {
+  const out = {};
+  const listed = name => {
+    const panel = (((json || {}).model || {}).panels || []).find(p => p.name === name);
+    return (((panel || {}).model || {}).selections || []).map(s => s.selection || {});
+  };
+  const put = (key, s) => { if (s && s.id && s.numerator > 0 && s.denominator > 0) out[key] = [s.id, `${s.numerator}/${s.denominator}`, s.status === LIVE ? 1 : 0]; };
+  const result = listed("Match Result");
+  if (result.length === 3 && result[1].name === "Draw") ["H", "D", "A"].forEach((k, i) => put(k, result[i]));
+  for (const s of listed("Both Teams To Score")) { if (s.name === "Yes") put("BY", s); if (s.name === "No") put("BN", s); }
+  const lines = (name, what, over, under) => {
+    for (const s of listed(name)) {
+      const m = /^(Under )?(\d+\.5) (\w+)$/.exec(s.name || "");
+      if (m && m[3] === what) put((m[1] ? under : over) + m[2], s);
+    }
+  };
+  lines("Total Goals - Over/Under", "Goals", "O", "U");
+  lines("Total Corners - Over/Under", "Corners", "C", "c");
+  return out;
+}
+
 async function model(ref) {
   const r = await fetch(MODEL + ref, { method: "POST", body: "{}", signal: AbortSignal.timeout(9000),
     headers: { "content-type": "application/json", "accept": "application/json", "user-agent": "Mozilla/5.0 (pitchside bet tracker relay)" } });
@@ -75,6 +103,12 @@ async function kept(ctx, name, seconds, make) {
 
 const menu = ctx => kept(ctx, "menu", MENU_SECONDS, async () => menuIds(await model("coupon.group.menu.by-event-type:23/1")));
 
+// The tabs on a game's page that hold its bets. Not every league has a Corners one.
+const tabs = (ctx, id) => kept(ctx, `tabs-${id}`, MENU_SECONDS, async () => {
+  const groups = ((await model(`pricing-page.fo:${id}`)).model || {}).panelSubGroups || [], named = n => (groups.find(g => g.name === n) || {}).id || null;
+  return { main: named("Main") || (groups[0] || {}).id || null, corners: named("Corners") };
+});
+
 // Answers ?prices. `refuse` is null once the passcode is right, otherwise the refusal to send.
 export async function prices(request, ctx, reply, refuse) {
   try {
@@ -90,11 +124,14 @@ export async function prices(request, ctx, reply, refuse) {
     }
     if (ask && ask.do === "over15" && Number.isSafeInteger(ask.id) && ask.id > 0) {
       return reply(await kept(ctx, `over15-${ask.id}`, PRICE_SECONDS, async () => {
-        const { main } = await kept(ctx, `page-${ask.id}`, MENU_SECONDS, async () => {
-          const groups = ((await model(`pricing-page.fo:${ask.id}`)).model || {}).panelSubGroups || [];
-          return { main: (groups.find(g => g.name === "Main") || groups[0] || {}).id || null };
-        });
+        const { main } = await tabs(ctx, ask.id);
         return { id: ask.id, ...(main ? over15(await model(`pricing-page.fo.group-panels:${main}`)) : { code: null }) };
+      }));
+    }
+    if (ask && (ask.do === "bets" || ask.do === "corners") && Number.isSafeInteger(ask.id) && ask.id > 0) {
+      return reply(await kept(ctx, `${ask.do}-${ask.id}`, PRICE_SECONDS, async () => {
+        const tab = (await tabs(ctx, ask.id))[ask.do === "bets" ? "main" : "corners"];
+        return { id: ask.id, bets: tab ? bets(await model(`pricing-page.fo.group-panels:${tab}`)) : {} };
       }));
     }
     return reply({ error: "unknown request" }, 400);

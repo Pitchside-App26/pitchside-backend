@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "../lower-leagues-worker.js";
-import { menuIds, pickGames, over15 } from "../spreadex.js";
+import { menuIds, pickGames, over15, bets } from "../spreadex.js";
 
 // Cut down from SpreadEx's own answers, 29 Dec 2026.
 const MENU = { model: { items: [{ menuId: 10047, name: "Premier League" }, { menuId: 12532, name: "Championship" }, { menuId: 501691, name: "Scotland - Premiership" },
@@ -31,6 +31,25 @@ test("the over 1.5 price and its code, or nothing", () => {
   assert.deepEqual(over15(page([over(), over(210002, 9)])), { code: null });     // two of them: don't guess
   assert.deepEqual(over15(page([])), { code: null });
   assert.deepEqual(over15({}), { code: null });
+});
+
+const sel = (id, name, n, d, status = 210002) => ({ id, selection: { id, name, numerator: n, denominator: d, status } });
+const BETS = { model: { panels: [
+  { name: "Match Result", model: { selections: [sel(1, "Wrexham", 17, 20), sel(2, "Draw", 12, 5), sel(3, "Bla'burn", 7, 2)] } },
+  { name: "Match Result \u2013 2 Up", model: { selections: [sel(91, "Wrexham", 4, 5), sel(92, "Draw", 12, 5), sel(93, "Bla'burn", 16, 5)] } },
+  { name: "Total Goals - Over/Under", model: { selections: [sel(4, "2.5 Goals", 5, 4), sel(5, "Under 2.5 Goals", 8, 13, 210003)] } },
+  { name: "Both Teams To Score", model: { selections: [sel(6, "Yes", 21, 20), sel(7, "No", 8, 11)] } },
+  { name: "Draw No Bet", model: null }] } };
+const CORNERS = { model: { panels: [
+  { name: "Total Corners - Over/Under", model: { selections: [sel(8, "9.5 Corners", 8, 11), sel(9, "Under 9.5 Corners", 1, 1)] } },
+  { name: "First Half Corners - Over/Under", model: { selections: [sel(94, "HT: 4.5 Corners", 5, 6)] } }] } };
+
+test("every bet and its other side, and only the full-match ones", () => {
+  assert.deepEqual(bets(BETS), { H: [1, "17/20", 1], D: [2, "12/5", 1], A: [3, "7/2", 1], BY: [6, "21/20", 1], BN: [7, "8/11", 1], "O2.5": [4, "5/4", 1], "U2.5": [5, "8/13", 0] });
+  assert.deepEqual(bets(CORNERS), { "C9.5": [8, "8/11", 1], "c9.5": [9, "1/1", 1] });
+  const odd = { model: { panels: [{ name: "Match Result", model: { selections: [sel(1, "Wrexham", 1, 2), sel(3, "Bla'burn", 7, 2), sel(2, "Draw", 3, 1)] } }] } };
+  assert.deepEqual(bets(odd), {});                                             // not home, draw, away: don't guess
+  assert.deepEqual(bets(null), {});
 });
 
 const SITE = "https://pitchside-app26.github.io";
@@ -63,6 +82,17 @@ test("games and prices, for the goals page with the passcode", async () => {
   assert.equal(asked.length, before);                                            // a second look comes from the cache
 });
 
+test("a game's bets and corners, asked for separately", async () => {
+  const { call } = rig(), was = globalThis.fetch;
+  let cornersTab = true;
+  globalThis.fetch = async (url, o) => url.includes("group-panels:77") ? Response.json(BETS) : url.includes("group-panels:78") ? Response.json(CORNERS)
+    : url.includes("pricing-page.fo:") ? Response.json({ model: { panelSubGroups: [{ id: 77, name: "Main" }, ...(cornersTab ? [{ id: 78, name: "Corners" }] : [])] } }) : was(url, o);
+  assert.deepEqual((await call({ do: "bets", id: 5 })).bets.H, [1, "17/20", 1]);
+  assert.deepEqual(Object.keys((await call({ do: "corners", id: 5 })).bets), ["C9.5", "c9.5"]);
+  cornersTab = false;
+  assert.deepEqual((await call({ do: "corners", id: 6 })).bets, {});            // a league without corners
+});
+
 test("no price without the passcode, or for another site", async () => {
   const wrong = rig({ error: "That passcode isn't right.", why: "passcode" }, 401);
   const said = await wrong.call({ do: "over15", id: 11662870 });
@@ -76,7 +106,7 @@ test("no price without the passcode, or for another site", async () => {
 
 test("nothing but the two questions is passed on", async () => {
   const { call, asked } = rig();
-  for (const bad of [null, {}, { do: "games", league: "__proto__" }, { do: "games", league: "x" }, { do: "over15", id: "1/../2" }, { do: "over15", id: -1 }, { do: "over15", id: 1.5 }]) {
+  for (const bad of [null, {}, { do: "games", league: "__proto__" }, { do: "games", league: "x" }, { do: "over15", id: "1/../2" }, { do: "over15", id: -1 }, { do: "over15", id: 1.5 }, { do: "bets" }, { do: "corners", id: "7" }]) {
     assert.equal((await call(bad)).status, 400);
   }
   assert.equal(asked.length, 0);

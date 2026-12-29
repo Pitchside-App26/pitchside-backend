@@ -65,7 +65,7 @@ BACKUP_CARD = """
  <p class=sub id=bets-backup-msg style='margin-bottom:0'></p>
 </div>"""
 
-SHARED = "<script src='../tracker-core.js'></script><script src='../prices.js'></script>"   # published at the site's root
+SHARED = "<script src='../tracker-core.js'></script><script src='../prices.js'></script><script src='../builder.js' defer></script>"   # published at the site's root
 
 SCRIPT_TEMPLATE = """<script>
 (function(){
@@ -185,7 +185,7 @@ SCRIPT_TEMPLATE = """<script>
       'Won/lost and profit will appear here once settling is added.'));
     all.forEach(function(b){
       var c=el('div','card bet'), m=el('div','meta');
-      m.appendChild(el('b',null,b.bookie+' · '+b.legs.length+'-fold '+(b.mk==='o15'?'Over 1.5':'GIBH')));
+      m.appendChild(el('b',null,b.bookie+' · '+b.legs.length+'-fold '+({o15:'Over 1.5',gibh:'GIBH'}[b.mk]||b.title)));
       m.appendChild(el('span','sub',b.date));c.appendChild(m);
       c.appendChild(el('div',null,money(b.stake)+' to return '+money(b.ret)));
       var d=el('details'), sm=el('summary','sub','Legs');d.appendChild(sm);
@@ -197,7 +197,7 @@ SCRIPT_TEMPLATE = """<script>
       c.appendChild(del);box.appendChild(c);
     });
   }
-  showBets();
+  showBets();window.GoalsBets={show:showBets};         // builder.js logs its bets here too
 
   var bk=document.getElementById('bets-backup'), rb=document.getElementById('bets-restore-btn'),
       ri=document.getElementById('bets-restore'), msg=document.getElementById('bets-backup-msg');

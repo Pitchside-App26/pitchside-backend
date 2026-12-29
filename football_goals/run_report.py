@@ -18,7 +18,7 @@ from pathlib import Path
 
 import yaml
 
-from . import history, picks, ranking, render, scope
+from . import builder, history, picks, ranking, render, scope
 from .http_cache import FetchError
 from .leagues import LEAGUES
 from .names import best_match
@@ -232,6 +232,7 @@ def analyse_league(league, on, fd_fixtures, cfg):
     lr = league_rates(results)
     home_avg = sum(int(m["fthg"]) for m in results) / len(results)
     away_avg = sum(int(m["ftag"]) for m in results) / len(results)
+    season = builder.tally(results)
     rows = []
     for f in fixtures:
         h, a = stats.get(f["home"]), stats.get(f["away"])
@@ -245,7 +246,8 @@ def analyse_league(league, on, fd_fixtures, cfg):
             flags.append("data check failed - see top")
         rows.append({"league": league.key, "league_name": league.name, "home": f["home"], "away": f["away"],
                      "kickoff": f.get("kickoff") or "", "o15": o, "gibh": g, "flags": flags,
-                     "new": ranking.rate(f, h, a, home_avg, away_avg), "priceable": bool(league.fd_code),
+                     "new": ranking.rate(f, h, a, home_avg, away_avg),
+                     "build": builder.chances(season, f, t["min_games"], trust_form=not problems), "priceable": bool(league.fd_code),
                      "low_games": bool(o["flags"]), "data_problem": bool(problems)})
     return {
         "league": league, "results": len(results), "teams": len(stats), "rows": rows, "postponed": postponed,
@@ -472,7 +474,7 @@ def run(on: date, cfg: dict, repick: bool = False) -> dict:
         a["chance"] = acca_chance(a, history.load(), cfg, mk)
     return {
         "date": on, "generated": datetime.now(timezone.utc), "loaded": loaded, "failed": failed,
-        "o15": o15, "gibh": gibh, "accas": accas, "trial": trial, "odds": odds_info, "fixtures_meta": fx_meta,
+        "build": sorted(rows, key=lambda r: (r["kickoff"], r["home"])), "o15": o15, "gibh": gibh, "accas": accas, "trial": trial, "odds": odds_info, "fixtures_meta": fx_meta,
         "postponed": [dict(p, league=res["league"].name) for res in loaded for p in res["postponed"]],
         "hit_rates": hit_rates, "config": cfg, "fixtures_total": len(rows), "history_frozen": frozen,
         "results_html": render.results_section(history.load(), hit_rates, cfg),

@@ -245,6 +245,36 @@ so every band compares like with like. The legs that were bet are unchanged.
 
 ---
 
+
+## Build a bet
+
+A tab for a shorter accumulator at bigger odds: wins, over and under goals, both
+teams to score and corners. Over 1.5s are left out, as they have their own.
+
+Set the number of picks and the odds it must reach (6 picks at 20/1 to start
+with), then **Build my acca**. It fetches SpreadEx's live prices, picks the
+likeliest set of bets that pays enough, one per game, and shows the price, the
+chance of the lot landing and what a stake returns with the acca boost. Picks can
+be swapped, removed or added from the lists below, then opened in SpreadEx. The
+passcode, prices and stake are treated as they are on the Over 1.5 card.
+
+How it decides (`builder.py` for each game's chances and form,
+`nfl_prop_engine/site/builder.js` for the rest):
+- A bet's chance is SpreadEx's own price with the margin taken off. On 24,000 past
+  games nothing improved on a current price: with it known, form added nothing.
+- Form chooses between bets. Each is ranked halfway between its price's chance and
+  its form's. If form is 8 or more points short of the price, it's tagged "Form
+  doesn't back this price" and never picked automatically. Nor is a bet under 45%,
+  unless the odds asked for need one. On past seasons none of this cost anything.
+- Form means the whole season, not the last few games: picks made on the last six
+  landed less often (wins: 56% against 61%).
+- Corners aren't among the markets in SpreadEx's boost terms, so the page counts
+  the boost as lost if there's one in the acca. SpreadEx prices them for the
+  bigger leagues only.
+
+What to expect: run over 2019-27 on bet365's prices, six picks at just over 20/1
+landed about 1 time in 30 to 37. That's below break-even, with or without the boost.
+
 ## Data sources, and why
 
 | Leagues | Results with half-time scores | Fixtures and postponements | Published table used to check the data |
