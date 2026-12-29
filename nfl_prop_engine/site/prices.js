@@ -18,7 +18,9 @@
   const decimal = price => { const [n, d] = String(price).split("/").map(Number); return 1 + n / d; };
   const tooShort = price => decimal(price) < 1.1 - 1e-9;          // one pick under 1/10 cancels the boost on the whole acca
   const total = prices => `${(prices.reduce((t, p) => t * decimal(p), 1) - 1).toFixed(2)}/1`;
-  const slipLink = codes => `https://www.spreadex.com/sports/mobile/homepage?sel=${codes.join(",")}`;
+  // "sportsinapplink" is SpreadEx's marker for a link its phone app opens. Without the app it's
+  // their website, with the same picks on the slip.
+  const slipLink = codes => `https://www.spreadex.com/sports/mobile/sportsinapplink/homepage?sel=${codes.join(",")}`;
   const ukDate = ms => new Date(ms).toLocaleDateString("en-CA", { timeZone: "Europe/London" });
 
   // The bookmaker's game for a pick: same UK day, and both clubs clearly the same, the right way round.
@@ -165,7 +167,7 @@
       }
       const again = el("button", row.children.length ? "btn ghost" : "btn", checked ? "Check prices again" : "Check SpreadEx prices");
       again.onclick = go; row.append(again); box.append(row);
-      if (row.children.length > 1) box.append(el("p", "sub", "This clears anything already on your SpreadEx slip. If the app opens without your picks, press and hold the button and open it in a new tab."));
+      if (row.children.length > 1) box.append(el("p", "sub", "This clears anything already on your SpreadEx slip. If your picks aren't on it, press and hold the button and open it in Chrome instead."));
     }
     cards.push(card); painters.push(paint);
     return paint;
