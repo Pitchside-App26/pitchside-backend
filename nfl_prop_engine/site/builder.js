@@ -289,7 +289,7 @@
       if (!paid) { stake.focus(); return toast("Enter your stake first."); }
       const bet = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), date: data.date, mk: "build", title: "Build a bet", bookie: "SpreadEx",
         stake: parseFloat(stake.value), ret: paid, logged: new Date().toISOString(),
-        legs: list.map(q => ({ key: q.id, fx: `${label(q.game, q.bet)} (${q.game.home} v ${q.game.away})`, lg: q.game.league, pct: `${Math.round(q.chance * 100)}%`, role: "leg" })) };
+        legs: list.map(q => ({ key: q.id, bet: q.bet, home: q.game.home, away: q.game.away, fx: `${label(q.game, q.bet)} (${q.game.home} v ${q.game.away})`, lg: q.game.league, pct: `${Math.round(q.chance * 100)}%`, role: "leg" })) };
       if (!save(key, load(key, []).concat(bet))) return toast("This browser blocked saving.");
       if (root.GoalsBets) root.GoalsBets.show();
       toast(`Logged: SpreadEx ${money(bet.stake)} to return ${money(paid)}. See Results → My bets.`);
