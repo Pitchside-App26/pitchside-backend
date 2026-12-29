@@ -26,7 +26,10 @@ its own address (`#today`, `#build`, `#history`):
   good reaches the odds, it says so. Once one is placed it isn't offered again
   that day.
 - **Build** lists every bet for picking his own, with a bar showing how close the
-  picks are to the odds he wants, and fills the rest if asked.
+  picks are to the odds he wants, and fills the rest if asked. A switch at the top
+  does the same for the Over 1.5 acca: every game, likeliest first, up to
+  SpreadEx's 20. **Fill to 18** takes the report's picks first, then the likeliest
+  others, and skips any shorter than 1/10.
 - **History** has every settled bet by month, with the profit or loss.
 
 A slip (`#acca`, `#over15`) shows the total, the return and each pick's form, with
