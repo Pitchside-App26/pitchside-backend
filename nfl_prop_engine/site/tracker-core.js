@@ -870,11 +870,14 @@
     return g;
   }
 
+  // The bet he's pinned comes first; the rest keep their order.
+  const pinFirst = (results, id) => results.filter(r => r.bet.id === id).concat(results.filter(r => r.bet.id !== id));
+
   const api = { STATS, nameKey, parseScoreboard, parseBoxscore, findPlayer, squadPlayer, parseSquad, statValue, touchdowns,
     evaluateLeg, evaluateBet,
     GOALS_LEAGUES, RELAY_LEAGUES, RELAY_SLUGS, SEARCH_LEAGUES, TWINS, parseRelay, fresher, clubScore, parseSoccerBoard, matchOdds, findMatch, soccerHalves, soccerLegNeedsSummary,
     evaluateSoccerLeg, soccerStats, soccerLegNeedsStats, goalsPageBets,
-    betRows, rowNeed, rowProgress, betCount, betName, betSay, oneMatch, rowName, nameList, groupRows, inPlay, MARKET };
+    betRows, rowNeed, rowProgress, betCount, betName, betSay, oneMatch, rowName, nameList, groupRows, inPlay, pinFirst, MARKET };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.TrackerCore = api;
 })(typeof window !== "undefined" ? window : globalThis);

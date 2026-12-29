@@ -643,3 +643,8 @@ test("a logged pick keeps its price", () => {
   const [bet] = T.goalsPageBets([{ id: "x", date: "2026-12-29", mk: "o15", stake: 5, ret: 80, paid: true, legs: [{ fx: "A v B", lg: "League One", price: 1.125 }, { fx: "C v D", lg: "League One" }] }]);
   assert.deepEqual([bet.legs[0].price, "price" in bet.legs[1], bet.paid], [1.125, false, true]);
 });
+
+test("the pinned bet comes first and the rest keep their order", () => {
+  const results = ["a", "b", "c"].map(id => ({ bet: { id } })), ids = pin => T.pinFirst(results, pin).map(r => r.bet.id).join("");
+  assert.deepEqual([ids("c"), ids("a"), ids(null), ids("settled")], ["cab", "abc", "abc", "abc"]);
+});
