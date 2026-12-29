@@ -149,11 +149,13 @@ def _trial(report) -> str:
     current = {id(r) for r in report["accas"]["o15"]["legs"]}
     shared = sum(id(r) in current for r in t["legs"])
 
-    def li(i, r):
+    def li(i, r, role):
         tag = "" if id(r) in current else "<span class=tag>not in the original</span>"
-        return (f"<li><span class=num>{i}</span><span class=fxn>{escape(_fixture(r))}<small>"
+        chance = pct(r["new"]["pct"], 1) if r.get("new") else "–"
+        return (f"<li data-key='{escape(_key(report, r))}' data-role={role} data-fx='{escape(_fixture(r))}' "
+                f"data-lg='{escape(r['league_name'])}' data-pct='{chance}'><span class=num>{i}</span><span class=fxn>{escape(_fixture(r))}<small>"
                 f"{escape(_short(r['league_name']))} · {escape(r['kickoff'] or '–')}{tag}</small>{_fair(report, r)}</span>"
-                f"<b class=pc>{pct(r['new']['pct'], 1) if r.get('new') else '–'}</b></li>")
+                f"<b class=pc>{chance}</b></li>")
 
     def one_in(legs):
         if not all(r.get("new") for r in legs):
@@ -170,10 +172,13 @@ def _trial(report) -> str:
     if t.get("too_short"):
         out.append("<p class=sub>Left out, probably too short for the boost: "
                    + escape(", ".join(_fixture(r) for r in t["too_short"])) + ".</p>")
-    out.append(f"<ol class=legs>{''.join(li(i + 1, r) for i, r in enumerate(t['legs']))}</ol>")
+    # Its own ticks and swaps (data-slot), apart from the original's.
+    out.append(f"<div class=acca data-mk=o15 data-slot=-new data-date={report['date'].isoformat()} "
+               f"data-title='Over 1.5 accumulator (new ranking)'>"
+               f"<ol class=legs>{''.join(li(i + 1, r, 'leg') for i, r in enumerate(t['legs']))}</ol>")
     if t["reserves"]:
-        out.append(f"<p class=label>Reserves</p><ol class=legs>{''.join(li(i + 1, r) for i, r in enumerate(t['reserves']))}</ol>")
-    return "".join(out) + "</details>"
+        out.append(f"<p class=label>Reserves</p><ol class=legs>{''.join(li(i + 1, r, 'reserve') for i, r in enumerate(t['reserves']))}</ol>")
+    return "".join(out) + "</div></details>"
 
 
 def _acca(report, mk):
@@ -519,7 +524,7 @@ def html(report) -> str:
             f"<meta name=viewport content='width=device-width,initial-scale=1,viewport-fit=cover'>"
             f"<title>Goals {d.strftime('%d %b')}</title><style>{CSS}</style></head><body>{top}"
             f"<main>{''.join(secs)}</main>{nav}{update_button.script()}{APP_JS}"
-            f"{betslip.script(report['config'])}</body></html>")
+            f"{betslip.SHARED}{betslip.script(report['config'])}</body></html>")
 
 
 def _swap(page: str, start: str, end: str, inner: str) -> str:
