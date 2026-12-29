@@ -1,0 +1,305 @@
+{
+ "locked_at": "2026-12-29T12:48+00:00",
+ "o15": {
+  "legs": [
+   [
+    "ENG5",
+    "Forest Green",
+    "Solihull"
+   ],
+   [
+    "ENG5",
+    "Boston Utd",
+    "Harrogate"
+   ],
+   [
+    "ENG5",
+    "Wealdstone",
+    "Eastleigh"
+   ],
+   [
+    "ENG4",
+    "Gillingham",
+    "Barnet"
+   ],
+   [
+    "ENG2",
+    "Southampton",
+    "West Ham"
+   ],
+   [
+    "ENG4",
+    "Accrington",
+    "Rotherham"
+   ],
+   [
+    "ENG1",
+    "Everton",
+    "Man City"
+   ],
+   [
+    "ENG3",
+    "Barnsley",
+    "Burton"
+   ],
+   [
+    "ENG3",
+    "Plymouth",
+    "Milton Keynes Dons"
+   ],
+   [
+    "ENG3",
+    "Cambridge",
+    "Doncaster"
+   ],
+   [
+    "ENG3",
+    "AFC Wimbledon",
+    "Luton"
+   ],
+   [
+    "ENG4",
+    "Crewe",
+    "Tranmere"
+   ],
+   [
+    "ENG2",
+    "Birmingham",
+    "Cardiff"
+   ],
+   [
+    "ENG2",
+    "Norwich",
+    "Charlton"
+   ],
+   [
+    "ENG6N",
+    "South Shields",
+    "Darlington"
+   ],
+   [
+    "ENG3",
+    "Reading",
+    "Peterboro"
+   ],
+   [
+    "ENG3",
+    "Bromley",
+    "Oxford"
+   ],
+   [
+    "ENG3",
+    "Stockport",
+    "Huddersfield"
+   ]
+  ],
+  "reserves": [
+   [
+    "ENG3",
+    "Leyton Orient",
+    "Leicester"
+   ],
+   [
+    "ENG4",
+    "York",
+    "Fleetwood Town"
+   ],
+   [
+    "ENG1",
+    "Tottenham",
+    "Brighton"
+   ],
+   [
+    "ENG3",
+    "Sheffield Weds",
+    "Mansfield"
+   ],
+   [
+    "ENG2",
+    "Derby",
+    "Sheffield United"
+   ],
+   [
+    "ENG2",
+    "Swansea",
+    "QPR"
+   ]
+  ],
+  "below_line": []
+ },
+ "gibh": {
+  "legs": [
+   [
+    "ENG5",
+    "Boston Utd",
+    "Harrogate"
+   ],
+   [
+    "ENG5",
+    "Forest Green",
+    "Solihull"
+   ],
+   [
+    "ENG5",
+    "Wealdstone",
+    "Eastleigh"
+   ],
+   [
+    "ENG2",
+    "Birmingham",
+    "Cardiff"
+   ],
+   [
+    "ENG4",
+    "Gillingham",
+    "Barnet"
+   ],
+   [
+    "ENG2",
+    "Southampton",
+    "West Ham"
+   ]
+  ],
+  "reserves": [
+   [
+    "ENG3",
+    "Plymouth",
+    "Milton Keynes Dons"
+   ],
+   [
+    "ENG3",
+    "AFC Wimbledon",
+    "Luton"
+   ]
+  ],
+  "below_line": []
+ },
+ "o15_new": {
+  "legs": [
+   [
+    "ENG5",
+    "Forest Green",
+    "Solihull"
+   ],
+   [
+    "ENG2",
+    "Middlesbrough",
+    "Bolton"
+   ],
+   [
+    "ENG3",
+    "Leyton Orient",
+    "Leicester"
+   ],
+   [
+    "ENG3",
+    "AFC Wimbledon",
+    "Luton"
+   ],
+   [
+    "ENG4",
+    "Walsall",
+    "Chesterfield"
+   ],
+   [
+    "ENG3",
+    "Barnsley",
+    "Burton"
+   ],
+   [
+    "ENG2",
+    "Southampton",
+    "West Ham"
+   ],
+   [
+    "ENG3",
+    "Reading",
+    "Peterboro"
+   ],
+   [
+    "ENG3",
+    "Sheffield Weds",
+    "Mansfield"
+   ],
+   [
+    "ENG1",
+    "Everton",
+    "Man City"
+   ],
+   [
+    "ENG4",
+    "York",
+    "Fleetwood Town"
+   ],
+   [
+    "ENG4",
+    "Grimsby",
+    "Oldham"
+   ],
+   [
+    "ENG4",
+    "Rochdale",
+    "Salford"
+   ],
+   [
+    "ENG6N",
+    "South Shields",
+    "Darlington"
+   ],
+   [
+    "ENG2",
+    "Norwich",
+    "Charlton"
+   ],
+   [
+    "ENG5",
+    "Wealdstone",
+    "Eastleigh"
+   ],
+   [
+    "ENG2",
+    "Swansea",
+    "QPR"
+   ],
+   [
+    "ENG3",
+    "Plymouth",
+    "Milton Keynes Dons"
+   ]
+  ],
+  "reserves": [
+   [
+    "ENG2",
+    "Watford",
+    "Wolves"
+   ],
+   [
+    "ENG3",
+    "Bromley",
+    "Oxford"
+   ],
+   [
+    "ENG2",
+    "West Brom",
+    "Preston"
+   ],
+   [
+    "ENG5",
+    "Boston Utd",
+    "Harrogate"
+   ],
+   [
+    "ENG4",
+    "Crewe",
+    "Tranmere"
+   ],
+   [
+    "ENG4",
+    "Gillingham",
+    "Barnet"
+   ]
+  ],
+  "below_line": [],
+  "locked_at": "2026-12-29T12:48+00:00"
+ }
+}

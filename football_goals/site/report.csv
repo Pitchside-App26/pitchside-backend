@@ -1,42 +1,86 @@
 market,league,fixture,kickoff,home_pct,away_pct,combined_pct,venue_split_pct,home_games,away_games,flags,accumulator,over_1_5_price,new_ranking_pct,new_ranking_source,new_ranking_pick
-Over 1.5 goals,National League,Sutton v Southend,15:00,82.6,95.8,87.4,87.4,23,24,,leg,,80.0,market,leg
-Over 1.5 goals,National League,Halifax v Scunthorpe,15:00,87.0,90.9,87.2,85.3,23,22,,leg,,86.5,market,leg
-Over 1.5 goals,National League,Woking v Yeovil,15:00,78.3,95.7,86.0,85.1,23,23,,leg,,85.0,market,leg
-Over 1.5 goals,National League South,Braintree Town v Folkestone Invicta,15:00,82.6,95.5,85.6,83.0,23,22,,leg,,80.0,goals,leg
-Over 1.5 goals,National League North,Spennymoor Town v Hebburn Town,15:00,91.3,90.9,85.6,80.8,23,22,,leg,,78.0,goals,reserve
-Over 1.5 goals,National League,Fylde v Gateshead,15:00,90.9,78.3,84.5,83.8,22,23,,leg,,88.4,market,
-Over 1.5 goals,National League,Hornchurch v Boreham Wood,15:00,70.8,95.7,83.7,79.5,24,23,,leg,,82.8,market,leg
-Over 1.5 goals,National League,Carlisle v Hartlepool,15:00,91.3,75.0,83.6,85.9,23,24,,leg,,83.6,market,leg
-Over 1.5 goals,National League,Tamworth v Kidderminster,15:00,91.3,73.9,83.4,83.4,23,23,,leg,,78.4,market,leg
-Over 1.5 goals,National League South,Farnham Town v Dorking Wanderers,15:00,81.8,86.4,82.7,84.4,22,22,,leg,,82.9,goals,leg
-Over 1.5 goals,National League South,Torquay United v Salisbury FC,15:00,86.4,80.0,82.1,82.2,22,20,,leg,,75.4,goals,
-Over 1.5 goals,National League,Altrincham v Barrow,15:00,75.0,85.7,81.9,83.7,24,21,,leg,,80.6,market,leg
-Over 1.5 goals,National League South,Maidenhead United v Walton and Hersham,15:00,73.9,90.9,81.6,79.2,23,22,,leg,,79.2,goals,leg
-Over 1.5 goals,National League South,Chesham United v Slough Town,15:00,86.4,78.3,81.6,82.7,22,23,,leg,,81.6,goals,leg
-Over 1.5 goals,National League South,Hampton & Richmond v Hemel Hempstead,15:00,86.4,78.3,81.6,80.8,22,23,,leg,,77.0,goals,reserve
-Over 1.5 goals,National League South,Dover Athletic v Ebbsfleet United,15:00,75.0,87.0,80.9,82.1,20,23,,leg,,78.8,goals,leg
-Over 1.5 goals,National League North,Buxton v Radcliffe,15:00,82.6,82.6,80.5,79.3,23,23,,leg,,81.9,goals,leg
-Over 1.5 goals,National League South,AFC Totton v Farnborough,15:00,69.6,91.3,80.5,77.3,23,23,,leg,,79.1,goals,leg
-Over 1.5 goals,National League South,Horsham v Tonbridge Angels,15:00,78.3,79.2,79.4,77.3,23,24,,reserve,,77.0,goals,reserve
-Over 1.5 goals,National League North,Hednesford v Chorley,15:00,69.6,91.3,79.2,79.3,23,23,,reserve,,79.5,goals,leg
-Over 1.5 goals,National League North,Merthyr Town v Brackley Town,15:00,82.6,78.3,79.2,83.1,23,23,,reserve,,78.3,goals,leg
-Over 1.5 goals,National League South,Billericay v Chelmsford City,15:00,77.3,78.3,78.9,85.0,22,23,,reserve,,79.2,goals,leg
-Over 1.5 goals,National League,Worthing v Aldershot,15:00,83.3,66.7,78.7,80.3,24,24,,reserve,,87.7,market,
-Over 1.5 goals,National League South,Weston Super Mare v Truro City,15:00,78.3,76.2,78.6,78.7,23,21,,reserve,,78.6,goals,leg
-Over 1.5 goals,National League North,Scarborough Athletic v Worksop Town,15:00,78.3,78.3,77.9,75.4,23,23,,,,78.2,goals,reserve
-Over 1.5 goals,National League North,Bedford Town v King's Lynn Town,15:00,73.9,73.9,75.3,81.2,23,23,,,,77.5,goals,reserve
-Over 1.5 goals,National League North,Morecambe v Marine,15:00,69.6,78.3,75.3,79.3,23,23,,,,77.9,goals,reserve
-Over 1.5 goals,National League North,Spalding United v Harborough Town FC,15:00,73.9,73.9,75.3,75.4,23,23,,,,74.4,goals,
-Over 1.5 goals,National League North,AFC Telford United v Macclesfield FC,15:00,73.9,68.2,73.6,74.9,23,22,,,,76.1,goals,
-Over 1.5 goals,National League South,Dagenham & Redbridge v Maidstone United,15:00,59.1,78.3,73.5,75.3,22,23,,,,72.1,goals,
-Over 1.5 goals,National League North,Southport v Chester FC,15:00,76.2,65.2,73.3,80.5,21,23,,,,75.5,goals,
-Over 1.5 goals,National League North,Oxford City v Hereford FC,15:00,65.2,75.0,73.0,81.2,23,24,,,,73.2,goals,
-Goal in both halves,National League,Woking v Yeovil,15:00,73.9,73.9,69.3,65.5,23,23,,leg,,,,
-Goal in both halves,National League,Worthing v Aldershot,15:00,75.0,58.3,65.9,62.9,24,24,,leg,,,,
-Goal in both halves,National League,Carlisle v Hartlepool,15:00,78.3,54.2,65.6,65.6,23,24,,leg,,,,
-Goal in both halves,National League,Hornchurch v Boreham Wood,15:00,54.2,78.3,65.6,60.5,24,23,,leg,,,,
-Goal in both halves,National League,Sutton v Southend,15:00,52.2,79.2,65.5,67.8,23,24,,leg,,,,
-Goal in both halves,National League,Halifax v Scunthorpe,15:00,56.5,68.2,63.8,66.0,23,22,,leg,,,,
-Goal in both halves,National League,Fylde v Gateshead,15:00,63.6,60.9,63.7,63.7,22,23,,reserve,,,,
-Goal in both halves,National League,Tamworth v Kidderminster,15:00,60.9,52.2,61.0,60.5,23,23,,below_line,,,,
-Goal in both halves,National League,Altrincham v Barrow,15:00,50.0,52.4,58.5,65.2,24,21,,,,,,
+Over 1.5 goals,National League,Forest Green v Solihull,19:00,95.2,91.7,90.0,89.6,21,24,,leg,,86.4,market,leg
+Over 1.5 goals,National League,Boston Utd v Harrogate,19:45,79.2,91.3,85.1,80.3,24,23,,leg,,79.2,market,reserve
+Over 1.5 goals,National League,Wealdstone v Eastleigh,19:45,87.5,79.2,84.0,85.6,24,24,,leg,,81.6,market,leg
+Over 1.5 goals,League Two,Gillingham v Barnet,19:45,81.0,90.0,81.8,77.7,21,20,,leg,,78.1,market,reserve
+Over 1.5 goals,Championship,Southampton v West Ham,20:15,82.6,87.0,81.8,79.1,23,23,,leg,,83.5,market,leg
+Over 1.5 goals,League Two,Accrington v Rotherham,19:45,90.5,80.0,81.7,76.1,21,20,,leg,,74.9,market,
+Over 1.5 goals,Premier League,Everton v Man City,20:15,82.4,82.4,81.5,83.0,17,17,,leg,,83.2,market,leg
+Over 1.5 goals,League One,Barnsley v Burton,19:45,85.7,81.0,81.4,79.2,21,21,,leg,,83.5,market,leg
+Over 1.5 goals,League One,Plymouth v Milton Keynes Dons,19:45,85.7,81.0,81.4,79.2,21,21,,leg,,80.9,market,leg
+Over 1.5 goals,League One,AFC Wimbledon v Luton,19:45,70.0,95.0,80.9,74.4,20,20,,leg,,84.4,market,leg
+Over 1.5 goals,League One,Cambridge v Doncaster,19:45,90.0,75.0,80.9,79.2,20,20,,leg,,73.3,market,
+Over 1.5 goals,League Two,Crewe v Tranmere,19:45,81.0,85.7,80.6,78.1,21,21,,leg,,78.6,market,reserve
+Over 1.5 goals,Championship,Norwich v Charlton,19:45,87.0,78.3,80.5,81.1,23,23,,leg,,81.6,market,leg
+Over 1.5 goals,Championship,Birmingham v Cardiff,20:00,78.3,87.0,80.5,84.9,23,23,,leg,,89.5,market,
+Over 1.5 goals,National League North,South Shields v Darlington,19:45,77.3,87.0,80.2,80.7,22,23,,leg,,82.2,goals,leg
+Over 1.5 goals,League One,Reading v Peterboro,20:00,76.2,85.7,80.0,81.2,21,21,,leg,,83.3,market,leg
+Over 1.5 goals,League One,Bromley v Oxford,19:45,80.0,81.0,79.7,80.9,20,21,,leg,,79.7,market,reserve
+Over 1.5 goals,League One,Stockport v Huddersfield,19:45,81.0,80.0,79.7,80.9,21,20,,leg,,76.3,market,
+Over 1.5 goals,League One,Leyton Orient v Leicester,19:45,75.0,85.0,79.4,79.2,20,20,,reserve,,85.5,market,leg
+Over 1.5 goals,League Two,York v Fleetwood Town,19:45,90.5,71.4,79.2,76.1,21,21,,reserve,,82.5,market,leg
+Over 1.5 goals,Premier League,Tottenham v Brighton,19:30,76.5,76.5,78.4,77.5,17,17,,reserve,,77.9,market,
+Over 1.5 goals,League One,Sheffield Weds v Mansfield,19:45,81.0,75.0,78.3,74.7,21,20,,reserve,,83.3,market,leg
+Over 1.5 goals,Championship,Derby v Sheffield United,19:45,82.6,73.9,77.8,77.2,23,23,,reserve,,72.4,market,
+Over 1.5 goals,Championship,Swansea v QPR,19:45,82.6,73.9,77.8,75.3,23,23,,reserve,,81.2,market,leg
+Over 1.5 goals,Championship,Wrexham v Blackburn,18:00,78.3,78.3,77.8,79.1,23,23,,,,71.6,market,
+Over 1.5 goals,Championship,Burnley v Lincoln,19:45,91.3,65.2,77.8,77.2,23,23,,,,74.9,market,
+Over 1.5 goals,League Two,Colchester v Crawley Town,19:45,76.2,80.0,77.5,75.6,21,20,,,,76.1,market,
+Over 1.5 goals,League Two,Walsall v Chesterfield,19:45,80.0,76.2,77.5,77.6,20,21,,,,84.0,market,leg
+Over 1.5 goals,Premier League,Hull v Leeds,19:30,76.5,70.6,76.8,79.5,17,17,,,,71.9,market,
+Over 1.5 goals,Championship,Middlesbrough v Bolton,19:45,78.3,73.9,76.5,77.2,23,23,,,,86.3,market,leg
+Over 1.5 goals,League Two,Grimsby v Oldham,19:45,76.2,76.2,76.4,78.1,21,21,,,,82.5,market,leg
+Over 1.5 goals,League Two,Newport County v Shrewsbury,19:45,71.4,81.0,76.4,82.1,21,21,,,,72.2,market,
+Over 1.5 goals,Championship,West Brom v Preston,19:45,69.6,78.3,75.2,79.1,23,23,,,,79.5,market,reserve
+Over 1.5 goals,League One,Wigan v Notts County,19:45,71.4,73.7,75.2,76.8,21,19,,,,71.8,market,
+Over 1.5 goals,League Two,Port Vale v Bristol Rvs,19:45,76.2,71.4,75.1,72.1,21,21,,,,71.9,market,
+Over 1.5 goals,League Two,Rochdale v Salford,19:45,76.2,71.4,75.1,78.1,21,21,,,,82.3,market,leg
+Over 1.5 goals,League Two,Northampton v Cheltenham,19:45,61.9,85.7,75.1,70.1,21,21,,,,74.8,market,
+Over 1.5 goals,Championship,Bristol City v Stoke,19:45,73.9,69.6,73.9,75.3,23,23,,,,71.4,market,
+Over 1.5 goals,Championship,Watford v Wolves,19:45,69.6,73.9,73.9,73.4,23,23,,,,80.8,market,reserve
+Over 1.5 goals,League One,Blackpool v Bradford,19:45,80.0,60.0,73.7,72.4,20,20,,,,76.4,market,
+Over 1.5 goals,League One,Wycombe v Stevenage,19:45,85.0,52.6,73.2,74.2,20,19,,,,74.8,market,
+Over 1.5 goals,Championship,Millwall v Portsmouth,19:45,78.3,60.9,72.6,67.6,23,23,,,,71.6,market,
+Over 1.5 goals,League Two,Swindon v Exeter,19:45,66.7,47.6,65.3,72.1,21,21,,,,71.5,market,
+Goal in both halves,National League,Boston Utd v Harrogate,19:45,75.0,73.9,69.8,65.4,24,23,,leg,,,,
+Goal in both halves,National League,Forest Green v Solihull,19:00,61.9,75.0,67.0,66.8,21,24,,leg,,,,
+Goal in both halves,National League,Wealdstone v Eastleigh,19:45,70.8,62.5,66.1,70.5,24,24,,leg,,,,
+Goal in both halves,Championship,Birmingham v Cardiff,20:00,69.6,73.9,65.5,66.5,23,23,,leg,,,,
+Goal in both halves,League Two,Gillingham v Barnet,19:45,57.1,85.0,64.2,57.2,21,20,,leg,,,,
+Goal in both halves,Championship,Southampton v West Ham,20:15,65.2,69.6,63.4,59.6,23,23,,leg,,,,
+Goal in both halves,League One,Plymouth v Milton Keynes Dons,19:45,76.2,61.9,63.4,59.0,21,21,,reserve,,,,
+Goal in both halves,League One,AFC Wimbledon v Luton,19:45,60.0,75.0,62.6,58.3,20,20,,reserve,,,,
+Goal in both halves,Championship,Burnley v Lincoln,19:45,73.9,56.5,62.4,62.3,23,23,,,,,,
+Goal in both halves,Championship,Derby v Sheffield United,19:45,69.6,56.5,61.3,59.6,23,23,,,,,,
+Goal in both halves,Championship,Middlesbrough v Bolton,19:45,60.9,65.2,61.3,63.7,23,23,,,,,,
+Goal in both halves,Championship,Swansea v QPR,19:45,73.9,52.2,61.3,55.4,23,23,,,,,,
+Goal in both halves,League One,Reading v Peterboro,20:00,52.4,76.2,61.2,61.9,21,21,,,,,,
+Goal in both halves,League Two,Accrington v Rotherham,19:45,61.9,65.0,60.9,59.1,21,20,,,,,,
+Goal in both halves,League Two,Colchester v Crawley Town,19:45,61.9,65.0,60.9,57.2,21,20,,,,,,
+Goal in both halves,League Two,Walsall v Chesterfield,19:45,60.0,66.7,60.9,62.9,20,21,,,,,,
+Goal in both halves,League One,Bromley v Oxford,19:45,65.0,61.9,60.8,59.9,20,21,,,,,,
+Goal in both halves,League One,Wigan v Notts County,19:45,66.7,57.9,60.3,59.8,21,19,,,,,,
+Goal in both halves,League Two,Grimsby v Oldham,19:45,57.1,66.7,60.2,60.6,21,21,,,,,,
+Goal in both halves,League Two,Rochdale v Salford,19:45,71.4,52.4,60.2,62.0,21,21,,,,,,
+Goal in both halves,League One,Barnsley v Burton,19:45,66.7,57.1,60.1,57.6,21,21,,,,,,
+Goal in both halves,League One,Leyton Orient v Leicester,19:45,65.0,55.0,59.2,60.4,20,20,,,,,,
+Goal in both halves,League Two,Crewe v Tranmere,19:45,66.7,52.4,59.1,57.7,21,21,,,,,,
+Goal in both halves,Championship,Wrexham v Blackburn,18:00,47.8,65.2,58.2,58.2,23,23,,,,,,
+Goal in both halves,Championship,Norwich v Charlton,19:45,65.2,47.8,58.2,55.4,23,23,,,,,,
+Goal in both halves,Premier League,Everton v Man City,20:15,52.9,64.7,57.8,55.3,17,17,,,,,,
+Goal in both halves,Championship,Millwall v Portsmouth,19:45,60.9,47.8,57.2,54.0,23,23,,,,,,
+Goal in both halves,Championship,Bristol City v Stoke,19:45,56.5,52.2,57.2,62.3,23,23,,,,,,
+Goal in both halves,League One,Cambridge v Doncaster,19:45,65.0,45.0,57.0,57.6,20,20,,,,,,
+Goal in both halves,League Two,Newport County v Shrewsbury,19:45,52.4,57.1,57.0,62.0,21,21,,,,,,
+Goal in both halves,League Two,Northampton v Cheltenham,19:45,42.9,66.7,57.0,54.9,21,21,,,,,,
+Goal in both halves,League Two,Port Vale v Bristol Rvs,19:45,52.4,57.1,57.0,53.4,21,21,,,,,,
+Goal in both halves,League Two,York v Fleetwood Town,19:45,57.1,52.4,57.0,59.1,21,21,,,,,,
+Goal in both halves,League One,Stockport v Huddersfield,19:45,47.6,60.0,56.4,61.3,21,20,,,,,,
+Goal in both halves,Championship,Watford v Wolves,19:45,52.2,52.2,56.1,56.8,23,23,,,,,,
+Goal in both halves,League One,Sheffield Weds v Mansfield,19:45,42.9,60.0,55.3,57.0,21,20,,,,,,
+Goal in both halves,Championship,West Brom v Preston,19:45,34.8,65.2,55.1,62.3,23,23,,,,,,
+Goal in both halves,Premier League,Tottenham v Brighton,19:30,52.9,47.1,54.2,55.2,17,17,,,,,,
+Goal in both halves,League One,Wycombe v Stevenage,19:45,70.0,26.3,54.2,54.9,20,19,,,,,,
+Goal in both halves,Premier League,Hull v Leeds,19:30,47.1,47.1,53.0,50.8,17,17,,,,,,
+Goal in both halves,League One,Blackpool v Bradford,19:45,60.0,30.0,52.6,55.5,20,20,,,,,,
+Goal in both halves,League Two,Swindon v Exeter,19:45,52.4,33.3,51.5,57.7,21,21,,,,,,
