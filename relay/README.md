@@ -60,6 +60,16 @@ copy. It only ever sends to the browsers' own push services. Pasting
 `lower-leagues-worker.js` by hand no longer works on its own because of this
 second file: deploy from GitHub. Tests: `node --test relay/tests/alerts.test.mjs`.
 
+## SpreadEx prices
+
+`spreadex.js` is behind **Check SpreadEx prices** on the goals page
+(`POST ?prices=1`). It reads the public pages of SpreadEx's mobile site for the
+over 1.5 price of each pick and the code that puts it on a slip. It never logs
+in, sets a stake or places a bet. Prices go only to someone with the passcode
+below, and are kept for 30 seconds. `GET ?prices=1` says whether SpreadEx is
+answering and which leagues it has, without any prices. If SpreadEx changes its
+site, this is what stops working; the rest of the page carries on.
+
 ## Bet slips
 
 `uploads.js` is behind **Add bet** on My bets. It passes the screenshots to

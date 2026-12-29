@@ -39,12 +39,12 @@ accumulator:                    # the Over 1.5 accumulator
   # best fixtures just under it, marked "below the line". false = never.
   fill_reserves_below_line: true
   # Shown on the accumulator card. Leave as "" to hide it.
-  note: "SpreadEx acca boost: every leg must be priced above 1/10. Swap any leg priced 1/10 or shorter for the next reserve, top of the list first."
+  note: "SpreadEx acca boost: one leg shorter than 1/10 cancels it for the whole acca. Check SpreadEx prices below finds any and swaps them for the next reserve."
 
 ranking_trial:                  # the new Over 1.5 ranking, shown beside the original (see README)
   enabled: true
   # Leave out games rated this high or higher: SpreadEx usually pays about 96% of the fair price,
-  # which makes these 1/10 or shorter, too short for the boost.
+  # which makes these shorter than 1/10, too short for the boost.
   max_pct: 87
   # Each leg shows the price below which it's too short: this % of the fair price.
   # 9 in 10 of the market-rated legs placed up to 19 Dec 2026 paid more than 94%.

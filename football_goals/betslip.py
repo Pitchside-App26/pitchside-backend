@@ -1,8 +1,10 @@
-"""The bet slip on each accumulator card (all in the browser, nothing sent anywhere):
+"""The bet slip on each accumulator card (kept in the browser; bets are never sent anywhere):
 
 - tap a leg's circle to tick it once it's on the bookmaker's slip;
 - ✕ "can't get this" crosses a leg out and brings in the next reserve;
 - + adds any reserve as an extra leg (e.g. playing an 8-fold from a 6-fold);
+- Check SpreadEx prices shows the price beside each pick and opens SpreadEx with
+  the picks on the slip (nfl_prop_engine/site/prices.js; needs the passcode);
 - Log bet saves bookmaker, stake and the return shown on the slip, with the
   exact legs, under "My bets" in Results;
 - Info has Back up / Restore, since everything lives in this phone's browser.
@@ -38,6 +40,9 @@ CSS = """
 .logf input,.logf select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);
  color:var(--ink);font:inherit;margin-top:3px}
 .logf .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fxn small.bk{color:var(--ink);font-weight:600}.fxn small.bk.bad,.sub.bad{color:var(--bad)}
+.books{margin-top:8px}.books .note .btn{margin-top:8px}.books a.btn{text-decoration:none;display:inline-block}
+.books input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink);font:inherit}
 .bet .legs-list{margin:.4rem 0 0;padding-left:1.1rem;font-size:.85rem}
 .bet .meta{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 """
@@ -60,6 +65,8 @@ BACKUP_CARD = """
  <p class=sub id=bets-backup-msg style='margin-bottom:0'></p>
 </div>"""
 
+SHARED = "<script src='../tracker-core.js'></script><script src='../prices.js'></script>"   # published at the site's root
+
 SCRIPT_TEMPLATE = """<script>
 (function(){
   var CFG=__CFG__, BETS='goals-bets-v1';
@@ -73,7 +80,7 @@ SCRIPT_TEMPLATE = """<script>
   document.documentElement.classList.add('js-slip');
 
   [].forEach.call(document.querySelectorAll('.acca[data-mk]'),function(card){
-    var mk=card.dataset.mk, date=card.dataset.date, sk='goals-slip-'+date+'-'+mk;
+    var mk=card.dataset.mk, date=card.dataset.date, sk='goals-slip-'+date+'-'+mk+(card.dataset.slot||'');
     var st=load(sk,{ticked:[],out:[],added:[]});
     var legs=[].slice.call(card.querySelectorAll('li[data-role=leg]'));
     var res=[].slice.call(card.querySelectorAll('li[data-role=reserve],li[data-role=below]'));
@@ -102,6 +109,19 @@ SCRIPT_TEMPLATE = """<script>
     line.appendChild(count);line.appendChild(sub);bar.appendChild(line);
     var btns=el('div','row');btns.appendChild(logb);btns.appendChild(reset);bar.appendChild(btns);
     var form=el('div','logf');bar.appendChild(form);card.appendChild(bar);
+    // Prices and "Open in SpreadEx" (prices.js, loaded before this; without it the slip works as before).
+    var books=el('div','books'), paintBooks=null;
+    function pick(li){var k=li.dataset.key, p=k.split('|');return {key:k,date:p[0],home:p[1],away:p[2],league:li.dataset.lg,
+      fx:li.dataset.fx,li:li,reserve:li.dataset.role!=='leg',ticked:has(st.ticked,k)}}
+    if(mk==='o15'&&window.GoalsPrices&&window.TrackerCore){
+      bar.insertBefore(books,btns);
+      paintBooks=GoalsPrices.attach(books,{
+        slip:function(){return slip().map(pick)},
+        all:function(){return legs.concat(res).map(pick)},
+        out:function(k){drop(st.ticked,k);if(has(st.added,k))drop(st.added,k);else if(!has(st.out,k))st.out.push(k)},
+        swapIn:function(k,t){if(!has(st.added,k))st.added.push(k);if(t&&!has(st.ticked,k))st.ticked.push(k)},
+        repaint:keep});
+    }
     reset.onclick=function(){if(confirm('Clear the ticks and swaps on this slip?')){st={ticked:[],out:[],added:[]};keep()}};
     logb.onclick=function(){form.classList.toggle('open');if(form.classList.contains('open'))buildForm()};
     function paint(){
@@ -117,6 +137,7 @@ SCRIPT_TEMPLATE = """<script>
       sub.textContent=(swaps?swaps+' swapped':'')+(swaps&&extra>0?' · ':'')+(extra>0?'+'+extra+' extra':'')+(extra<0?(swaps?' · ':'')+(-extra)+' fewer':'');
       var logged=bets().filter(function(b){return b.date===date&&b.mk===mk});
       logb.textContent=logged.length?'Log another bet':'Log bet';
+      if(paintBooks)paintBooks();
     }
     function buildForm(){
       form.textContent='';

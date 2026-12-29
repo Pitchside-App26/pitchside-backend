@@ -15,7 +15,8 @@
 // whenever it changes on main; no pasting needed.
 
 import { Alerts } from "./alerts.js";
-import { Uploads, uploads } from "./uploads.js";
+import { Uploads, uploads, passcode } from "./uploads.js";
+import { prices } from "./spreadex.js";
 export { Alerts, Uploads };
 
 const ALLOWED_ORIGIN = "https://pitchside-app26.github.io";
@@ -118,6 +119,14 @@ export default {
     if (query.has("uploads") || (query.has("read") && request.method === "POST")) {
       if (request.method === "POST" && origin !== ALLOWED_ORIGIN) return respond({ error: "not from the tracker" }, 403, origin);
       return uploads(request, env, ctx, origin === ALLOWED_ORIGIN ? { "access-control-allow-origin": ALLOWED_ORIGIN, "vary": "Origin" } : {});
+    }
+    // ?prices: SpreadEx's over 1.5 prices for the goals page (spreadex.js). Never cached by the browser.
+    if (query.has("prices")) {
+      if (request.method === "POST" && origin !== ALLOWED_ORIGIN) return respond({ error: "not from the tracker" }, 403, origin);
+      return prices(request, ctx, (body, status = 200) => respond(body, status, origin, "no-store"), async () => {
+        const answer = await passcode(env, request);
+        return answer.ok ? null : respond(await answer.json(), answer.status, origin, "no-store");
+      });
     }
     if (request.method !== "GET") return respond({ error: "GET only" }, 405, origin);
 

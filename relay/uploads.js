@@ -133,6 +133,11 @@ const askObject = (env, ask, request) => env.UPLOADS.get(env.UPLOADS.idFromName(
   body: JSON.stringify({ ask, pass: (request.headers.get("authorization") || "").replace(/^Bearer /, ""), from: request.headers.get("cf-connecting-ip") || "?" }),
 });
 
+// The passcode alone, for anything else that is only for Dan (spreadex.js).
+export const passcode = async (env, request) =>
+  !env.UPLOADS || missing(env).includes("passcode") ? say({ error: "The passcode isn't set up yet.", why: "setup" }, 503)
+    : askObject(env, { do: "check" }, request);
+
 // Wraps the phone's messages in the reader's own settings and sends them to
 // Claude without unpacking them: the free plan allows 10 ms of work per
 // request, and just parsing 20 MB of screenshots takes several times that.

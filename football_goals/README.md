@@ -178,9 +178,17 @@ team's raw record.
 - with enough fixtures, they build a fold plus reserves; otherwise they say how many qualified and list them;
 - reserves are in order, so swap in the top one first. If too few reach the minimum, the list is topped up with the best fixtures just under it, each marked "below 77%".
 
-The Over 1.5 card also shows the SpreadEx boost rule: every leg must be
-priced above 1/10. The report can't check SpreadEx's prices, so if a leg is
-1/10 or shorter, swap it for the next reserve.
+The Over 1.5 card also shows the SpreadEx boost rule: one leg shorter than
+1/10 cancels the boost for the whole acca.
+
+**Check SpreadEx prices** (under both Over 1.5 rankings) shows SpreadEx's price
+beside each leg, offers to swap out any that would cancel the boost, and gives
+an **Open in SpreadEx** button. That loads the ticked legs, or all of them if none
+are ticked, onto a SpreadEx slip; the stake and placing the bet are done there.
+It needs the My bets passcode, because SpreadEx's terms don't allow its prices to
+be published: they are fetched through the relay when asked for and are never in
+this repo or on the public page. The page part is
+`nfl_prop_engine/site/prices.js`, the relay part `relay/spreadex.js`.
 
 The two folds are different sizes:
 - **Over 1.5:** 16–18 legs at 77%+.
@@ -202,8 +210,8 @@ On 230 past Saturdays, the top 18 landed 80% of the time, against 77% for the
 original ranking (`python -m football_goals.backtest`). North and South aren't in that data.
 
 It picks as many legs as the original, from the same games. Games at 87% or
-more are left out and named: SpreadEx would probably price them at 1/10 or
-shorter. Its picks lock once most prices are in. The original picks,
+more are left out and named: SpreadEx would probably price them shorter
+than 1/10. Its picks lock once most prices are in. The original picks,
 their lock and the GIBH card are unaffected. The settings are under
 `ranking_trial` in `config.yaml`; `enabled: false` hides it.
 
