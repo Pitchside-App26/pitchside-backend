@@ -14,17 +14,45 @@ lines for the early and late games from The Odds API, build the fun slips,
 publish the page, and log everything to SQLite so Tuesday's grading can
 check it. The projection and ranking still run and are logged, for interest.
 
-## My bets: the live bet tracker (site/tracker.html)
+## The app: build, place and follow bets (site/tracker.html)
 
-Dan's one bookmark for bets: a page that follows placed bets in real time,
-one card per bet. Each card counts the legs that have landed (or are on
-course, for wins and unders, which are only safe at full time), says what
-is still needed, and lists the legs. Up to 12 legs, each keeps its place from
-the slip and is ticked (or crossed) as it settles; in a longer acca the ones
-that need something come first and landed legs fold into one line. Matches yet
-to kick off are grouped by time; settled bets shrink to one line under "Finished".
-**Add bet** has the ways in: upload a slip (NFL or football, any
-bookmaker), the goals report and the NFL fun slips.
+Dan's one place for bets, on his home screen as "My bets". Three tabs, each with
+its own address (`#today`, `#build`, `#history`):
+
+- **Today** has the bets that are on, one card each, then accas already built for
+  today's games, then what finished today or yesterday. The first ready-made one is
+  the likeliest six that pay 20/1 or more (**Change** sets the picks, odds, kick-off
+  and bets it can use); the other is the goals report's Over 1.5 acca. If nothing
+  good reaches the odds, it says so. Once one is placed it isn't offered again
+  that day.
+- **Build** lists every bet for picking his own, with a bar showing how close the
+  picks are to the odds he wants, and fills the rest if asked.
+- **History** has every settled bet by month, with the profit or loss.
+
+A slip (`#acca`, `#over15`) shows the total, the return and each pick's form, with
+swap and remove. **Open in SpreadEx** loads the picks there; Dan sets the stake and
+places it. Back in the app, "Is it on?" saves it with the stake and return, and it's
+followed from then on with no screenshot.
+
+- `site/acca.js` is Today's ready-made accas, Build and the slips; `site/builder.js`
+  chooses the bets; `site/prices.js` gets SpreadEx's prices (passcode only, never
+  published). The games and form are in `goals/today.json`, written by the goals
+  report. How bets are chosen: `football_goals/README.md`, "Building accas".
+- Prices are checked by themselves once a day, on the first look at Today, and again
+  when a slip is opened.
+- `site/history.js` writes each result down on the phone when it settles
+  (`bet-results-v1`), as bets drop out of `bets.json` after 10 days. Older ones are
+  looked up once; if their scores have gone, Dan marks them won or lost.
+- Picks, prices, stakes and results are on that phone only: clearing Chrome's data
+  loses them.
+
+Each bet's card counts the legs that have landed (or are on course, for wins and
+unders, which are only safe at full time), says what is still needed, and lists the
+legs. Up to 12 legs, each keeps its place from the slip and is ticked (or crossed) as
+it settles; in a longer acca the ones that need something come first and landed legs
+fold into one line. Matches yet to kick off are grouped by time.
+**Add bet** is for bets placed elsewhere: upload a slip (NFL or football, any
+bookmaker). The goals report and the NFL slips are linked at the foot of Today.
 Live data comes from ESPN's public JSON and LiveScore through the relay
 (`relay/README.md`), every 30 seconds while a game is on. If the feeds
 can't be reached the page says so and shows when its scores are from.
@@ -58,8 +86,8 @@ can't be reached the page says so and shows when its scores are from.
   re-confirmed slip replaces its earlier version; bets drop off 10 days
   after their last game. The slip reader also handles moneylines, game
   totals, milestones ("60+ yards" = over 59.5) and any bookmaker.
-- **Football (since 16 Nov):** accas logged under "My bets" on the goals
-  page (`/goals/`) show up on the tracker automatically. Both pages are on
+- **Football (since 16 Nov):** accas placed from the app, or logged on the goals
+  page (`/goals/`), are followed automatically. Both pages are on
   the same site, so the tracker reads them from the phone's own storage:
   they never go into the public repo. Over 1.5 legs follow the match goals;
   goal-in-both-halves legs read the half scores from ESPN's match summary.
@@ -92,7 +120,8 @@ can't be reached the page says so and shows when its scores are from.
   results log, or the slip reading posted on the issue (the stake x odds vs
   returns check still runs, without naming amounts). The upload form asks
   him to cover them on the screenshot. On My bets he can add a stake per bet
-  ("Add stake"), saved in that browser only (`my-stakes-v1`).
+  ("Add stake"), saved in that browser only (`my-stakes-v1`; accas built in the
+  app carry theirs in `goals-bets-v1`).
 - **Football leg prices:** each confirmed football leg's price goes to
   `football_goals/data/placed_legs.csv` (`price_log.py`; no stakes), so the
   goals report can test prices against its ratings. A re-confirm replaces

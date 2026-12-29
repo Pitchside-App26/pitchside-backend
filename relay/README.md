@@ -62,8 +62,8 @@ second file: deploy from GitHub. Tests: `node --test relay/tests/alerts.test.mjs
 
 ## SpreadEx prices
 
-`spreadex.js` is behind **Check SpreadEx prices** and the **Build a bet** tab on
-the goals page (`POST ?prices=1`). It reads the public pages of SpreadEx's mobile
+`spreadex.js` is behind the app's accas and **Check SpreadEx prices** on the
+goals page (`POST ?prices=1`). It reads the public pages of SpreadEx's mobile
 site for the prices of each game's bets (over 1.5; wins, goals, both teams to
 score and corners) and the codes that put them on a slip. It never logs
 in, sets a stake or places a bet. Prices go only to someone with the passcode

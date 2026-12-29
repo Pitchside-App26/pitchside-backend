@@ -34,7 +34,8 @@
   h1, h2, p, ul, ol { margin: 0; padding: 0; }
   ul, ol { list-style: none; }
   :focus-visible { outline: 2px solid var(--need-fill); outline-offset: 2px; border-radius: 6px; }
-  .wrap { max-width: 560px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) 12px calc(32px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 560px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) 12px calc(96px + env(safe-area-inset-bottom)); }
+  body:has(#bar:not([hidden])) .wrap { padding-bottom: calc(172px + env(safe-area-inset-bottom)); }
 
   header { display: flex; align-items: center; gap: 8px; margin: 0 4px 14px; }
   h1 { font-size: 1.44rem; font-weight: 750; font-stretch: 112%; letter-spacing: -0.01em; white-space: nowrap; }
@@ -211,6 +212,81 @@
     background: var(--bg); border: 1.5px solid var(--off); border-radius: 12px; }
   .fields label { min-width: 0; }
 
+  /* The tabs, and the bar above them */
+  .foot-fixed { position: fixed; inset: auto 0 0; z-index: 5; background: var(--panel); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  .foot-fixed > * { max-width: 560px; margin: 0 auto; }
+  .tabs { display: flex; padding: 4px 8px 6px; }
+  .tabs a { flex: 1; min-height: 50px; text-align: center; text-decoration: none; color: var(--sub); font-size: 0.8125rem; font-weight: 600; }
+  .tabs svg { display: block; margin: 4px auto 2px; }
+  .tabs [aria-current="page"] { color: var(--text); font-weight: 750; }
+  #bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  #bar > div { flex: 1; min-width: 0; }
+  #bar b { display: block; font-weight: 700; }
+  #bar span { display: block; color: var(--sub); font-size: 0.8125rem; }
+  #bar .go { flex: none; width: auto; padding: 13px 16px; }
+  #bar .go.two { padding: 13px 12px; }
+  .meter { display: block; height: 6px; border-radius: 3px; background: var(--off); margin: 5px 0; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--need-fill); }
+  .meter .full { background: var(--won-fill); }
+
+  /* Accas (acca.js) and History */
+  .card { background: var(--panel); border-radius: 20px; margin-bottom: 12px; overflow: hidden; }
+  .pad { padding: 16px; }
+  .card .go { margin-top: 14px; }
+  .card .icon { background: var(--bg); border-radius: 12px; }
+  .go.two { background: var(--bg); color: var(--text); }
+  .go.alt { background: var(--panel); }
+  .btns { display: flex; gap: 8px; margin-top: 14px; }
+  .btns .go { margin: 0; flex: 1 1 auto; width: auto; padding: 14px 12px; }
+  #slip > .btns { margin: 0 0 12px; }
+  .pick .icon { width: 40px; }
+  .text { font-weight: 650; font-size: 0.875rem; flex: none; margin: -11px -8px; padding: 11px 8px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--off); }
+  .mini { margin-top: 2px; }
+  .mini li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-weight: 550; }
+  .mini small { display: block; color: var(--sub); font-size: 0.8125rem; font-weight: 400; }
+  .mini b { font-weight: 700; }
+  .card > .money, .card .names .money { margin: 0; padding: 0; }
+  .pick { display: flex; align-items: center; gap: 6px; padding: 10px 14px 10px 16px; border-top: 1px solid var(--line); }
+  .pick:first-child { border-top: 0; }
+  .pick > div:first-child { flex: 1; min-width: 0; }
+  .pick > div > b { display: block; font-weight: 650; }
+  .pick span { display: block; color: var(--sub); font-size: 0.8125rem; }
+  .pick .bad, p.bad { color: var(--lost); font-weight: 600; }
+  .price { text-align: right; flex: none; }
+  .odd { flex: none; min-width: 64px; min-height: 46px; padding: 0 8px; border-radius: 12px; background: var(--bg); text-align: center; line-height: 1.2; }
+  .odd b { display: block; font-weight: 750; }
+  .odd[aria-pressed="true"] { background: var(--won-fill); }
+  .odd[aria-pressed="true"], .odd[aria-pressed="true"] span { color: #04120b; }
+  .chips { display: flex; gap: 6px; overflow-x: auto; margin: 0 -12px; padding: 2px 12px 12px; scrollbar-width: none; }
+  .chips button, .chips label span { flex: none; display: block; min-height: 44px; padding: 11px 15px; border-radius: 99px; background: var(--panel); font-weight: 600; font-size: 0.875rem; white-space: nowrap; }
+  .chips [aria-pressed="true"], .chips :checked + span { background: var(--text); color: var(--bg); }
+  fieldset.chips { border: 0; margin: 0; padding: 4px 0 14px; flex-wrap: wrap; }
+  fieldset.chips legend { font-size: 0.8125rem; color: var(--sub); font-weight: 600; padding: 0 0 6px; }
+  fieldset.chips span { background: var(--bg); }
+  fieldset.chips input { position: absolute; opacity: 0; }
+  fieldset.chips :focus-visible + span { outline: 2px solid var(--need-fill); outline-offset: 2px; }
+  .lead { margin: 0 4px 10px; }
+  .month .hero { flex-wrap: wrap; row-gap: 14px; }
+  .month .big { font-size: 3.2rem; }
+  .month .strip + .sub { margin-top: 10px; }
+  .staking { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; font-weight: 600; }
+  .staking input, .ask input { font: inherit; font-size: 1.125rem; font-weight: 650; color: var(--text); background: var(--bg); border: 1.5px solid var(--off); border-radius: 12px; padding: 10px 12px; }
+  .staking input { width: 88px; }
+  .staking span { margin-left: auto; color: var(--sub); }
+  .staking span b { color: var(--text); font-size: 1.125rem; }
+  .ask { display: flex; gap: 8px; margin-top: 10px; }
+  .ask input { flex: 1; min-width: 0; }
+  .ask .go { width: auto; margin: 0; }
+  p.doubt { font-size: 0.875rem; padding: 10px 14px; margin: 0; }
+  .label:has(+ div:empty), #bets:empty + .label { display: none; }
+  .rows a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 16px; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
+  .rows a:first-child { border-top: 0; }
+  .rows b { font-weight: 650; display: block; }
+  .rows svg { flex: none; color: var(--sub); }
+  .past .foot { flex-wrap: wrap; align-items: center; gap: 8px; }
+  .past .foot .text { margin: 0; padding: 8px 0; }
+  .toast { position: fixed; z-index: 9; left: 12px; right: 12px; bottom: calc(150px + env(safe-area-inset-bottom)); max-width: 536px; margin: 0 auto; background: var(--text); color: var(--bg); border-radius: 14px; padding: 12px 16px; font-size: 0.875rem; font-weight: 600; }
+
   @media (prefers-reduced-motion: no-preference) {
     .new { animation: arrive 1.4s ease-out; }
     @keyframes arrive { 0%, 35% { background: var(--need-fill); color: #131c31; } }
@@ -227,20 +303,69 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="title"><h1>My bets</h1>
+    <div class="title"><h1 id="title">Today</h1>
       <div class="fresh" id="fresh"><i></i><span id="fresh-text">Loading</span></div></div>
     <button class="icon" id="bell" type="button" data-open="alerts" aria-label="Alerts" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6M10 20h4"/></svg></button>
     <button class="icon" id="refresh" type="button" aria-label="Refresh"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button>
-    <button class="add" type="button" data-open="add">Add bet</button>
+    <button class="add" id="add-button" type="button" data-open="add">Add bet</button>
   </header>
   <div id="warn" role="status"></div>
-  <main id="bets"></main>
+  <main>
+    <section id="view-today">
+      <div id="bets"></div>
+      <h2 class="label">Ready to place</h2>
+      <div id="offers"></div>
+      <h2 class="label">Finished</h2>
+      <div id="done"></div>
+      <h2 class="label">More</h2>
+      <nav class="card rows" aria-label="More">
+        <a href="goals/"><span><b>Goals report</b><span class="sub">Rankings, goal in both halves and past results</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+        <a href="./"><span><b>NFL slips</b><span class="sub">This week's six-leg slips, with swaps</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      </nav>
   <footer>
     Live scores from ESPN and LiveScore, every 10 seconds while a game is on. Football settles on 90 minutes.
     The chance of winning is an estimate from the odds before kick-off, the score, red cards and the time left.
     This page is a guide: your bookmaker's rules decide.
   </footer>
+    </section>
+    <section id="view-build" hidden><div id="build"></div></section>
+    <section id="view-slip" hidden><div id="slip"></div></section>
+    <section id="view-history" hidden><div id="history"></div></section>
+  </main>
 </div>
+
+<div class="foot-fixed">
+  <div id="bar" hidden></div>
+  <nav class="tabs" aria-label="Main">
+    <a href="#today" data-tab="today"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z"/></svg>Today</a>
+    <a href="#build" data-tab="build"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7M18 14v6M15 17h6"/></svg>Build</a>
+    <a href="#history" data-tab="history"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>History</a>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<dialog id="placed" aria-labelledby="placed-title">
+  <form class="sheet" id="placed-form" novalidate>
+    <div class="sheet-top"><h2 id="placed-title">Is it on?</h2></div>
+    <p id="placed-what"></p>
+    <div class="fields">
+      <label>Stake (£)<input name="stake" inputmode="decimal" autocomplete="off"></label>
+      <label>Return (£)<input name="ret" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <p class="sub">Saved on this phone only, never on the public page.</p>
+    <button class="go" type="submit" autofocus>Yes, track it</button>
+    <button class="clear" type="button" id="placed-no">No, I didn't place it</button>
+  </form>
+</dialog>
+
+<dialog id="options" aria-labelledby="options-title">
+  <form class="sheet" id="options-form" novalidate>
+    <div class="sheet-top"><h2 id="options-title">What to build</h2>
+      <button class="icon" type="button" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="options-fields"></div>
+    <button class="go" type="submit">Find the picks</button>
+  </form>
+</dialog>
 
 <dialog id="add" aria-label="Add a bet">
   <!-- The screens of add-bet.js, once the relay can read slips. Until then, and if it can't be
@@ -274,6 +399,7 @@
     <button class="go" type="submit">Save</button>
     <button class="clear" type="button" id="stake-clear">Clear the stake</button>
     <button class="clear" type="button" id="stake-fix">Fix or remove this bet</button>
+    <button class="clear" type="button" id="stake-remove">Remove this bet</button>
   </form>
 </dialog>
 
@@ -287,7 +413,7 @@
 
 <!-- A fresh copy of the script on every load: GitHub Pages lets browsers keep files for
      10 minutes, which held back fixes during live games (1 Dec 2026). -->
-<script>const SCRIPTS = ["tracker-core", "chance", "slip-reader", "add-bet"]; for (const f of SCRIPTS) document.write('<script src="' + f + '.js?v=' + Date.now() + '"><\/script>');</script>
+<script>const SCRIPTS = ["tracker-core", "chance", "slip-reader", "add-bet", "prices", "builder", "acca", "history"]; for (const f of SCRIPTS) document.write('<script src="' + f + '.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 (function () {
   "use strict";
@@ -307,6 +433,7 @@
   let uploads = [];   // from Add a bet: { n, bets, draft }, kept by the relay
   const allBets = () => [...uploads.flatMap(u => u.bets), ...bets];
   let timer = null;
+  let view = "today";   // the tab showing
 
   function esc(v) {
     return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -469,7 +596,7 @@
 
   // ── Stakes ──
   // Dan's stakes never go on the public site. He can type one in per bet; it
-  // is kept in this browser only, keyed by the bet's id. Football accas
+  // is kept in this browser only, keyed by the bet's id. Accas built here or
   // logged on the goals page carry their own (also phone-only) stake.
   const STAKES_KEY = "my-stakes-v1";
   function readStakes() {
@@ -485,11 +612,19 @@
     const own = b.source === "goals page" ? { stake: b.stake, ret: b.returns } : readStakes()[b.id];
     return own && Number.isFinite(own.stake) ? own : null;
   }
+  const LOGGED_KEY = "goals-bets-v1", loggedId = id => (String(id).startsWith("goals-") ? id.slice(6) : null);
+  function changeLogged(id, change) {   // change(bet) gives the new one, or null to take it off
+    try {
+      const all = JSON.parse(localStorage.getItem(LOGGED_KEY) || "[]");
+      localStorage.setItem(LOGGED_KEY, JSON.stringify(all.map(b => (b && String(b.id) === id ? change(b) : b)).filter(Boolean)));
+      return true;
+    } catch (e) { return false; }
+  }
   function moneyHtml(b) {
-    const own = stakeOf(b), fixed = b.source === "goals page";
-    if (!own) return fixed ? "" : `<button class="money none" type="button" data-stake="${esc(b.id)}">Add stake</button>`;
+    const own = stakeOf(b);
+    if (!own) return `<button class="money none" type="button" data-stake="${esc(b.id)}">Add stake</button>`;
     const text = Number.isFinite(own.ret) ? `<b>${money(own.ret)}</b><span class="sub">from ${money(own.stake)}</span>` : `<b>${money(own.stake)}</b><span class="sub">stake</span>`;
-    return fixed ? `<div class="money">${text}</div>` : `<button class="money" type="button" data-stake="${esc(b.id)}" aria-label="Change stake and return">${text}</button>`;
+    return `<button class="money" type="button" data-stake="${esc(b.id)}" aria-label="Change stake and return">${text}</button>`;
   }
 
   // ── What's just happened: goals, and legs that have just landed ──
@@ -642,7 +777,7 @@
     const key = `${b.id}|bet`;
     return `<details class="bet past ${status}" data-fold="${esc(key)}"${isOpen(key, false) ? " open" : ""}>
         <summary>${ICON[status]}<div><h2>${esc(result.name.title)}</h2><div class="sub">${subHtml(result)}${day ? `, ${esc(dayName(day))}` : ""}</div>${why ? `<div class="sub">${esc(why)}</div>` : ""}</div><span class="res">${res}</span></summary>
-        <div class="head">${stripHtml(rows)}${matchHtml(result)}</div>${legsHtml(result)}${moneyHtml(b) ? `<div class="foot">${moneyHtml(b)}</div>` : ""}</details>`;
+        <div class="head">${stripHtml(rows)}${matchHtml(result)}</div>${legsHtml(result)}<div class="foot">${moneyHtml(b)}</div></details>`;
   }
 
   // Bets on this page: bets.json (NFL, from bet-slip issues) plus the
@@ -653,7 +788,7 @@
     return !days.length || days.some(d => d >= cutoff);
   }
   function goalsBets() {
-    try { return T.goalsPageBets(JSON.parse(localStorage.getItem("goals-bets-v1") || "[]"), !!LOWER_LEAGUE_RELAY); }
+    try { return T.goalsPageBets(JSON.parse(localStorage.getItem(LOGGED_KEY) || "[]"), !!LOWER_LEAGUE_RELAY); }
     catch (e) { return []; }
   }
 
@@ -772,6 +907,45 @@
   const boxes = {};       // game id -> its box score, likewise
   const checked = {};     // date or game id -> when it was last asked for with everything in it finished
   const settled = key => Date.now() - (checked[key] || 0) < 5 * 60e3;   // no need to ask again yet
+  // Every given bet with its legs settled as far as they can be.
+  async function evaluate(active, overtaken) {
+    const nflBets = active.filter(b => b.legs.some(l => !isSoccer(l) && l.type !== "other"));
+    const dates = [...new Set(nflBets.flatMap(b => b.dates || (b.date ? [b.date] : [])))];
+    const now = round;
+    await Promise.all(dates.map(async d => {
+      if (settled(d)) return;
+      try {
+        nflBoards[d] = T.parseScoreboard(await getJson(`${ESPN}/scoreboard?dates=${d}`));
+        if (Object.values(nflBoards[d]).every(g => g.state === "post")) checked[d] = Date.now();
+      }
+      catch (e) { now.stale = true; }   // the other bets are still shown, with a warning
+    }));
+    const games = Object.assign({}, ...dates.map(d => nflBoards[d] || {}));
+
+    // Box scores only for games a player leg needs, once they've started.
+    const needed = new Set();
+    for (const b of nflBets) for (const leg of b.legs) {
+      const g = games[leg.game];
+      if (g && g.state !== "pre" && (leg.type === "player" || leg.type === "anytime_td")) needed.add(g.id);
+    }
+    const over = new Set(Object.values(games).filter(g => g.state === "post").map(g => g.id));
+    await Promise.all([...needed].map(async id => {
+      if (settled(id)) return;
+      try {
+        boxes[id] = T.parseBoxscore(await getJson(`${ESPN}/summary?event=${id}`));
+        if (over.has(id)) checked[id] = Date.now();
+      } catch (e) { /* the last figures stay up, or "box score not loaded yet" */ }
+    }));
+
+    const soccer = await soccerResults(active);
+    if (overtaken()) return null;
+    return { live: Object.values(games).some(g => g.state === "in") || soccer.live, results: active.map(b => {
+      const result = T.evaluateBet(b, games, boxes, soccer.evaluate);
+      const rows = T.betRows(result.legs);
+      return { ...result, rows, name: T.betName(b, rows), solo: T.oneMatch(rows) };
+    }) };
+  }
+
   let updates = 0;
   async function update() {
     const mine = ++updates, overtaken = () => mine !== updates;   // a newer update knows about more bets: let it draw
@@ -779,52 +953,20 @@
     round = { ok: 0, failed: 0, stale: false };
     try {
       const active = allBets().concat(goalsBets()).filter(recent);
-      const nflBets = active.filter(b => b.legs.some(l => !isSoccer(l) && l.type !== "other"));
-      const dates = [...new Set(nflBets.flatMap(b => b.dates || (b.date ? [b.date] : [])))];
-      const now = round;
-      await Promise.all(dates.map(async d => {
-        if (settled(d)) return;
-        try {
-          nflBoards[d] = T.parseScoreboard(await getJson(`${ESPN}/scoreboard?dates=${d}`));
-          if (Object.values(nflBoards[d]).every(g => g.state === "post")) checked[d] = Date.now();
-        }
-        catch (e) { now.stale = true; }   // the other bets are still shown, with a warning
-      }));
-      const games = Object.assign({}, ...dates.map(d => nflBoards[d] || {}));
-
-      // Box scores only for games a player leg needs, once they've started.
-      const needed = new Set();
-      for (const b of nflBets) for (const leg of b.legs) {
-        const g = games[leg.game];
-        if (g && g.state !== "pre" && (leg.type === "player" || leg.type === "anytime_td")) needed.add(g.id);
-      }
-      const over = new Set(Object.values(games).filter(g => g.state === "post").map(g => g.id));
-      await Promise.all([...needed].map(async id => {
-        if (settled(id)) return;
-        try {
-          boxes[id] = T.parseBoxscore(await getJson(`${ESPN}/summary?event=${id}`));
-          if (over.has(id)) checked[id] = Date.now();
-        } catch (e) { /* the last figures stay up, or "box score not loaded yet" */ }
-      }));
-
-      const soccer = await soccerResults(active);
-      if (overtaken()) return;
-      const results = active.map(b => {
-        const result = T.evaluateBet(b, games, boxes, soccer.evaluate);
-        const rows = T.betRows(result.legs);
-        return { ...result, rows, name: T.betName(b, rows), solo: T.oneMatch(rows) };
-      });
+      const got = await evaluate(active, overtaken);
+      if (!got) return;
+      const { results, live: anyLive } = got;
       const order = { live: 0, check: 1, pending: 2 };
       results.sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3) || (betDay(b.bet) || 0) - (betDay(a.bet) || 0));
       noteNews(results);
       loadOdds(results);
       addChances(results);
+      if (H.record(kept, results, !round.failed && !round.stale)) keepResults();
       lastResults = results;
       drawnFresh = true;
       render();
       drawnFresh = false;
       if (round.stale || (round.failed && !round.ok)) throw new Error("the scores shown may be old");
-      const anyLive = Object.values(games).some(g => g.state === "in") || soccer.live;
       state = { at: Date.now(), live: anyLive };
       $("warn").innerHTML = "";
       schedule(anyLive);
@@ -839,20 +981,87 @@
   }
 
   let lastResults = null;
+  const isPast = r => r.status === "won" || r.status === "lost";
   function render() {
     if (lastResults === null) return;
-    const past = r => r.status === "won" || r.status === "lost";
-    const now = lastResults.filter(r => !past(r)), done = lastResults.filter(past);
-    $("bets").innerHTML = (now.length || done.length ? "" : `<div class="empty"><h2>No bets from the last few days</h2>
-        <p>Upload a slip, or build one from the goals report or the NFL slips.</p><button class="add" type="button" data-open="add">Add bet</button></div>`)
-      + now.map(betHtml).join("")
-      + (done.length ? `${now.length ? '<h2 class="label">Finished</h2>' : ""}${done.map(pastHtml).join("")}` : "");
+    // Settled bets stay on Today for the day after; from then on they're in History.
+    const yesterday = new Date().setHours(0, 0, 0, 0) - 864e5, now = lastResults.filter(r => !isPast(r));
+    $("bets").innerHTML = now.map(betHtml).join("");
+    $("done").innerHTML = lastResults.filter(r => isPast(r) && !((betDay(r.bet) || Infinity) < yesterday)).map(pastHtml).join("");
+    if (view === "history") { drawHistory(); lookBack(); }
   }
+
+  // ── History (history.js) ──
+  const RESULTS_KEY = "bet-results-v1", H = window.BetHistory;
+  let kept = {}, unsure = [];                       // results by bet id; older bets it couldn't settle
+  let looking = 0;
+  const lookedUp = new Set();                       // the older bets it has tried since the page opened
+  try { kept = JSON.parse(localStorage.getItem(RESULTS_KEY)) || {}; } catch (e) { /* worked out again */ }
+  function keepResults() { try { localStorage.setItem(RESULTS_KEY, JSON.stringify(kept)); } catch (e) { /* they last until the page is closed */ } }
+  function forgetResults(ids) { for (const id of ids) delete kept[id]; keepResults(); }
+  // Bets too old for Today that never had their result written down: looked up once, a few at a time.
+  async function lookBack() {
+    const old = allBets().concat(goalsBets()).filter(b => !recent(b) && !kept[b.id] && !lookedUp.has(b.id));
+    if (!old.length) return;
+    for (const b of old) lookedUp.add(b.id);
+    looking++;
+    for (let i = 0; i < old.length; i += 4) {
+      const some = old.slice(i, i + 4);
+      try {
+        const got = await evaluate(some, () => false);
+        if (H.record(kept, got.results)) keepResults();
+      } catch (e) { /* asked about below */ }
+      unsure.push(...some.filter(b => !kept[b.id]));
+      if (i + 4 >= old.length) looking--;
+      if (view === "history") drawHistory();
+    }
+  }
+  const signed = v => `${v < 0 ? "−" : "+"}${money(Math.abs(Math.round(v * 100) / 100))}`;
+  function oldHtml(e, bet) {
+    const own = e.money, day = betDay({ date: e.day }), key = `${e.id}|old`;
+    const res = e.status === "won" && own && Number.isFinite(own.ret) ? money(own.ret) : e.won === null ? (e.status === "won" ? "Won" : "Lost") : `${e.won}/${e.of}`;
+    return `<details class="bet past ${e.status}" data-fold="${esc(key)}"${isOpen(key, false) ? " open" : ""}>
+      <summary>${ICON[e.status]}<div><h2>${esc(e.title)}</h2><div class="sub">${esc([[e.book, e.fold].filter(Boolean).join(" "), day ? dayName(day) : ""].filter(Boolean).join(", "))}</div>${e.why ? `<div class="sub">${esc(e.why)}</div>` : ""}</div><span class="res">${res}</span></summary>
+      <div class="foot">${e.byHand ? `<button class="text" type="button" data-result="${esc(e.id)}">Undo this result</button>` : ""}${bet ? moneyHtml(bet) : own ? `<span class="money"><b>${money(own.stake)}</b><span class="sub">stake</span></span>` : ""}</div></details>`;
+  }
+  function drawHistory() {
+    const known = Object.fromEntries(allBets().concat(goalsBets()).map(b => [b.id, b])), full = Object.fromEntries((lastResults || []).filter(isPast).map(r => [r.bet.id, r]));
+    const months = H.months(kept, id => (known[id] ? stakeOf(known[id]) : readStakes()[id] || null)), out = [];
+    if (looking) out.push('<p class="sub lead" role="status">Looking up older bets</p>');
+    for (const m of months) {
+      const on = betDay({ date: `${m.month}01` }), name = on.toLocaleDateString("en-GB", on.getFullYear() === new Date().getFullYear() ? { month: "long" } : { month: "long", year: "numeric" });
+      const counted = m.of - m.unknown, bets = n => `${n} bet${n === 1 ? "" : "s"}`;
+      const hero = counted ? `<div class="big">${signed(m.profit)}</div><div class="say"><b>${m.won} of ${m.of} landed</b><span>${money(m.staked)} staked, ${money(Math.round(m.back * 100) / 100)} back</span></div>`
+        : `<div class="big">${m.won}<i>/${m.of}</i></div><div class="say"><b>landed</b><span>Add your stakes to see the money</span></div>`;
+      out.push(`<article class="card pad month"><h2>${esc(name)}</h2><div class="hero">${hero}</div><div class="strip" aria-hidden="true">${m.bets.slice().reverse().map(b => `<span class="${b.status}"></span>`).join("")}</div>
+        ${counted && m.unknown ? `<p class="sub">${bets(m.unknown)} without a stake or return ${m.unknown === 1 ? "isn't" : "aren't"} in the money.</p>` : ""}</article>`);
+      out.push(m.bets.map(b => (full[b.id] && !b.byHand ? pastHtml(full[b.id]) : oldHtml(b, known[b.id]))).join(""));
+    }
+    if (unsure.length) out.push(`<h2 class="label">How did these finish?</h2><p class="sub lead">Their scores aren't available any more.</p>${unsure.map(b => {
+      const name = nameOf(b), day = betDay(b);
+      return `<article class="card pad"><h2>${esc(name.title)}</h2><div class="sub">${esc([[b.book, name.fold].filter(Boolean).join(" "), day ? dayName(day) : ""].filter(Boolean).join(", "))}</div>
+        <div class="btns"><button class="go two" type="button" data-result="${esc(b.id)}" data-as="won">Won</button><button class="go two" type="button" data-result="${esc(b.id)}" data-as="lost">Lost</button></div></article>`; }).join("")}`);
+    const html = out.join("") || `<div class="card pad"><h2>Nothing finished yet</h2><p class="sub">Bets move here once they settle.</p></div>`;
+    const el = $("history"), note = '<p class="sub lead">Kept on this phone only. Clearing Chrome\'s data or changing phone loses the stakes.</p>';
+    if (el.drawn !== html) { el.drawn = html; el.innerHTML = html + note; }
+  }
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-result]");
+    if (!el) return;
+    const id = el.dataset.result, bet = allBets().concat(goalsBets()).find(b => b.id === id);
+    if (el.dataset.as && bet) {
+      const name = nameOf(bet);
+      kept[id] = { status: el.dataset.as, byHand: true, won: null, of: bet.legs.length, title: name.title, fold: name.fold, book: bet.book || "", day: (bet.dates || [bet.date]).slice().sort()[0] || "", why: "" };
+      unsure = unsure.filter(b => b.id !== id);
+    } else { delete kept[id]; if (bet) unsure.push(bet); }
+    keepResults(); drawHistory();
+  });
 
   // "Live, 8s ago" in the header.
   let state = { at: 0, live: false };
   function freshness() {
-    const el = $("fresh"), age = Math.round((Date.now() - state.at) / 1000);
+    const el = $("fresh"); el.hidden = view !== "today" || !(lastResults || []).length;
+    const age = Math.round((Date.now() - state.at) / 1000);
     el.className = `fresh${state.bad ? " bad" : state.live ? " live" : ""}`;
     $("fresh-text").textContent = !state.at ? (state.bad ? "Offline" : "Loading") : state.bad ? `From ${clock(state.at)}`
       : !state.live ? `Checked ${clock(state.at)}` : age < 5 ? "Live, just now" : age < 60 ? `Live, ${age}s ago` : `Live at ${clock(state.at)}`;
@@ -868,19 +1077,32 @@
     if (el.dataset.open) $(el.dataset.open).showModal();
     else if (el.dataset.stake) {
       stakeFor = el.dataset.stake;
-      const own = readStakes()[stakeFor] || {}, form = $("stake-form");
+      const logged = loggedId(stakeFor), bet = allBets().concat(goalsBets()).find(b => b.id === stakeFor);
+      const own = (bet && stakeOf(bet)) || {}, form = $("stake-form");
       form.elements.stake.value = Number.isFinite(own.stake) ? own.stake : "";
       form.elements.ret.value = Number.isFinite(own.ret) ? own.ret : "";
       $("stake-clear").hidden = !Number.isFinite(own.stake);
       $("stake-fix").hidden = !uploadOf(stakeFor);
+      $("stake-remove").hidden = !logged;
+      $("stake-remove").textContent = "Remove this bet";
       $("stake").showModal();
     } else el.closest("dialog").close();
   });
   function keepStake(stake, ret) {
-    if (!saveStake(stakeFor, stake, ret)) return alert("Couldn't save on this phone (private browsing blocks it).");
+    const logged = loggedId(stakeFor), sum = v => (Number.isFinite(v) && v > 0 ? v : null);
+    if (!(logged ? changeLogged(logged, b => ({ ...b, stake: sum(stake), ret: sum(ret) })) : saveStake(stakeFor, stake, ret))) return alert("Couldn't save on this phone (private browsing blocks it).");
     $("stake").close();
+    if (logged) for (const r of lastResults || []) if (r.bet.id === stakeFor) Object.assign(r.bet, { stake: sum(stake), returns: sum(ret) });
     render();
   }
+  $("stake-remove").addEventListener("click", e => {
+    if (e.target.textContent !== "Tap again to remove it") return void (e.target.textContent = "Tap again to remove it");
+    if (!changeLogged(loggedId(stakeFor), () => null)) return;
+    forgetResults([stakeFor]);
+    lastResults = (lastResults || []).filter(r => r.bet.id !== stakeFor);
+    $("stake").close();
+    render(); update(); accas.paint();
+  });
   $("stake-form").addEventListener("submit", e => {
     e.preventDefault();
     const num = name => parseFloat(e.target.elements[name].value.replace(/[£,\s]/g, ""));
@@ -904,13 +1126,19 @@
   const adder = window.AddBet && AddBet({ T, S: window.SlipReader, $, esc, money, clock, dayName, market, getJson, loadMatches, matchOf, searched, nameOf, readStakes, saveStake,
     relay: LOWER_LEAGUE_RELAY, espn: ESPN_ROOT, bets: allBets,
     async saved(upload) {
+      const before = uploads.find(u => u.n === upload.n);
+      if (before) forgetResults(before.bets.map(b => b.id));   // settled afresh from the corrected slip
+      go("today");
       keepUploads([upload, ...uploads.filter(u => u.n !== upload.n)]);
       await update();
-      const card = document.querySelector(`[data-bet="${upload.bets[0].id}"]`);
-      if (card) card.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      showBet(upload.bets[0].id);
     },
-    removed(n) { keepUploads(uploads.filter(u => u.n !== n)); update(); },
+    removed(n) { forgetResults(uploads.filter(u => u.n === n).flatMap(u => u.bets.map(b => b.id))); keepUploads(uploads.filter(u => u.n !== n)); update(); },
   });
+  function showBet(id) {
+    const card = document.querySelector(`[data-bet="${id}"]`);
+    if (card) card.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
   $("stake-fix").addEventListener("click", () => { $("stake").close(); adder.fix(uploadOf(stakeFor)); });
   async function loadUploads() {
     if (!LOWER_LEAGUE_RELAY || !adder) return;
@@ -1019,6 +1247,42 @@
     setInterval(() => { if (!document.hidden) drawAlerts(); }, 5000);
   }
 
+  // ── Tabs ──
+  // The address says which: #today, #build, #history, and the slips #acca and #over15.
+  const VIEWS = { today: ["Today", "today"], build: ["Build", "build"], acca: ["Your acca", "slip", "build"], over15: ["Over 1.5 goals", "slip", "today"], history: ["History", "history"] };
+  const places = {};                              // how far down each one was left
+  let toastTimer = null;
+  function toast(text) {
+    $("toast").textContent = text; $("toast").hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { $("toast").hidden = true; }, 4000);
+  }
+  const go = to => { if (view !== to) location.hash = to; };
+  function show() {
+    const to = location.hash.slice(1);
+    view = VIEWS[to] ? to : "today";
+    const [title, section, tab = section] = VIEWS[view];
+    $("title").textContent = title;
+    for (const x of ["today", "build", "slip", "history"]) $(`view-${x}`).hidden = x !== section;
+    for (const a of document.querySelectorAll("[data-tab]")) a.setAttribute("aria-current", a.dataset.tab === tab ? "page" : "false");
+    $("toast").hidden = true;
+    $("add-button").hidden = section === "slip" || section === "build";   // that's for bets made elsewhere
+    render(); freshness();
+    accas.show(view);
+    if (view === "history") drawHistory();
+    window.scrollTo(0, places[view] || 0);
+  }
+  addEventListener("scroll", () => { places[view] = scrollY; }, { passive: true });
+  addEventListener("hashchange", () => { if (section(location.hash) !== view) show(); });
+  document.addEventListener("click", e => {       // the tab you're on takes you back to its top
+    const a = e.target.closest("[data-tab]");
+    if (a && a.dataset.tab === view) { e.preventDefault(); window.scrollTo({ top: 0 }); }
+    else if (a) places[a.dataset.tab] = 0;
+  });
+  const section = hash => (VIEWS[hash.slice(1)] ? hash.slice(1) : "today");
+  const accas = window.Accas({ T, esc, money, clock, dayName, toast, go, view: () => view,
+    async placed(id) { go("today"); toast("Tracking it. Good luck."); await update(); showBet(id); } });
+  show();
+
   // ── Keeping up with new versions ──
   // The page stays open for hours, and GitHub Pages lets phones keep an old
   // copy for 10 minutes, so an old page could sit there unable to follow a new
@@ -1042,7 +1306,7 @@
       for (let i = 0; i < code.length; i++) hash = (hash * 31 + code.charCodeAt(i)) | 0;
       const v = (hash >>> 0).toString(36);
       // Already sent here for this version and still different: leave it, don't go round in circles.
-      if (new URLSearchParams(location.search).get("v") !== v) location.replace(`tracker.html?v=${v}`);
+      if (new URLSearchParams(location.search).get("v") !== v) location.replace(`tracker.html?v=${v}${location.hash}`);
     } catch (e) { /* offline: try again later */ }
   }
 
@@ -1061,7 +1325,8 @@
   getJson("bets.json?_=" + Date.now())
     .then(data => { bets = data.bets || []; update(); })
     .catch(e => {
-      if (uploads.length) return update(); $("bets").innerHTML = `<div class="empty"><h2>Couldn't load your bets</h2><p>${esc(e.message)}</p></div>`; });
+      if (uploads.length || goalsBets().length) return update();
+      $("warn").innerHTML = `<div class="warn">Couldn't load your bets (${esc(e.message)}).</div>`; });
 })();
 </script>
 </body>

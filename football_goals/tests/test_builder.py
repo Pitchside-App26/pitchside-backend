@@ -1,6 +1,5 @@
 """The Build a bet tab's chances and page data."""
 import json
-import re
 from datetime import date
 
 import pytest
@@ -69,11 +68,23 @@ def test_a_league_that_failed_its_checks_gets_no_form():
     assert got["form"] == {} and got["why"] == {} and got["market"]["H"] > 0.7
 
 
-def test_the_page_data_is_safe_and_has_uk_kickoffs():
-    row = {"home": "Strong", "away": "</script><b>", "league_name": "League One", "kickoff": "15:00", "build": {"form": {}, "market": {}, "why": {}}}
-    html = builder.section({"date": date(2026, 7, 4), "build": [row, {**row, "kickoff": ""}]}, lambda n: "L1")
-    raw = re.search(r"id=build-data>(.*?)</script>", html, re.S).group(1)
-    games = json.loads(raw)["games"]
-    assert games[0]["away"] == "</script><b>" and games[0]["short"] == "L1"
-    assert games[0]["start"] == 1783173600000 and games[1]["start"] is None                # 3pm in British summer time
-    assert "No fixtures" in builder.section({"date": date(2026, 7, 4), "build": []}, str)
+def test_the_file_for_the_app(tmp_path):
+    row = {"home": "Strong", "away": "Weak", "league_name": "League One", "kickoff": "15:00", "build": {"form": {}, "market": {}, "why": {}}}
+    late, spare = {**row, "home": "Late", "kickoff": ""}, {**row, "home": "Spare"}
+    acca = {"legs": [row], "reserves": [spare], "below_line": [late]}
+    report = {"date": date(2026, 7, 4), "build": [row, late, spare], "accas": {"o15": acca}}
+    builder.write(report, lambda n: "L1", tmp_path / "today.json")
+    got = json.loads((tmp_path / "today.json").read_text(encoding="utf-8"))
+    assert got["date"] == "2026-07-04" and got["games"][0]["short"] == "L1"
+    assert got["games"][0]["start"] == 1783173600000 and got["games"][1]["start"] is None                # 3pm in British summer time
+    assert got["over15"] == {"size": 1, "keys": ["2026-07-04|Strong|Weak", "2026-07-04|Spare|Weak", "2026-07-04|Late|Weak"]}
+    none = builder.feed({**report, "accas": {"o15": {"legs": [], "reserves": [row]}}}, str)              # not enough games for an acca
+    assert none["over15"] == {"size": 0, "keys": []}
+
+
+def test_the_app_file_has_no_prices():
+    """SpreadEx's prices mustn't be published, and nor are the bookmakers' averages."""
+    t = builder.tally(season())
+    game = builder.chances(t, {"home": "Strong", "away": "Weak", "result_prices": (1.3, 5.0, 9.0), "over25": 1.6, "under25": 2.3}, 6)
+    assert set(game) == {"form", "market", "why"} and all(0 < p < 1 for k in ("form", "market") for p in game[k].values())
+    assert game["why"]["O1.5"].startswith("Strong ")

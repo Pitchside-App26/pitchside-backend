@@ -13,8 +13,9 @@ nothing to the chance itself. So the page shows the price's chance and uses form
 to choose between bets. Prices more than a few hours old mustn't be used to call
 a bet good value: bets that looked 5.5% too generous that way lost 5.6%.
 
-The page's half is nfl_prop_engine/site/builder.js, which fetches SpreadEx's
-prices (passcode only) and fills the accumulator.
+This is written to site/today.json for the app (nfl_prop_engine/site/tracker.html):
+builder.js there chooses the bets and acca.js shows them, with SpreadEx's prices
+(passcode only).
 """
 from __future__ import annotations
 
@@ -58,11 +59,12 @@ def tally(results) -> dict:
             lg["ch"] += m["hc"]
             lg["ca"] += m["ac"]
         for side, own, other in (("home", h, a), ("away", a, h)):
-            c = clubs.setdefault(m[side], {"gp": 0, "gf": 0, "ga": 0, "o2.5": 0, "o3.5": 0, "btts": 0, "cgp": 0, "cf": 0,
+            c = clubs.setdefault(m[side], {"gp": 0, "gf": 0, "ga": 0, "o1.5": 0, "o2.5": 0, "o3.5": 0, "btts": 0, "cgp": 0, "cf": 0,
                                            "cc": 0, "home": [0, 0, 0], "away": [0, 0, 0]})
             c["gp"] += 1
             c["gf"] += own
             c["ga"] += other
+            c["o1.5"] += h + a > 1
             c["o2.5"] += h + a > 2
             c["o3.5"] += h + a > 3
             c["btts"] += h > 0 and a > 0
@@ -158,7 +160,7 @@ def reasons(t: dict, home: str, away: str) -> dict:
     hn, an = sum(h["home"]), sum(a["away"])
     of = lambda k: f"{home} {h[k]} of {h['gp']} games, {away} {a[k]} of {a['gp']}"  # noqa: E731
     un = lambda k: f"{home} {h['gp'] - h[k]} of {h['gp']} games, {away} {a['gp'] - a[k]} of {a['gp']}"  # noqa: E731
-    out = {"O2.5": of("o2.5"), "O3.5": of("o3.5"), "U2.5": un("o2.5"), "U3.5": un("o3.5"), "BY": of("btts")}
+    out = {"O1.5": of("o1.5"), "O2.5": of("o2.5"), "O3.5": of("o3.5"), "U2.5": un("o2.5"), "U3.5": un("o3.5"), "BY": of("btts")}
     if hn and an:
         out["H"] = f"{home} won {h['home'][0]} of {hn} at home, {away} lost {a['away'][2]} of {an} away"
         out["A"] = f"{away} won {a['away'][0]} of {an} away, {home} lost {h['home'][2]} of {hn} at home"
@@ -176,41 +178,10 @@ def chances(t: dict, fixture: dict, min_games: int, trust_form: bool = True) -> 
             "why": reasons(t, fixture["home"], fixture["away"]) if trust_form else {}}
 
 
-# ---------------------------------------------------------------- page
-CSS = """
-#build .set{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#build label{font-size:.78rem;color:var(--muted);display:block}
-#build select,#build input{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px;background-color:var(--card);
- color:var(--ink);font:inherit;margin-top:3px}
-#build .step{display:flex;align-items:center;gap:6px;margin-top:3px}
-#build .step b{flex:1;text-align:center;font-size:1.1rem}
-#build .step button{width:44px;height:42px;font-size:1.2rem;padding:0}
-#build .types{display:flex;flex-wrap:wrap;gap:6px;margin:3px 0 10px}
-#build .wide{width:100%}
-#build ol.legs li{align-items:flex-start}
-#build .fxn small{white-space:normal}
-#build .fxn small.bad{color:var(--bad);font-weight:600}
-#build .odds{flex:none;text-align:right;font-variant-numeric:tabular-nums}#build .odds b{display:block;line-height:1.25}
-#build .odds small{color:var(--muted);font-size:.75rem}
-#build .acts{flex:none;display:flex;gap:6px}
-#build .act{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);
- font:700 1rem/1 inherit;cursor:pointer;padding:0}
-#build .act.on{background:var(--accent);border-color:var(--accent);color:#fff}
-#build .pays{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
-#build .pays b{font-size:1.25rem}
-#build .stake{display:flex;align-items:center;gap:10px;margin:8px 0}
-#build .stake label{flex:none;font-size:.85rem}#build .stake input{width:90px;margin:0}
-#build a.btn{text-decoration:none;display:inline-block}
-#build details.card>summary{display:flex;justify-content:space-between;align-items:center}
-#build details.card>summary::after{content:'▾';color:var(--muted)}#build details.card[open]>summary::after{content:'▴'}
-"""
-
-
-def section(report, short) -> str:
-    """The tab: its data, and an empty box for builder.js to draw in."""
-    games = report.get("build") or []
-    if not games:
-        return "<h2>Build a bet</h2><div class=card><p class=sub style='margin:0'>No fixtures to build from.</p></div>"
+# ---------------------------------------------------------------- the app's file
+def feed(report, short) -> dict:
+    """site/today.json: what the app (My bets) needs to build accumulators for this date.
+    `over15` is the report's Over 1.5 accumulator, best first with its reserves after."""
     day = report["date"].isoformat()
 
     def kickoff(r):  # milliseconds, for leaving out games that have started
@@ -218,8 +189,16 @@ def section(report, short) -> str:
             return int(datetime.fromisoformat(f"{day}T{r['kickoff']}").replace(tzinfo=UK).timestamp() * 1000)
         except ValueError:
             return None
-    data = {"date": day, "games": [
-        {"key": f"{day}|{r['home']}|{r['away']}", "home": r["home"], "away": r["away"], "league": r["league_name"],
-         "short": short(r["league_name"]), "ko": r["kickoff"], "start": kickoff(r), **r["build"]} for r in games]}
-    return ("<h2>Build a bet</h2><div id=build><div class=card><p class=sub style='margin:0'>If this doesn't load, refresh the page.</p></div></div>"
-            f"<script type='application/json' id=build-data>{json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', chr(92) + 'u003c')}</script>")
+
+    def key(r):
+        return f"{day}|{r['home']}|{r['away']}"
+    acca = report["accas"]["o15"]
+    ranked = acca["legs"] + acca["reserves"] + (acca.get("below_line") or []) if acca["legs"] else []
+    return {"date": day, "games": [
+        {"key": key(r), "home": r["home"], "away": r["away"], "league": r["league_name"],
+         "short": short(r["league_name"]), "ko": r["kickoff"], "start": kickoff(r), **r["build"]} for r in report.get("build") or []],
+        "over15": {"size": len(acca["legs"]), "keys": [key(r) for r in ranked]}}
+
+
+def write(report, short, path) -> None:
+    path.write_text(json.dumps(feed(report, short), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

@@ -93,5 +93,20 @@ test("the boost: six picks 20%, on winnings only, lost to a short price or corne
   const corner = B.sums([...six.slice(1), { ...six[0], bet: "C9.5" }]), short = B.sums([...six.slice(1), bet("s", 0.95, 1.05)]);
   assert.deepEqual([corner.boost, corner.lost, corner.boosted === corner.dec], [0, 20, true]);
   assert.deepEqual([short.boost, short.lost, short.short.length], [0, 20, 1]);
-  assert.deepEqual([B.toOne(21), B.toOne(21.36)], ["20/1", "20.4/1"]);
+  assert.deepEqual([B.toOne(21), B.toOne(21.96), B.toOne(4.44), B.toOne(4)], ["20/1", "20/1", "3.4/1", "3/1"]);   // never rounded up past what it pays at big odds
+});
+
+test("a set is only called good when it needs no long shot and pays what was asked", () => {
+  const pool = [bet("a", 0.75, 1.28), bet("b", 0.74, 1.3), bet("c", 0.36, 2.75), bet("d", 0.5, 1.9), bet("e", 0.52, 1.85)];
+  assert.equal(B.fill(pool, 3, 4.4).good, true);
+  assert.equal(B.fill(pool, 3, 9).good, false);                          // needs the 36% one
+  assert.equal(B.fill(pool, 3, 90).good, false);                         // can't get there at all
+  assert.equal(B.fill(pool, 6, 4.4).good, false);                        // not enough games
+});
+
+test("the over 1.5 acca takes the best ones that can be bet and keep the boost", () => {
+  const q = (key, price, priced = true) => ({ ...bet(key, 0.8, 1.2), price, priced });
+  const r = B.long([q("a", "1/6"), q("b", "1/12"), q("c", "1/5", false), q("d", "1/10"), q("e", "1/4")], 2);
+  assert.deepEqual([r.picks, r.short, r.gone].map(l => l.map(x => x.game.key).join("")), ["ad", "b", "c"]);
+  assert.equal(B.long([q("a", "1/6")], 5).picks.length, 1);
 });
