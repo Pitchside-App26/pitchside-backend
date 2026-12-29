@@ -65,6 +65,17 @@
     await Promise.all(Array.from({ length: AT_ONCE }, async () => { while (queue.length) await each(queue.shift()); }));
   }
 
+  // Asks for the passcode, keeps it, then calls `done`. builder.js uses this too.
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  function passForm(done) {
+    const form = el("form", "row"), input = el("input");
+    input.type = "password"; input.placeholder = "Your My bets passcode"; input.autocomplete = "current-password"; input.setAttribute("aria-label", "Your My bets passcode");
+    form.append(input, el("button", "btn", "Continue"));
+    form.onsubmit = e => { e.preventDefault(); if (input.value.trim()) { keepPass(input.value.trim()); done(); } };
+    return form;
+  }
+  Object.assign(api, { ask, pool, pass, keepPass, passForm });
+
   const found = {};        // pick key -> { code, price, open, start }, shared by the cards on the page
   let checked = "";        // when, as "15:42"
 
@@ -90,7 +101,6 @@
   // card: { slip(), all(), out(key), swapIn(key), repaint() } - see betslip.py.
   const cards = [], painters = [];
   api.attach = function (box, card) {
-    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
     let busy = null, problem = "", needPass = false;
 
     async function go() {
@@ -123,12 +133,8 @@
       const ticked = card.slip().filter(p => p.ticked), picks = ticked.length ? ticked : card.slip();
       const now = plan(picks, found, Date.now()), name = l => l.map(p => `${p.fx}${p.price ? ` (${p.price})` : p.why ? ` (${p.why})` : ""}`).join(", ");
       if (needPass) {
-        const form = el("form", "row"), input = el("input");
-        input.type = "password"; input.placeholder = "Your My bets passcode"; input.autocomplete = "current-password"; input.setAttribute("aria-label", "Your My bets passcode");
-        form.append(input, el("button", "btn", "Continue"));
-        form.onsubmit = e => { e.preventDefault(); if (input.value.trim()) { keepPass(input.value.trim()); go(); } };
         if (problem) box.append(el("p", "sub bad", problem));
-        box.append(el("p", "sub", "Prices need the passcode you use on My bets."), form);
+        box.append(el("p", "sub", "Prices need the passcode you use on My bets."), passForm(go));
         return;
       }
       if (busy) { box.append(el("p", "sub", busy)); return; }

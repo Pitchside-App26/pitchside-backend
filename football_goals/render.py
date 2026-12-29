@@ -1,5 +1,5 @@
 """Turn a report dict into the phone page (an app-style layout: one section at a
-time, bottom bar for Over 1.5 / GIBH / Results / Info), the CSV, and a short
+time, bottom bar for Over 1.5 / GIBH / Build a bet / Results / Info), the CSV, and a short
 markdown summary for the GitHub Actions run page.
 
 The Results section sits between RESULTS_START / RESULTS_END markers so the
@@ -11,7 +11,7 @@ import math
 from html import escape
 from zoneinfo import ZoneInfo
 
-from . import betslip, history, prices, ranking, scope, update_button
+from . import betslip, builder, history, prices, ranking, scope, update_button
 
 UK = ZoneInfo("Europe/London")
 MARKETS = (("o15", "Over 1.5 goals", "over_1_5_highlight"), ("gibh", "Goal in both halves", "gibh_highlight"))
@@ -110,15 +110,16 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .scroll{overflow-x:auto}
 details.card>summary{cursor:pointer;font-weight:600}
 details.card ul{padding-left:1.1rem;margin:.5rem 0 0}
-""" + update_button.CSS + betslip.CSS
+""" + update_button.CSS + betslip.CSS + builder.CSS
 
 ICONS = {
     "o15": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='9'/><path d='M12 3v4M12 17v4M3 12h4M17 12h4'/></svg>",
     "gibh": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='4' width='18' height='16' rx='2'/><path d='M12 4v16'/></svg>",
+    "build": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M4 7h10M4 12h7M4 17h7M17 12v8M13 16h8'/></svg>",
     "results": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M4 20V10M10 20V4M16 20v-7M22 20H2'/></svg>",
     "info": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='9'/><path d='M12 11v6M12 7.5v.5'/></svg>",
 }
-SECTIONS = (("o15", "Over 1.5"), ("gibh", "GIBH"), ("results", "Results"), ("info", "Info"))
+SECTIONS = (("o15", "Over 1.5"), ("gibh", "GIBH"), ("build", "Build a bet"), ("results", "Results"), ("info", "Info"))
 MARKET_META = {"o15": ("Over 1.5 goals", "over_1_5_highlight", "Over 1.5", "Over 1.5 accumulator"),
                "gibh": ("Goal in both halves", "gibh_highlight", "Goal in both halves", "GIBH accumulator")}
 
@@ -458,7 +459,7 @@ def _info(report):
 APP_JS = """<script>
 (function(){
   document.documentElement.classList.add('js');
-  var secs=['o15','gibh','results','info'];
+  var secs=['o15','gibh','build','results','info'];
   function show(id,save){
     if(secs.indexOf(id)<0)id='o15';
     secs.forEach(function(s){document.getElementById('sec-'+s).classList.toggle('on',s===id)});
@@ -515,6 +516,7 @@ def html(report) -> str:
     for mk in ("o15", "gibh"):
         secs.append(f"<section class=sec id=sec-{mk}>{''.join(banners)}<h2>{MARKET_META[mk][0]}</h2>{_acca(report, mk)}"
                     f"{_trial(report) if mk == 'o15' else ''}{track_line(hr, mk)}{_fixture_list(report, mk)}</section>")
+    secs.append(f"<section class=sec id=sec-build>{builder.section(report, _short)}</section>")
     secs.append(f"<section class=sec id=sec-results>{betslip.MY_BETS}{RESULTS_START}{report['results_html']}"
                 f"{RESULTS_END}</section>")
     secs.append(f"<section class=sec id=sec-info>{_info(report)}</section>")

@@ -46,10 +46,14 @@ def load_results(fd_code: str, on: date):
     if dropped:
         log.warning("%s: %d rows lack a full-time or half-time score and were skipped", fd_code, dropped)
     complete = complete[complete["date"].dt.date < on]
+    corners = [pd.to_numeric(complete[c], errors="coerce") if c in complete.columns else pd.Series(None, index=complete.index, dtype=float)
+               for c in ("HC", "AC")]  # not every league has them
     rows = [{
         "date": d.date().isoformat(), "home": h.strip(), "away": a.strip(),
         "fthg": int(fh), "ftag": int(fa), "hthg": int(hh), "htag": int(ha),
-    } for d, h, a, fh, fa, hh, ha in complete[["date", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "HTHG", "HTAG"]].itertuples(index=False)]
+        "hc": None if pd.isna(hc) else int(hc), "ac": None if pd.isna(ac) else int(ac),
+    } for (d, h, a, fh, fa, hh, ha), hc, ac in zip(
+        complete[["date", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "HTHG", "HTAG"]].itertuples(index=False), *corners)]
     meta = {
         "source": "football-data.co.uk",
         "url": url,
@@ -63,7 +67,7 @@ def load_results(fd_code: str, on: date):
 def load_fixtures(on: date):
     """All fixtures on a date from fixtures.csv, keyed by football-data division.
     `over25`/`under25` are the bookmakers' average prices (bet365's if there's no
-    average), or None. The file lists a Saturday's games from about the Thursday."""
+    average), or None; `result_prices` is the same for (home, draw, away). The file lists a Saturday's games from about the Thursday."""
     url = f"{BASE}/fixtures.csv"
     r = fetch(url)
     df = _read_csv(r.content)
@@ -73,13 +77,14 @@ def load_fixtures(on: date):
     none = pd.Series(None, index=df.index, dtype=object)
 
     def prices(side):
-        cols = [pd.to_numeric(df.get(f"{book}{side}2.5", none), errors="coerce") for book in ("Avg", "B365")]
+        cols = [pd.to_numeric(df.get(f"{book}{side}", none), errors="coerce") for book in ("Avg", "B365")]
         return [None if pd.isna(p) else float(p) for p in cols[0].fillna(cols[1])]
-    for row, over, under in zip(df.itertuples(index=False), prices(">"), prices("<")):
+    result = list(zip(prices("H"), prices("D"), prices("A")))
+    for row, over, under, res in zip(df.itertuples(index=False), prices(">2.5"), prices("<2.5"), result):
         out.setdefault(row.Div, []).append({
             "home": str(row.HomeTeam).strip(), "away": str(row.AwayTeam).strip(),
             "kickoff": str(row.Time) if isinstance(row.Time, str) else "",
-            "over25": over, "under25": under,
+            "over25": over, "under25": under, "result_prices": res if all(res) else None,
         })
     meta = {"url": url, "last_modified": r.headers.get("Last-Modified"),
             "fetched_at": datetime.utcnow().isoformat(timespec="seconds") + "Z"}
