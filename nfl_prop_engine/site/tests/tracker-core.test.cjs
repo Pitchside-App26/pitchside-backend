@@ -220,6 +220,23 @@ test("goals-page legs in those leagues are followed once the relay is set up", (
     home: "Airdrieonians", away: "Queen of the South", type: "goals", side: "over", line: 1.5 });
 });
 
+test("a Build a bet acca is followed as the bets in it, not as over 1.5s", () => {
+  require("../prices.js"); require("../builder.js");
+  const game = { home: "AFC Wimbledon", away: "Blackpool", lg: "League One" };
+  const legs = codes => T.goalsPageBets([{ id: "b", date: "2026-11-14", mk: "build", bookie: "SpreadEx", stake: 5, ret: 120,
+    legs: codes.map(bet => ({ ...game, bet, fx: "AFC Wimbledon to win (AFC Wimbledon v Blackpool)" })) }])[0];
+  const bet = legs(["H", "A", "BY", "O2.5", "U3.5", "C9.5", "c9.5"]);
+  assert.equal(bet.kind, "7-fold Accumulator");
+  assert.deepEqual(bet.legs[0], { sport: "soccer", league: "eng.3", date: "20261114", home: "AFC Wimbledon", away: "Blackpool", type: "result", pick: "home" });
+  assert.deepEqual(bet.legs.slice(1).map(({ type, pick, side, line, stat }) => [type, pick || side, line, stat].filter(x => x !== undefined)),
+    [["result", "away"], ["btts", "yes"], ["goals", "over", 2.5], ["goals", "under", 3.5], ["match_stat", "over", 9.5, "corners"], ["match_stat", "under", 9.5, "corners"]]);
+  // every bet the builder can offer is one that can be followed
+  const all = globalThis.GoalsBuilder.TYPES.flatMap(t => t.bets);
+  assert.ok(all.length > 8 && legs(all).legs.every(l => l.type !== "other"), all.join());
+  // one logged before each pick's bet was kept says so, rather than being followed as something else
+  assert.equal(legs([undefined]).legs[0].type, "other");
+});
+
 test("bookmaker short names match ESPN's full ones (1 Dec 2026 slip)", () => {
   for (const [slip, espn] of [["Sheff Wed", "Sheffield Wednesday"], ["Sheff Utd", "Sheffield United"],
     ["Inter Milan", "Internazionale"], ["Athletic Bilbao", "Athletic Club"], ["Oxford Utd", "Oxford United"]]) {
