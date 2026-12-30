@@ -35,5 +35,23 @@ LEAGUES = [
     League("SCO4", "Scottish League Two", 10, "SC3", bbc_slug="scottish-league-two", livescore_stage="sco4"),
 ]
 
+# Only for the app's Build tab (europe.py): none of these are in the report,
+# its accumulators or its track record.
+EUROPE = [
+    League("GER1", "Bundesliga", 18, "D1", "ger.1"),
+    League("ESP1", "La Liga", 20, "SP1", "esp.1"),
+    League("ITA1", "Serie A", 20, "I1", "ita.1"),
+    League("FRA1", "Ligue 1", 18, "F1", "fra.1"),
+    League("NED1", "Eredivisie", 18, "N1", "ned.1"),
+    League("POR1", "Primeira Liga", 18, "P1", "por.1"),
+    League("BEL1", "Belgian Pro League", 18, "B1", "bel.1"),
+    League("TUR1", "Turkish Super Lig", 18, "T1", "tur.1"),
+    League("GRE1", "Greek Super League", 14, "G1", "gre.1"),
+    League("GER2", "Bundesliga 2", 18, "D2", "ger.2"),
+    League("ESP2", "La Liga 2", 22, "SP2", "esp.2"),
+    League("ITA2", "Serie B", 20, "I2", "ita.2"),
+    League("FRA2", "Ligue 2", 18, "F2", "fra.2"),
+]
+
 BY_KEY = {lg.key: lg for lg in LEAGUES}
 BY_FD = {lg.fd_code: lg for lg in LEAGUES if lg.fd_code}

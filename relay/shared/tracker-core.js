@@ -227,6 +227,10 @@
   const GOALS_LEAGUES = {
     "Premier League": "eng.1", "Championship": "eng.2", "League One": "eng.3", "League Two": "eng.4",
     "National League": "eng.5", "Scottish Premiership": "sco.1", "Scottish Championship": "sco.2",
+    // The European ones in Build (football_goals/leagues.py).
+    "Bundesliga": "ger.1", "Bundesliga 2": "ger.2", "La Liga": "esp.1", "La Liga 2": "esp.2", "Serie A": "ita.1", "Serie B": "ita.2",
+    "Ligue 1": "fra.1", "Ligue 2": "fra.2", "Eredivisie": "ned.1", "Primeira Liga": "por.1", "Belgian Pro League": "bel.1",
+    "Turkish Super Lig": "tur.1", "Greek Super League": "gre.1",
   };
   // Domestic cups too: midweek slips mix them in (1 Dec 2026: three Copa del Rey
   // ties and Inter v Genoa in the Coppa Italia). A slug ESPN doesn't know just
@@ -259,7 +263,7 @@
     ["sheff wed", "sheffield wednesday"], ["sheff utd", "sheffield united"], ["inter milan", "internazionale"],
     ["athletic bilbao", "athletic club"], ["dep", "deportivo"], ["rennes", "stade rennais"],
     ["olympiakos", "olympiacos"], ["crvena zvezda", "red star belgrade"], ["univ", "universitatea"],
-    ["copenhagen", "kobenhavn"]];
+    ["copenhagen", "kobenhavn"], ["koln", "cologne"], ["m gladbach", "monchengladbach"], ["psg", "paris saint germain"], ["paris sg", "paris saint germain"]];
   // Letters NFKD doesn't split into a base letter + accent (ø in København, ß, ł...).
   const LETTERS = { "ø": "o", "æ": "ae", "ß": "ss", "ł": "l", "đ": "d", "ð": "d", "þ": "th", "œ": "oe", "ı": "i" };
 

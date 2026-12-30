@@ -20,7 +20,7 @@ SHORT = {  # compact league labels for one-line rows
     "Premier League": "PL", "Championship": "Champ", "League One": "L1", "League Two": "L2",
     "National League": "NL", "National League North": "NL North", "National League South": "NL South",
     "Scottish Premiership": "SPL", "Scottish Championship": "Sco Champ", "Scottish League One": "Sco L1",
-    "Scottish League Two": "Sco L2",
+    "Scottish League Two": "Sco L2", "Belgian Pro League": "Belgium", "Turkish Super Lig": "Turkey", "Greek Super League": "Greece",
 }
 
 

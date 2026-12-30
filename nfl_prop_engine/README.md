@@ -66,11 +66,11 @@ can't be reached the page says so and shows when its scores are from.
 
 - It follows the phone's light or dark setting, and can be added to the home
   screen as an app (`tracker.webmanifest`, `icons/`).
-- **Alerts (being tried out since 27 Dec):** the bell turns on notifications
-  and runs a delivery test: four alerts over an hour, sent by the relay
-  (`relay/alerts.js`) and shown by `site/alerts-sw.js`, with how late each
-  one arrived. Alerts about bets come next, if a locked phone gets them in
-  time.
+- **Alerts:** with the bell turned on, the phone leaves its picks (never its
+  stakes) with the relay, which follows them (`relay/follow.js`) and sends an
+  alert when a bet is down to its last pick, wins or loses, or a match is
+  called off; `site/alerts-sw.js` shows it. The scoring is `site/scores.js` and
+  `site/tracker-core.js` in both places. The sheet also has a delivery test.
 
 - **Uploading on the page (since 27 Dec):** Add bet reads screenshots without
   leaving My bets. `site/add-bet.js` is the screens; `site/slip-reader.js` turns
