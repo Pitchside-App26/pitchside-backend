@@ -12,7 +12,7 @@ function late(ms) {
   return s < 60 ? `${s} second${s === 1 ? "" : "s"}` : `${Math.floor(s / 60)}m ${s % 60}s`;
 }
 
-// One entry each: a phone that's been asleep gets several alerts at the same
+// One entry each (for a bet, its latest): a phone that's been asleep gets several alerts at the same
 // moment, and a shared list would lose all but one of them.
 async function keep(entry) {
   const cache = await caches.open(LOG);
@@ -24,13 +24,13 @@ self.addEventListener("push", e => {
   let msg = {};
   try { msg = e.data.json(); } catch (err) { /* shown as a plain alert below */ }
   const test = msg.kind === "test";
-  const title = test ? `Test alert ${msg.n} of ${msg.of}` : "My bets";
+  const title = test ? `Test alert ${msg.n} of ${msg.of}` : msg.title || "My bets";
   const sent = test && new Date(msg.sent).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-  const body = test ? `Sent at ${sent}, arrived ${late(arrived - msg.sent)} later.` : "Open My bets for the latest.";
+  const body = test ? `Sent at ${sent}, arrived ${late(arrived - msg.sent)} later.` : msg.body || "Open My bets for the latest.";
   e.waitUntil(Promise.all([
-    self.registration.showNotification(title, { body, tag: msg.id || "my-bets", icon: "icons/bets-192.png", badge: "icons/badge-96.png",
+    self.registration.showNotification(title, { body, tag: msg.id || "my-bets", renotify: true, icon: "icons/bets-192.png", badge: "icons/badge-96.png",
       timestamp: msg.sent || arrived }),
-    test ? keep({ id: msg.id, sent: msg.sent, arrived }) : null,
+    msg.id ? keep({ id: msg.id, sent: msg.sent, arrived }) : null,
   ]));
 });
 
