@@ -31,6 +31,9 @@ its own address (`#today`, `#build`, `#history`):
   does the same for the Over 1.5 acca: every game, likeliest first, up to
   SpreadEx's 20. **Fill to 18** takes the report's picks first, then the likeliest
   others, and skips any shorter than 1/10.
+  Nothing comes off a slip unless he takes it off, and filling up doesn't bring
+  back what he removed. A slip takes one bet a game, so games already on it are
+  listed apart as swaps (`tests/acca.test.cjs`).
 - **History** has every settled bet by month, with the profit or loss.
 
 A slip (`#acca`, `#over15`) shows the total, the return and each pick's form, with

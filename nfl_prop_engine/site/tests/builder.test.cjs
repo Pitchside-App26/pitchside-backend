@@ -85,6 +85,15 @@ test("one bet per game, kept picks stay, and too few games is said", () => {
   assert.equal(B.fill([bet("a", 0.95, 1.05), bet("b", 0.5, 2)], 1, 1).picks[0].game.key, "b");   // under 1/10 would cancel the boost
 });
 
+test("topping up his own picks keeps every one of them", () => {
+  const mine = [bet("a", 0.6, 1.6), bet("b", 0.6, 1.6, { priced: false }), bet("c", 0.3, 3.4, { doubt: true })];
+  const pool = [bet("a", 0.9, 1.5, { id: "a#BY" }), bet("d", 0.6, 1.6), bet("e", 0.55, 1.7), bet("f", 0.5, 1.9)];
+  const r = B.topUp(pool, mine, 5, 2);
+  assert.deepEqual([r.add.map(q => q.game.key), r.short], [["d", "e"], 0]);          // nothing from a game he has, and only what's missing
+  assert.deepEqual([B.topUp(pool, mine, 8, 2).add.length, B.topUp(pool, mine, 8, 2).short], [3, 2]);
+  assert.deepEqual(B.topUp(pool, mine, 3, 2).add, []);
+});
+
 test("the boost: six picks 20%, on winnings only, lost to a short price or corners", () => {
   const six = Array.from({ length: 6 }, (_, i) => bet(`g${i}`, 0.6, 1.66)), s = B.sums(six);
   assert.equal(s.boost, 20);
