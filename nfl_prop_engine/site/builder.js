@@ -65,6 +65,13 @@
     if (likely.reached && likely.picks.length >= n) return { ...likely, good: true };
     return { ...choose(pool, n, target, kept), good: false };
   }
+  // Tops up picks he's made himself to `n`. His all stay, in their order, even one that can't be bet just now:
+  // the slip says so, and he decides. Returns what to add, and how many short of `n` that leaves it.
+  function topUp(pool, mine, n, target) {
+    const on = new Set(mine.map(q => q.game.key)), kept = mine.filter(q => q.priced), want = Math.max(0, n - mine.length);
+    const r = fill(pool.filter(q => !on.has(q.game.key)), kept.length + want, target, kept);
+    return { add: r.picks.slice(kept.length), reached: r.reached, short: want - (r.picks.length - kept.length) };
+  }
   function choose(pool, n, target, kept) {
     const taken = new Set(kept.map(q => q.game.key)), want = n - kept.length;
     const c = pool.filter(q => q.priced && !q.doubt && !P.tooShort(q.price) && !taken.has(q.game.key)).map(q => ({ q, g: q.game.key, s: Math.log(rank(q)), d: Math.log(q.dec) }));
@@ -117,5 +124,5 @@
   // Rounded down, so it never says more than it pays: 20/1, 5.9/1, 0.15/1.
   const toOne = dec => { const to = dec - 1, step = to >= 10 ? 1 : to >= 1 ? 10 : 100; return `${Math.floor(to * step + 1e-9) / step}/1`; };
 
-  root.GoalsBuilder = { TYPES, USUAL, label, isCorner, fair, quote, rank, fill, long, sums, toOne };
+  root.GoalsBuilder = { TYPES, USUAL, label, isCorner, fair, quote, rank, fill, topUp, long, sums, toOne };
 })(typeof window !== "undefined" ? window : globalThis);

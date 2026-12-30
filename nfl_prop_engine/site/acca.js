@@ -81,6 +81,7 @@
         const changed = !data || data.date !== next.date;
         data = next; missing = ""; loadedAt = Date.now();
         byKey = Object.fromEntries(data.games.map(g => [g.key, g]));
+        if (!changed) dropMissing();
         if (changed) {
           for (const k of Object.keys(SLIPS)) slip[k] = Object.assign({ picks: [], out: [], none: "", edited: false }, load(SLIPS[k].store + data.date, {}));
           const kept = load(PRICES, {});
@@ -88,6 +89,17 @@
         }
       } catch (e) { if (!data) missing = "Couldn't load the games. Check your signal and try again."; }
       show(app.view());
+    }
+
+    // A game that's left the day's list, called off for one, can't stay on a slip. He's told.
+    function dropMissing() {
+      for (const kind of Object.keys(SLIPS)) {
+        const s = slip[kind], gone = s.picks.filter(id => !byKey[id.split("#")[0]]);
+        if (!gone.length) continue;
+        s.picks = s.picks.filter(id => !gone.includes(id));
+        keep(kind);
+        app.toast(`${gone.map(id => id.split("#")[0].split("|").slice(1).join(" v ")).join(" and ")} ${gone.length === 1 ? "has" : "have"} left today's games, so ${gone.length === 1 ? "it's" : "they're"} off your slip.`);
+      }
     }
 
     // ── Prices ──
@@ -137,6 +149,7 @@
       try { await price(list, corners, age); if (then) then(); retry = null; }
       catch (e) { waiting.length = 0; problem = e.message; if (e.why === "passcode") { P.keepPass(""); needPass = true; } }
       busy = ""; paint();
+      if (note && app.view() === "build") app.toast(note);
       carryOn();
     }
 
@@ -144,11 +157,11 @@
     const pool = () => { const bets = B.TYPES.filter(t => set.types.includes(t.id)).flatMap(t => t.bets), now = Date.now();
       return games().flatMap(g => bets.map(b => B.quote(g, b, got[g.key], now))).filter(q => !slip.six.out.includes(q.id)); };
     const word = n => WORDS[n].toLowerCase();
-    // Fills the short one. Nothing is offered unless it's all bets worth picking, or he's asked for one anyway.
-    function make(kept, anyway) {
-      const s = slip.six, r = B.fill(pool(), set.n, target(), kept);
+    // A new short one. Nothing is offered unless it's all bets worth picking, or he's asked for one anyway.
+    function make(anyway) {
+      const s = slip.six, r = B.fill(pool(), set.n, target());
       s.none = "";
-      if (r.good || kept.length || anyway) {
+      if (r.good || anyway) {
         s.picks = r.picks.map(q => q.id);
         if (r.picks.length < set.n) note = `Only ${r.picks.length} game${r.picks.length === 1 ? "" : "s"} could be used.`;
         else if (!r.reached) note = `This is the longest ${word(set.n)} I could get.`;
@@ -165,7 +178,7 @@
       slip.six.out = [];
       if (!games().length) { slip.six.none = set.ko ? `The ${set.ko} games have kicked off.` : "There are no UK games left."; slip.six.picks = []; keep("six"); return paint(); }
       return run(games(), { corners: usesCorners() }, () => {
-        const r = make([]), all = load(root.Suggested.KEY, {});
+        const r = make(), all = load(root.Suggested.KEY, {});
         if (r.good && root.Suggested.note(all, data.date, r.picks.map(q => ({ ...q, start: startOf(q.game) })))) save(root.Suggested.KEY, all);
       });
     };
@@ -173,8 +186,8 @@
       const s = slip.six;
       s.out = s.out.concat(s.picks);
       return run(games(), { corners: usesCorners() }, () => {
-        if (make([]).good) return;
-        s.out = []; make([]); app.toast("That's all the good ones. Back to the first.");
+        if (make().good) return;
+        s.out = []; make(); app.toast("That's all the good ones. Back to the first.");
       });
     }
     // Today opens with one already made, once a day. After that it's only priced again when he looks at it.
@@ -186,11 +199,24 @@
       choose();
     }
 
+    // Whatever he takes off isn't offered back when he asks for the rest to be filled, unless he adds it again himself.
+    const takeOff = (kind, id) => { const s = slip[kind]; s.picks = s.picks.filter(x => x !== id); if (!s.out.includes(id)) s.out.push(id); };
+    const putOn = (kind, id) => { const s = slip[kind]; s.picks = s.picks.concat(id); s.out = s.out.filter(x => x !== id); };
+    let moved = 0;                                  // when a tap last moved the rows, as a double tap would hit whichever is there now
+    const tooSoon = () => Date.now() - moved < 500;
     function drop(kind, id) {
-      const s = slip[kind];
-      if (kind === "o15") { s.picks = picks("o15").map(q => q.id); s.edited = true; }
-      s.picks = s.picks.filter(x => x !== id);
+      if (tooSoon()) return;
+      moved = Date.now();
+      if (kind === "o15") own15();
+      takeOff(kind, id);
       keep(kind);
+    }
+    // Tops his own six back up.
+    function fill6() {
+      const s = slip.six, mine = picks("six"), r = B.topUp(pool(), mine, set.n, target());
+      s.picks = mine.concat(r.add).map(q => q.id); s.none = "";
+      note = r.short ? (r.add.length ? `Only ${word(r.add.length)} more could be added.` : "There's nothing else good left to add.") : r.reached ? "" : `This is the longest ${word(set.n)} I could get around your picks.`;
+      keep("six");
     }
     function swap(kind, id, looked) {
       const s = slip[kind], q = find(id);
@@ -205,32 +231,34 @@
       s.out.push(id);
       run(games(), { corners: usesCorners() }, () => {
         if (!s.picks.includes(id)) return;
-        const kept = picks("six").filter(x => x.id !== id && x.priced);
-        const r = B.fill(pool().filter(x => x.game.key !== q.game.key), Math.max(s.picks.length, kept.length + 1), target(), kept);
-        if (r.picks.length <= kept.length) return app.toast("There's nothing left to swap in.");
-        const added = r.picks.map(x => x.id).filter(x => !s.picks.includes(x));
-        s.picks = s.picks.map(x => (x === id ? added.shift() : x)).filter(Boolean).concat(added);   // the new one takes the old one's place
+        const others = picks("six").filter(x => x.id !== id), [next] = B.topUp(pool().filter(x => x.game.key !== q.game.key), others, others.length + 1, target()).add;
+        if (!next) return app.toast("There's nothing left to swap in.");
+        s.picks = s.picks.map(x => (x === id ? next.id : x));   // it takes the old one's place
         keep("six");
       });
     }
-    function hold15(ids) { slip.o15.picks = ids; slip.o15.edited = true; keep("o15"); paint(); }
+    const own15 = () => { slip.o15.picks = picks("o15").map(q => q.id); slip.o15.edited = true; };   // from here on they're his, not the report's
     function fill15() {
       run(left(), {}, () => {
-        const kept = picks("o15").filter(q => q.priced), now = new Set(kept.map(q => q.id));
-        const more = spares().filter(q => !now.has(q.id) && !slip.o15.out.includes(q.id) && q.priced && !P.tooShort(q.price)).slice(0, Math.max(0, size15() - kept.length));
-        hold15(kept.concat(more).map(q => q.id));
-        if (kept.length + more.length < size15()) note = `Only ${kept.length + more.length} games are priced at 1/10 or longer.`;
+        own15();
+        const s = slip.o15, could = spares().filter(q => !s.picks.includes(q.id) && q.priced && !P.tooShort(q.price)), free = could.filter(q => !s.out.includes(q.id));
+        s.picks = s.picks.concat(free.slice(0, Math.max(0, size15() - s.picks.length)).map(q => q.id));
+        if (s.picks.length < size15()) note = could.length > free.length ? `That's ${s.picks.length}, without the ones you took off.` : `Only ${s.picks.length} games are priced at 1/10 or longer.`;
+        keep("o15");
       });
     }
     function toggle(id) {
-      if (making === "o15") {
-        const now = picks("o15").map(q => q.id), on = now.includes(id);
-        if (!on && now.length >= P.MOST) return app.toast(`A SpreadEx slip holds ${P.MOST}. Take one off first.`);
-        return hold15(on ? now.filter(x => x !== id) : now.concat(id));
-      }
-      const s = slip.six, key = id.split("#")[0];
-      s.picks = s.picks.includes(id) ? s.picks.filter(x => x !== id) : s.picks.filter(x => x.split("#")[0] !== key).concat(id);   // one bet a game
-      s.none = ""; keep("six"); paint();
+      if (tooSoon()) return;
+      if (making === "o15") own15();
+      const kind = making, s = slip[kind], had = s.picks.find(x => x !== id && x.split("#")[0] === id.split("#")[0]);
+      if (s.picks.includes(id)) takeOff(kind, id);
+      else if (kind === "o15" && s.picks.length >= P.MOST) return app.toast(`A SpreadEx slip holds ${P.MOST}. Take one off first.`);
+      else if (had) {                               // one bet a game, so this one takes its place, and says so
+        s.picks = s.picks.map(x => (x === had ? id : x)); s.out = s.out.filter(x => x !== id);
+        moved = Date.now();
+        app.toast(`Swapped: ${title(find(id))} is on, ${title(find(had))} is off.`);
+      } else putOn(kind, id);
+      s.none = ""; keep(kind); paint();
     }
 
     // ── Drawing ──
@@ -326,6 +354,13 @@
       if (el) { const r = returns(kind, B.sums(list)); el.innerHTML = r ? `returns <b>${money(r)}</b>` : ""; }
     }
 
+    // While he's looking at a list its rows stay where they are: one that moves as prices come in puts the wrong bet under his finger.
+    let order = { of: "", keys: [] };
+    function steady(of, list) {
+      if (order.of !== of || (!order.live && !busy)) order = { of, live: list.every(q => q.checked), keys: list.map(q => q.game.key) };
+      const at = q => { const i = order.keys.indexOf(q.game.key); return i < 0 ? 1e3 : i; };
+      return list.slice().sort((a, b) => at(a) - at(b));
+    }
     // One bet a game: the likelier winner, or the line priced nearest to what each pick needs to pay.
     function listFor(type) {
       const each = Math.log(target()) / set.n, now = Date.now(), on = slip.six.picks;
@@ -339,20 +374,26 @@
       }).filter(Boolean).sort((a, b) => b.chance - a.chance);
     }
     const row15 = (q, on) => row(q, q.priced ? pickButton(q, on) : odds(q));
+    // A game he already has under another bet. Taking this one means losing that one, so it's set apart and says so.
+    const swapRow = (q, had) => row({ ...q, why: `You have: ${title(had)}` }, q.priced ? `<button class="odd" type="button" data-a="pick" data-id="${esc(q.id)}" aria-label="Swap ${esc(title(had))} for ${esc(title(q))}, ${esc(q.game.home)} v ${esc(q.game.away)}, ${frac(q.price)}"><b>${frac(q.price)}</b><span>Swap</span></button>` : odds(q));
     const pickButton = (q, yes) => `<button class="odd" type="button" data-a="pick" data-id="${esc(q.id)}" aria-pressed="${yes}" aria-label="${yes ? "Remove" : "Add"} ${esc(title(q))}, ${esc(q.game.home)} v ${esc(q.game.away)}, ${frac(q.price)}"><b>${frac(q.price)}</b><span>${Math.round(q.chance * 100)}%</span></button>`;
     function drawBuild() {
       const el = $("build");
       if (!ready()) return put(el, nothingToday());
       const which = `<div class="which" role="group" aria-label="Which acca">${[["six", `${WORDS[set.n]} at ${set.odds}/1`], ["o15", "Over 1.5 goals"]].map(([k, t]) => `<button type="button" data-a="making" data-id="${k}" aria-pressed="${making === k}">${t}</button>`).join("")}</div>`;
+      const above = !busy && (needPass || problem) ? status() : "";   // a check shows in the bar and what came of it as a toast: a card here would move the list
       if (making === "o15") {
-        const on = new Set(picks("o15").map(q => q.id)), list = all15().filter(q => q.price || !q.checked);
-        return put(el, `${which}${status()}<div class="names lead"><p class="sub">${esc(day())}, likeliest first. A pick shorter than 1/10 cancels the boost.</p>${on.size ? button("clear15", "Clear", "text") : ""}</div>${list.length ? `<ol class="card">${list.map(q => row15(q, on.has(q.id))).join("")}</ol>` : `<div class="card pad"><p class="sub">SpreadEx hasn't priced any of these yet.</p></div>`}`);
+        const on = new Set(picks("o15").map(q => q.id)), list = steady("o15", all15().filter(q => q.price || !q.checked));
+        return put(el, `${which}${above}<div class="names lead"><p class="sub">${esc(day())}, likeliest first. A pick shorter than 1/10 cancels the boost.</p>${on.size ? button("clear15", "Clear", "text") : ""}</div>${list.length ? `<ol class="card">${list.map(q => row15(q, on.has(q.id))).join("")}</ol>` : `<div class="card pad"><p class="sub">SpreadEx hasn't priced any of these yet.</p></div>`}`);
       }
-      const type = B.TYPES.find(t => t.id === shown) || B.TYPES[0], list = listFor(type), on = slip.six.picks;
+      const type = B.TYPES.find(t => t.id === shown) || B.TYPES[0], on = slip.six.picks;
+      const others = new Map(picks("six").map(q => [q.game.key, q])), all = steady(type.id, listFor(type)), had = q => (on.includes(q.id) ? null : others.get(q.game.key));
+      const list = all.filter(q => !had(q)), taken = all.filter(had);
       const chips = `<div class="chips" role="group" aria-label="Kind of bet">${B.TYPES.map(t => `<button type="button" data-a="type" data-id="${t.id}" aria-pressed="${t === type}">${t.chip}</button>`).join("")}</div>`;
       const rows = list.map(q => { const yes = on.includes(q.id);
         return row(q, q.priced ? pickButton(q, yes) : odds(q)); }).join("");
-      put(el, `${which}${status()}${chips}<p class="sub lead">${esc(day())}${set.ko ? `, ${set.ko} games` : ""}. The % is how likely each bet is, likeliest first.</p>${rows ? `<ol class="card">${rows}</ol>` : `<div class="card pad"><p class="sub">SpreadEx hasn't priced any of these yet.</p></div>`}`);
+      const swaps = taken.length ? `<h2 class="label">Games already on your slip</h2><p class="sub lead">A slip takes one bet a game, so picking here swaps the one you have.</p><ol class="card">${taken.map(q => swapRow(q, had(q))).join("")}</ol>` : "";
+      put(el, `${which}${above}${chips}<p class="sub lead">${esc(day())}${set.ko ? `, ${set.ko} games` : ""}. The % is how likely each bet is, likeliest first.</p>${rows ? `<ol class="card">${rows}</ol>` : `<div class="card pad"><p class="sub">${taken.length ? "Every game with this bet is already on your slip." : "SpreadEx hasn't priced any of these yet."}</p></div>`}${swaps}`);
     }
 
     function drawBar() {
@@ -372,11 +413,11 @@
         }
       } else if (ready() && view === "build" && making === "o15") {
         const list = picks("o15"), s = B.sums(list.filter(q => q.priced)), n = list.length, size = size15();
-        html = `<div><b>${n ? `${n} pick${n === 1 ? "" : "s"}, ${B.toOne(s.dec)}` : "No picks yet"}</b><i class="meter"><i class="${n >= size ? "full" : ""}" style="width:${Math.round(Math.min(1, n / size) * 100)}%"></i></i><span>${s.short.length ? `${s.short.length} too short for the boost` : s.boost ? `${B.toOne(s.boosted)} with the ${s.boost}% boost` : `Aiming for ${size}`}</span></div>
+        html = `<div><b>${n ? `${n} pick${n === 1 ? "" : "s"}, ${B.toOne(s.dec)}` : "No picks yet"}</b><i class="meter"><i class="${n >= size ? "full" : ""}" style="width:${Math.round(Math.min(1, n / size) * 100)}%"></i></i><span>${busy ? esc(busy) : s.short.length ? `${s.short.length} too short for the boost` : s.boost ? `${B.toOne(s.boosted)} with the ${s.boost}% boost` : `Aiming for ${size}`}</span></div>
           ${n < size ? `<button class="go two" type="button" data-a="fill15"${busy ? " disabled" : ""}>Fill to ${size}</button>` : ""}${n ? button("o15", "Slip") : ""}`;
       } else if (ready() && view === "build") {
         const list = picks("six"), s = B.sums(list.filter(q => q.priced)), full = list.length ? Math.min(1, Math.log(s.dec) / Math.log(target())) : 0;
-        html = `<div><b>${list.length ? `${list.length} pick${list.length === 1 ? "" : "s"}, ${B.toOne(s.dec)}` : "No picks yet"}</b><i class="meter"><i class="${full >= 1 ? "full" : ""}" style="width:${Math.round(full * 100)}%"></i></i><span>${full >= 1 ? "Past" : "Aiming for"} ${set.odds}/1</span></div>
+        html = `<div><b>${list.length ? `${list.length} pick${list.length === 1 ? "" : "s"}, ${B.toOne(s.dec)}` : "No picks yet"}</b><i class="meter"><i class="${full >= 1 ? "full" : ""}" style="width:${Math.round(full * 100)}%"></i></i><span>${busy ? esc(busy) : `${full >= 1 ? "Past" : "Aiming for"} ${set.odds}/1`}</span></div>
           ${list.length < set.n ? `<button class="go two" type="button" data-a="fill"${busy ? " disabled" : ""}>Fill to ${word(set.n)}</button>` : ""}${list.length ? button("six", "Slip") : ""}`;
       }
       put(el, html);
@@ -391,6 +432,7 @@
     // A screen has just been opened, or come back to.
     function show(view) {
       if (!busy) note = "";
+      order.of = "";                                // a fresh look, so likeliest first again
       paint();
       const kind = kindOf(view);
       if (!ready() || busy || needPass || view === "history") return;
@@ -473,12 +515,12 @@
     const DO = {
       build: choose, others, options, reload: fetchDay, retry: () => retry && retry(),
       six: () => app.go("acca"), o15: () => app.go("over15"), tobuild: () => { switchTo("six"); app.go("build"); }, own15: () => { switchTo("o15"); app.go("build"); },
-      making: id => { switchTo(id); window.scrollTo(0, 0); show("build"); }, fill15, clear15: () => hold15([]),
-      anyway: () => run(games(), { corners: usesCorners() }, () => { make([], true); app.go("acca"); }),
-      fill: () => run(games(), { corners: usesCorners() }, () => make(picks("six").filter(q => q.priced), true)),
+      making: id => { switchTo(id); window.scrollTo(0, 0); show("build"); }, fill15, clear15: () => { Object.assign(slip.o15, { picks: [], out: [], edited: true }); keep("o15"); paint(); },
+      anyway: () => run(games(), { corners: usesCorners() }, () => { make(true); app.go("acca"); }),
+      fill: () => run(games(), { corners: usesCorners() }, fill6),
       check: () => { const list = picks(slipKind()); run(slipGames(list), { age: 0, corners: list.some(q => B.isCorner(q.bet)) }); },
       swap: id => swap(slipKind(), id), drop: id => { drop(slipKind(), id); paint(); },
-      add: id => hold15(picks("o15").map(q => q.id).concat(id)),
+      add: id => { own15(); if (!slip.o15.picks.includes(id)) putOn("o15", id); keep("o15"); paint(); },
       pick: toggle, opened: () => opened(slipKind()),
       type: id => { shown = id; save("goals-build-tab", id); show("build"); },
     };
