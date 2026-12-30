@@ -1012,46 +1012,59 @@ report_date,league,home,away,league_name,kickoff,o15_combined,o15_venue,o15_leag
 2026-12-28,ENG6S,Maidenhead United,Walton and Hersham,National League South,15:00,81.6,79.2,80.6,58.6,56.4,61.2,leg,,,,79.2,goals,leg,graded,0.0,2.0,0.0,1.0,True,True,2026-12-29T12:48:38+00:00,LiveScore
 2026-12-28,ENG6S,Torquay United,Salisbury FC,National League South,15:00,82.1,82.2,80.6,59.4,59.4,61.2,leg,,,,75.4,goals,,graded,2.0,2.0,2.0,2.0,True,False,2026-12-29T12:48:38+00:00,LiveScore
 2026-12-28,ENG6S,Weston Super Mare,Truro City,National League South,15:00,78.6,78.7,80.6,62.3,61.4,61.2,reserve,,,,78.6,goals,leg,graded,2.0,1.0,0.0,1.0,True,True,2026-12-29T12:48:38+00:00,LiveScore
-2026-12-29,ENG1,Hull,Leeds,Premier League,19:30,76.8,79.5,80.6,53.0,50.8,57.1,,,,,71.9,market,,pending,,,,,,,,
-2026-12-29,ENG1,Tottenham,Brighton,Premier League,19:30,78.4,77.5,80.6,54.2,55.2,57.1,reserve,,,,77.9,market,,pending,,,,,,,,
-2026-12-29,ENG1,Everton,Man City,Premier League,20:15,81.5,83.0,80.6,57.8,55.3,57.1,leg,,,,83.2,market,leg,pending,,,,,,,,
-2026-12-29,ENG2,Wrexham,Blackburn,Championship,18:00,77.8,79.1,77.2,58.2,58.2,59.8,,,,,71.6,market,,pending,,,,,,,,
-2026-12-29,ENG2,Bristol City,Stoke,Championship,19:45,73.9,75.3,77.2,57.2,62.3,59.8,,,,,71.4,market,,pending,,,,,,,,
-2026-12-29,ENG2,Burnley,Lincoln,Championship,19:45,77.8,77.2,77.2,62.4,62.3,59.8,,,,,74.9,market,,pending,,,,,,,,
-2026-12-29,ENG2,Derby,Sheffield United,Championship,19:45,77.8,77.2,77.2,61.3,59.6,59.8,reserve,,,,72.4,market,,pending,,,,,,,,
-2026-12-29,ENG2,Middlesbrough,Bolton,Championship,19:45,76.5,77.2,77.2,61.3,63.7,59.8,,,,,86.3,market,leg,pending,,,,,,,,
-2026-12-29,ENG2,Millwall,Portsmouth,Championship,19:45,72.6,67.6,77.2,57.2,54.0,59.8,,,,,71.6,market,,pending,,,,,,,,
-2026-12-29,ENG2,Norwich,Charlton,Championship,19:45,80.5,81.1,77.2,58.2,55.4,59.8,leg,,,,81.6,market,leg,pending,,,,,,,,
-2026-12-29,ENG2,Swansea,QPR,Championship,19:45,77.8,75.3,77.2,61.3,55.4,59.8,reserve,,,,81.2,market,leg,pending,,,,,,,,
-2026-12-29,ENG2,Watford,Wolves,Championship,19:45,73.9,73.4,77.2,56.1,56.8,59.8,,,,,80.8,market,reserve,pending,,,,,,,,
-2026-12-29,ENG2,West Brom,Preston,Championship,19:45,75.2,79.1,77.2,55.1,62.3,59.8,,,,,79.5,market,reserve,pending,,,,,,,,
-2026-12-29,ENG2,Birmingham,Cardiff,Championship,20:00,80.5,84.9,77.2,65.5,66.5,59.8,leg,leg,,,89.5,market,,pending,,,,,,,,
-2026-12-29,ENG2,Southampton,West Ham,Championship,20:15,81.8,79.1,77.2,63.4,59.6,59.8,leg,leg,,,83.5,market,leg,pending,,,,,,,,
-2026-12-29,ENG3,AFC Wimbledon,Luton,League One,19:45,80.9,74.4,78.7,62.6,58.3,58.6,leg,reserve,,,84.4,market,leg,pending,,,,,,,,
-2026-12-29,ENG3,Barnsley,Burton,League One,19:45,81.4,79.2,78.7,60.1,57.6,58.6,leg,,,,83.5,market,leg,pending,,,,,,,,
-2026-12-29,ENG3,Blackpool,Bradford,League One,19:45,73.7,72.4,78.7,52.6,55.5,58.6,,,,,76.4,market,,pending,,,,,,,,
-2026-12-29,ENG3,Bromley,Oxford,League One,19:45,79.7,80.9,78.7,60.8,59.9,58.6,leg,,,,79.7,market,reserve,pending,,,,,,,,
-2026-12-29,ENG3,Cambridge,Doncaster,League One,19:45,80.9,79.2,78.7,57.0,57.6,58.6,leg,,,,73.3,market,,pending,,,,,,,,
-2026-12-29,ENG3,Leyton Orient,Leicester,League One,19:45,79.4,79.2,78.7,59.2,60.4,58.6,reserve,,,,85.5,market,leg,pending,,,,,,,,
-2026-12-29,ENG3,Plymouth,Milton Keynes Dons,League One,19:45,81.4,79.2,78.7,63.4,59.0,58.6,leg,reserve,,,80.9,market,leg,pending,,,,,,,,
-2026-12-29,ENG3,Sheffield Weds,Mansfield,League One,19:45,78.3,74.7,78.7,55.3,57.0,58.6,reserve,,,,83.3,market,leg,pending,,,,,,,,
-2026-12-29,ENG3,Stockport,Huddersfield,League One,19:45,79.7,80.9,78.7,56.4,61.3,58.6,leg,,,,76.3,market,,pending,,,,,,,,
-2026-12-29,ENG3,Wigan,Notts County,League One,19:45,75.2,76.8,78.7,60.3,59.8,58.6,,,,,71.8,market,,pending,,,,,,,,
-2026-12-29,ENG3,Wycombe,Stevenage,League One,19:45,73.2,74.2,78.7,54.2,54.9,58.6,,,,,74.8,market,,pending,,,,,,,,
-2026-12-29,ENG3,Reading,Peterboro,League One,20:00,80.0,81.2,78.7,61.2,61.9,58.6,leg,,,,83.3,market,leg,pending,,,,,,,,
-2026-12-29,ENG4,Accrington,Rotherham,League Two,19:45,81.7,76.1,76.8,60.9,59.1,58.8,leg,,,,74.9,market,,pending,,,,,,,,
-2026-12-29,ENG4,Colchester,Crawley Town,League Two,19:45,77.5,75.6,76.8,60.9,57.2,58.8,,,,,76.1,market,,pending,,,,,,,,
-2026-12-29,ENG4,Crewe,Tranmere,League Two,19:45,80.6,78.1,76.8,59.1,57.7,58.8,leg,,,,78.6,market,reserve,pending,,,,,,,,
-2026-12-29,ENG4,Gillingham,Barnet,League Two,19:45,81.8,77.7,76.8,64.2,57.2,58.8,leg,leg,,,78.1,market,reserve,pending,,,,,,,,
-2026-12-29,ENG4,Grimsby,Oldham,League Two,19:45,76.4,78.1,76.8,60.2,60.6,58.8,,,,,82.5,market,leg,pending,,,,,,,,
-2026-12-29,ENG4,Newport County,Shrewsbury,League Two,19:45,76.4,82.1,76.8,57.0,62.0,58.8,,,,,72.2,market,,pending,,,,,,,,
-2026-12-29,ENG4,Northampton,Cheltenham,League Two,19:45,75.1,70.1,76.8,57.0,54.9,58.8,,,,,74.8,market,,pending,,,,,,,,
-2026-12-29,ENG4,Port Vale,Bristol Rvs,League Two,19:45,75.1,72.1,76.8,57.0,53.4,58.8,,,,,71.9,market,,pending,,,,,,,,
-2026-12-29,ENG4,Rochdale,Salford,League Two,19:45,75.1,78.1,76.8,60.2,62.0,58.8,,,,,82.3,market,leg,pending,,,,,,,,
-2026-12-29,ENG4,Swindon,Exeter,League Two,19:45,65.3,72.1,76.8,51.5,57.7,58.8,,,,,71.5,market,,pending,,,,,,,,
-2026-12-29,ENG4,Walsall,Chesterfield,League Two,19:45,77.5,77.6,76.8,60.9,62.9,58.8,,,,,84.0,market,leg,pending,,,,,,,,
-2026-12-29,ENG4,York,Fleetwood Town,League Two,19:45,79.2,76.1,76.8,57.0,59.1,58.8,reserve,,,,82.5,market,leg,pending,,,,,,,,
-2026-12-29,ENG5,Forest Green,Solihull,National League,19:00,90.0,89.6,85.0,67.0,66.8,65.5,leg,leg,,,86.4,market,leg,pending,,,,,,,,
-2026-12-29,ENG5,Boston Utd,Harrogate,National League,19:45,85.1,80.3,85.0,69.8,65.4,65.5,leg,leg,,,79.2,market,reserve,pending,,,,,,,,
-2026-12-29,ENG5,Wealdstone,Eastleigh,National League,19:45,84.0,85.6,85.0,66.1,70.5,65.5,leg,leg,,,81.6,market,leg,pending,,,,,,,,
-2026-12-29,ENG6N,South Shields,Darlington,National League North,19:45,80.2,80.7,77.2,66.4,65.0,60.4,leg,,,,82.2,goals,leg,pending,,,,,,,,
+2026-12-29,ENG1,Hull,Leeds,Premier League,19:30,76.8,79.5,80.6,53.0,50.8,57.1,,,,,71.9,market,,graded,0.0,5.0,0.0,3.0,True,True,2026-12-30T00:34:43+00:00,ESPN
+2026-12-29,ENG1,Tottenham,Brighton,Premier League,19:30,78.4,77.5,80.6,54.2,55.2,57.1,reserve,,,,77.9,market,,graded,1.0,1.0,1.0,1.0,True,False,2026-12-30T00:34:43+00:00,ESPN
+2026-12-29,ENG1,Everton,Man City,Premier League,20:15,81.5,83.0,80.6,57.8,55.3,57.1,leg,,,,83.2,market,leg,graded,0.0,0.0,0.0,0.0,False,False,2026-12-30T00:34:43+00:00,ESPN
+2026-12-29,ENG2,Wrexham,Blackburn,Championship,18:00,77.8,79.1,77.2,58.2,58.2,59.8,,,,,71.6,market,,graded,0.0,1.0,0.0,0.0,False,False,2026-12-30T00:34:46+00:00,ESPN
+2026-12-29,ENG2,Bristol City,Stoke,Championship,19:45,73.9,75.3,77.2,57.2,62.3,59.8,,,,,71.4,market,,graded,0.0,3.0,0.0,0.0,True,False,2026-12-30T00:34:46+00:00,ESPN
+2026-12-29,ENG2,Burnley,Lincoln,Championship,19:45,77.8,77.2,77.2,62.4,62.3,59.8,,,,,74.9,market,,graded,1.0,0.0,0.0,0.0,False,False,2026-12-30T00:34:46+00:00,ESPN
+2026-12-29,ENG2,Derby,Sheffield United,Championship,19:45,77.8,77.2,77.2,61.3,59.6,59.8,reserve,,,,72.4,market,,graded,2.0,2.0,2.0,0.0,True,True,2026-12-30T00:34:46+00:00,ESPN
+2026-12-29,ENG2,Middlesbrough,Bolton,Championship,19:45,76.5,77.2,77.2,61.3,63.7,59.8,,,,,86.3,market,leg,graded,3.0,2.0,1.0,1.0,True,True,2026-12-30T00:34:46+00:00,ESPN
+2026-12-29,ENG2,Millwall,Portsmouth,Championship,19:45,72.6,67.6,77.2,57.2,54.0,59.8,,,,,71.6,market,,graded,4.0,2.0,1.0,1.0,True,True,2026-12-30T00:34:46+00:00,ESPN
+2026-12-29,ENG2,Norwich,Charlton,Championship,19:45,80.5,81.1,77.2,58.2,55.4,59.8,leg,,,,81.6,market,leg,graded,1.0,0.0,1.0,0.0,False,False,2026-12-30T00:34:46+00:00,ESPN
+2026-12-29,ENG2,Swansea,QPR,Championship,19:45,77.8,75.3,77.2,61.3,55.4,59.8,reserve,,,,81.2,market,leg,graded,2.0,2.0,1.0,1.0,True,True,2026-12-30T00:34:46+00:00,ESPN
+2026-12-29,ENG2,Watford,Wolves,Championship,19:45,73.9,73.4,77.2,56.1,56.8,59.8,,,,,80.8,market,reserve,graded,0.0,0.0,0.0,0.0,False,False,2026-12-30T00:34:46+00:00,ESPN
+2026-12-29,ENG2,West Brom,Preston,Championship,19:45,75.2,79.1,77.2,55.1,62.3,59.8,,,,,79.5,market,reserve,graded,0.0,6.0,0.0,4.0,True,True,2026-12-30T00:34:46+00:00,ESPN
+2026-12-29,ENG2,Birmingham,Cardiff,Championship,20:00,80.5,84.9,77.2,65.5,66.5,59.8,leg,leg,,,89.5,market,,graded,3.0,4.0,1.0,2.0,True,True,2026-12-30T00:34:46+00:00,ESPN
+2026-12-29,ENG2,Southampton,West Ham,Championship,20:15,81.8,79.1,77.2,63.4,59.6,59.8,leg,leg,,,83.5,market,leg,graded,0.0,3.0,0.0,0.0,True,False,2026-12-30T00:34:46+00:00,ESPN
+2026-12-29,ENG3,AFC Wimbledon,Luton,League One,19:45,80.9,74.4,78.7,62.6,58.3,58.6,leg,reserve,,,84.4,market,leg,graded,1.0,3.0,0.0,2.0,True,True,2026-12-30T00:34:49+00:00,ESPN
+2026-12-29,ENG3,Barnsley,Burton,League One,19:45,81.4,79.2,78.7,60.1,57.6,58.6,leg,,,,83.5,market,leg,graded,4.0,1.0,1.0,0.0,True,True,2026-12-30T00:34:49+00:00,ESPN
+2026-12-29,ENG3,Blackpool,Bradford,League One,19:45,73.7,72.4,78.7,52.6,55.5,58.6,,,,,76.4,market,,graded,0.0,3.0,0.0,2.0,True,True,2026-12-30T00:34:49+00:00,ESPN
+2026-12-29,ENG3,Bromley,Oxford,League One,19:45,79.7,80.9,78.7,60.8,59.9,58.6,leg,,,,79.7,market,reserve,graded,2.0,1.0,0.0,1.0,True,True,2026-12-30T00:34:49+00:00,ESPN
+2026-12-29,ENG3,Cambridge,Doncaster,League One,19:45,80.9,79.2,78.7,57.0,57.6,58.6,leg,,,,73.3,market,,graded,1.0,0.0,0.0,0.0,False,False,2026-12-30T00:34:49+00:00,ESPN
+2026-12-29,ENG3,Leyton Orient,Leicester,League One,19:45,79.4,79.2,78.7,59.2,60.4,58.6,reserve,,,,85.5,market,leg,graded,1.0,1.0,0.0,0.0,True,False,2026-12-30T00:34:49+00:00,ESPN
+2026-12-29,ENG3,Plymouth,Milton Keynes Dons,League One,19:45,81.4,79.2,78.7,63.4,59.0,58.6,leg,reserve,,,80.9,market,leg,graded,1.0,2.0,0.0,2.0,True,True,2026-12-30T00:34:49+00:00,ESPN
+2026-12-29,ENG3,Sheffield Weds,Mansfield,League One,19:45,78.3,74.7,78.7,55.3,57.0,58.6,reserve,,,,83.3,market,leg,graded,5.0,0.0,1.0,0.0,True,True,2026-12-30T00:34:49+00:00,ESPN
+2026-12-29,ENG3,Stockport,Huddersfield,League One,19:45,79.7,80.9,78.7,56.4,61.3,58.6,leg,,,,76.3,market,,graded,1.0,1.0,1.0,0.0,True,True,2026-12-30T00:34:49+00:00,ESPN
+2026-12-29,ENG3,Wigan,Notts County,League One,19:45,75.2,76.8,78.7,60.3,59.8,58.6,,,,,71.8,market,,graded,1.0,1.0,0.0,1.0,True,True,2026-12-30T00:34:49+00:00,ESPN
+2026-12-29,ENG3,Wycombe,Stevenage,League One,19:45,73.2,74.2,78.7,54.2,54.9,58.6,,,,,74.8,market,,graded,4.0,0.0,1.0,0.0,True,True,2026-12-30T00:34:49+00:00,ESPN
+2026-12-29,ENG3,Reading,Peterboro,League One,20:00,80.0,81.2,78.7,61.2,61.9,58.6,leg,,,,83.3,market,leg,graded,1.0,2.0,1.0,0.0,True,True,2026-12-30T00:34:49+00:00,ESPN
+2026-12-29,ENG4,Accrington,Rotherham,League Two,19:45,81.7,76.1,76.8,60.9,59.1,58.8,leg,,,,74.9,market,,graded,3.0,3.0,2.0,0.0,True,True,2026-12-30T00:34:52+00:00,ESPN
+2026-12-29,ENG4,Colchester,Crawley Town,League Two,19:45,77.5,75.6,76.8,60.9,57.2,58.8,,,,,76.1,market,,graded,3.0,0.0,1.0,0.0,True,True,2026-12-30T00:34:52+00:00,ESPN
+2026-12-29,ENG4,Crewe,Tranmere,League Two,19:45,80.6,78.1,76.8,59.1,57.7,58.8,leg,,,,78.6,market,reserve,graded,1.0,0.0,1.0,0.0,False,False,2026-12-30T00:34:52+00:00,ESPN
+2026-12-29,ENG4,Gillingham,Barnet,League Two,19:45,81.8,77.7,76.8,64.2,57.2,58.8,leg,leg,,,78.1,market,reserve,graded,3.0,1.0,2.0,1.0,True,True,2026-12-30T00:34:52+00:00,ESPN
+2026-12-29,ENG4,Grimsby,Oldham,League Two,19:45,76.4,78.1,76.8,60.2,60.6,58.8,,,,,82.5,market,leg,graded,2.0,1.0,2.0,0.0,True,True,2026-12-30T00:34:52+00:00,ESPN
+2026-12-29,ENG4,Newport County,Shrewsbury,League Two,19:45,76.4,82.1,76.8,57.0,62.0,58.8,,,,,72.2,market,,graded,0.0,0.0,0.0,0.0,False,False,2026-12-30T00:34:52+00:00,ESPN
+2026-12-29,ENG4,Northampton,Cheltenham,League Two,19:45,75.1,70.1,76.8,57.0,54.9,58.8,,,,,74.8,market,,graded,1.0,0.0,0.0,0.0,False,False,2026-12-30T00:34:52+00:00,ESPN
+2026-12-29,ENG4,Port Vale,Bristol Rvs,League Two,19:45,75.1,72.1,76.8,57.0,53.4,58.8,,,,,71.9,market,,graded,1.0,0.0,0.0,0.0,False,False,2026-12-30T00:34:52+00:00,ESPN
+2026-12-29,ENG4,Rochdale,Salford,League Two,19:45,75.1,78.1,76.8,60.2,62.0,58.8,,,,,82.3,market,leg,graded,0.0,0.0,0.0,0.0,False,False,2026-12-30T00:34:52+00:00,ESPN
+2026-12-29,ENG4,Swindon,Exeter,League Two,19:45,65.3,72.1,76.8,51.5,57.7,58.8,,,,,71.5,market,,graded,0.0,1.0,0.0,0.0,False,False,2026-12-30T00:34:52+00:00,ESPN
+2026-12-29,ENG4,Walsall,Chesterfield,League Two,19:45,77.5,77.6,76.8,60.9,62.9,58.8,,,,,84.0,market,leg,graded,2.0,1.0,0.0,1.0,True,True,2026-12-30T00:34:52+00:00,ESPN
+2026-12-29,ENG4,York,Fleetwood Town,League Two,19:45,79.2,76.1,76.8,57.0,59.1,58.8,reserve,,,,82.5,market,leg,graded,2.0,2.0,1.0,0.0,True,True,2026-12-30T00:34:52+00:00,ESPN
+2026-12-29,ENG5,Forest Green,Solihull,National League,19:00,90.0,89.6,85.0,67.0,66.8,65.5,leg,leg,,,86.4,market,leg,graded,6.0,0.0,3.0,0.0,True,True,2026-12-30T00:34:54+00:00,ESPN
+2026-12-29,ENG5,Boston Utd,Harrogate,National League,19:45,85.1,80.3,85.0,69.8,65.4,65.5,leg,leg,,,79.2,market,reserve,graded,0.0,3.0,0.0,2.0,True,True,2026-12-30T00:34:54+00:00,ESPN
+2026-12-29,ENG5,Wealdstone,Eastleigh,National League,19:45,84.0,85.6,85.0,66.1,70.5,65.5,leg,leg,,,81.6,market,leg,graded,1.0,1.0,1.0,0.0,True,True,2026-12-30T00:34:54+00:00,ESPN
+2026-12-29,ENG6N,South Shields,Darlington,National League North,19:45,80.2,80.7,77.2,66.4,65.0,60.4,leg,,,,82.2,goals,leg,graded,2.0,1.0,2.0,0.0,True,True,2026-12-30T00:34:54+00:00,LiveScore
+2026-12-30,ENG1,Coventry,Brentford,Premier League,19:30,83.1,81.3,80.6,62.5,60.5,57.1,candidate,reserve,,,82.5,market,,pending,,,,,,,,
+2026-12-30,ENG1,Crystal Palace,Bournemouth,Premier League,19:30,84.7,85.2,80.6,64.9,62.9,57.1,candidate,leg,,,81.0,market,,pending,,,,,,,,
+2026-12-30,ENG1,Fulham,Arsenal,Premier League,19:30,78.4,79.2,80.6,55.4,54.5,57.1,candidate,,,,78.6,market,,pending,,,,,,,,
+2026-12-30,ENG1,Man United,Sunderland,Premier League,19:30,81.5,81.3,80.6,56.6,59.0,57.1,candidate,,,,80.8,market,,pending,,,,,,,,
+2026-12-30,ENG1,Newcastle,Nott'm Forest,Premier League,19:30,76.8,81.6,80.6,51.8,55.2,57.1,,,,,76.8,market,,pending,,,,,,,,
+2026-12-30,ENG1,Aston Villa,Liverpool,Premier League,20:15,78.4,81.3,80.6,55.4,57.5,57.1,candidate,,,,86.7,market,,pending,,,,,,,,
+2026-12-30,ENG1,Ipswich,Chelsea,Premier League,20:15,86.2,83.0,80.6,59.0,55.3,57.1,candidate,,,,82.0,market,,pending,,,,,,,,
+2026-12-30,SCO1,Aberdeen,Motherwell,Scottish Premiership,19:45,79.1,78.7,81.2,64.8,61.9,66.7,candidate,leg,,,79.8,market,,pending,,,,,,,,
+2026-12-30,SCO1,Dundee United,Celtic,Scottish Premiership,19:45,81.4,82.0,81.2,64.0,65.2,66.7,candidate,leg,,,89.1,market,,pending,,,,,,,,
+2026-12-30,SCO1,Hibernian,St Mirren,Scottish Premiership,19:45,81.7,80.7,81.2,64.4,67.6,66.7,candidate,leg,,,80.3,market,,pending,,,,,,,,
+2026-12-30,SCO1,Kilmarnock,Falkirk,Scottish Premiership,19:45,76.2,80.7,81.2,63.7,66.2,66.7,,reserve,,,81.1,market,,pending,,,,,,,,
+2026-12-30,SCO1,Rangers,Dundee,Scottish Premiership,19:45,83.1,82.3,81.2,72.3,71.5,66.7,candidate,leg,,,90.3,market,,pending,,,,,,,,
+2026-12-30,SCO1,St Johnstone,Hearts,Scottish Premiership,19:45,85.8,86.2,81.2,70.8,71.1,66.7,candidate,leg,,,84.7,market,,pending,,,,,,,,

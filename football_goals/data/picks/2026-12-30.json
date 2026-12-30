@@ -1,0 +1,50 @@
+{
+ "locked_at": "2026-12-30T00:35+00:00",
+ "gibh": {
+  "legs": [
+   [
+    "SCO1",
+    "Rangers",
+    "Dundee"
+   ],
+   [
+    "SCO1",
+    "St Johnstone",
+    "Hearts"
+   ],
+   [
+    "ENG1",
+    "Crystal Palace",
+    "Bournemouth"
+   ],
+   [
+    "SCO1",
+    "Aberdeen",
+    "Motherwell"
+   ],
+   [
+    "SCO1",
+    "Hibernian",
+    "St Mirren"
+   ],
+   [
+    "SCO1",
+    "Dundee United",
+    "Celtic"
+   ]
+  ],
+  "reserves": [
+   [
+    "SCO1",
+    "Kilmarnock",
+    "Falkirk"
+   ],
+   [
+    "ENG1",
+    "Coventry",
+    "Brentford"
+   ]
+  ],
+  "below_line": []
+ }
+}
