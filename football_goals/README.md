@@ -57,7 +57,10 @@ If the page looks out of date, see "Something went wrong" below.
 
 ## Running it yourself
 
-You don't have to: it runs automatically every Friday at 6pm UK time.
+You don't have to: it runs automatically every Friday at 6pm UK time, and at
+07:47 UTC every day for that day's games. A day with fewer than six UK games
+gets only the app's picks (with Europe's games in them): the report stays as it
+was. If the app already has picks for a later day, the morning run does nothing.
 
 - **↻ (top right of the report):** updates the report for the next day with at least six games still to kick off. It shows progress at the bottom of the
   screen and reloads the page when the new report is up (about a minute).
@@ -252,6 +255,9 @@ The app (`nfl_prop_engine/site/tracker.html`, the goals page's **Build** button)
 builds shorter accumulators at bigger odds from this report: wins, over and under
 goals, both teams to score and corners. Over 1.5s are left out, as they have their own.
 
+`europe.py` adds 13 European leagues' games for the app alone; the report, its
+accumulators and its track record are still UK only. The app uses them when there
+are fewer than 12 UK games left, or always or never, under **Change**.
 Each run writes `site/today.json` for it: every game's chances and form, and the
 Over 1.5 picks. It has no prices in it. The app fetches SpreadEx's (passcode only)
 and finds the likeliest set of bets, one per game, that pays what Dan wants: six

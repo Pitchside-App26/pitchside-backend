@@ -106,7 +106,7 @@ def _with_unders(p: dict) -> dict:
     return {**p, "U2.5": 1 - p["O2.5"], "U3.5": 1 - p["O3.5"]}
 
 
-def form_chances(t: dict, home: str, away: str, min_games: int) -> dict:
+def form_chances(t: dict, home: str, away: str, min_games: int, corner_fit: dict = CORNER_FIT) -> dict:
     """{bet: chance} from the season so far; empty when there's too little to go on."""
     lg, h, a = t["league"], t["clubs"].get(home), t["clubs"].get(away)
     out = {}
@@ -115,7 +115,7 @@ def form_chances(t: dict, home: str, away: str, min_games: int) -> dict:
         out = _with_unders({k: _sigmoid(FORM_FIT[k][0] + FORM_FIT[k][1] * _logit(raw[k])) for k in FORM_FIT})
     if h and a and lg["cn"] >= MIN_LEAGUE_GAMES and min(h["cgp"], a["cgp"]) >= min_games and lg["ch"] and lg["ca"]:
         total = sum(_expected(h, a, lg["cn"], lg["ch"] / lg["cn"], lg["ca"] / lg["cn"], ("cgp", "cf", "cc")))
-        out.update({f"C{line}": _sigmoid(b0 + b1 * math.log(total / 10)) for line, (b0, b1) in CORNER_FIT.items()})
+        out.update({f"C{line}": _sigmoid(b0 + b1 * math.log(total / 10)) for line, (b0, b1) in corner_fit.items()})
     return out
 
 
@@ -170,10 +170,10 @@ def reasons(t: dict, home: str, away: str) -> dict:
     return out
 
 
-def chances(t: dict, fixture: dict, min_games: int, trust_form: bool = True) -> dict:
+def chances(t: dict, fixture: dict, min_games: int, trust_form: bool = True, corner_fit: dict = CORNER_FIT) -> dict:
     """Everything the page needs about one fixture's bets. `t` is its league's tally()."""
     r3 = lambda d: {k: round(v, 3) for k, v in d.items()}  # noqa: E731
-    return {"form": r3(form_chances(t, fixture["home"], fixture["away"], min_games)) if trust_form else {},
+    return {"form": r3(form_chances(t, fixture["home"], fixture["away"], min_games, corner_fit)) if trust_form else {},
             "market": r3(market_chances(fixture.get("result_prices"), (fixture.get("over25"), fixture.get("under25")))),
             "why": reasons(t, fixture["home"], fixture["away"]) if trust_form else {}}
 
@@ -181,7 +181,8 @@ def chances(t: dict, fixture: dict, min_games: int, trust_form: bool = True) -> 
 # ---------------------------------------------------------------- the app's file
 def feed(report, short) -> dict:
     """site/today.json: what the app (My bets) needs to build accumulators for this date.
-    `over15` is the report's Over 1.5 accumulator, best first with its reserves after."""
+    `over15` is the report's Over 1.5 accumulator, best first with its reserves after.
+    European games (europe.py) are marked `eu`: the app uses them when he asks, or when there's little on here."""
     day = report["date"].isoformat()
 
     def kickoff(r):  # milliseconds, for leaving out games that have started
@@ -196,7 +197,8 @@ def feed(report, short) -> dict:
     ranked = acca["legs"] + acca["reserves"] + (acca.get("below_line") or []) if acca["legs"] else []
     return {"date": day, "games": [
         {"key": key(r), "home": r["home"], "away": r["away"], "league": r["league_name"],
-         "short": short(r["league_name"]), "ko": r["kickoff"], "start": kickoff(r), **r["build"]} for r in report.get("build") or []],
+         "short": short(r["league_name"]), "ko": r["kickoff"], "start": kickoff(r), **eu, **r["build"]}
+        for rows, eu in ((report.get("build"), {}), (report.get("europe"), {"eu": 1})) for r in rows or []],
         "over15": {"size": len(acca["legs"]), "keys": [key(r) for r in ranked]}}
 
 

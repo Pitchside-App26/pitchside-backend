@@ -3,6 +3,7 @@
     python -m football_goals.run_report                 # next Saturday
     python -m football_goals.run_report --date 2026-10-03
     python -m football_goals.run_report --date next     # the next day with games
+    python -m football_goals.run_report --date morning  # today, if there's enough on (runs daily)
 
 Writes site/index.html (the phone report), site/today.json (for the app), site/report.csv, adds the
 fixtures to data/history.csv, and prints a summary for the Actions page."""
@@ -10,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import json
 import logging
 import os
 import sys
@@ -19,7 +21,7 @@ from pathlib import Path
 
 import yaml
 
-from . import builder, history, picks, ranking, render, scope
+from . import builder, europe, history, picks, ranking, render, scope
 from .http_cache import FetchError
 from .leagues import LEAGUES
 from .names import best_match
@@ -57,33 +59,65 @@ def next_saturday(today: date) -> date:
     return today + timedelta(days=(5 - today.weekday()) % 7)
 
 
+def is_matchday(day: date, now: datetime, down: set) -> bool:
+    """At least MATCHDAY of the report's games still to kick off that day.
+    `down` remembers feeds that failed, for when several days are asked about."""
+    games = 0
+    for lg in sorted(LEAGUES, key=lambda lg: not lg.espn_slug):   # ESPN's leagues first: usually enough on their own
+        if games >= MATCHDAY or (not lg.espn_slug and "LiveScore" in down):
+            break
+        try:
+            if lg.espn_slug:
+                kos = [e["kickoff"] for e in espn.scoreboard(lg.espn_slug, day) if e["status"] not in espn.OFF_STATUSES]
+            elif lg.regional or lg.livescore_stage:
+                kos = [f["kickoff"] for f in livescore.fixtures_on(lg.regional or lg.livescore_stage, day)[0]]
+            else:
+                continue
+        except Exception as e:  # noqa: BLE001 -- the other leagues can still settle it
+            log.warning("%s: no fixture list for %s (%s)", lg.name, day, e)
+            if not lg.espn_slug:
+                down.add("LiveScore")   # one feed for all of these, so the rest would fail too
+            continue
+        games += sum(1 for ko in kos if day > now.date() or (ko and ko > now.strftime("%H:%M")))
+    return games >= MATCHDAY
+
+
 def next_matchday(now: datetime) -> date:
-    """The first day, from today, with at least MATCHDAY games still to kick off:
-    what ↻ means. A lone Friday night game isn't a day to build from, so it goes
-    on to Saturday. Next Saturday if none turns up within a week."""
+    """The first day, from today, with enough games to build from: what ↻ means.
+    A lone Friday night game isn't enough, so it goes on to Saturday. Next
+    Saturday if none turns up within a week."""
     down = set()
     for day in (now.date() + timedelta(days=i) for i in range(8)):
-        games = 0
-        for lg in sorted(LEAGUES, key=lambda lg: not lg.espn_slug):   # ESPN's leagues first: usually enough on their own
-            if games >= MATCHDAY or (not lg.espn_slug and "LiveScore" in down):
-                break
-            try:
-                if lg.espn_slug:
-                    kos = [e["kickoff"] for e in espn.scoreboard(lg.espn_slug, day) if e["status"] not in espn.OFF_STATUSES]
-                elif lg.regional or lg.livescore_stage:
-                    kos = [f["kickoff"] for f in livescore.fixtures_on(lg.regional or lg.livescore_stage, day)[0]]
-                else:
-                    continue
-            except Exception as e:  # noqa: BLE001 -- the other leagues can still settle it
-                log.warning("%s: no fixture list for %s (%s)", lg.name, day, e)
-                if not lg.espn_slug:
-                    down.add("LiveScore")   # one feed for all of these, so the rest would fail too
-                continue
-            games += sum(1 for ko in kos if day > now.date() or (ko and ko > now.strftime("%H:%M")))
-        if games >= MATCHDAY:
+        if is_matchday(day, now, down):
             log.info("Next day with games: %s", day)
             return day
     return next_saturday(now.date())
+
+
+def picks_date(path: Path) -> date | None:
+    """The day the app's picks are for at the moment."""
+    try:
+        return date.fromisoformat(json.loads(path.read_text(encoding="utf-8"))["date"])
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def morning(cfg: dict, site: Path) -> str:
+    """What the daily early run should do: "report" for a day with enough UK games,
+    "picks" when only Europe makes it worth building from (the app's file is written
+    here and the report left alone), or "" for nothing."""
+    now, have = uk_now(), picks_date(site / "today.json")
+    if have and have > now.date():
+        log.info("The app already has picks for %s: left alone", have)
+        return ""
+    if is_matchday(now.date(), now, set()):
+        return "report"
+    report = run(now.date(), cfg, record=False)
+    if len(report["build"]) + len(report["europe"]) < MATCHDAY:
+        log.info("Not enough on today to build from")
+        return ""
+    builder.write(report, render._short, site / "today.json")
+    return "picks"
 
 
 def report_date(asked: str | None) -> date:
@@ -418,7 +452,8 @@ def for_date(on: date, cfg: dict) -> dict:
     return cfg
 
 
-def run(on: date, cfg: dict, repick: bool = False) -> dict:
+def run(on: date, cfg: dict, repick: bool = False, record: bool = True) -> dict:
+    """The whole report. With record=False nothing is written down: no locked picks, no history."""
     every_day, cfg = cfg, for_date(on, cfg)   # past reports are judged by their own day's rule, not this one's
     log.info("Report for %s", on.isoformat())
     loaded, failed = [], []
@@ -476,13 +511,13 @@ def run(on: date, cfg: dict, repick: bool = False) -> dict:
             if mk in lock:
                 accas[mk] = picks.apply(mrows, mk, ACCA[mk][1], lock[mk], accas[mk], lock["locked_at"])
         log.info("Accumulators locked since %s: picks kept", lock["locked_at"])
-    elif picks.should_lock(on, uk_today()) and not started:
+    elif record and picks.should_lock(on, uk_today()) and not started:
         if picks.save(on, accas):
             log.info("Accumulators locked for %s", on.isoformat())
     trial = build_trial(o15, cfg, accas["o15"])
     if trial and lock and TRIAL in lock:
         trial = picks.apply(o15, "o15", "new_acca", lock[TRIAL], trial, lock[TRIAL]["locked_at"])
-    elif trial and trial["ready"] and picks.should_lock(on, uk_today()) and not started:
+    elif record and trial and trial["ready"] and picks.should_lock(on, uk_today()) and not started:
         picks.add(on, TRIAL, trial)
 
     hist_rows = []
@@ -505,7 +540,7 @@ def run(on: date, cfg: dict, repick: bool = False) -> dict:
     if frozen:
         log.warning("%s's games have started and are already recorded: history left as it was, so the legs "
                     "recorded before kick-off stand", on.isoformat())
-    else:
+    elif record:
         history.record_report(hist_rows, on.isoformat(), leagues={res["league"].key for res in loaded})
 
     hit_rates = history.hit_rates(cfg=every_day)
@@ -513,7 +548,7 @@ def run(on: date, cfg: dict, repick: bool = False) -> dict:
         a["chance"] = acca_chance(a, history.load(), every_day, mk)
     return {
         "date": on, "generated": datetime.now(timezone.utc), "loaded": loaded, "failed": failed,
-        "build": sorted(rows, key=lambda r: (r["kickoff"], r["home"])), "o15": o15, "gibh": gibh, "accas": accas, "trial": trial, "odds": odds_info, "fixtures_meta": fx_meta,
+        "build": sorted(rows, key=lambda r: (r["kickoff"], r["home"])), "europe": europe.games(on, fd_fixtures, cfg["thresholds"]["min_games"]), "o15": o15, "gibh": gibh, "accas": accas, "trial": trial, "odds": odds_info, "fixtures_meta": fx_meta,
         "postponed": [dict(p, league=res["league"].name) for res in loaded for p in res["postponed"]],
         "hit_rates": hit_rates, "config": cfg, "fixtures_total": len(rows), "history_frozen": frozen,
         "results_html": render.results_section(history.load(), hit_rates, every_day),
@@ -523,14 +558,22 @@ def run(on: date, cfg: dict, repick: bool = False) -> dict:
 def main(argv=None) -> int:
     setup_logging()
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--date", help="YYYY-MM-DD, or next for the next day with games (default: next Saturday, or today if it's Saturday)")
+    ap.add_argument("--date", help="YYYY-MM-DD, next for the next day with games, or morning for today if there's enough on (default: next Saturday, or today if it's Saturday)")
     ap.add_argument("--repick", action="store_true",
                     help="choose the accumulators afresh even if this date's picks are locked")
     args = ap.parse_args(argv)
-    on = report_date(args.date)
-    report = run(on, load_config(), repick=args.repick)
     site = HERE / "site"
     site.mkdir(exist_ok=True)
+    if args.date == "morning":
+        what = morning(load_config(), site)
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+                fh.write(f"made={what or 'nothing'}\n")
+        if what != "report":
+            return 0
+        args.date = uk_today().isoformat()
+    on = report_date(args.date)
+    report = run(on, load_config(), repick=args.repick)
     (site / "index.html").write_text(render.html(report), encoding="utf-8")
     builder.write(report, render._short, site / "today.json")  # for the app's Today and Build tabs
     render.csv(report, site / "report.csv")

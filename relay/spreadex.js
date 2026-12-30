@@ -30,6 +30,14 @@ export const LEAGUES = {
   "National League": /^National League$/, "National League North": /^National League North$/, "National League South": /^National League South$/,
   "Scottish Premiership": /^Scotland - Premiership$/, "Scottish Championship": /^Scotland - Championship$/,
   "Scottish League One": /^Scotland - League (1|One)$/, "Scottish League Two": /^Scotland - League (2|Two)$/,
+  // European ones, for Build. Seen on 30 Dec 2026: the top divisions of Germany, Spain, Italy, France and Portugal.
+  // The rest weren't on the menu that day, so those allow for the likely spellings.
+  "Bundesliga": /^Germany - Bundesliga( 1)?$/, "Bundesliga 2": /^Germany - (2\. ?Bundesliga|Bundesliga (2|II))$/,
+  "La Liga": /^Spain - La ?Liga( 1)?$/, "La Liga 2": /^Spain - (La ?Liga (2|II)|Segunda( Divisi[oó]n)?)$/,
+  "Serie A": /^Italy - Serie A$/, "Serie B": /^Italy - Serie B$/, "Ligue 1": /^France - Ligue 1$/, "Ligue 2": /^France - Ligue 2$/,
+  "Eredivisie": /^(Netherlands|Holland) - Eredivisie$/, "Primeira Liga": /^Portugal - (Primeira Liga|Liga Portugal( 1)?)$/,
+  "Belgian Pro League": /^Belgium - ((Jupiler )?Pro League|(First )?Division (1 )?A)$/,
+  "Turkish Super Lig": /^Turkey - S[uü]per (Lig|Liga|League)( 1)?$/, "Greek Super League": /^Greece - Super League( 1)?$/,
 };
 
 export function menuIds(json) {

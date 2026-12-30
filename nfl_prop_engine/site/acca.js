@@ -12,6 +12,7 @@
   "use strict";
   const B = root.GoalsBuilder, P = root.GoalsPrices;
   const MIN = 60e3, USABLE = 15 * MIN, FRESH = 2 * MIN;   // how old a price can be to choose bets with, and to bet with
+  const ENOUGH = 12;                                       // with fewer UK games than this to go, "UK first" brings in Europe
   const WORDS = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
   const LOG = "goals-bets-v1", PENDING = "goals-pending", PRICES = "goals-prices";
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
@@ -27,7 +28,7 @@
     // ── What's known ──
     let data = null, missing = "", loadedAt = 0;
     let got = {};                                   // game key -> { at, id, start, bets, corners }
-    const set = Object.assign({ n: 6, odds: 20, types: ["win", "over", "btts"], ko: "" }, load("goals-build-set", {}));
+    const set = Object.assign({ n: 6, odds: 20, types: ["win", "over", "btts"], ko: "", where: "first" }, load("goals-build-set", {}));
     let shown = load("goals-build-tab", "win");     // the list open on Build
     let making = load("goals-build-kind", "six") === "o15" ? "o15" : "six";   // and which of the two accas it's for
     const SLIPS = {
@@ -43,12 +44,19 @@
     const keep = kind => save(SLIPS[kind].store + data.date, slip[kind]);
     const find = id => { const [key, bet] = id.split("#"), g = byKey[key]; return g ? B.quote(g, bet, got[key], Date.now()) : null; };
     const startOf = g => (got[g.key] || {}).start || g.start;
-    const left = () => data.games.filter(g => !(startOf(g) && startOf(g) <= Date.now()));
-    const games = () => left().filter(g => !set.ko || g.ko === set.ko);
+    const toCome = () => data.games.filter(g => !(startOf(g) && startOf(g) <= Date.now()));
+    // The leagues he wants: UK only, both, or Europe only when there's little on here.
+    function within(list, enough) {
+      const uk = list.filter(g => !g.eu);
+      return set.where === "both" || (set.where === "first" && uk.length < enough) ? list : uk;
+    }
+    const left = () => within(toCome(), size15() + 4);                          // for the over 1.5
+    const games = () => within(toCome().filter(g => !set.ko || g.ko === set.ko), ENOUGH);   // and for the short one
     const target = () => set.odds + 1;
     const usesCorners = () => set.types.includes("corner");
-    const ready = () => data && data.date >= ukToday() && data.games.length && left().length;
-    const day = () => { const d = dayName(new Date(`${data.date}T12:00`)); return d[0].toUpperCase() + d.slice(1); };
+    const ready = () => data && data.date >= ukToday() && data.games.length && toCome().length;
+    const onDay = () => dayName(new Date(`${data.date}T12:00`));       // "today", or "Sun 3 Jan", mid-sentence
+    const day = () => onDay().replace(/^./, c => c.toUpperCase());
     const tracking = kind => load(LOG, []).some(b => b && b.date === data.date && b.mk === SLIPS[kind].mk);
 
     const ranked = () => data.over15.keys.map(k => find(`${k}#O1.5`)).filter(Boolean);
@@ -155,7 +163,7 @@
     }
     const choose = () => {
       slip.six.out = [];
-      if (!games().length) { slip.six.none = `The ${set.ko} games have kicked off.`; keep("six"); return paint(); }
+      if (!games().length) { slip.six.none = set.ko ? `The ${set.ko} games have kicked off.` : "There are no UK games left."; slip.six.picks = []; keep("six"); return paint(); }
       return run(games(), { corners: usesCorners() }, () => {
         const r = make([]), all = load(root.Suggested.KEY, {});
         if (r.good && root.Suggested.note(all, data.date, r.picks.map(q => ({ ...q, start: startOf(q.game) })))) save(root.Suggested.KEY, all);
@@ -239,8 +247,8 @@
     }
     function nothingToday() {
       if (!data) return missing ? `<div class="card pad"><p>${esc(missing)}</p>${button("reload", "Try again", "go two")}</div>` : `<div class="card pad"><p class="sub">Loading the games</p></div>`;
-      if (data.date < ukToday() || !data.games.length) return `<div class="card pad"><h2>No new picks yet</h2><p class="sub">The last ones were for ${esc(day())}. The goals report brings in the next set.</p><a class="go two" href="goals/">Open the goals report</a></div>`;
-      return `<div class="card pad"><h2>That's it for ${esc(day().toLowerCase())}</h2><p class="sub">Every game in the picks has kicked off.</p></div>`;
+      if (data.date < ukToday() || !data.games.length) return `<div class="card pad"><h2>No new picks yet</h2><p class="sub">The last ones were for ${esc(day())}. New ones come each morning there are enough games.</p><a class="go two" href="goals/">Open the goals report</a></div>`;
+      return `<div class="card pad"><h2>That's it for ${esc(onDay())}</h2><p class="sub">Every game in the picks has kicked off.</p></div>`;
     }
     const hero = (s, extra) => `<div class="hero"><div class="big">${B.toOne(s.dec)}</div><div class="say"><b>lands about ${oneIn(s.chance)}</b><span>${extra}</span></div></div>`;
     const stakeOf = kind => { const v = parseFloat(load(SLIPS[kind].stake, "")); return v > 0 ? v : null; };
@@ -249,13 +257,13 @@
 
     function sixCard() {
       if (tracking("six")) return "";
-      const s = slip.six, list = picks("six"), names = B.TYPES.filter(t => set.types.includes(t.id)).map(t => (t.id === "btts" ? "BTTS" : t.chip.toLowerCase()));
+      const s = slip.six, list = picks("six"), abroad = games().some(g => g.eu), names = B.TYPES.filter(t => set.types.includes(t.id)).map(t => (t.id === "btts" ? "BTTS" : t.chip.toLowerCase()));
       const what = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0] || "no bets chosen";
-      const top = `<div class="names"><div><h2>${WORDS[set.n]} at ${set.odds}/1 or more</h2><div class="sub">${esc(`${day()}, ${set.ko ? `${set.ko} games, ` : ""}${what}`)}</div></div>${button("options", "Change", "text")}</div>`;
+      const top = `<div class="names"><div><h2>${WORDS[set.n]} at ${set.odds}/1 or more</h2><div class="sub">${esc(`${day()}, ${abroad ? "UK and Europe, " : ""}${set.ko ? `${set.ko} games, ` : ""}${what}`)}</div></div>${button("options", "Change", "text")}</div>`;
       let body;
       if (needPass || busy || problem) body = status();
       else if (s.none === "prices") body = `<p class="sub">SpreadEx hasn't priced these games yet.</p>${button("build", "Check again", "go two")}`;
-      else if (s.none) body = `<p><b>Nothing good ${esc(day().toLowerCase())}</b></p><p class="sub">${esc(s.none)}</p><div class="btns">${button("options", "Change what to build", "go two")}${button("anyway", "Build one anyway", "go two")}</div>`;
+      else if (s.none) body = `<p><b>Nothing good ${esc(onDay())}</b></p><p class="sub">${esc(s.none)}</p><div class="btns">${button("options", "Change what to build", "go two")}${button("anyway", "Build one anyway", "go two")}</div>`;
       else if (!list.length) body = button("build", "Find the picks");
       else if (!list.every(q => q.priced)) {
         const gone = list.filter(q => q.started || q.checked);
@@ -268,7 +276,7 @@
       return `<article class="card pad">${top}${body}</article>`;
     }
     function longCard() {
-      if (!data.over15.size || tracking("o15")) return "";
+      if (tracking("o15") || (!data.over15.size && left().length < size15())) return "";
       const list = picks("o15"), all = list.length && list.every(q => q.priced), t = all && B.sums(list), skipped = slip.o15.edited ? 0 : long().short.length;
       if (!list.length) return `<article class="card pad"><h2>Over 1.5 goals</h2><div class="sub">${esc(day())}, no picks yet</div><div class="btns">${button("fill15", `Find ${size15()}`, "go two")}${button("own15", "Build my own", "go two")}</div></article>`;
       return `<article class="card pad"><div class="names"><div><h2>Over 1.5 goals, ${list.length} game${list.length === 1 ? "" : "s"}</h2><div class="sub">${esc(day())}, ${slip.o15.edited ? "your picks" : "from the goals report"}${skipped ? `. ${skipped} passed over, too short for the boost` : ""}</div></div>
@@ -280,7 +288,7 @@
       const flags = [q.started ? "Kicked off" : q.price && !q.open ? "Suspended on SpreadEx" : !q.price && q.checked ? "Not priced on SpreadEx" : "",
         q.price && q.open && P.tooShort(q.price) ? "Shorter than 1/10, so it cancels the boost" : "", q.doubt ? "Form doesn't back this price" : ""].filter(Boolean);
       const match = `${q.game.home} v ${q.game.away}`, when = `${q.game.short}${q.game.ko ? ` ${q.game.ko}` : ""}`, one = q.bet === "O1.5";   // the over 1.5s are all the same bet
-      return `<li class="pick"><div><b>${esc(one ? match : title(q))}</b><span>${esc(one ? when : `${match}, ${when}`)}</span>${q.why ? `<span>${esc(q.why)}</span>` : ""}${one && !listed(q) ? "<span>Not one of the report's picks</span>" : ""}${flags.map(f => `<span class="bad">${f}</span>`).join("")}</div>${buttons}</li>`;
+      return `<li class="pick"><div><b>${esc(one ? match : title(q))}</b><span>${esc(one ? when : `${match}, ${when}`)}</span>${q.why ? `<span>${esc(q.why)}</span>` : ""}${one && data.over15.size && !listed(q) ? "<span>Not one of the report's picks</span>" : ""}${flags.map(f => `<span class="bad">${f}</span>`).join("")}</div>${buttons}</li>`;
     }
     const odds = q => `<div class="price"><b>${q.price ? frac(q.price) : "–"}</b><span>${q.chance ? `${Math.round(q.chance * 100)}%` : ""}</span></div>`;
     const small = (action, q, pic, name) => `<button class="icon" type="button" data-a="${action}" data-id="${esc(q.id)}" aria-label="${name} ${esc(title(q))}, ${esc(q.game.home)} v ${esc(q.game.away)}">${pic}</button>`;
@@ -441,7 +449,7 @@
       const f = $("options-form"), times = data ? [...new Set(data.games.map(g => g.ko).filter(Boolean))].sort() : [];
       const pick = (name, now, list) => `<select name="${name}">${list.map(([v, t]) => `<option value="${v}"${String(v) === String(now) ? " selected" : ""}>${t}</option>`).join("")}</select>`;
       $("options-fields").innerHTML = `<div class="fields"><label>Picks${pick("n", set.n, WORDS.slice(2).map((w, i) => [i + 2, i + 2]))}</label><label>Pays at least${pick("odds", set.odds, [5, 10, 15, 20, 25, 33, 50, 100].map(o => [o, `${o}/1`]))}</label>
-        <label class="wide">Kick-off${pick("ko", times.includes(set.ko) ? set.ko : "", [["", "Any time"], ...times.map(t => [t, `${t} only`])])}</label></div>
+        <label class="wide">Leagues${pick("where", set.where, [["first", "UK, and Europe on quiet days"], ["both", "UK and Europe"], ["uk", "UK only"]])}</label><label class="wide">Kick-off${pick("ko", times.includes(set.ko) ? set.ko : "", [["", "Any time"], ...times.map(t => [t, `${t} only`])])}</label></div>
         <fieldset class="chips"><legend>Bets it can use</legend>${B.TYPES.map(t => `<label><input type="checkbox" name="type" value="${t.id}"${set.types.includes(t.id) ? " checked" : ""}><span>${t.chip}</span></label>`).join("")}</fieldset>
         <p class="sub">Corners aren't on SpreadEx's list for the acca boost, so using one could lose it.</p>`;
       if (!f.closest("dialog").open) f.closest("dialog").showModal();
@@ -450,7 +458,7 @@
       e.preventDefault();
       const f = new FormData(e.target), types = f.getAll("type");
       if (!types.length) return app.toast("Choose at least one kind of bet.");
-      Object.assign(set, { n: Number(f.get("n")), odds: Number(f.get("odds")), ko: f.get("ko"), types });
+      Object.assign(set, { n: Number(f.get("n")), odds: Number(f.get("odds")), ko: f.get("ko"), where: f.get("where"), types });
       save("goals-build-set", set);
       $("options").close();
       if (!ready()) return paint();
