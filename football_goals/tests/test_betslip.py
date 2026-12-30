@@ -69,13 +69,14 @@ def _backup(tmp_path, stored: dict, file: dict | None = None, new_phone: bool = 
 BETS = [{"id": "a", "date": "2026-12-26", "mk": "o15", "legs": [{"fx": "A v B"}], "stake": 1, "ret": 9},
         {"id": "b", "date": "2026-12-28", "mk": "build", "legs": [{"fx": "C v D"}], "stake": None, "ret": None}]
 STAKES = {"app-1-1": {"stake": 2, "ret": 30}}
+PICKS = {"2026-12-26": {"picks": [{"home": "A", "bet": "H", "price": "1/2", "result": "won"}]}}
 RESULTS = {"goals-a": {"status": "won", "day": "20261226"}, "app-1-1": {"status": "lost", "day": "20261227"}}
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
 def test_a_backup_moves_everything_to_a_new_phone(tmp_path):
-    out = _backup(tmp_path, {"goals-bets-v1": BETS, "my-stakes-v1": STAKES, "bet-results-v1": RESULTS}, new_phone=True)
-    assert out["stored"] == {"goals-bets-v1": BETS, "my-stakes-v1": STAKES, "bet-results-v1": RESULTS}   # the one with no stake too
+    out = _backup(tmp_path, {"goals-bets-v1": BETS, "my-stakes-v1": STAKES, "bet-results-v1": RESULTS, "suggested-v1": PICKS}, new_phone=True)
+    assert out["stored"] == {"goals-bets-v1": BETS, "my-stakes-v1": STAKES, "bet-results-v1": RESULTS, "suggested-v1": PICKS}   # the one with no stake too
     assert out["said"].startswith("Restored 2 logged bets, 1 other stake and 2 results.")
 
 

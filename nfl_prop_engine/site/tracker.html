@@ -420,7 +420,7 @@
 
 <!-- A fresh copy of the script on every load: GitHub Pages lets browsers keep files for
      10 minutes, which held back fixes during live games (1 Dec 2026). -->
-<script>const SCRIPTS = ["tracker-core", "chance", "slip-reader", "add-bet", "prices", "builder", "acca", "history"]; for (const f of SCRIPTS) document.write('<script src="' + f + '.js?v=' + Date.now() + '"><\/script>');</script>
+<script>const SCRIPTS = ["tracker-core", "chance", "slip-reader", "add-bet", "prices", "builder", "suggested", "acca", "history"]; for (const f of SCRIPTS) document.write('<script src="' + f + '.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 (function () {
   "use strict";
@@ -1025,7 +1025,7 @@
     const yesterday = new Date().setHours(0, 0, 0, 0) - 864e5, now = T.pinFirst(lastResults.filter(r => !isPast(r)), pinned);
     $("bets").innerHTML = now.map(r => betHtml(r, now.length === 1)).join("");
     $("done").innerHTML = lastResults.filter(r => isPast(r) && !((betDay(r.bet) || Infinity) < yesterday)).map(pastHtml).join("");
-    if (view === "history") { drawHistory(); lookBack(); }
+    if (view === "history") { drawHistory(); lookBack(); markSuggested(); }
   }
 
   // ── History (history.js) ──
@@ -1070,6 +1070,36 @@
     setTimeout(() => { if (view === "history" && !document.hidden) lookBack(); }, wait + 100);
     wait = Math.min(wait * 2, 10 * 60e3);
   }
+  // ── How the suggested accas did (suggested.js) ──
+  const G = window.Suggested;
+  const readSuggested = () => { try { return JSON.parse(localStorage.getItem(G.KEY)) || {}; } catch (e) { return {}; } };
+  let marking = false;
+  async function markSuggested() {
+    if (marking) return;
+    const jobs = G.due(readSuggested(), Date.now());
+    if (!jobs.length) return;
+    marking = true;
+    for (let i = 0; i < jobs.length; i += 3) {
+      const some = jobs.slice(i, i + 3), before = misses;
+      try {
+        const { results } = await evaluate(some.map(j => j.bet), () => false), all = readSuggested();
+        let changed = false;
+        some.forEach((j, n) => { if (all[j.date]) changed = G.mark(all[j.date], results[n].legs, Date.now(), misses === before) || changed; });
+        if (changed) localStorage.setItem(G.KEY, JSON.stringify(all));
+      } catch (e) { /* tried again next time */ }
+      if (view === "history") drawHistory();
+    }
+    marking = false;
+  }
+  function suggestedHtml() {
+    const s = G.summary(readSuggested()), n = v => (Math.round(v * 10) / 10).toFixed(1), lost = s.accas - s.back;
+    if (!s.days.length) return "";
+    const accas = `${s.won} of ${s.accas} acca${s.accas === 1 ? "" : "s"} landed. £1 on each would have ${lost > 0 ? "lost" : "made"} ${money(Math.abs(Math.round(lost * 100) / 100))}.`;
+    const about = s.of ? `<div class="note"><b>${G.verdict(s)}</b> The prices said ${n(s.expected)} of ${s.of}, give or take ${Math.ceil(s.luck)} for luck. Breaking even takes ${n(s.even)}.${s.accas ? `<br>${accas}` : ""}</div>` : "";
+    return `<details class="bet past" data-fold="suggested"${isOpen("suggested", false) ? " open" : ""}>
+      <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><div><h2>The app's own picks</h2><div class="sub">${s.of ? `${n(s.expected)} expected to land` : "Waiting for the first results"}</div></div><span class="res">${s.of ? `${s.landed}/${s.of}` : ""}</span></summary>
+      ${about}<ul class="lines">${s.days.map(d => `<li><span>${esc(dayName(betDay({ date: d.date.replace(/-/g, "") })).replace(/^./, c => c.toUpperCase()))}${d.lost.length ? `<span class="them">, lost on ${esc(d.lost.length > 2 ? `${d.lost.length} picks` : d.lost.join(" and "))}</span>` : ""}</span><span class="r">${window.GoalsBuilder.toOne(d.pays)}<b>${d.known ? `${d.landed} of ${d.known}` : "To come"}</b></span></li>`).join("")}</ul></details>`;
+  }
   const signed = v => `${v < 0 ? "−" : "+"}${money(Math.abs(Math.round(v * 100) / 100))}`;
   function oldHtml(e, bet) {
     const own = e.money, day = betDay({ date: e.day }), key = `${e.id}|old`, ret = own && returned(e.id, own), why = e.why || voidNote(e.id, own);
@@ -1099,7 +1129,7 @@
     const cutOff = unsure.filter(b => unreached.has(b.id)), gone = unsure.filter(b => !unreached.has(b.id));
     if (cutOff.length) out.push(`<h2 class="label">Couldn't reach the scores</h2><p class="sub lead">It keeps trying while this is open. You can also mark ${cutOff.length === 1 ? "it" : "them"} yourself.</p>${cutOff.map(askHtml).join("")}`);
     if (gone.length) out.push(`<h2 class="label">How did these finish?</h2><p class="sub lead">Their scores aren't available here.</p>${gone.map(askHtml).join("")}`);
-    const html = out.join("") || `<div class="card pad"><h2>Nothing finished yet</h2><p class="sub">Bets move here once they settle.</p></div>`;
+    const html = suggestedHtml() + out.join("") || `<div class="card pad"><h2>Nothing finished yet</h2><p class="sub">Bets move here once they settle.</p></div>`;
     const el = $("history"), note = '<p class="sub lead">Kept on this phone only. Clearing Chrome\'s data or changing phone loses the stakes.</p>';
     if (el.drawn !== html) { el.drawn = html; el.innerHTML = html + note; }
   }
