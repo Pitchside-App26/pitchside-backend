@@ -189,7 +189,7 @@ const LIVESCORE = { Stages: [
 
 test("the relay keeps only its leagues, in the shape the tracker reads", async () => {
   const { pathToFileURL } = require("node:url");
-  const worker = await import(pathToFileURL(path.join(__dirname, "../../../relay/lower-leagues-worker.js")).href);
+  const worker = await import(pathToFileURL(path.join(__dirname, "../../../relay/feeds.js")).href);
   const picked = worker.pickMatches(LIVESCORE);
   // The Premier League comes through too (as eng1) since 18 Dec, for legs that need corners per half;
   // only legs that name "ls:eng1" use it, as RELAY_LEAGUES (searched for leagueless legs) leaves it out.
@@ -308,7 +308,7 @@ test("3+ corners in each half, from LiveScore's per-half counts (18 Dec 2026 spe
 });
 
 test("the relay turns LiveScore's per-team, per-half stats into corners per half", async () => {
-  const { halfCorners } = await import("../../../relay/lower-leagues-worker.js");
+  const { halfCorners } = await import("../../../relay/feeds.js");
   // Almere City 6-2 VVV-Venlo, 11 Dec 2026: corners 2+3 and 2+0, as LiveScore sends them.
   const json = { PStat: [{ 1: { Tnb: 1, Cos: 2 }, 2: { Tnb: 1, Cos: 3 } }, { 1: { Tnb: 2, Cos: 2 }, 2: { Tnb: 2, Cos: 0 } }] };
   assert.deepEqual(halfCorners(json), [[2, 2], [3, 0]]);
@@ -337,7 +337,7 @@ test("one half of a match: a goal and 3+ corners in that half (18 Dec 2026 speci
 
 test("the relay passes on only the four ESPN pages the tracker reads", async () => {
   const { pathToFileURL } = require("node:url");
-  const { espnAllowed } = await import(pathToFileURL(path.join(__dirname, "../../../relay/lower-leagues-worker.js")).href);
+  const { espnAllowed } = await import(pathToFileURL(path.join(__dirname, "../../../relay/feeds.js")).href);
   for (const ok of ["soccer/eng.3/scoreboard?dates=20261219", "soccer/uefa.europa.conf/summary?event=401912257",
     "football/nfl/scoreboard?dates=20261220", "football/nfl/summary?event=401772900", "soccer/all/scoreboard?dates=20261213"]) {
     assert.ok(espnAllowed(ok), ok);

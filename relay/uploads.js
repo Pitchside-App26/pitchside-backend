@@ -47,6 +47,11 @@ function only(fields, from, keepNull) {
   }
   return out;
 }
+// A pick to follow for the alerts (follow.js): what it is, not what it paid.
+export function cleanLeg(leg) {
+  const { price, note, ...pick } = only({ ...LEG, min: number }, leg);
+  return pick;
+}
 const list = (v, most) => (Array.isArray(v) && v.length && v.length <= most ? v : null);
 
 // { bets, draft } as they'll be stored, or null if they don't make sense.

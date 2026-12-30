@@ -53,10 +53,22 @@ left open while games are on uses about 2,000 an hour.
 ## Alerts
 
 `alerts.js` sends notifications to Dan's phone (Web Push), asked for with
-`POST ?alerts=1` from the tracker's page only. For now that's a delivery
-test. A Durable Object (free plan) keeps the queue and the signing keys,
-which are made on first use; there's nothing to set up and no secret to
-copy. It only ever sends to the browsers' own push services. Pasting
+`POST ?alerts=1` from the tracker's page only. My bets leaves its bets here
+(`do: "follow"`, with the passcode): the picks only, never a stake, return or
+price, and nothing gives them back out. A Durable Object (free plan) checks
+them every 30 seconds while a followed match is on and every half hour in the
+12 hours before kick-off, and sends one alert when a bet is down to its last
+pick, wins, loses, or has a match called off. Anything new has to be there on
+two checks running, so most goals that get ruled out never cause an alert.
+
+`follow.js` decides what's news. It judges bets with the app's own code, copied
+into `shared/` because Cloudflare builds this folder alone: after changing
+`tracker-core.js` or `scores.js`, run `node relay/copy-shared.mjs` (a test fails
+if it's forgotten).
+
+There's also a delivery test (four alerts over an hour). The signing keys are
+made on first use; there's nothing to set up and no secret to copy. It only
+ever sends to the browsers' own push services. Pasting
 `lower-leagues-worker.js` by hand no longer works on its own because of this
 second file: deploy from GitHub. Tests: `node --test relay/tests/alerts.test.mjs`.
 

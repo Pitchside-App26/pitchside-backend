@@ -879,5 +879,5 @@
     evaluateSoccerLeg, soccerStats, soccerLegNeedsStats, goalsPageBets,
     betRows, rowNeed, rowProgress, betCount, betName, betSay, oneMatch, rowName, nameList, groupRows, inPlay, pinFirst, MARKET };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
-  else root.TrackerCore = api;
+  root.TrackerCore = api;
 })(typeof window !== "undefined" ? window : globalThis);
