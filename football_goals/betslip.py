@@ -69,7 +69,7 @@ SHARED = "<script src='../tracker-core.js'></script><script src='../prices.js'><
 
 SCRIPT_TEMPLATE = """<script>
 (function(){
-  var CFG=__CFG__, BETS='goals-bets-v1', STAKES='my-stakes-v1', RESULTS='bet-results-v1';   // the last two are the app's
+  var CFG=__CFG__, BETS='goals-bets-v1', STAKES='my-stakes-v1', RESULTS='bet-results-v1', PICKS='suggested-v1';   // the last three are the app's
   function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
   function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
@@ -207,8 +207,8 @@ SCRIPT_TEMPLATE = """<script>
   var bk=document.getElementById('bets-backup'), rb=document.getElementById('bets-restore-btn'),
       ri=document.getElementById('bets-restore'), msg=document.getElementById('bets-backup-msg');
   if(bk)bk.onclick=function(){
-    var all=bets(), stakes=load(STAKES,{}), results=load(RESULTS,{});
-    var data=JSON.stringify({kind:'goals-bets',version:2,exported:new Date().toISOString(),bets:all,stakes:stakes,results:results},null,1);
+    var all=bets(), stakes=load(STAKES,{}), results=load(RESULTS,{}), picks=load(PICKS,{});
+    var data=JSON.stringify({kind:'goals-bets',version:2,exported:new Date().toISOString(),bets:all,stakes:stakes,results:results,picks:picks},null,1);
     var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
     a.download='goals-bets-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
@@ -221,8 +221,9 @@ SCRIPT_TEMPLATE = """<script>
         var added=j.bets.filter(function(b){return b&&b.id&&!ids[b.id]&&Array.isArray(b.legs)});   // with a stake or without
         var stakes=addMissing(STAKES,j.stakes,function(s){return s&&s.stake>0});
         var results=addMissing(RESULTS,j.results,function(r){return r&&(r.status==='won'||r.status==='lost')&&r.day});
-        if(!save(BETS,all.concat(added))||stakes<0||results<0)msg.textContent='This browser blocked saving.';
-        else msg.textContent=added.length+stakes+results?'Restored '+several(added.length,'logged bet')+', '+several(stakes,'other stake')+' and '+several(results,'result')+'. Anything already here was left as it is.'
+        var picks=addMissing(PICKS,j.picks,function(p){return p&&Array.isArray(p.picks)});
+        if(!save(BETS,all.concat(added))||stakes<0||results<0||picks<0)msg.textContent='This browser blocked saving.';
+        else msg.textContent=added.length+stakes+results+picks?'Restored '+several(added.length,'logged bet')+', '+several(stakes,'other stake')+' and '+several(results,'result')+'. Anything already here was left as it is.'
           :'Everything in that file is already here.';
         showBets()}catch(e){msg.textContent="That file isn't a bets backup."}
       ri.value=''};

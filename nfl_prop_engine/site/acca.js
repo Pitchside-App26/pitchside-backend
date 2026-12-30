@@ -156,7 +156,10 @@
     const choose = () => {
       slip.six.out = [];
       if (!games().length) { slip.six.none = `The ${set.ko} games have kicked off.`; keep("six"); return paint(); }
-      return run(games(), { corners: usesCorners() }, () => make([]));
+      return run(games(), { corners: usesCorners() }, () => {
+        const r = make([]), all = load(root.Suggested.KEY, {});
+        if (r.good && root.Suggested.note(all, data.date, r.picks.map(q => ({ ...q, start: startOf(q.game) })))) save(root.Suggested.KEY, all);
+      });
     };
     function others() {
       const s = slip.six;

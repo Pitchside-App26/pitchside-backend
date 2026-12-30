@@ -47,8 +47,11 @@ followed from then on with no screenshot.
 - `site/history.js` writes each result down on the phone when it settles
   (`bet-results-v1`), as bets drop out of `bets.json` after 10 days. Older ones are
   looked up once; if their scores have gone, Dan marks them won or lost.
+- `site/suggested.js` keeps the first acca the app makes for each day, whether or not
+  Dan backs it, marks its picks, and shows on History how many landed beside how many
+  the prices said would, and how many it takes to break even.
 - Picks, prices, stakes and results are on that phone only: clearing Chrome's data
-  loses them.
+  loses them, unless there's a backup (goals page, Info).
 
 Each bet's card counts the legs that have landed (or are on course, for wins and
 unders, which are only safe at full time), says what is still needed, and lists the
