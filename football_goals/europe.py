@@ -81,7 +81,7 @@ def games(on: date, fd_fixtures: dict, min_games: int) -> list[dict]:
             season = builder.tally([{**m, "home": names.get(m["home"], m["home"]), "away": names.get(m["away"], m["away"])} for m in results])
             for f in fixtures:
                 f = {**f, "home": names.get(f["home"], f["home"]), "away": names.get(f["away"], f["away"])}
-                rows.append({"league_name": league.name, "home": f["home"], "away": f["away"], "kickoff": f.get("kickoff") or "",
+                rows.append({"league_name": league.name, "home": f["home"], "away": f["away"], "kickoff": f.get("kickoff") or "", "marks": {"eu": 1},
                              "build": builder.chances(season, f, min_games, trust_form=fresh, corner_fit=CORNER_FIT)})
             log.info("%-22s %3d results, %2d fixtures", league.name, len(results), len(fixtures))
         except Exception as e:  # noqa: BLE001 -- one league missing isn't worth losing the picks over

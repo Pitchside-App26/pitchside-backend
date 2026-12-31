@@ -113,6 +113,12 @@ test("a set is only called good when it needs no long shot and pays what was ask
   assert.equal(B.fill(pool, 6, 4.4).good, false);                        // not enough games
 });
 
+test("a cup game, with no form behind it, is only chosen if the others can't do it", () => {
+  const formed = ["a", "b", "c"].map(k => ({ ...bet(k, 0.6, 1.6), form: 0.6 })), cup = bet("cup", 0.75, 1.7);
+  assert.deepEqual(B.fill([cup, ...formed], 3, 4).picks.map(q => q.game.key).sort(), ["a", "b", "c"]);
+  assert.ok(B.fill([cup, ...formed], 4, 4).picks.includes(cup));         // four wanted, and only three have form
+});
+
 test("the over 1.5 acca takes the best ones that can be bet and keep the boost", () => {
   const q = (key, price, priced = true) => ({ ...bet(key, 0.8, 1.2), price, priced });
   const r = B.long([q("a", "1/6"), q("b", "1/12"), q("c", "1/5", false), q("d", "1/10"), q("e", "1/4")], 2);

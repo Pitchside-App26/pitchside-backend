@@ -182,7 +182,8 @@ def chances(t: dict, fixture: dict, min_games: int, trust_form: bool = True, cor
 def feed(report, short) -> dict:
     """site/today.json: what the app (My bets) needs to build accumulators for this date.
     `over15` is the report's Over 1.5 accumulator, best first with its reserves after.
-    European games (europe.py) are marked `eu`: the app uses them when he asks, or when there's little on here."""
+    European games (europe.py) are marked `eu`: the app uses them when he asks, or when there's little on here.
+    Cup games (cups.py) are marked `cup`: they've no form, and the European cups' are `eu` as well."""
     day = report["date"].isoformat()
 
     def kickoff(r):  # milliseconds, for leaving out games that have started
@@ -197,8 +198,8 @@ def feed(report, short) -> dict:
     ranked = acca["legs"] + acca["reserves"] + (acca.get("below_line") or []) if acca["legs"] else []
     return {"date": day, "games": [
         {"key": key(r), "home": r["home"], "away": r["away"], "league": r["league_name"],
-         "short": short(r["league_name"]), "ko": r["kickoff"], "start": kickoff(r), **eu, **r["build"]}
-        for rows, eu in ((report.get("build"), {}), (report.get("europe"), {"eu": 1})) for r in rows or []],
+         "short": short(r["league_name"]), "ko": r["kickoff"], "start": kickoff(r), **r.get("marks", {}), **r["build"]}
+        for part in ("build", "cups", "europe") for r in report.get(part) or []],
         "over15": {"size": len(acca["legs"]), "keys": [key(r) for r in ranked]}}
 
 

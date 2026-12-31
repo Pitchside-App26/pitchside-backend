@@ -21,7 +21,7 @@ from pathlib import Path
 
 import yaml
 
-from . import builder, europe, history, picks, ranking, render, scope
+from . import builder, cups, europe, history, picks, ranking, render, scope
 from .http_cache import FetchError
 from .leagues import LEAGUES
 from .names import best_match
@@ -106,7 +106,7 @@ def app_has(path: Path, now: datetime) -> tuple[date | None, bool]:
 def daily(cfg: dict, site: Path) -> tuple[str, date | None]:
     """What the daily run should do, and for which day. It's for the next day's games once today's
     have started, but GitHub can start it hours late, so it goes by what's done rather than the clock.
-    "report" is a day with enough UK games; "picks" is one only Europe makes worth building from
+    "report" is a day with enough UK games; "picks" is one only cups or Europe make worth building from
     (the app's file is written here and the report left alone); "" is nothing to do."""
     now, today = uk_now(), uk_now().date()
     have, still_on = app_has(site / "today.json", now)
@@ -117,7 +117,7 @@ def daily(cfg: dict, site: Path) -> tuple[str, date | None]:
         if is_matchday(day, now, set()):
             return "report", day
         report = run(day, cfg, record=False)
-        games = [r for r in report["build"] + report["europe"] if day > today or r["kickoff"] > now.strftime("%H:%M")]
+        games = [r for r in report["build"] + report["cups"] + report["europe"] if day > today or r["kickoff"] > now.strftime("%H:%M")]
         if len(games) >= MATCHDAY:
             builder.write(report, render._short, site / "today.json")
             return "picks", day
@@ -553,7 +553,8 @@ def run(on: date, cfg: dict, repick: bool = False, record: bool = True) -> dict:
         a["chance"] = acca_chance(a, history.load(), every_day, mk)
     return {
         "date": on, "generated": datetime.now(timezone.utc), "loaded": loaded, "failed": failed,
-        "build": sorted(rows, key=lambda r: (r["kickoff"], r["home"])), "europe": europe.games(on, fd_fixtures, cfg["thresholds"]["min_games"]), "o15": o15, "gibh": gibh, "accas": accas, "trial": trial, "odds": odds_info, "fixtures_meta": fx_meta,
+        "build": sorted(rows, key=lambda r: (r["kickoff"], r["home"])), "cups": cups.games(on),
+        "europe": europe.games(on, fd_fixtures, cfg["thresholds"]["min_games"]), "o15": o15, "gibh": gibh, "accas": accas, "trial": trial, "odds": odds_info, "fixtures_meta": fx_meta,
         "postponed": [dict(p, league=res["league"].name) for res in loaded for p in res["postponed"]],
         "hit_rates": hit_rates, "config": cfg, "fixtures_total": len(rows), "history_frozen": frozen,
         "results_html": render.results_section(history.load(), hit_rates, every_day),

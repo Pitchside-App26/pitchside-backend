@@ -45,10 +45,12 @@
     const find = id => { const [key, bet] = id.split("#"), g = byKey[key]; return g ? B.quote(g, bet, got[key], Date.now()) : null; };
     const startOf = g => (got[g.key] || {}).start || g.start;
     const toCome = () => data.games.filter(g => !(startOf(g) && startOf(g) <= Date.now()));
-    // The leagues he wants: UK only, both, or Europe only when there's little on here.
+    // The games he wants: UK only, both, or Europe's leagues only when there's little on here.
+    // Cup games are always listed (the UEFA ones unless it's UK only), but with no form they don't count towards "enough".
     function within(list, enough) {
       const uk = list.filter(g => !g.eu);
-      return set.where === "both" || (set.where === "first" && uk.length < enough) ? list : uk;
+      if (set.where === "uk") return uk;
+      return set.where === "both" || uk.filter(g => !g.cup).length < enough ? list : list.filter(g => !g.eu || g.cup);
     }
     const left = () => within(toCome(), size15() + 4);                          // for the over 1.5
     const games = () => within(toCome().filter(g => !set.ko || g.ko === set.ko), ENOUGH);   // and for the short one
@@ -285,7 +287,7 @@
 
     function sixCard() {
       if (tracking("six")) return "";
-      const s = slip.six, list = picks("six"), abroad = games().some(g => g.eu), names = B.TYPES.filter(t => set.types.includes(t.id)).map(t => (t.id === "btts" ? "BTTS" : t.chip.toLowerCase()));
+      const s = slip.six, list = picks("six"), abroad = games().some(g => g.eu && !g.cup), names = B.TYPES.filter(t => set.types.includes(t.id)).map(t => (t.id === "btts" ? "BTTS" : t.chip.toLowerCase()));
       const what = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0] || "no bets chosen";
       const top = `<div class="names"><div><h2>${WORDS[set.n]} at ${set.odds}/1 or more</h2><div class="sub">${esc(`${day()}, ${abroad ? "UK and Europe, " : ""}${set.ko ? `${set.ko} games, ` : ""}${what}`)}</div></div>${button("options", "Change", "text")}</div>`;
       let body;
@@ -298,8 +300,9 @@
         body = `<p class="sub">${gone.length ? `${gone.length} of these picks can't be bet now.` : "These need pricing again."}</p><div class="btns">${button("six", "See the slip", "go two")}${button("build", "Find new picks")}</div>`;
       } else {
         const t = B.sums(list), r = returns("six", t), at = oldest(list), when = Date.now() - at > USABLE ? `Prices from ${clock(at)}. ` : "";
+        const blind = list.filter(q => q.game.cup).length;
         body = `${hero(t, r ? `${money(stakeOf("six"))} returns ${money(r)}` : boost(t))}<ul class="mini">${list.map(q => `<li><span>${esc(title(q))}${q.bet === "H" || q.bet === "A" ? "" : `<small>${esc(`${q.game.home} v ${q.game.away}`)}</small>`}</span><b>${frac(q.price)}</b></li>`).join("")}</ul>
-          ${when || note ? `<p class="sub">${when}${esc(note)}</p>` : ""}<div class="btns">${button("six", "Check and place")}${button("others", `Different ${word(set.n)}`, "go two")}</div>`;
+          ${blind ? `<p class="sub">${blind === list.length ? "All" : blind} of these ${blind === 1 ? "is a cup game" : "are cup games"}, picked on price alone.</p>` : ""}${when || note ? `<p class="sub">${when}${esc(note)}</p>` : ""}<div class="btns">${button("six", "Check and place")}${button("others", `Different ${word(set.n)}`, "go two")}</div>`;
       }
       return `<article class="card pad">${top}${body}</article>`;
     }
@@ -316,7 +319,7 @@
       const flags = [q.started ? "Kicked off" : q.price && !q.open ? "Suspended on SpreadEx" : !q.price && q.checked ? "Not priced on SpreadEx" : "",
         q.price && q.open && P.tooShort(q.price) ? "Shorter than 1/10, so it cancels the boost" : "", q.doubt ? "Form doesn't back this price" : ""].filter(Boolean);
       const match = `${q.game.home} v ${q.game.away}`, when = `${q.game.short}${q.game.ko ? ` ${q.game.ko}` : ""}`, one = q.bet === "O1.5";   // the over 1.5s are all the same bet
-      return `<li class="pick"><div><b>${esc(one ? match : title(q))}</b><span>${esc(one ? when : `${match}, ${when}`)}</span>${q.why ? `<span>${esc(q.why)}</span>` : ""}${one && data.over15.size && !listed(q) ? "<span>Not one of the report's picks</span>" : ""}${flags.map(f => `<span class="bad">${f}</span>`).join("")}</div>${buttons}</li>`;
+      return `<li class="pick"><div><b>${esc(one ? match : title(q))}</b><span>${esc(one ? when : `${match}, ${when}`)}</span>${q.why || q.game.cup ? `<span>${esc(q.why || "No form for cup games")}</span>` : ""}${one && data.over15.size && !listed(q) ? "<span>Not one of the report's picks</span>" : ""}${flags.map(f => `<span class="bad">${f}</span>`).join("")}</div>${buttons}</li>`;
     }
     const odds = q => `<div class="price"><b>${q.price ? frac(q.price) : "–"}</b><span>${q.chance ? `${Math.round(q.chance * 100)}%` : ""}</span></div>`;
     const small = (action, q, pic, name) => `<button class="icon" type="button" data-a="${action}" data-id="${esc(q.id)}" aria-label="${name} ${esc(title(q))}, ${esc(q.game.home)} v ${esc(q.game.away)}">${pic}</button>`;

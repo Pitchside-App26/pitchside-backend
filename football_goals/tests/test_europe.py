@@ -6,8 +6,8 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from football_goals import builder, europe, run_report
-from football_goals.leagues import EUROPE, LEAGUES
+from football_goals import builder, cups, europe, run_report
+from football_goals.leagues import CUPS, EUROPE, LEAGUES
 from football_goals.sources import espn, football_data
 
 ON = date(2026, 12, 13)
@@ -45,7 +45,7 @@ def test_names_are_short_and_every_league_has_its_clubs():
 def test_the_app_and_the_relay_know_every_league():
     root = Path(__file__).parents[2]
     app, relay = ((root / p).read_text(encoding="utf-8") for p in ("nfl_prop_engine/site/tracker-core.js", "relay/spreadex.js"))
-    for lg in EUROPE:
+    for lg in EUROPE + CUPS:
         assert f'"{lg.name}": "{lg.espn_slug}"' in app, lg.name      # so its bets are followed live
         assert f'"{lg.name}": /^' in relay, lg.name                   # and its games priced
 
@@ -79,10 +79,27 @@ def test_old_results_say_nothing_about_form_and_a_failed_league_is_left_out(monk
 
 
 def test_the_app_can_tell_them_apart():
-    row = {"league_name": "Serie A", "home": "Roma", "away": "Lazio", "kickoff": "19:45", "build": {"form": {}, "market": {}, "why": {}}}
-    report = {"date": ON, "build": [{**row, "league_name": "Championship"}], "europe": [row], "accas": {"o15": {"legs": [], "reserves": []}}}
+    row = {"league_name": "Serie A", "marks": {"eu": 1}, "home": "Roma", "away": "Lazio", "kickoff": "19:45", "build": {"form": {}, "market": {}, "why": {}}}
+    report = {"date": ON, "build": [{**row, "marks": {}, "league_name": "Championship"}], "europe": [row], "accas": {"o15": {"legs": [], "reserves": []}}}
     uk, eu = builder.feed(report, lambda n: n)["games"]
     assert "eu" not in uk and eu["eu"] == 1
+
+
+def test_cup_games_have_no_form_and_the_uefa_ones_count_as_europes(monkeypatch):
+    def board(slug, on):
+        if slug == "eng.league_cup":
+            raise RuntimeError("down")
+        return {"eng.fa": [event("Wolverhampton Wanderers", "Boreham Wood", "15:00"), event("Barrow", "Leeds United", status="STATUS_POSTPONED")],
+                "uefa.champions": [event("Paris Saint-Germain", "FC Copenhagen", "20:00")]}.get(slug, [])
+    monkeypatch.setattr(espn, "scoreboard", board)
+    rows = cups.games(ON)
+    assert [(r["league_name"], r["home"], r["away"], r["marks"]) for r in rows] == [
+        ("FA Cup", "Wolves", "Boreham Wood", {"cup": 1}), ("Champions League", "PSG", "Copenhagen", {"cup": 1, "eu": 1})]
+    report = {"date": ON, "build": [], "cups": rows, "europe": [], "accas": {"o15": {"legs": [], "reserves": []}}}
+    fa, ucl = builder.feed(report, lambda n: n)["games"]
+    assert cups.CLUBS["Norwich City"] == "Norwich" and "Oxford City" not in cups.CLUBS   # that's not Oxford United
+    assert len(set(cups.CLUBS.values())) == len(cups.CLUBS)
+    assert (fa["cup"], "eu" in fa, fa["form"], fa["ko"]) == (1, False, {}, "15:00") and ucl["eu"] == 1
 
 
 @pytest.fixture
@@ -97,7 +114,7 @@ def nightly(monkeypatch, tmp_path):
 
         def run(on, cfg, record=True):
             assert record is False                       # it never records or locks anything itself
-            return {"date": on, "build": [{"kickoff": "15:00"}] * uk[nth(on)], "europe": [{"kickoff": "19:45"}] * abroad[nth(on)]}
+            return {"date": on, "build": [{"kickoff": "15:00"}] * uk[nth(on)], "cups": [], "europe": [{"kickoff": "19:45"}] * abroad[nth(on)]}
         monkeypatch.setattr(run_report, "run", run)
         monkeypatch.setattr(builder, "write", lambda report, short, path: path.write_text(json.dumps({"date": str(report["date"]), "games": []})))
         path = tmp_path / "today.json"

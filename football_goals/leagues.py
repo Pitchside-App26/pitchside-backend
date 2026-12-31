@@ -53,5 +53,15 @@ EUROPE = [
     League("FRA2", "Ligue 2", 18, "F2", "fra.2"),
 ]
 
+# Cups, for the app's Build tab too (cups.py). No clubs' form: they come from different leagues.
+CUPS = [
+    League("FAC", "FA Cup", 0, espn_slug="eng.fa"),
+    League("EFLC", "EFL Cup", 0, espn_slug="eng.league_cup"),
+    League("SCOC", "Scottish Cup", 0, espn_slug="sco.tennents"),
+    League("UCL", "Champions League", 0, espn_slug="uefa.champions"),
+    League("UEL", "Europa League", 0, espn_slug="uefa.europa"),
+    League("UECL", "Conference League", 0, espn_slug="uefa.europa.conf"),
+]
+
 BY_KEY = {lg.key: lg for lg in LEAGUES}
 BY_FD = {lg.fd_code: lg for lg in LEAGUES if lg.fd_code}

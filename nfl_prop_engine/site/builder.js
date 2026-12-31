@@ -60,7 +60,12 @@
   // The likeliest `n` bets, one per game, that together pay at least `target` (decimal).
   // `kept` stay in. Returns { picks, reached, good }: fewer than n if there aren't enough
   // games; good is false if it's short, falls short, or needs a long shot to get there.
+  // Bets with no form behind them, as in the cups, are only used if the rest can't do it.
   function fill(pool, n, target, kept = []) {
+    const known = attempt(pool.filter(q => q.form), n, target, kept);
+    return known.good ? known : attempt(pool, n, target, kept);
+  }
+  function attempt(pool, n, target, kept) {
     const likely = choose(pool.filter(q => q.chance >= LIKELY), n, target, kept);
     if (likely.reached && likely.picks.length >= n) return { ...likely, good: true };
     return { ...choose(pool, n, target, kept), good: false };

@@ -257,6 +257,9 @@ The app (`nfl_prop_engine/site/tracker.html`, the goals page's **Build** button)
 builds shorter accumulators at bigger odds from this report: wins, over and under
 goals, both teams to score and corners. Over 1.5s are left out, as they have their own.
 
+`cups.py` adds the FA Cup, EFL Cup, Scottish Cup and the three UEFA cups for the app
+alone. Clubs from different leagues can't be compared on form, so these games go by
+SpreadEx's price only and say "No form". The UEFA ones count as Europe's.
 `europe.py` adds 13 European leagues' games for the app alone; the report, its
 accumulators and its track record are still UK only. The app uses them when there
 are fewer than 12 UK games left, or always or never, under **Change**.

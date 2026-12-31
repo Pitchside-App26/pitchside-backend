@@ -243,6 +243,9 @@
     "Bundesliga": "ger.1", "Bundesliga 2": "ger.2", "La Liga": "esp.1", "La Liga 2": "esp.2", "Serie A": "ita.1", "Serie B": "ita.2",
     "Ligue 1": "fra.1", "Ligue 2": "fra.2", "Eredivisie": "ned.1", "Primeira Liga": "por.1", "Belgian Pro League": "bel.1",
     "Turkish Super Lig": "tur.1", "Greek Super League": "gre.1",
+    // And the cups.
+    "FA Cup": "eng.fa", "EFL Cup": "eng.league_cup", "Scottish Cup": "sco.tennents",
+    "Champions League": "uefa.champions", "Europa League": "uefa.europa", "Conference League": "uefa.europa.conf",
   };
   // Domestic cups too: midweek slips mix them in (1 Dec 2026: three Copa del Rey
   // ties and Inter v Genoa in the Coppa Italia). A slug ESPN doesn't know just
