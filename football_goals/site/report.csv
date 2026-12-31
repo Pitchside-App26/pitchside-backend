@@ -1,27 +1,65 @@
 market,league,fixture,kickoff,home_pct,away_pct,combined_pct,venue_split_pct,home_games,away_games,flags,accumulator,over_1_5_price,new_ranking_pct,new_ranking_source,new_ranking_pick
-Over 1.5 goals,Premier League,Ipswich v Chelsea,20:15,88.2,94.1,86.2,83.0,17,17,,candidate,,82.0,market,
-Over 1.5 goals,Scottish Premiership,St Johnstone v Hearts,19:45,84.2,94.7,85.8,86.2,19,19,,candidate,,84.7,market,
-Over 1.5 goals,Premier League,Crystal Palace v Bournemouth,19:30,94.1,82.4,84.7,85.2,17,17,,candidate,,81.0,market,
-Over 1.5 goals,Premier League,Coventry v Brentford,19:30,76.5,94.1,83.1,81.3,17,17,,candidate,,82.5,market,
-Over 1.5 goals,Scottish Premiership,Rangers v Dundee,19:45,78.9,90.0,83.1,82.3,19,20,,candidate,,90.3,market,
-Over 1.5 goals,Scottish Premiership,Hibernian v St Mirren,19:45,84.2,80.0,81.7,80.7,19,20,,candidate,,80.3,market,
-Over 1.5 goals,Premier League,Man United v Sunderland,19:30,94.1,70.6,81.5,81.3,17,17,,candidate,,80.8,market,
-Over 1.5 goals,Scottish Premiership,Dundee United v Celtic,19:45,84.2,78.9,81.4,82.0,19,19,,candidate,,89.1,market,
-Over 1.5 goals,Scottish Premiership,Aberdeen v Motherwell,19:45,75.0,80.0,79.1,78.7,20,20,,candidate,,79.8,market,
-Over 1.5 goals,Premier League,Fulham v Arsenal,19:30,76.5,76.5,78.4,79.2,17,17,,candidate,,78.6,market,
-Over 1.5 goals,Premier League,Aston Villa v Liverpool,20:15,76.5,76.5,78.4,81.3,17,17,,candidate,,86.7,market,
-Over 1.5 goals,Premier League,Newcastle v Nott'm Forest,19:30,76.5,70.6,76.8,81.6,17,17,,,,76.8,market,
-Over 1.5 goals,Scottish Premiership,Kilmarnock v Falkirk,19:45,70.0,75.0,76.2,80.7,20,20,,,,81.1,market,
-Goal in both halves,Scottish Premiership,Rangers v Dundee,19:45,78.9,80.0,72.3,71.5,19,20,,leg,,,,
-Goal in both halves,Scottish Premiership,St Johnstone v Hearts,19:45,63.2,89.5,70.8,71.1,19,19,,leg,,,,
-Goal in both halves,Premier League,Crystal Palace v Bournemouth,19:30,76.5,76.5,64.9,62.9,17,17,,leg,,,,
-Goal in both halves,Scottish Premiership,Aberdeen v Motherwell,19:45,65.0,60.0,64.8,61.9,20,20,,leg,,,,
-Goal in both halves,Scottish Premiership,Hibernian v St Mirren,19:45,52.6,70.0,64.4,67.6,19,20,,leg,,,,
-Goal in both halves,Scottish Premiership,Dundee United v Celtic,19:45,73.7,47.4,64.0,65.2,19,19,,leg,,,,
-Goal in both halves,Scottish Premiership,Kilmarnock v Falkirk,19:45,65.0,55.0,63.7,66.2,20,20,,reserve,,,,
-Goal in both halves,Premier League,Coventry v Brentford,19:30,70.6,70.6,62.5,60.5,17,17,,reserve,,,,
-Goal in both halves,Premier League,Ipswich v Chelsea,20:15,64.7,58.8,59.0,55.3,17,17,,,,,,
-Goal in both halves,Premier League,Man United v Sunderland,19:30,58.8,52.9,56.6,59.0,17,17,,,,,,
-Goal in both halves,Premier League,Fulham v Arsenal,19:30,47.1,58.8,55.4,54.5,17,17,,,,,,
-Goal in both halves,Premier League,Aston Villa v Liverpool,20:15,52.9,52.9,55.4,57.5,17,17,,,,,,
-Goal in both halves,Premier League,Newcastle v Nott'm Forest,19:30,47.1,41.2,51.8,55.2,17,17,,,,,,
+Over 1.5 goals,League One,Wycombe v Leicester,15:00,85.7,85.7,83.0,82.0,21,21,listed by ESPN only,leg,,79.6,goals,leg
+Over 1.5 goals,Championship,Southampton v Cardiff,15:00,83.3,87.5,82.1,81.5,24,24,listed by ESPN only,leg,,82.8,goals,leg
+Over 1.5 goals,League Two,Accrington v Shrewsbury,15:00,90.9,77.3,80.6,82.1,22,22,listed by ESPN only,leg,,79.7,goals,leg
+Over 1.5 goals,League One,Sheffield Weds v Huddersfield,15:00,81.8,81.0,80.5,80.0,22,21,listed by ESPN only,leg,,76.1,goals,reserve
+Over 1.5 goals,League One,Barnsley v Notts County,15:00,86.4,75.0,80.2,81.9,22,20,listed by ESPN only,leg,,73.7,goals,
+Over 1.5 goals,Championship,Bristol City v West Ham,15:00,75.0,87.5,79.5,76.0,24,24,listed by ESPN only,leg,,78.4,goals,leg
+Over 1.5 goals,Championship,Burnley v Sheffield United,17:30,87.5,75.0,79.5,79.7,24,24,listed by ESPN only,leg,,77.9,goals,leg
+Over 1.5 goals,League One,Reading v Milton Keynes Dons,15:00,77.3,81.8,79.4,80.4,22,22,listed by ESPN only,leg,,80.3,goals,leg
+Over 1.5 goals,League One,Leyton Orient v Oxford,15:00,76.2,81.8,79.1,80.4,21,22,listed by ESPN only,leg,,74.9,goals,
+Over 1.5 goals,League One,AFC Wimbledon v Peterboro,15:00,71.4,86.4,79.1,73.9,21,22,listed by ESPN only,leg,,73.4,goals,
+Over 1.5 goals,League Two,Walsall v Cheltenham,15:00,81.0,81.8,79.0,75.9,21,22,listed by ESPN only,leg,,78.0,goals,leg
+Over 1.5 goals,Championship,Derby v Blackburn,15:00,83.3,75.0,78.2,74.1,24,24,listed by ESPN only,leg,,75.5,goals,reserve
+Over 1.5 goals,Championship,Middlesbrough v Preston,15:00,79.2,79.2,78.2,81.5,24,24,listed by ESPN only,leg,,78.7,goals,leg
+Over 1.5 goals,Championship,Swansea v Charlton,15:00,83.3,75.0,78.2,77.8,24,24,listed by ESPN only,leg,,75.7,goals,reserve
+Over 1.5 goals,League Two,Grimsby v Tranmere,15:00,77.3,81.8,77.9,74.4,22,22,listed by ESPN only,leg,,75.9,goals,reserve
+Over 1.5 goals,League Two,York v Salford,15:00,90.9,68.2,77.9,80.1,22,22,listed by ESPN only,leg,,77.5,goals,leg
+Over 1.5 goals,Premier League,Leeds v Everton,20:00,72.2,77.8,77.8,79.4,18,18,listed by ESPN only,reserve,,72.7,goals,
+Over 1.5 goals,League Two,Newport County v Barnet,15:00,68.2,90.5,77.7,77.9,22,21,listed by ESPN only,reserve,,76.7,goals,leg
+Over 1.5 goals,League Two,Colchester v Rotherham,15:00,77.3,81.0,77.6,72.4,22,21,listed by ESPN only,reserve,,76.6,goals,leg
+Over 1.5 goals,League One,Blackpool v Doncaster,15:00,81.0,71.4,77.5,80.4,21,21,listed by ESPN only,reserve,,74.8,goals,
+Over 1.5 goals,League Two,Crewe v Oldham,15:00,77.3,77.3,76.6,78.2,22,22,listed by ESPN only,below_line,,76.0,goals,reserve
+Over 1.5 goals,Championship,Millwall v Wolves,12:30,79.2,70.8,75.7,72.3,24,24,listed by ESPN only,below_line,,77.4,goals,leg
+Over 1.5 goals,Championship,Wrexham v Bolton,15:00,75.0,75.0,75.7,77.8,24,24,listed by ESPN only,,,77.0,goals,leg
+Over 1.5 goals,League Two,Rochdale v Chesterfield,15:00,72.7,77.3,75.2,74.4,22,22,listed by ESPN only,,,78.4,goals,leg
+Over 1.5 goals,Championship,Norwich v Lincoln,15:00,83.3,62.5,74.4,72.3,24,24,listed by ESPN only,,,78.8,goals,leg
+Over 1.5 goals,League Two,Port Vale v Fleetwood Town,15:00,72.7,72.7,73.9,68.6,22,22,listed by ESPN only,,,73.4,goals,
+Over 1.5 goals,League Two,Swindon v Crawley Town,15:00,63.6,81.0,73.6,77.8,22,21,listed by ESPN only,,,72.6,goals,
+Over 1.5 goals,Championship,West Brom v Stoke,15:00,70.8,70.8,73.1,77.8,24,24,listed by ESPN only,,,73.8,goals,
+Over 1.5 goals,Championship,Birmingham v Portsmouth,15:00,79.2,62.5,73.1,74.1,24,24,listed by ESPN only,,,76.8,goals,leg
+Over 1.5 goals,Championship,Watford v QPR,15:00,66.7,75.0,73.1,74.1,24,24,listed by ESPN only,,,75.6,goals,reserve
+Over 1.5 goals,League One,Bromley v Stevenage,15:00,81.0,55.0,72.8,75.6,21,20,listed by ESPN only,,,74.2,goals,
+Over 1.5 goals,League One,Wigan v Bradford,15:00,72.7,61.9,72.3,70.0,22,21,listed by ESPN only,,,69.1,goals,
+Goal in both halves,League One,AFC Wimbledon v Peterboro,15:00,61.9,77.3,64.4,60.3,21,22,listed by ESPN only,candidate,,,,
+Goal in both halves,Championship,Southampton v Cardiff,15:00,62.5,75.0,64.0,61.7,24,24,listed by ESPN only,candidate,,,,
+Goal in both halves,League Two,Rochdale v Chesterfield,15:00,68.2,68.2,63.0,62.8,22,22,listed by ESPN only,candidate,,,,
+Goal in both halves,Championship,Derby v Blackburn,15:00,70.8,62.5,62.9,61.7,24,24,listed by ESPN only,candidate,,,,
+Goal in both halves,League Two,Newport County v Barnet,15:00,50.0,85.7,62.7,60.9,22,21,listed by ESPN only,candidate,,,,
+Goal in both halves,Championship,Middlesbrough v Preston,15:00,62.5,66.7,61.9,67.1,24,24,listed by ESPN only,,,,,
+Goal in both halves,Championship,Burnley v Sheffield United,17:30,70.8,58.3,61.9,61.7,24,24,listed by ESPN only,,,,,
+Goal in both halves,League Two,Crewe v Oldham,15:00,63.6,68.2,61.9,61.4,22,22,listed by ESPN only,,,,,
+Goal in both halves,League One,Barnsley v Notts County,15:00,68.2,60.0,61.8,60.4,22,20,listed by ESPN only,,,,,
+Goal in both halves,League Two,Colchester v Rotherham,15:00,63.6,66.7,61.5,55.8,22,21,listed by ESPN only,,,,,
+Goal in both halves,League One,Leyton Orient v Oxford,15:00,61.9,63.6,61.2,60.9,21,22,listed by ESPN only,,,,,
+Goal in both halves,League One,Wycombe v Leicester,15:00,71.4,52.4,60.7,60.4,21,21,listed by ESPN only,,,,,
+Goal in both halves,League Two,Walsall v Cheltenham,15:00,61.9,63.6,60.4,58.1,21,22,listed by ESPN only,,,,,
+Goal in both halves,Championship,Birmingham v Portsmouth,15:00,70.8,50.0,59.9,57.7,24,24,listed by ESPN only,,,,,
+Goal in both halves,Championship,Bristol City v West Ham,15:00,54.2,66.7,59.9,59.0,24,24,listed by ESPN only,,,,,
+Goal in both halves,Championship,Swansea v Charlton,15:00,75.0,45.8,59.9,55.0,24,24,listed by ESPN only,,,,,
+Goal in both halves,League One,Reading v Milton Keynes Dons,15:00,54.5,63.6,59.4,58.2,22,22,listed by ESPN only,,,,,
+Goal in both halves,Championship,Norwich v Lincoln,15:00,62.5,54.2,58.9,56.3,24,24,listed by ESPN only,,,,,
+Goal in both halves,League Two,Accrington v Shrewsbury,15:00,63.6,54.5,58.7,62.8,22,22,listed by ESPN only,,,,,
+Goal in both halves,League Two,Swindon v Crawley Town,15:00,50.0,66.7,58.3,60.9,22,21,listed by ESPN only,,,,,
+Goal in both halves,Championship,Millwall v Wolves,12:30,62.5,50.0,57.8,57.7,24,24,listed by ESPN only,,,,,
+Goal in both halves,Championship,Wrexham v Bolton,15:00,45.8,66.7,57.8,57.7,24,24,listed by ESPN only,,,,,
+Goal in both halves,League One,Sheffield Weds v Huddersfield,15:00,45.5,61.9,56.9,61.9,22,21,listed by ESPN only,,,,,
+Goal in both halves,League Two,Grimsby v Tranmere,15:00,59.1,50.0,56.6,55.8,22,22,listed by ESPN only,,,,,
+Goal in both halves,League Two,York v Salford,15:00,59.1,50.0,56.6,61.4,22,22,listed by ESPN only,,,,,
+Goal in both halves,League One,Blackpool v Doncaster,15:00,61.9,42.9,56.4,58.2,21,21,listed by ESPN only,,,,,
+Goal in both halves,Championship,Watford v QPR,15:00,50.0,54.2,55.8,55.0,24,24,listed by ESPN only,,,,,
+Goal in both halves,League One,Wigan v Bradford,15:00,68.2,33.3,55.7,58.9,22,21,listed by ESPN only,,,,,
+Goal in both halves,League Two,Port Vale v Fleetwood Town,15:00,50.0,54.5,55.5,54.4,22,22,listed by ESPN only,,,,,
+Goal in both halves,League One,Bromley v Stevenage,15:00,66.7,30.0,54.7,57.0,21,20,listed by ESPN only,,,,,
+Goal in both halves,Premier League,Leeds v Everton,20:00,50.0,50.0,54.2,59.1,18,18,listed by ESPN only,,,,,
+Goal in both halves,Championship,West Brom v Stoke,15:00,37.5,50.0,51.7,59.0,24,24,listed by ESPN only,,,,,

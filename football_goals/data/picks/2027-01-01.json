@@ -1,0 +1,121 @@
+{
+ "locked_at": "2026-12-31T17:26+00:00",
+ "o15": {
+  "legs": [
+   [
+    "ENG3",
+    "Wycombe",
+    "Leicester"
+   ],
+   [
+    "ENG2",
+    "Southampton",
+    "Cardiff"
+   ],
+   [
+    "ENG4",
+    "Accrington",
+    "Shrewsbury"
+   ],
+   [
+    "ENG3",
+    "Sheffield Weds",
+    "Huddersfield"
+   ],
+   [
+    "ENG3",
+    "Barnsley",
+    "Notts County"
+   ],
+   [
+    "ENG2",
+    "Burnley",
+    "Sheffield United"
+   ],
+   [
+    "ENG2",
+    "Bristol City",
+    "West Ham"
+   ],
+   [
+    "ENG3",
+    "Reading",
+    "Milton Keynes Dons"
+   ],
+   [
+    "ENG3",
+    "Leyton Orient",
+    "Oxford"
+   ],
+   [
+    "ENG3",
+    "AFC Wimbledon",
+    "Peterboro"
+   ],
+   [
+    "ENG4",
+    "Walsall",
+    "Cheltenham"
+   ],
+   [
+    "ENG2",
+    "Middlesbrough",
+    "Preston"
+   ],
+   [
+    "ENG2",
+    "Swansea",
+    "Charlton"
+   ],
+   [
+    "ENG2",
+    "Derby",
+    "Blackburn"
+   ],
+   [
+    "ENG4",
+    "York",
+    "Salford"
+   ],
+   [
+    "ENG4",
+    "Grimsby",
+    "Tranmere"
+   ]
+  ],
+  "reserves": [
+   [
+    "ENG1",
+    "Leeds",
+    "Everton"
+   ],
+   [
+    "ENG4",
+    "Newport County",
+    "Barnet"
+   ],
+   [
+    "ENG4",
+    "Colchester",
+    "Rotherham"
+   ],
+   [
+    "ENG3",
+    "Blackpool",
+    "Doncaster"
+   ]
+  ],
+  "below_line": [
+   [
+    "ENG4",
+    "Crewe",
+    "Oldham"
+   ],
+   [
+    "ENG2",
+    "Millwall",
+    "Wolves"
+   ]
+  ]
+ }
+}
