@@ -40,6 +40,8 @@ export default {
         "access-control-allow-origin": ALLOWED_ORIGIN, "access-control-allow-methods": "GET, POST",
         "access-control-allow-headers": "content-type, authorization", "access-control-max-age": "86400", "vary": "Origin" } : {} });
     }
+    // GET ?version=1: when this copy went live, as Cloudflare's build check on GitHub can't be relied on.
+    if (request.method === "GET" && new URL(request.url).searchParams.has("version")) return respond({ updated: (env.VERSION || {}).timestamp || null }, 200, origin, "no-store");
     // POST ?alerts=1: alerts to the phone (alerts.js), for the tracker's page only.
     if (request.method === "POST" && new URL(request.url).searchParams.has("alerts")) {
       if (origin !== ALLOWED_ORIGIN) return respond({ error: "not from the tracker" }, 403, origin);
