@@ -21,6 +21,13 @@
   // "sportsinapplink" is SpreadEx's marker for a link its phone app opens. Without the app it's
   // their website, with the same picks on the slip.
   const slipLink = codes => `https://www.spreadex.com/sports/mobile/sportsinapplink/homepage?sel=${codes.join(",")}`;
+  // Their app ignores a link that's the same as the last one it opened, even if the slip has been
+  // emptied or placed since. So each tap gets its own.
+  const newLink = (href, now) => `${href.replace(/&t=\d+$/, "")}&t=${now}`;
+  if (root.document) root.document.addEventListener("click", e => {
+    const a = e.target.closest('a[href*="/sportsinapplink/"]');
+    if (a) a.href = newLink(a.href, Date.now());
+  }, true);
   const ukDate = ms => new Date(ms).toLocaleDateString("en-CA", { timeZone: "Europe/London" });
 
   // The bookmaker's game for a pick: same UK day, and both clubs clearly the same, the right way round.
@@ -46,7 +53,7 @@
     return out;
   }
 
-  const api = { decimal, tooShort, total, slipLink, findGame, plan, MOST };
+  const api = { decimal, tooShort, total, slipLink, newLink, findGame, plan, MOST };
   root.GoalsPrices = api;
 
   // ── The relay ──

@@ -4,12 +4,16 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 for (const f of ["tracker-core", "prices", "builder", "suggested"]) require(`../${f}.js`);
 
-const DAY = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" }), START = Date.now() + 36e5;
+const DAY = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+// Midday whatever the time is really: late at night, a game an hour away would be tomorrow's.
+const NOON = Date.parse(`${DAY}T12:00:00Z`), START = NOON + 5 * 36e5;
 const NAMES = ["Arsenal", "Burnley", "Chelsea", "Derby", "Everton", "Fulham", "Gillingham", "Hull", "Ipswich", "Leeds"];
 const BETS = { H: [1, "4/6", 1], D: [2, "3/1", 1], A: [3, "9/2", 1], "O2.5": [4, "8/11", 1], "U2.5": [5, "1/1", 1], "O3.5": [6, "2/1", 1], "U3.5": [7, "2/5", 1], BY: [8, "4/5", 1], BN: [9, "10/11", 1], "O1.5": [10, "1/5", 1], "U1.5": [11, "7/2", 1] };
 
 async function app({ over15 = [], view = "build" } = {}) {
   const store = {}, els = {}, on = {}, said = [];
+  let now = NOON; const real = Date.now;
+  Date.now = () => now;
   const element = id => els[id] = els[id] || { id, innerHTML: "", hidden: false, open: false, dataset: {}, elements: {}, addEventListener() {}, showModal() {}, close() {}, closest() { return this; } };
   const games = NAMES.map(n => ({ key: `${DAY}|${n}|Away ${n}`, home: n, away: `Away ${n}`, league: "Championship", short: "Champ", ko: "", start: START, form: {}, market: {}, why: {} }));
   const day = { date: DAY, games, over15: { size: over15.length, keys: over15.map(i => games[i].key) } };
@@ -28,12 +32,10 @@ async function app({ over15 = [], view = "build" } = {}) {
   const settle = async () => { for (let i = 0; i < 60; i++) await new Promise(r => setImmediate(r)); };
   const it = globalThis.Accas({ T: globalThis.TrackerCore, esc: s => String(s), money: x => `£${x}`, clock: () => "12:00", dayName: () => "today", toast: t => said.push(t), go: v => { view = v; it.show(v); }, view: () => view });
   await settle(); it.show(view); await settle();
-  let now = Date.now(); const real = Date.now;
-  Date.now = () => now;
   const saved = kind => JSON.parse(store[`goals-${kind === "six" ? "build" : "o15"}-${DAY}`] || '{"picks":[]}').picks;
   return { said, off, day, els, saved, store,
     id: (i, bet) => `${games[i].key}#${bet}`,
-    tap: async (a, id, quick) => { now += quick ? 100 : 1000; for (const fn of on.click) fn({ target: { closest: () => ({ dataset: { a, id } }) } }); await settle(); },
+    tap: async (a, id, quick) => { now += quick ? 100 : 1000; for (const fn of on.click) fn({ target: { closest: s => (s === "[data-a]" ? { dataset: { a, id } } : null) } }); await settle(); },
     reload: async () => { now += 61 * 6e4; for (const fn of on.visibilitychange) fn(); await settle(); },
     later: ms => { now += ms; }, end: () => { Date.now = real; } };
 }
