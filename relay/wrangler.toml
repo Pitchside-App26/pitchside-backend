@@ -8,6 +8,10 @@ workers_dev = true
 # Settings typed into Cloudflare's dashboard survive a deploy.
 keep_vars = true
 
+# When this copy was put live, for ?version=1.
+[version_metadata]
+binding = "VERSION"
+
 # Alerts to the phone (alerts.js): one object keeps the signing keys and the
 # queue of alerts to send, and wakes itself when one is due. Free plan.
 [[durable_objects.bindings]]

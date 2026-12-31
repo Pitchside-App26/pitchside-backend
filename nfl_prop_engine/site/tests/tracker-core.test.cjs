@@ -94,6 +94,10 @@ test("passing attempts are the second half of completions/attempts, and bets sav
   assert.equal(T.followed({ ...saved, game: undefined }).type, "other");
 });
 
+test("a stat this copy doesn't know is left to check, not counted as 0", () => {
+  assert.equal(leg({ type: "player", game: "KC@ATL", player: "Anyone", stat: "puntingYards", side: "over", line: 40.5 }).status, "unknown");   // a finished game
+});
+
 test("a player with no stats yet is on 0, not missing", () => {
   const r = leg({ type: "player", game: "SF@DAL", player: "Ryan Flournoy", stat: "receivingYards", side: "over", line: 36.5 });
   assert.deepEqual([r.value, r.status, r.note], [0, "losing", "no stats yet"]);

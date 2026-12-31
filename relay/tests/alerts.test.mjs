@@ -92,3 +92,9 @@ test("the relay takes alert requests from the tracker's page only, and scores st
   assert.equal((await post("https://pitchside-app26.github.io", "/?alerts=1", "nonsense")).status, 400);
   assert.equal((await post("https://pitchside-app26.github.io", "/?date=20261227")).status, 405);
 });
+
+test("the relay says when it was last updated", async () => {
+  const ask = env => worker.fetch(new Request("https://relay/?version=1"), env, {}).then(r => r.json());
+  assert.deepEqual(await ask({ VERSION: { id: "x", tag: "", timestamp: "2026-12-31T17:30:00Z" } }), { updated: "2026-12-31T17:30:00Z" });
+  assert.deepEqual(await ask({}), { updated: null });
+});

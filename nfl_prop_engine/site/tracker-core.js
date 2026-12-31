@@ -182,6 +182,8 @@
         note: player ? "" : "no stats yet" };
     }
     if (leg.type === "player") {
+      // The page and the relay's alerts update at different times: a stat only the newer one knows isn't a 0.
+      if (!STATS[leg.stat]) return { ...base, status: "unknown", note: "can't be followed live" };
       // Not in the box score yet means he hasn't recorded the stat: 0 so far.
       const value = statValue(player, leg.stat);
       const out = { ...base, player, value, status: overUnder(leg.side, value, leg.line, final),
