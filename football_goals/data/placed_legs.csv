@@ -275,3 +275,8 @@ issue,confirmed_at,date,competition,game,market,side,line,odds_text,book_price,b
 1798465926,2026-12-28T13:52:06Z,2026-12-28,,Sutton v Southend,match_goals,over,2.5,4/6,1.6667,Spreadex,1,4,accumulator,
 1798465926,2026-12-28T13:52:06Z,2026-12-28,,Torquay v Salisbury,match_goals,over,2.5,1/2,1.5,Spreadex,1,5,accumulator,
 1798465926,2026-12-28T13:52:06Z,2026-12-28,,Woking v Yeovil,match_goals,over,2.5,8/15,1.5333,Spreadex,1,6,accumulator,
+1798659869,2026-12-30T19:44:29Z,2026-12-30,,Ipswich v Chelsea,footballer_carded,yes,,,,,1,1,bet_builder,BB1
+1798659869,2026-12-30T19:44:29Z,2026-12-30,,Ipswich v Chelsea,footballer_shots_on_target,over,0.5,,,,1,2,bet_builder,BB1
+1798659869,2026-12-30T19:44:29Z,2026-12-30,,Ipswich v Chelsea,footballer_shots_on_target,over,0.5,,,,1,3,bet_builder,BB1
+1798659869,2026-12-30T19:44:29Z,2026-12-30,,Ipswich v Chelsea,footballer_fouls_won,over,1.5,,,,1,4,bet_builder,BB1
+1798659869,2026-12-30T19:44:29Z,2026-12-30,,Ipswich v Chelsea,other,over,1.5,,,,1,5,bet_builder,BB1
