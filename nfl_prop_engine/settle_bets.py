@@ -15,7 +15,7 @@ from datetime import date
 import pandas as pd
 
 import prop_bets_log
-from config import ALL_MARKETS, RESULTS_DB_PATH, get_current_nfl_season
+from config import RESULTS_DB_PATH, SLIP_MARKETS, get_current_nfl_season
 from fetch_schedule import load_schedule_seasons
 from participation import name_key
 from tracker_bets import teams_in
@@ -66,10 +66,10 @@ def values_for(legs: list[dict], games: pd.DataFrame, roster: pd.DataFrame, actu
             result = team_result(leg, games)
             if result is not None:
                 values[leg["id"]] = result
-        elif leg["market"] == TOUCHDOWN or leg["market"] in ALL_MARKETS:
+        elif leg["market"] == TOUCHDOWN or leg["market"] in SLIP_MARKETS:
             player = find_player(leg["player"], teams_in(leg["game"]), roster)
             if player:
-                wanted[leg["id"]] = (player, TOUCHDOWN if leg["market"] == TOUCHDOWN else ALL_MARKETS[leg["market"]]["stat_col"])
+                wanted[leg["id"]] = (player, TOUCHDOWN if leg["market"] == TOUCHDOWN else SLIP_MARKETS[leg["market"]]["stat_col"])
             else:
                 logger.warning("Couldn't place %r in the week's rosters: that leg stays open.", leg["player"])
     actuals = actuals_for(set(wanted.values())) if wanted else {}

@@ -13,6 +13,7 @@ bet was changed or removed on My bets. There's never a stake in what it reads.
 """
 import json
 import logging
+import re
 import sys
 import time
 import urllib.request
@@ -26,6 +27,9 @@ RELAY = "https://pitchside-live.hello-pitchside.workers.dev/"
 FIRST = 1_000_000_000       # below this it's a GitHub issue, or a hand-entered row
 # The relay drops bets after 60 days. A younger one that's gone was removed by Dan.
 REMOVED_WITHIN = 55 * 86400
+
+
+ATTEMPTS = re.compile(r"\bpass(ing)? att(empt)?s?\b", re.IGNORECASE)   # uploaded before these were followed (31 Dec)
 
 
 def fetch() -> list[dict]:
@@ -58,6 +62,8 @@ def _nfl_slips(upload: dict, names: list[str] | None) -> list[dict]:
     for slip in slips:
         for leg in slip["legs"]:
             leg["player"] = leg.get("player") or ""
+            if leg["market"] == "other" and ATTEMPTS.search(leg.get("market_text") or ""):
+                leg["market"] = "player_pass_attempts"
             if names and leg["player"] and leg["market"] not in TEAM_MARKETS:
                 leg["player"] = match_name(leg["player"], names)[0] or leg["player"]
     return slips

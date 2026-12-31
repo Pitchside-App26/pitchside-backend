@@ -18,6 +18,7 @@
   const STATS = {
     passingYards: { cat: "passing", key: "passingYards", label: "pass yds" },
     completions: { cat: "passing", key: "completions/passingAttempts", part: 0, label: "completions" },
+    passingAttempts: { cat: "passing", key: "completions/passingAttempts", part: 1, label: "pass attempts" },
     passingTouchdowns: { cat: "passing", key: "passingTouchdowns", label: "pass TDs" },
     interceptions: { cat: "passing", key: "interceptions", label: "INTs" },
     rushingYards: { cat: "rushing", key: "rushingYards", label: "rush yds" },
@@ -112,6 +113,15 @@
   function parseSquad(json) {
     const names = ((json && json.athletes) || []).flatMap(a => (a.items || [a])).map(a => a.displayName || a.fullName).filter(Boolean);
     return Object.fromEntries(names.map(name => [nameKey(name), { name }]));
+  }
+
+  // Bets saved before passing attempts were followed (31 Dec) hold them as text: "Jacoby Brissett Over 32.5 Passing Attempts".
+  const ATTEMPTS = /^(.+?)\s+(?:(over|under)\s+(\d+(?:\.\d+)?)|(\d+)\+)\s+pass(?:ing)?\s+att(?:empt)?s$/i;
+  function followed(leg) {
+    const m = leg.type === "other" && leg.game ? ATTEMPTS.exec(String(leg.label || "").trim()) : null;
+    if (!m) return leg;
+    const { label, note, ...rest } = leg;
+    return { ...rest, type: "player", player: m[1], stat: "passingAttempts", side: m[4] ? "over" : m[2].toLowerCase(), line: m[4] ? Number(m[4]) - 0.5 : Number(m[3]) };
   }
 
   function statValue(player, stat) {
@@ -877,7 +887,7 @@
   // The bet he's pinned comes first; the rest keep their order.
   const pinFirst = (results, id) => results.filter(r => r.bet.id === id).concat(results.filter(r => r.bet.id !== id));
 
-  const api = { STATS, nameKey, parseScoreboard, parseBoxscore, findPlayer, squadPlayer, parseSquad, statValue, touchdowns,
+  const api = { STATS, followed, nameKey, parseScoreboard, parseBoxscore, findPlayer, squadPlayer, parseSquad, statValue, touchdowns,
     evaluateLeg, evaluateBet,
     GOALS_LEAGUES, RELAY_LEAGUES, RELAY_SLUGS, SEARCH_LEAGUES, TWINS, parseRelay, fresher, clubScore, parseSoccerBoard, matchOdds, findMatch, soccerHalves, soccerLegNeedsSummary,
     evaluateSoccerLeg, soccerStats, soccerLegNeedsStats, goalsPageBets,

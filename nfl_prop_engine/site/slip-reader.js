@@ -32,6 +32,7 @@
     player_pass_yds: { sport: "nfl", label: "Passing yards", who: "player", how: "line", stat: "passingYards" },
     player_pass_tds: { sport: "nfl", label: "Passing touchdowns", who: "player", how: "line", stat: "passingTouchdowns" },
     player_pass_completions: { sport: "nfl", label: "Completions", who: "player", how: "line", stat: "completions" },
+    player_pass_attempts: { sport: "nfl", label: "Passing attempts", who: "player", how: "line", stat: "passingAttempts" },
     player_pass_interceptions: { sport: "nfl", label: "Interceptions thrown", who: "player", how: "line", stat: "interceptions" },
     player_rush_yds: { sport: "nfl", label: "Rushing yards", who: "player", how: "line", stat: "rushingYards" },
     player_rush_attempts: { sport: "nfl", label: "Rushing attempts", who: "player", how: "line", stat: "carries" },

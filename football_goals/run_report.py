@@ -3,7 +3,7 @@
     python -m football_goals.run_report                 # next Saturday
     python -m football_goals.run_report --date 2026-10-03
     python -m football_goals.run_report --date next     # the next day with games
-    python -m football_goals.run_report --date morning  # today, if there's enough on (runs daily)
+    python -m football_goals.run_report --date daily    # today or tomorrow, if there's enough on and it isn't done
 
 Writes site/index.html (the phone report), site/today.json (for the app), site/report.csv, adds the
 fixtures to data/history.csv, and prints a summary for the Actions page."""
@@ -94,30 +94,35 @@ def next_matchday(now: datetime) -> date:
     return next_saturday(now.date())
 
 
-def picks_date(path: Path) -> date | None:
-    """The day the app's picks are for at the moment."""
+def app_has(path: Path, now: datetime) -> tuple[date | None, bool]:
+    """The day the app's picks are for at the moment, and whether any of its games are still to start."""
     try:
-        return date.fromisoformat(json.loads(path.read_text(encoding="utf-8"))["date"])
+        feed = json.loads(path.read_text(encoding="utf-8"))
+        return date.fromisoformat(feed["date"]), any((g.get("start") or 0) > now.timestamp() * 1000 for g in feed["games"])
     except (OSError, ValueError, KeyError):
-        return None
+        return None, False
 
 
-def morning(cfg: dict, site: Path) -> str:
-    """What the daily early run should do: "report" for a day with enough UK games,
-    "picks" when only Europe makes it worth building from (the app's file is written
-    here and the report left alone), or "" for nothing."""
-    now, have = uk_now(), picks_date(site / "today.json")
-    if have and have > now.date():
+def daily(cfg: dict, site: Path) -> tuple[str, date | None]:
+    """What the daily run should do, and for which day. It's for the next day's games once today's
+    have started, but GitHub can start it hours late, so it goes by what's done rather than the clock.
+    "report" is a day with enough UK games; "picks" is one only Europe makes worth building from
+    (the app's file is written here and the report left alone); "" is nothing to do."""
+    now, today = uk_now(), uk_now().date()
+    have, still_on = app_has(site / "today.json", now)
+    if have and (have > today or (have == today and still_on)):
         log.info("The app already has picks for %s: left alone", have)
-        return ""
-    if is_matchday(now.date(), now, set()):
-        return "report"
-    report = run(now.date(), cfg, record=False)
-    if len(report["build"]) + len(report["europe"]) < MATCHDAY:
-        log.info("Not enough on today to build from")
-        return ""
-    builder.write(report, render._short, site / "today.json")
-    return "picks"
+        return "", None
+    for day in [today, today + timedelta(days=1)][have == today:]:
+        if is_matchday(day, now, set()):
+            return "report", day
+        report = run(day, cfg, record=False)
+        games = [r for r in report["build"] + report["europe"] if day > today or r["kickoff"] > now.strftime("%H:%M")]
+        if len(games) >= MATCHDAY:
+            builder.write(report, render._short, site / "today.json")
+            return "picks", day
+        log.info("Not enough on %s to build from", day)
+    return "", None
 
 
 def report_date(asked: str | None) -> date:
@@ -558,20 +563,20 @@ def run(on: date, cfg: dict, repick: bool = False, record: bool = True) -> dict:
 def main(argv=None) -> int:
     setup_logging()
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--date", help="YYYY-MM-DD, next for the next day with games, or morning for today if there's enough on (default: next Saturday, or today if it's Saturday)")
+    ap.add_argument("--date", help="YYYY-MM-DD, next for the next day with games, or daily for today or tomorrow if there's enough on (default: next Saturday, or today if it's Saturday)")
     ap.add_argument("--repick", action="store_true",
                     help="choose the accumulators afresh even if this date's picks are locked")
     args = ap.parse_args(argv)
     site = HERE / "site"
     site.mkdir(exist_ok=True)
-    if args.date == "morning":
-        what = morning(load_config(), site)
+    if args.date == "daily":
+        what, day = daily(load_config(), site)
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
                 fh.write(f"made={what or 'nothing'}\n")
         if what != "report":
             return 0
-        args.date = uk_today().isoformat()
+        args.date = day.isoformat()
     on = report_date(args.date)
     report = run(on, load_config(), repick=args.repick)
     (site / "index.html").write_text(render.html(report), encoding="utf-8")

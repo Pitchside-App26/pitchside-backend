@@ -7,7 +7,11 @@ on:
     # the UK that week (17:00 UTC in summer time, 18:00 UTC in winter).
     - cron: "0 17 * * 5"
     - cron: "0 18 * * 5"
-    # Every morning: today's picks for the app, when there's enough on (run_report.morning).
+    # The next day's picks for the app, when there's enough on (run_report.daily). GitHub starts this
+    # repo's evening jobs about 4 hours late and its morning ones about 8, so these are timed to land
+    # after the last kick-off. The second and third do nothing if the one before has done it.
+    - cron: "7 18 * * *"
+    - cron: "37 20 * * *"
     - cron: "47 7 * * *"
   workflow_dispatch:
     inputs:
@@ -41,7 +45,8 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
         run: |
           if [ -z "$SCHEDULE" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          if [ "$SCHEDULE" = "47 7 * * *" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          case "$SCHEDULE" in *" * * *") daily=yes ;; *) daily= ;; esac   # every day of the week, so not a Friday one
+          if [ -n "$daily" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           offset=$(TZ=Europe/London date +%z)   # +0100 in summer, +0000 in winter
           if { [ "$SCHEDULE" = "0 17 * * 5" ] && [ "$offset" = "+0100" ]; } || \
              { [ "$SCHEDULE" = "0 18 * * 5" ] && [ "$offset" = "+0000" ]; }; then
@@ -84,7 +89,7 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           # Via env, so text typed into the date box can't run as shell code.
           # Blank means the next day with games when it's asked for, and Saturday on the Friday schedule.
-          REPORT_DATE: ${{ inputs.date || (github.event_name == 'workflow_dispatch' && 'next') || (github.event.schedule == '47 7 * * *' && 'morning') || '' }}
+          REPORT_DATE: ${{ inputs.date || (github.event_name == 'workflow_dispatch' && 'next') || (endsWith(github.event.schedule, ' * * *') && 'daily') || '' }}
           REPICK: ${{ inputs.repick && '--repick' || '' }}
         run: python -m football_goals.run_report --date "$REPORT_DATE" $REPICK
 

@@ -59,6 +59,10 @@ DEFENSE_MARKETS = {
 
 ALL_MARKETS = {**OFFENSE_MARKETS, **DEFENSE_MARKETS}
 
+# What a bet slip can hold: the same, plus markets Dan bets that the engine
+# doesn't rank. Kept out of ALL_MARKETS so they aren't priced or projected.
+SLIP_MARKETS = {**ALL_MARKETS, "player_pass_attempts": {"stat_col": "attempts", "position_group": "QB"}}
+
 # Markets fetched from the Odds API each Sunday (15 Oct, fun-only): the fun
 # slips' milestone markets plus rushing yards for the props list. Sacks,
 # interceptions and passing TDs are 0.5/1.5 lines priced too short or too
@@ -118,6 +122,7 @@ STAT_LABELS = {
     "passing_yards": "Pass Yds",
     "passing_tds": "Pass TDs",
     "completions": "Completions",
+    "attempts": "Passing Attempts",
     "interceptions": "INTs Thrown",
     "rushing_yards": "Rush Yds",
     "carries": "Carries",

@@ -440,7 +440,7 @@
   const $ = id => document.getElementById(id);
   let bets = [];      // bets.json, from the GitHub upload
   let uploads = [];   // from Add a bet: { n, bets, draft }, kept by the relay
-  const allBets = () => [...uploads.flatMap(u => u.bets), ...bets];
+  const allBets = () => [...uploads.flatMap(u => u.bets), ...bets].map(b => ({ ...b, legs: b.legs.map(T.followed) }));
   let timer = null;
   let view = "today";   // the tab showing
 
