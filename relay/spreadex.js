@@ -38,6 +38,9 @@ export const LEAGUES = {
   "Eredivisie": /^(Netherlands|Holland) - Eredivisie$/, "Primeira Liga": /^Portugal - (Primeira Liga|Liga Portugal( 1)?)$/,
   "Belgian Pro League": /^Belgium - ((Jupiler )?Pro League|(First )?Division (1 )?A)$/,
   "Turkish Super Lig": /^Turkey - S[uü]per (Lig|Liga|League)( 1)?$/, "Greek Super League": /^Greece - Super League( 1)?$/,
+  // Cups, also for Build. The Scottish Cup hasn't been on the menu yet, so its name is a guess.
+  "FA Cup": /^(England - )?FA Cup$/, "EFL Cup": /^(England - )?(EFL|League|Carabao) Cup$/, "Scottish Cup": /^Scotland - (Scottish |FA )?Cup$|^Scottish (FA )?Cup$/,
+  "Champions League": /^UEFA - Champions League$/, "Europa League": /^UEFA - Europa League$/, "Conference League": /^UEFA - (Europa )?Conference League$/,
 };
 
 export function menuIds(json) {
