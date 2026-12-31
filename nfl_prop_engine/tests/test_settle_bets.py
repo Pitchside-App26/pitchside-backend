@@ -73,3 +73,19 @@ def test_a_bet_is_settled_with_its_legs(tmp_path):
 
 def test_january_belongs_to_the_season_before():
     assert (season_of("2026-12-27T20:20:23+00:00"), season_of("2027-01-10T18:00:00+00:00")) == (2026, 2026)
+
+
+def test_attempts_leave_out_sacks():
+    import derive_stats_from_pbp as derive
+    play = {"season": 2026, "week": 1, "passer_player_id": "qb", "rusher_player_id": None, "receiver_player_id": None, "posteam": "BAL", "defteam": "CIN",
+            "pass_attempt": 1, "rush_attempt": 0, "complete_pass": 0, "incomplete_pass": 0, "interception": 0, "sack": 0, "passing_yards": None,
+            "pass_touchdown": 0, "rushing_yards": None, "rush_touchdown": 0, "receiving_yards": None}
+    plays = pd.DataFrame([{**play, "complete_pass": 1, "passing_yards": 8.0}, {**play, "incomplete_pass": 1}, {**play, "interception": 1}, {**play, "sack": 1}])
+    who = pd.DataFrame([{"player_id": "qb", "player_display_name": "Q B", "position": "QB"}])
+    before = derive._load_pbp, derive._player_identity
+    derive._load_pbp, derive._player_identity = lambda season: plays, lambda season: who
+    try:
+        row = derive.derive_offense_weekly(2026).iloc[0]
+    finally:
+        derive._load_pbp, derive._player_identity = before
+    assert (row["attempts"], row["completions"], row["interceptions"]) == (3, 1, 1)

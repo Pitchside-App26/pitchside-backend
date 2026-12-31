@@ -275,7 +275,7 @@
     }
     function nothingToday() {
       if (!data) return missing ? `<div class="card pad"><p>${esc(missing)}</p>${button("reload", "Try again", "go two")}</div>` : `<div class="card pad"><p class="sub">Loading the games</p></div>`;
-      if (data.date < ukToday() || !data.games.length) return `<div class="card pad"><h2>No new picks yet</h2><p class="sub">The last ones were for ${esc(day())}. New ones come each morning there are enough games.</p><a class="go two" href="goals/">Open the goals report</a></div>`;
+      if (data.date < ukToday() || !data.games.length) return `<div class="card pad"><h2>No new picks yet</h2><p class="sub">The last ones were for ${esc(onDay())}. New ones come the night before a day with enough games.</p><a class="go two" href="goals/">Open the goals report</a></div>`;
       return `<div class="card pad"><h2>That's it for ${esc(onDay())}</h2><p class="sub">Every game in the picks has kicked off.</p></div>`;
     }
     const hero = (s, extra) => `<div class="hero"><div class="big">${B.toOne(s.dec)}</div><div class="say"><b>lands about ${oneIn(s.chance)}</b><span>${extra}</span></div></div>`;

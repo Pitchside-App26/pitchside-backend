@@ -57,10 +57,12 @@ If the page looks out of date, see "Something went wrong" below.
 
 ## Running it yourself
 
-You don't have to: it runs automatically every Friday at 6pm UK time, and at
-07:47 UTC every day for that day's games. A day with fewer than six UK games
-gets only the app's picks (with Europe's games in them): the report stays as it
-was. If the app already has picks for a later day, the morning run does nothing.
+You don't have to: it runs automatically every Friday at 6pm UK time, and every
+night for the next day's games. A day with fewer than six UK games gets only the
+app's picks (with Europe's games in them): the report stays as it was. GitHub
+starts scheduled jobs hours late, so the nightly run is listed three times and
+goes by what's been done: it leaves picks alone while any of their games are
+still to start, or if they're for a later day.
 
 - **↻ (top right of the report):** updates the report for the next day with at least six games still to kick off. It shows progress at the bottom of the
   screen and reloads the page when the new report is up (about a minute).

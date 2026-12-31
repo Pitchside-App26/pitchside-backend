@@ -82,6 +82,13 @@ def test_nfl_bets_are_logged_under_the_week_they_were_played(db):
     assert pull() == 1 and prop_bets_log.logged_slips(pull_uploads.FIRST, db) == {}
 
 
+def test_attempts_uploaded_before_they_were_followed_are_logged_as_attempts(db):
+    n, slip = int(NOW) - 3600, nfl(32.5, "Jacoby Brissett")
+    slip["legs"][0].update(market="other", market_text="Over 32.5 Passing Attempts")
+    assert pull_uploads.pull_nfl([upload(n, slip)], SCHEDULE, None, db, NOW) == 1
+    assert "player_pass_attempts" in prop_bets_log.logged_slips(pull_uploads.FIRST, db)[n][0]
+
+
 def test_a_settled_bet_is_left_as_it_settled(db):
     n = int(NOW) - 3600
     pull = lambda *u: pull_uploads.pull_nfl(list(u), SCHEDULE, None, db, NOW)

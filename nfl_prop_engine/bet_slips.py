@@ -27,7 +27,7 @@ from urllib.parse import urlparse
 
 import anthropic
 
-from config import ALL_MARKETS, BET_SLIP, STAT_LABELS
+from config import BET_SLIP, SLIP_MARKETS, STAT_LABELS
 from fetch_bet365 import FractionalOddsError, parse_fractional_odds
 from match_players import match_name
 from pricing import american_to_decimal
@@ -54,7 +54,7 @@ FOOTBALL_PLAYER_MARKETS = {
     "footballer_fouls_won": ("fouled", "fouls won"),
     "footballer_carded": ("carded", "to be carded"),
 }
-MARKET_KEYS = [*ALL_MARKETS.keys(), "player_anytime_td", *TEAM_MARKETS, *FOOTBALL_MARKETS,
+MARKET_KEYS = [*SLIP_MARKETS.keys(), "player_anytime_td", *TEAM_MARKETS, *FOOTBALL_MARKETS,
                *FOOTBALL_PLAYER_MARKETS, "other"]
 SPORTS = ["nfl", "football"]
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -125,7 +125,7 @@ RESPONSE_SCHEMA = {
 }
 
 _MARKET_GUIDE = "\n".join(
-    f"- {key}: {STAT_LABELS.get(spec['stat_col'], spec['stat_col'])}" for key, spec in ALL_MARKETS.items()
+    f"- {key}: {STAT_LABELS.get(spec['stat_col'], spec['stat_col'])}" for key, spec in SLIP_MARKETS.items()
 )
 
 SYSTEM_PROMPT = f"""You transcribe screenshots or photos of bets a bettor has already placed with a UK bookmaker (bet365, Ladbrokes, Spreadex, Sky Bet or another; app screenshots or printed shop slips), so they can be followed live and, for NFL, logged for results tracking. The bets are on the NFL or on football (soccer). Transcribe exactly what the images show. Never guess.
@@ -427,7 +427,7 @@ FOOTBALL_LABELS = {"match_goals": "Total goals", "btts": "Both teams to score",
 
 
 def _market_label(leg: dict) -> str:
-    spec = ALL_MARKETS.get(leg["market"])
+    spec = SLIP_MARKETS.get(leg["market"])
     if spec:
         return STAT_LABELS.get(spec["stat_col"], spec["stat_col"])
     if leg["market"] == "player_anytime_td":

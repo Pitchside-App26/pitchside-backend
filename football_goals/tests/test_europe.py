@@ -1,7 +1,8 @@
-"""European games for the app's Build tab, and the morning run."""
+"""European games for the app's Build tab, and the nightly run."""
 import json
 from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pytest
 
@@ -85,30 +86,47 @@ def test_the_app_can_tell_them_apart():
 
 
 @pytest.fixture
-def early(monkeypatch, tmp_path):
-    """The morning run with everything it would fetch replaced. Returns (what it did, today.json)."""
-    def go(uk=0, build=0, abroad=0, have=None):
-        calls = []
-        monkeypatch.setattr(run_report, "uk_now", lambda: datetime(2026, 12, 13, 7, 47))
-        monkeypatch.setattr(run_report, "is_matchday", lambda day, now, down: uk >= run_report.MATCHDAY)
-        monkeypatch.setattr(run_report, "run", lambda on, cfg, record=True: calls.append(record) or {"build": [1] * build, "europe": [1] * abroad})
-        monkeypatch.setattr(builder, "write", lambda report, short, path: path.write_text('{"date": "2026-12-13"}'))
+def nightly(monkeypatch, tmp_path):
+    """The daily run at a time on 13 December, with everything it would fetch replaced: how many UK
+    and European games each day has. Returns (what to do, for which day) and today.json's date."""
+    def go(at, uk=(0, 0), abroad=(0, 0), have=None, start=None):
+        now = datetime.fromisoformat(f"2026-12-13T{at}").replace(tzinfo=ZoneInfo("Europe/London"))
+        nth = lambda day: (day - now.date()).days  # noqa: E731
+        monkeypatch.setattr(run_report, "uk_now", lambda: now)
+        monkeypatch.setattr(run_report, "is_matchday", lambda day, now, down: uk[nth(day)] >= run_report.MATCHDAY)
+
+        def run(on, cfg, record=True):
+            assert record is False                       # it never records or locks anything itself
+            return {"date": on, "build": [{"kickoff": "15:00"}] * uk[nth(on)], "europe": [{"kickoff": "19:45"}] * abroad[nth(on)]}
+        monkeypatch.setattr(run_report, "run", run)
+        monkeypatch.setattr(builder, "write", lambda report, short, path: path.write_text(json.dumps({"date": str(report["date"]), "games": []})))
         path = tmp_path / "today.json"
         path.unlink(missing_ok=True)
         if have:
-            path.write_text(json.dumps({"date": have}))
-        what = run_report.morning({}, tmp_path)
-        assert True not in calls                       # it never records or locks anything itself
-        return what, path.read_text() if path.exists() else None
+            ms = datetime.fromisoformat(start).replace(tzinfo=ZoneInfo("Europe/London")).timestamp() * 1000 if start else None
+            path.write_text(json.dumps({"date": have, "games": [{"start": ms}]}))
+        what, day = run_report.daily({}, tmp_path)
+        return what, str(day), json.loads(path.read_text())["date"] if path.exists() else None
     return go
 
 
-def test_the_morning_run_does_no_more_than_the_day_needs(early):
-    assert early(uk=30)[0] == "report"
-    assert early(uk=2, build=2, abroad=20) == ("picks", '{"date": "2026-12-13"}')
-    assert early(uk=1, build=1, abroad=3) == ("", None)
-    assert early(uk=2, build=2, abroad=20, have="2026-12-12")[0] == "picks"
+TODAY, NEXT = "2026-12-13", "2026-12-14"
 
 
-def test_picks_for_a_later_day_are_left_alone(early):
-    assert early(uk=2, build=2, abroad=20, have="2026-12-19") == ("", '{"date": "2026-12-19"}')
+def test_the_nightly_run_is_for_the_next_day_once_todays_games_have_started(nightly):
+    assert nightly("22:05", uk=(0, 30), have=TODAY, start=f"{TODAY}T20:15") == ("report", NEXT, TODAY)
+    assert nightly("22:05", uk=(0, 2), abroad=(0, 20), have=TODAY, start=f"{TODAY}T20:15") == ("picks", NEXT, NEXT)
+    assert nightly("22:05", uk=(0, 30), abroad=(0, 0), have="2026-12-11") == ("report", NEXT, "2026-12-11")
+    assert nightly("22:05", uk=(1, 1), abroad=(0, 3), have=TODAY, start=f"{TODAY}T20:15") == ("", "None", TODAY)
+
+
+def test_picks_still_in_use_are_left_alone(nightly):
+    assert nightly("18:07", uk=(30, 30), have=TODAY, start=f"{TODAY}T20:15") == ("", "None", TODAY)      # it ran on time
+    assert nightly("15:45", uk=(30, 30), have=TODAY, start=f"{TODAY}T17:30") == ("", "None", TODAY)      # the morning one, late
+    assert nightly("22:05", uk=(30, 30), have="2026-12-19") == ("", "None", "2026-12-19")
+
+
+def test_a_night_that_was_missed_is_made_up_in_the_morning(nightly):
+    assert nightly("07:50", uk=(30, 0), have="2026-12-12", start="2026-12-12T15:00") == ("report", TODAY, "2026-12-12")
+    assert nightly("07:50", uk=(2, 0), abroad=(20, 0)) == ("picks", TODAY, TODAY)
+    assert nightly("21:00", uk=(2, 0), abroad=(20, 8)) == ("picks", NEXT, NEXT)                          # today's have all kicked off

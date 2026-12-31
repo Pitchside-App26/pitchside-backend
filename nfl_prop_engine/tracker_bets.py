@@ -37,6 +37,7 @@ MARKET_STAT = {
     "player_pass_yds": "passingYards",
     "player_pass_tds": "passingTouchdowns",
     "player_pass_completions": "completions",
+    "player_pass_attempts": "passingAttempts",
     "player_pass_interceptions": "interceptions",
     "player_rush_yds": "rushingYards",
     "player_rush_attempts": "carries",

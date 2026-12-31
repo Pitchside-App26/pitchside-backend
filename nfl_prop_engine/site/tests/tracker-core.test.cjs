@@ -38,7 +38,7 @@ function cat(name, keys, rows) {
 const SUMMARY = { boxscore: { players: [
   { team: { abbreviation: "SF" }, statistics: [
     cat("passing", ["completions/passingAttempts", "passingYards", "yardsPerPassAttempt", "passingTouchdowns", "interceptions"],
-        [["Brock Purdy", ["4/4", "59", "14.8", "1", "0"]]]),
+        [["Brock Purdy", ["4/6", "59", "9.8", "1", "0"]]]),
     cat("rushing", ["rushingAttempts", "rushingYards", "yardsPerRushAttempt", "rushingTouchdowns", "longRushing"],
         [["Christian McCaffrey", ["6", "31", "5.2", "1", "12"]], ["Kaelon Black", ["2", "9", "4.5", "0", "6"]]]),
     cat("receiving", ["receptions", "receivingYards", "yardsPerReception", "receivingTouchdowns", "longReception", "receivingTargets"],
@@ -82,6 +82,16 @@ test("player stats read the box score, initials included", () => {
   assert.equal(leg({ type: "player", game: "SF@DAL", player: "J. Williams", stat: "rushingYards", side: "over", line: 61.5 }).value, 27);
   assert.equal(leg({ type: "player", game: "SF@DAL", player: "Brock Purdy", stat: "completions", side: "over", line: 3.5 }).status, "won");
   assert.equal(leg({ type: "player", game: "SF@DAL", player: "DaRon Bland", stat: "tackles", side: "under", line: 4.5 }).status, "winning");
+});
+
+test("passing attempts are the second half of completions/attempts, and bets saved before they were followed count too", () => {
+  const saved = { type: "other", game: "SF@DAL", label: "Brock Purdy Over 32.5 Passing Attempts", note: "can't be followed live" }, now = T.followed(saved);
+  assert.deepEqual(now, { type: "player", game: "SF@DAL", player: "Brock Purdy", stat: "passingAttempts", side: "over", line: 32.5 });
+  const r = leg(now), done = leg({ ...now, stat: "completions" });
+  assert.deepEqual([r.value, r.status, done.value], [6, "losing", 4]);
+  assert.equal(T.followed({ ...saved, label: "Brock Purdy 33+ passing attempts" }).line, 32.5);
+  for (const label of ["Christian McCaffrey Over 15.5 Rushing Attempts", "Chargers -3.5 spread"]) assert.equal(T.followed({ ...saved, label }).type, "other");
+  assert.equal(T.followed({ ...saved, game: undefined }).type, "other");
 });
 
 test("a player with no stats yet is on 0, not missing", () => {

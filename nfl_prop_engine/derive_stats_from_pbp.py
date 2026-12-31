@@ -51,11 +51,13 @@ def derive_offense_weekly(season: int) -> pd.DataFrame:
 
     passing = (
         pbp[pbp["pass_attempt"] == 1]
-        .assign(passing_yards=lambda d: d["passing_yards"].fillna(0))
+        # pass_attempt counts sacks, which the official attempts (and bookmakers) don't.
+        .assign(passing_yards=lambda d: d["passing_yards"].fillna(0),
+                thrown=lambda d: ((d["complete_pass"] == 1) | (d["incomplete_pass"] == 1) | (d["interception"] == 1)).astype(int))
         .groupby(["season", "week", "passer_player_id"], as_index=False)
         .agg(
             completions=("complete_pass", "sum"),
-            attempts=("pass_attempt", "sum"),
+            attempts=("thrown", "sum"),
             passing_yards=("passing_yards", "sum"),
             passing_tds=("pass_touchdown", "sum"),
             interceptions=("interception", "sum"),
