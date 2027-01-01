@@ -280,3 +280,9 @@ issue,confirmed_at,date,competition,game,market,side,line,odds_text,book_price,b
 1798659869,2026-12-30T19:44:29Z,2026-12-30,,Ipswich v Chelsea,footballer_shots_on_target,over,0.5,,,,1,3,bet_builder,BB1
 1798659869,2026-12-30T19:44:29Z,2026-12-30,,Ipswich v Chelsea,footballer_fouls_won,over,1.5,,,,1,4,bet_builder,BB1
 1798659869,2026-12-30T19:44:29Z,2026-12-30,,Ipswich v Chelsea,other,over,1.5,,,,1,5,bet_builder,BB1
+1798801604,2027-01-01T11:06:44Z,2027-01-01,,Walsall v Cheltenham,match_result,other,,11/20,1.55,bet365,1,1,accumulator,
+1798801604,2027-01-01T11:06:44Z,2027-01-01,,Bristol City v West Ham,match_result,other,,13/20,1.65,bet365,1,2,accumulator,
+1798801604,2027-01-01T11:06:44Z,2027-01-01,,Blackpool v Doncaster,match_result,other,,21/20,2.05,bet365,1,3,accumulator,
+1798801604,2027-01-01T11:06:44Z,2027-01-01,,Reading v Milton Keynes Dons,match_goals,over,2.5,3/4,1.75,bet365,1,4,accumulator,
+1798801604,2027-01-01T11:06:44Z,2027-01-01,,Accrington Stanley v Shrewsbury,match_goals,over,2.5,1/1,2,bet365,1,5,accumulator,
+1798801604,2027-01-01T11:06:44Z,2027-01-01,,Newport County v Barnet,btts,yes,,4/6,1.6667,bet365,1,6,accumulator,
