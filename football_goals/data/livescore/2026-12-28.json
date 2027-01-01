@@ -1,0 +1,362 @@
+{
+"north": [
+{
+"home": "AFC Telford United",
+"away": "Macclesfield FC",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 0,
+"ftag": 3,
+"hthg": 0,
+"htag": 2
+},
+{
+"home": "Bedford Town",
+"away": "King's Lynn Town",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 1,
+"ftag": 2,
+"hthg": 0,
+"htag": 0
+},
+{
+"home": "Buxton",
+"away": "Radcliffe",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 2,
+"ftag": 3,
+"hthg": 2,
+"htag": 0
+},
+{
+"home": "Hednesford",
+"away": "Chorley",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 1,
+"ftag": 1,
+"hthg": 0,
+"htag": 1
+},
+{
+"home": "Merthyr Town",
+"away": "Brackley Town",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 1,
+"ftag": 2,
+"hthg": 0,
+"htag": 1
+},
+{
+"home": "Morecambe",
+"away": "Marine",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 3,
+"ftag": 3,
+"hthg": 0,
+"htag": 0
+},
+{
+"home": "Oxford City",
+"away": "Hereford FC",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 4,
+"ftag": 1,
+"hthg": 3,
+"htag": 0
+},
+{
+"home": "Scarborough Athletic",
+"away": "Worksop Town",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 0,
+"ftag": 1,
+"hthg": 0,
+"htag": 1
+},
+{
+"home": "Southport",
+"away": "Chester FC",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 0,
+"ftag": 1,
+"hthg": 0,
+"htag": 0
+},
+{
+"home": "Spalding United",
+"away": "Harborough Town FC",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 2,
+"ftag": 0,
+"hthg": 2,
+"htag": 0
+},
+{
+"home": "Spennymoor Town",
+"away": "Hebburn Town",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 1,
+"ftag": 0,
+"hthg": 0,
+"htag": 0
+}
+],
+"south": [
+{
+"home": "AFC Totton",
+"away": "Farnborough",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 2,
+"ftag": 0,
+"hthg": 0,
+"htag": 0
+},
+{
+"home": "Billericay",
+"away": "Chelmsford City",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 3,
+"ftag": 0,
+"hthg": 1,
+"htag": 0
+},
+{
+"home": "Braintree Town",
+"away": "Folkestone Invicta",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 2,
+"ftag": 1,
+"hthg": 1,
+"htag": 0
+},
+{
+"home": "Chesham United",
+"away": "Slough Town",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 0,
+"ftag": 1,
+"hthg": 0,
+"htag": 0
+},
+{
+"home": "Dagenham & Redbridge",
+"away": "Maidstone United",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 0,
+"ftag": 0,
+"hthg": 0,
+"htag": 0
+},
+{
+"home": "Dover Athletic",
+"away": "Ebbsfleet United",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 2,
+"ftag": 1,
+"hthg": 2,
+"htag": 0
+},
+{
+"home": "Farnham Town",
+"away": "Dorking Wanderers",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 0,
+"ftag": 2,
+"hthg": 0,
+"htag": 1
+},
+{
+"home": "Hampton & Richmond",
+"away": "Hemel Hempstead",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 5,
+"ftag": 3,
+"hthg": 3,
+"htag": 2
+},
+{
+"home": "Horsham",
+"away": "Tonbridge Angels",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 2,
+"ftag": 0,
+"hthg": 0,
+"htag": 0
+},
+{
+"home": "Maidenhead United",
+"away": "Walton and Hersham",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 0,
+"ftag": 2,
+"hthg": 0,
+"htag": 1
+},
+{
+"home": "Torquay United",
+"away": "Salisbury FC",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 2,
+"ftag": 2,
+"hthg": 2,
+"htag": 2
+},
+{
+"home": "Weston Super Mare",
+"away": "Truro City",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 2,
+"ftag": 1,
+"hthg": 0,
+"htag": 1
+}
+],
+"national": [
+{
+"home": "AFC Fylde",
+"away": "Gateshead FC",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 2,
+"ftag": 1,
+"hthg": 1,
+"htag": 0
+},
+{
+"home": "Altrincham",
+"away": "Barrow",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 1,
+"ftag": 1,
+"hthg": 0,
+"htag": 0
+},
+{
+"home": "Carlisle United",
+"away": "Hartlepool United",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 1,
+"ftag": 2,
+"hthg": 0,
+"htag": 1
+},
+{
+"home": "FC Halifax Town",
+"away": "Scunthorpe United",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 1,
+"ftag": 2,
+"hthg": 0,
+"htag": 1
+},
+{
+"home": "Hornchurch",
+"away": "Boreham Wood",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 0,
+"ftag": 3,
+"hthg": 0,
+"htag": 1
+},
+{
+"home": "Sutton United",
+"away": "Southend United",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 0,
+"ftag": 3,
+"hthg": 0,
+"htag": 2
+},
+{
+"home": "Tamworth",
+"away": "Kidderminster Harriers",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 2,
+"ftag": 6,
+"hthg": 1,
+"htag": 3
+},
+{
+"home": "Woking",
+"away": "Yeovil Town",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 2,
+"ftag": 1,
+"hthg": 0,
+"htag": 0
+},
+{
+"home": "Worthing",
+"away": "Aldershot Town",
+"status": "FT",
+"date": "2026-12-28",
+"kickoff": "15:00",
+"fthg": 3,
+"ftag": 1,
+"hthg": 0,
+"htag": 1
+}
+],
+"sco3": [],
+"sco4": []
+}
