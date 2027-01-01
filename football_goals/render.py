@@ -497,7 +497,8 @@ APP_JS = """<script>
 
 
 FONT = ("<link rel=preconnect href='https://fonts.googleapis.com'><link rel=preconnect href='https://fonts.gstatic.com' crossorigin>"
-        "<link rel=stylesheet href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap'>")
+        # "print" so the page draws without waiting for the font, however slow Google is.
+        "<link rel=stylesheet media=print onload=\"this.media='all'\" href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap'>")
 
 
 def html(report) -> str:
