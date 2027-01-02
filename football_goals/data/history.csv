@@ -1068,38 +1068,38 @@ report_date,league,home,away,league_name,kickoff,o15_combined,o15_venue,o15_leag
 2026-12-30,SCO1,Kilmarnock,Falkirk,Scottish Premiership,19:45,76.2,80.7,81.2,63.7,66.2,66.7,,reserve,,,81.1,market,,graded,2,1,2,0,True,True,2026-12-31T15:32:20+00:00,football-data.co.uk
 2026-12-30,SCO1,Rangers,Dundee,Scottish Premiership,19:45,83.1,82.3,81.2,72.3,71.5,66.7,candidate,leg,,,90.3,market,,graded,3,0,2,0,True,True,2026-12-31T15:32:20+00:00,football-data.co.uk
 2026-12-30,SCO1,St Johnstone,Hearts,Scottish Premiership,19:45,85.8,86.2,81.2,70.8,71.1,66.7,candidate,leg,,,84.7,market,,graded,0,0,0,0,False,False,2026-12-31T15:32:20+00:00,football-data.co.uk
-2027-01-01,ENG1,Leeds,Everton,Premier League,20:00,77.8,79.4,81.1,54.2,59.1,57.2,reserve,,,listed by ESPN only,72.7,goals,,pending,,,,,,,,
-2027-01-01,ENG2,Millwall,Wolves,Championship,12:30,75.7,72.3,76.7,57.8,57.7,59.4,below_line,,,listed by ESPN only,77.4,goals,leg,pending,,,,,,,,
-2027-01-01,ENG2,Birmingham,Portsmouth,Championship,15:00,73.1,74.1,76.7,59.9,57.7,59.4,,,,listed by ESPN only,76.8,goals,leg,pending,,,,,,,,
-2027-01-01,ENG2,Bristol City,West Ham,Championship,15:00,79.5,76.0,76.7,59.9,59.0,59.4,leg,,,listed by ESPN only,78.4,goals,leg,pending,,,,,,,,
-2027-01-01,ENG2,Derby,Blackburn,Championship,15:00,78.2,74.1,76.7,62.9,61.7,59.4,leg,candidate,,listed by ESPN only,75.5,goals,reserve,pending,,,,,,,,
-2027-01-01,ENG2,Middlesbrough,Preston,Championship,15:00,78.2,81.5,76.7,61.9,67.1,59.4,leg,,,listed by ESPN only,78.7,goals,leg,pending,,,,,,,,
-2027-01-01,ENG2,Norwich,Lincoln,Championship,15:00,74.4,72.3,76.7,58.9,56.3,59.4,,,,listed by ESPN only,78.8,goals,leg,pending,,,,,,,,
-2027-01-01,ENG2,Southampton,Cardiff,Championship,15:00,82.1,81.5,76.7,64.0,61.7,59.4,leg,candidate,,listed by ESPN only,82.8,goals,leg,pending,,,,,,,,
-2027-01-01,ENG2,Swansea,Charlton,Championship,15:00,78.2,77.8,76.7,59.9,55.0,59.4,leg,,,listed by ESPN only,75.7,goals,reserve,pending,,,,,,,,
-2027-01-01,ENG2,Watford,QPR,Championship,15:00,73.1,74.1,76.7,55.8,55.0,59.4,,,,listed by ESPN only,75.6,goals,reserve,pending,,,,,,,,
-2027-01-01,ENG2,West Brom,Stoke,Championship,15:00,73.1,77.8,76.7,51.7,59.0,59.4,,,,listed by ESPN only,73.8,goals,,pending,,,,,,,,
-2027-01-01,ENG2,Wrexham,Bolton,Championship,15:00,75.7,77.8,76.7,57.8,57.7,59.4,,,,listed by ESPN only,77.0,goals,leg,pending,,,,,,,,
-2027-01-01,ENG2,Burnley,Sheffield United,Championship,17:30,79.5,79.7,76.7,61.9,61.7,59.4,leg,,,listed by ESPN only,77.9,goals,leg,pending,,,,,,,,
-2027-01-01,ENG3,AFC Wimbledon,Peterboro,League One,15:00,79.1,73.9,79.3,64.4,60.3,59.8,leg,candidate,,listed by ESPN only,73.4,goals,,pending,,,,,,,,
-2027-01-01,ENG3,Barnsley,Notts County,League One,15:00,80.2,81.9,79.3,61.8,60.4,59.8,leg,,,listed by ESPN only,73.7,goals,,pending,,,,,,,,
-2027-01-01,ENG3,Blackpool,Doncaster,League One,15:00,77.5,80.4,79.3,56.4,58.2,59.8,reserve,,,listed by ESPN only,74.8,goals,,pending,,,,,,,,
-2027-01-01,ENG3,Bromley,Stevenage,League One,15:00,72.8,75.6,79.3,54.7,57.0,59.8,,,,listed by ESPN only,74.2,goals,,pending,,,,,,,,
-2027-01-01,ENG3,Leyton Orient,Oxford,League One,15:00,79.1,80.4,79.3,61.2,60.9,59.8,leg,,,listed by ESPN only,74.9,goals,,pending,,,,,,,,
-2027-01-01,ENG3,Reading,Milton Keynes Dons,League One,15:00,79.4,80.4,79.3,59.4,58.2,59.8,leg,,,listed by ESPN only,80.3,goals,leg,pending,,,,,,,,
-2027-01-01,ENG3,Sheffield Weds,Huddersfield,League One,15:00,80.5,80.0,79.3,56.9,61.9,59.8,leg,,,listed by ESPN only,76.1,goals,reserve,pending,,,,,,,,
-2027-01-01,ENG3,Wigan,Bradford,League One,15:00,72.3,70.0,79.3,55.7,58.9,59.8,,,,listed by ESPN only,69.1,goals,,pending,,,,,,,,
-2027-01-01,ENG3,Wycombe,Leicester,League One,15:00,83.0,82.0,79.3,60.7,60.4,59.8,leg,,,listed by ESPN only,79.6,goals,leg,pending,,,,,,,,
-2027-01-01,ENG4,Accrington,Shrewsbury,League Two,15:00,80.6,82.1,75.6,58.7,62.8,58.4,leg,,,listed by ESPN only,79.7,goals,leg,pending,,,,,,,,
-2027-01-01,ENG4,Colchester,Rotherham,League Two,15:00,77.6,72.4,75.6,61.5,55.8,58.4,reserve,,,listed by ESPN only,76.6,goals,leg,pending,,,,,,,,
-2027-01-01,ENG4,Crewe,Oldham,League Two,15:00,76.6,78.2,75.6,61.9,61.4,58.4,below_line,,,listed by ESPN only,76.0,goals,reserve,pending,,,,,,,,
-2027-01-01,ENG4,Grimsby,Tranmere,League Two,15:00,77.9,74.4,75.6,56.6,55.8,58.4,leg,,,listed by ESPN only,75.9,goals,reserve,pending,,,,,,,,
-2027-01-01,ENG4,Newport County,Barnet,League Two,15:00,77.7,77.9,75.6,62.7,60.9,58.4,reserve,candidate,,listed by ESPN only,76.7,goals,leg,pending,,,,,,,,
-2027-01-01,ENG4,Port Vale,Fleetwood Town,League Two,15:00,73.9,68.6,75.6,55.5,54.4,58.4,,,,listed by ESPN only,73.4,goals,,pending,,,,,,,,
-2027-01-01,ENG4,Rochdale,Chesterfield,League Two,15:00,75.2,74.4,75.6,63.0,62.8,58.4,,candidate,,listed by ESPN only,78.4,goals,leg,pending,,,,,,,,
-2027-01-01,ENG4,Swindon,Crawley Town,League Two,15:00,73.6,77.8,75.6,58.3,60.9,58.4,,,,listed by ESPN only,72.6,goals,,pending,,,,,,,,
-2027-01-01,ENG4,Walsall,Cheltenham,League Two,15:00,79.0,75.9,75.6,60.4,58.1,58.4,leg,,,listed by ESPN only,78.0,goals,leg,pending,,,,,,,,
-2027-01-01,ENG4,York,Salford,League Two,15:00,77.9,80.1,75.6,56.6,61.4,58.4,leg,,,listed by ESPN only,77.5,goals,leg,pending,,,,,,,,
+2027-01-01,ENG1,Leeds,Everton,Premier League,20:00,77.8,79.4,81.1,54.2,59.1,57.2,reserve,,,listed by ESPN only,72.7,goals,,graded,3,1,3,0,True,True,2027-01-02T01:38:07+00:00,ESPN
+2027-01-01,ENG2,Millwall,Wolves,Championship,12:30,75.7,72.3,76.7,57.8,57.7,59.4,below_line,,,listed by ESPN only,77.4,goals,leg,graded,2,0,2,0,True,False,2027-01-02T01:38:10+00:00,ESPN
+2027-01-01,ENG2,Birmingham,Portsmouth,Championship,15:00,73.1,74.1,76.7,59.9,57.7,59.4,,,,listed by ESPN only,76.8,goals,leg,graded,2,1,0,1,True,True,2027-01-02T01:38:10+00:00,ESPN
+2027-01-01,ENG2,Bristol City,West Ham,Championship,15:00,79.5,76.0,76.7,59.9,59.0,59.4,leg,,,listed by ESPN only,78.4,goals,leg,graded,1,2,0,1,True,True,2027-01-02T01:38:10+00:00,ESPN
+2027-01-01,ENG2,Derby,Blackburn,Championship,15:00,78.2,74.1,76.7,62.9,61.7,59.4,leg,candidate,,listed by ESPN only,75.5,goals,reserve,graded,1,1,0,1,True,True,2027-01-02T01:38:10+00:00,ESPN
+2027-01-01,ENG2,Middlesbrough,Preston,Championship,15:00,78.2,81.5,76.7,61.9,67.1,59.4,leg,,,listed by ESPN only,78.7,goals,leg,graded,7,1,4,0,True,True,2027-01-02T01:38:10+00:00,ESPN
+2027-01-01,ENG2,Norwich,Lincoln,Championship,15:00,74.4,72.3,76.7,58.9,56.3,59.4,,,,listed by ESPN only,78.8,goals,leg,graded,3,0,1,0,True,True,2027-01-02T01:38:10+00:00,ESPN
+2027-01-01,ENG2,Southampton,Cardiff,Championship,15:00,82.1,81.5,76.7,64.0,61.7,59.4,leg,candidate,,listed by ESPN only,82.8,goals,leg,graded,2,1,1,0,True,True,2027-01-02T01:38:10+00:00,ESPN
+2027-01-01,ENG2,Swansea,Charlton,Championship,15:00,78.2,77.8,76.7,59.9,55.0,59.4,leg,,,listed by ESPN only,75.7,goals,reserve,graded,3,1,3,1,True,False,2027-01-02T01:38:10+00:00,ESPN
+2027-01-01,ENG2,Watford,QPR,Championship,15:00,73.1,74.1,76.7,55.8,55.0,59.4,,,,listed by ESPN only,75.6,goals,reserve,graded,0,1,0,1,False,False,2027-01-02T01:38:10+00:00,ESPN
+2027-01-01,ENG2,West Brom,Stoke,Championship,15:00,73.1,77.8,76.7,51.7,59.0,59.4,,,,listed by ESPN only,73.8,goals,,graded,1,0,0,0,False,False,2027-01-02T01:38:10+00:00,ESPN
+2027-01-01,ENG2,Wrexham,Bolton,Championship,15:00,75.7,77.8,76.7,57.8,57.7,59.4,,,,listed by ESPN only,77.0,goals,leg,graded,1,2,0,1,True,True,2027-01-02T01:38:10+00:00,ESPN
+2027-01-01,ENG2,Burnley,Sheffield United,Championship,17:30,79.5,79.7,76.7,61.9,61.7,59.4,leg,,,listed by ESPN only,77.9,goals,leg,graded,4,2,0,2,True,True,2027-01-02T01:38:10+00:00,ESPN
+2027-01-01,ENG3,AFC Wimbledon,Peterboro,League One,15:00,79.1,73.9,79.3,64.4,60.3,59.8,leg,candidate,,listed by ESPN only,73.4,goals,,graded,0,3,0,1,True,True,2027-01-02T01:38:12+00:00,ESPN
+2027-01-01,ENG3,Barnsley,Notts County,League One,15:00,80.2,81.9,79.3,61.8,60.4,59.8,leg,,,listed by ESPN only,73.7,goals,,graded,1,2,1,1,True,True,2027-01-02T01:38:12+00:00,ESPN
+2027-01-01,ENG3,Blackpool,Doncaster,League One,15:00,77.5,80.4,79.3,56.4,58.2,59.8,reserve,,,listed by ESPN only,74.8,goals,,graded,2,2,2,1,True,True,2027-01-02T01:38:12+00:00,ESPN
+2027-01-01,ENG3,Bromley,Stevenage,League One,15:00,72.8,75.6,79.3,54.7,57.0,59.8,,,,listed by ESPN only,74.2,goals,,graded,1,2,0,2,True,True,2027-01-02T01:38:12+00:00,ESPN
+2027-01-01,ENG3,Leyton Orient,Oxford,League One,15:00,79.1,80.4,79.3,61.2,60.9,59.8,leg,,,listed by ESPN only,74.9,goals,,graded,1,0,0,0,False,False,2027-01-02T01:38:12+00:00,ESPN
+2027-01-01,ENG3,Reading,Milton Keynes Dons,League One,15:00,79.4,80.4,79.3,59.4,58.2,59.8,leg,,,listed by ESPN only,80.3,goals,leg,graded,0,1,0,0,False,False,2027-01-02T01:38:12+00:00,ESPN
+2027-01-01,ENG3,Sheffield Weds,Huddersfield,League One,15:00,80.5,80.0,79.3,56.9,61.9,59.8,leg,,,listed by ESPN only,76.1,goals,reserve,graded,1,1,0,0,True,False,2027-01-02T01:38:12+00:00,ESPN
+2027-01-01,ENG3,Wigan,Bradford,League One,15:00,72.3,70.0,79.3,55.7,58.9,59.8,,,,listed by ESPN only,69.1,goals,,graded,1,1,1,0,True,True,2027-01-02T01:38:12+00:00,ESPN
+2027-01-01,ENG3,Wycombe,Leicester,League One,15:00,83.0,82.0,79.3,60.7,60.4,59.8,leg,,,listed by ESPN only,79.6,goals,leg,graded,0,2,0,1,True,True,2027-01-02T01:38:12+00:00,ESPN
+2027-01-01,ENG4,Accrington,Shrewsbury,League Two,15:00,80.6,82.1,75.6,58.7,62.8,58.4,leg,,,listed by ESPN only,79.7,goals,leg,graded,1,0,0,0,False,False,2027-01-02T01:38:14+00:00,ESPN
+2027-01-01,ENG4,Colchester,Rotherham,League Two,15:00,77.6,72.4,75.6,61.5,55.8,58.4,reserve,,,listed by ESPN only,76.6,goals,leg,void,,,,,,,2027-01-02T01:38:14+00:00,ESPN
+2027-01-01,ENG4,Crewe,Oldham,League Two,15:00,76.6,78.2,75.6,61.9,61.4,58.4,below_line,,,listed by ESPN only,76.0,goals,reserve,graded,1,2,0,2,True,True,2027-01-02T01:38:14+00:00,ESPN
+2027-01-01,ENG4,Grimsby,Tranmere,League Two,15:00,77.9,74.4,75.6,56.6,55.8,58.4,leg,,,listed by ESPN only,75.9,goals,reserve,graded,3,2,1,2,True,True,2027-01-02T01:38:14+00:00,ESPN
+2027-01-01,ENG4,Newport County,Barnet,League Two,15:00,77.7,77.9,75.6,62.7,60.9,58.4,reserve,candidate,,listed by ESPN only,76.7,goals,leg,graded,2,0,1,0,True,True,2027-01-02T01:38:14+00:00,ESPN
+2027-01-01,ENG4,Port Vale,Fleetwood Town,League Two,15:00,73.9,68.6,75.6,55.5,54.4,58.4,,,,listed by ESPN only,73.4,goals,,graded,0,1,0,1,False,False,2027-01-02T01:38:14+00:00,ESPN
+2027-01-01,ENG4,Rochdale,Chesterfield,League Two,15:00,75.2,74.4,75.6,63.0,62.8,58.4,,candidate,,listed by ESPN only,78.4,goals,leg,graded,0,2,0,2,True,False,2027-01-02T01:38:14+00:00,ESPN
+2027-01-01,ENG4,Swindon,Crawley Town,League Two,15:00,73.6,77.8,75.6,58.3,60.9,58.4,,,,listed by ESPN only,72.6,goals,,void,,,,,,,2027-01-02T01:38:14+00:00,ESPN
+2027-01-01,ENG4,Walsall,Cheltenham,League Two,15:00,79.0,75.9,75.6,60.4,58.1,58.4,leg,,,listed by ESPN only,78.0,goals,leg,graded,3,2,0,2,True,True,2027-01-02T01:38:14+00:00,ESPN
+2027-01-01,ENG4,York,Salford,League Two,15:00,77.9,80.1,75.6,56.6,61.4,58.4,leg,,,listed by ESPN only,77.5,goals,leg,graded,1,2,1,0,True,True,2027-01-02T01:38:14+00:00,ESPN
 2027-01-02,ENG1,Brighton,Man United,Premier League,12:30,83.8,85.8,81.1,55.4,57.6,57.2,,,,,84.6,market,,pending,,,,,,,,
 2027-01-02,ENG1,Arsenal,Ipswich,Premier League,15:00,82.3,83.7,81.1,58.9,63.6,57.2,reserve,,,,87.2,market,,pending,,,,,,,,
 2027-01-02,ENG1,Brentford,Crystal Palace,Premier League,15:00,88.4,86.1,81.1,63.5,62.7,57.2,leg,,,,83.3,market,leg,pending,,,,,,,,
