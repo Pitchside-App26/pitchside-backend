@@ -29,26 +29,23 @@ markets:                        # which fixtures each tab (table, accumulator, t
     exclude_leagues: ["National League North", "National League South"]   # no GIBH market for these
 
 accumulator:                    # the Over 1.5 accumulator
-  min_legs: 16                  # suggested fold size, smallest
-  max_legs: 18                  # suggested fold size, largest
-  reserves: 6                   # reserves listed below the fold
+  max_legs: 20                  # how many games to pick: the most a SpreadEx slip holds, and its biggest boost
+  min_legs: 16                  # on a day when fewer than max_legs qualify: as many as do, but no acca below this
+  reserves: 10                  # spares listed below the picks (a few picks are usually too short for the boost)
   min_combined_pct: 77          # a fixture needs at least this Over 1.5 combined % to be considered
-                                # (on the shrunk scale above, 77 lets 16-18 legs + 6 reserves fill most weeks)
+                                # (on the shrunk scale above, 77 lets 20 games + spares fill most Saturdays)
   require_min_games: true       # leave out fixtures where either team has fewer than min_games
   # If fewer than `reserves` fixtures reach min_combined_pct, top the list up with the
   # best fixtures just under it, marked "below the line". false = never.
   fill_reserves_below_line: true
   # Shown on the accumulator card. Leave as "" to hide it.
-  note: "SpreadEx acca boost: one leg shorter than 1/10 cancels it for the whole acca. Check SpreadEx prices below finds any and swaps them for the next reserve."
+  note: "A pick shorter than 1/10 cancels SpreadEx's boost. Check SpreadEx prices, below, swaps those for the next spare."
 
-ranking_trial:                  # the new Over 1.5 ranking, shown beside the original (see README)
+ranking_trial:                  # a ranking by bookmakers' prices, scored against the form picks in Results (see README)
   enabled: true
   # Leave out games rated this high or higher: SpreadEx usually pays about 96% of the fair price,
   # which makes these shorter than 1/10, too short for the boost.
   max_pct: 87
-  # Each leg shows the price below which it's too short: this % of the fair price.
-  # 9 in 10 of the market-rated legs placed up to 19 Dec 2026 paid more than 94%.
-  too_short_pct: 94
 
 gibh_accumulator:               # the goal-in-both-halves accumulator
   # Smaller than the Over 1.5 fold on purpose: GIBH legs land far less often,

@@ -1,7 +1,8 @@
-"""The new Over 1.5 ranking, on trial beside the original one.
+"""Each game's chance of over 1.5 goals, from prices or goals.
 
-The original rating averages how often each team's games went over 1.5. This
-one starts from the bookmakers' average over/under 2.5 goals prices, which
+The picks are ranked on form: how often each team's games went over 1.5. This
+gives the chance of them all landing, and a second ranking, by price, that is
+scored against form in Results (history.py) but not shown as picks. It starts from the bookmakers' average over/under 2.5 goals prices, which
 football-data.co.uk's fixture list carries from about the day before. Games
 with no price there (all of National League North and South) use a goals model
 instead: each side's scoring and conceding rates against the league's average.
@@ -17,10 +18,6 @@ import math
 
 GOALS_SHRINK = 20  # games' worth of league average mixed into each team's scoring and conceding
 CALIBRATION = {"market": (-0.164, 1.170), "goals": (0.473, 0.602)}  # source -> (intercept, slope) on the log-odds scale
-# The prices bookmakers put on slips, shortest first.
-FRACTIONS = ((1, 20), (1, 16), (1, 14), (1, 12), (1, 11), (1, 10), (1, 9), (1, 8), (2, 15), (1, 7), (2, 13), (1, 6),
-             (2, 11), (1, 5), (2, 9), (1, 4), (2, 7), (3, 10), (1, 3), (4, 11), (2, 5), (4, 9), (1, 2), (8, 15),
-             (4, 7), (8, 13), (4, 6), (8, 11), (4, 5), (5, 6), (10, 11), (1, 1))
 
 
 def _number(x) -> float | None:
@@ -82,11 +79,3 @@ def rate(fixture: dict, home, away, home_avg: float | None, away_avg: float | No
         return None
     p = goals_over15((home.all.gp, home.gf, home.ga), (away.all.gp, away.gf, away.ga), home_avg, away_avg)
     return None if p is None else {"pct": calibrated(p, "goals"), "source": "goals"}
-
-
-def fraction(decimal: float) -> str:
-    """The shortest bookmaker's fraction paying at least `decimal`, e.g. 1.24 -> '1/4'."""
-    for n, d in FRACTIONS:
-        if 1 + n / d >= decimal - 1e-9:
-            return f"{n}/{d}"
-    return f"{decimal:.2f}"

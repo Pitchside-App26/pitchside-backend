@@ -7,11 +7,11 @@ Sunday grading run can replace just that part of the published page."""
 from __future__ import annotations
 
 import csv as _csv
-import math
+from datetime import date
 from html import escape
 from zoneinfo import ZoneInfo
 
-from . import betslip, history, prices, ranking, scope, update_button
+from . import betslip, history, prices, scope, update_button
 
 UK = ZoneInfo("Europe/London")
 MARKETS = (("o15", "Over 1.5 goals", "over_1_5_highlight"), ("gibh", "Goal in both halves", "gibh_highlight"))
@@ -82,6 +82,8 @@ ol.legs li:first-child{border-top:0}
 .pc{flex:none;font-variant-numeric:tabular-nums;font-weight:700;font-size:.92rem;padding:3px 8px;border-radius:8px;background:var(--chip)}
 .pc.hi{background:var(--hi);color:var(--hi-ink)}
 .tag{display:inline-block;background:var(--warn-bg);color:var(--warn);border-radius:6px;padding:0 6px;font-size:.72rem;margin-left:4px;font-weight:600}
+.how{margin-top:6px;font-size:.85rem}.how summary{font-weight:600;color:var(--muted);padding:4px 0}
+.cols{display:flex;justify-content:space-between}.acca .cols span:last-child{padding-right:44px}
 .label{margin:12px 0 0;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
 /* fixture list */
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
@@ -98,7 +100,7 @@ details.fx>summary::-webkit-details-marker{display:none}
 details.fx[open]>summary{background:var(--chip)}
 .fxd{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:8px 12px 12px;font-size:.85rem}
 .fxd div span{display:block;color:var(--muted);font-size:.72rem}
-.fxd .fl{grid-column:1/-1}.fxd .fl .tag{margin:2px 4px 0 0}
+.fxd .fl,.fxd .wide{grid-column:1/-1}.fxd .fl .tag{margin:2px 4px 0 0}
 .empty{padding:14px;color:var(--muted);margin:0}
 .track{display:block;text-decoration:none;color:inherit;padding:10px 14px}
 /* tables (Info / Results) */
@@ -130,56 +132,17 @@ def _key(report, r) -> str:
 
 
 # ---------------------------------------------------------------- accumulator
-def _fair(report, r) -> str:
-    """'Fair 1/4 · too short below 2/13', from the trial ranking's estimate."""
-    x = r.get("new")
-    if not x or not report.get("trial"):
+def _records(r, mk, names: bool = False) -> str:
+    """'22 of 24 and 23 of 25 games': the form behind a pick, home team first."""
+    m = r[mk]
+    if m["home_pct"] is None or m["away_pct"] is None:
         return ""
-    fair = 1 / x["pct"]
-    if x["source"] != "market":  # rougher: no bookmaker's price behind it, so no cut-off
-        return f"<small>Fair about {ranking.fraction(fair)}, from goals only</small>"
-    cut = max(1.0, fair * report["config"]["ranking_trial"]["too_short_pct"] / 100)
-    return f"<small>Fair {ranking.fraction(fair)} · too short below {ranking.fraction(cut)}</small>"
+    h, a = (f"{round(m[f'{s}_pct'] * m[f'{s}_gp'])} of {m[f'{s}_gp']}" for s in ("home", "away"))
+    return f"{r['home']} {h} games, {r['away']} {a}" if names else f"{h} and {a} games"
 
 
-def _trial(report) -> str:
-    """The new ranking's picks, folded away under the original's card."""
-    t = report.get("trial")
-    if not t or not t["legs"]:
-        return ""
-    current = {id(r) for r in report["accas"]["o15"]["legs"]}
-    shared = sum(id(r) in current for r in t["legs"])
-
-    def li(i, r, role):
-        tag = "" if id(r) in current else "<span class=tag>not in the original</span>"
-        chance = pct(r["new"]["pct"], 1) if r.get("new") else "–"
-        return (f"<li data-key='{escape(_key(report, r))}' data-role={role} data-fx='{escape(_fixture(r))}' "
-                f"data-lg='{escape(r['league_name'])}' data-pct='{chance}'><span class=num>{i}</span><span class=fxn>{escape(_fixture(r))}<small>"
-                f"{escape(_short(r['league_name']))} · {escape(r['kickoff'] or '–')}{tag}</small>{_fair(report, r)}</span>"
-                f"<b class=pc>{chance}</b></li>")
-
-    def one_in(legs):
-        if not all(r.get("new") for r in legs):
-            return None
-        return f"1 in {max(1, round(1 / math.prod(r['new']['pct'] for r in legs))):,}"
-    ours, theirs = one_in(t["legs"]), one_in(report["accas"]["o15"]["legs"])
-    chance = f"<b>Chance all {len(t['legs'])} land: about {ours}.</b> " if ours else ""
-    if ours and theirs:
-        chance += f"The original's legs, judged the same way: {theirs}. "
-    out = [f"<details class='card trial'><summary>New ranking, on trial · {shared} of {len(t['legs'])} legs the same</summary>"
-           f"<p class=sub>{escape(t['message'])} Ranked by the bookmakers' over 2.5 goals prices, or by goals scored and "
-           f"conceded where there are none. On past seasons its legs landed 80%, against 77% for the original.</p>"
-           f"<p class=sub>{chance}Likelier legs usually have shorter prices, so expect a smaller return.</p>"]
-    if t.get("too_short"):
-        out.append("<p class=sub>Left out, probably too short for the boost: "
-                   + escape(", ".join(_fixture(r) for r in t["too_short"])) + ".</p>")
-    # Its own ticks and swaps (data-slot), apart from the original's.
-    out.append(f"<div class=acca data-mk=o15 data-slot=-new data-date={report['date'].isoformat()} "
-               f"data-title='Over 1.5 accumulator (new ranking)'>"
-               f"<ol class=legs>{''.join(li(i + 1, r, 'leg') for i, r in enumerate(t['legs']))}</ol>")
-    if t["reserves"]:
-        out.append(f"<p class=label>Reserves</p><ol class=legs>{''.join(li(i + 1, r, 'reserve') for i, r in enumerate(t['reserves']))}</ol>")
-    return "".join(out) + "</div></details>"
+# What a game has to have for each market, to say what its form means.
+COUNTS = {"o15": "2 or more goals", "gibh": "a goal in each half"}
 
 
 def _acca(report, mk):
@@ -197,27 +160,29 @@ def _acca(report, mk):
         return (f"<li data-key='{escape(_key(report, r))}' data-role={role} data-fx='{escape(_fixture(r))}' "
                 f"data-lg='{escape(r['league_name'])}' data-pct='{pct(m['combined_pct'], 1)}'><span class=num>{i}</span>"
                 f"<span class=fxn>{escape(_fixture(r))}<small>{escape(r['league_name'])} · "
-                f"{escape(r['kickoff'] or '–')}{price}{tag}</small>{_fair(report, r) if mk == 'o15' else ''}</span>"
-                f"<b class='pc{' hi' if hi else ''}'>{pct(m['combined_pct'], 1)}</b></li>")
-    size = f"{len(a['legs'])}-fold" if a["legs"] else "no fold"
+                f"{escape(r['kickoff'] or '–')}{price}{tag}</small><small class=rec>{escape(_records(r, mk))}</small></span>"
+                f"<b class='pc{' hi' if hi else ''}'>{pct(m['combined_pct'])}</b></li>")
+    n = len(a["legs"])
     out = [f"<div class='card acca' data-mk={mk} data-date={report['date'].isoformat()} data-title='{escape(title)}'>"
-           f"<div class=acc-head><b>{title}</b><span class=sub>{size}</span></div>"
-           f"<p class=sub style='margin:.2rem 0 0'>{escape(a['message'])}</p>"]
+           f"<div class=acc-head><b>{title}</b><span class=sub>{f'{n} games' if n else 'none today'}</span></div>"
+           f"<p class=sub style='margin:.2rem 0 0'>{escape(a['message'])} Under each is how many of the home and away "
+           f"teams' league games this season had {COUNTS[mk]}.</p>"]
     ch = a.get("chance")
     if ch:
         odds_of = lambda p: f"1 in {max(1, round(1 / p)):,}" if p > 0 else "nil"  # noqa: E731
+        record = ""
         if "track" in ch:
-            out.append(f"<p class='sub chance'><b>Chance all {ch['legs']} land: about {odds_of(ch['track'])}.</b> "
-                       f"Fixtures rated {a['min_pct']}%+ have landed {100 * ch['rate']:.0f}% of the time "
-                       f"({ch['hits']} of {ch['n']} since {escape(str(ch['since']))}). "
-                       f"The percentages alone say {odds_of(ch['model'])}.</p>")
-        else:
-            out.append(f"<p class='sub chance'>Chance all {ch['legs']} land, if the percentages are right: "
-                       f"about {odds_of(ch['model'])}. Too few results yet to check them.</p>")
+            record = (f" Games with form of {a['min_pct']}%+ have landed {100 * ch['rate']:.0f}% of the time "
+                      f"({ch['hits']} of {ch['n']} since {date.fromisoformat(str(ch['since'])).strftime('%-d %B')}).")
+        best = ch.get("priced") or ch.get("track")
+        out.append(f"<p class='sub chance'><b>Chance all {n} land: about {odds_of(best or ch['model'])}</b></p>"
+                   f"<details class=how><summary>How they're picked</summary><p class=sub>Form averages the two teams' records, pulled a little "
+                   f"towards their league's average. Prices don't count, so a game the bookmakers think is safer can be lower down or left "
+                   f"out.</p><p class=sub>{record.strip() or 'Too few results yet to say how often games like these land.'}</p></details>")
     if a.get("note"):  # e.g. the bookmaker's boost rule: read before placing
         out.append(f"<div class=note>{escape(a['note'])}</div>")
     if a["legs"]:
-        out.append(f"<ol class=legs data-role=legs>{''.join(li(i + 1, r, 'leg') for i, r in enumerate(a['legs']))}</ol>")
+        out.append(f"<p class='label cols'><span>Best form first</span><span>Form</span></p><ol class=legs data-role=legs>{''.join(li(i + 1, r, 'leg') for i, r in enumerate(a['legs']))}</ol>")
         if odds and all(r.get("price") for r in a["legs"]):
             tot = 1.0
             for r in a["legs"]:
@@ -225,10 +190,10 @@ def _acca(report, mk):
             out.append(f"<p class=sub>Combined price at best quoted prices: {tot:.2f}</p>")
     below = a.get("below_line") or []
     if a["reserves"] or below:
-        label = "Reserves · use the top one first" if a["legs"] else "Qualifying fixtures"
+        label = "Spares, best form first" if a["legs"] else "Games that qualify"
         items = [li(i + 1, r, "reserve") for i, r in enumerate(a["reserves"])]
         items += [li(len(a["reserves"]) + i + 1, r, "below", f"below {a.get('min_pct', '')}%") for i, r in enumerate(below)]
-        out.append(f"<p class=label>{label}</p><ol class=legs data-role=reserves>{''.join(items)}</ol>")
+        out.append(f"<p class='label cols'><span>{label}</span><span>Form</span></p><ol class=legs data-role=reserves>{''.join(items)}</ol>")
     out.append("</div>")
     return "".join(out)
 
@@ -239,35 +204,37 @@ def _fixture_list(report, mk):
     thr_key = MARKET_META[mk][1]
     thr = cfg["thresholds"][thr_key] / 100
     rows = report[mk]
+    a = report["accas"][mk]
+    places = {id(r): f"Pick {i}" for i, r in enumerate(a["legs"], 1)}
+    if a["legs"]:
+        places.update({id(r): f"Spare {i}" for i, r in enumerate(a["reserves"] + (a.get("below_line") or []), 1)})
     odds = report["odds"]["enabled"] and mk == "o15"
     leagues = sorted({r["league_name"] for r in rows})
     items = []
     for r in rows:
         m = r[mk]
         hi = m["combined_pct"] is not None and m["combined_pct"] >= thr
-        flag = " · ⚑" if r["flags"] else ""
+        # Where it came: a pick, a spare, or what ruled it out. Nothing = its form wasn't high enough.
+        place = (places.get(id(r)) or ("Data check failed" if r["data_problem"] else "Too few games played" if r["low_games"] else ""))
         p = r.get("price") if odds else None
         price = f"<div><span>Price</span>{p['price']:.2f} ({escape(p['book'])})</div>" if p else ""
-        x = r.get("new") if mk == "o15" and report.get("trial") else None
-        new = (f"<div><span>New ranking</span>{pct(x['pct'], 1)} · {'prices' if x['source'] == 'market' else 'goals'}</div>"
-               f"<div><span>Fair price</span>{ranking.fraction(1 / x['pct'])}</div>") if x else ""
+        x = r.get("new") if mk == "o15" else None
+        new = f"<div><span>Bookmakers' prices say</span>{pct(x['pct'])}</div>" if x and x["source"] == "market" else ""
         flags = ("<div class=fl><span>Flags</span>" + "".join(f"<span class=tag>{escape(f)}</span>" for f in r["flags"])
                  + "</div>") if r["flags"] else ""
         items.append(
             f"<details class=fx data-lg='{escape(r['league_name'])}' data-hi={int(hi)}>"
             f"<summary><span class=fxn>{escape(_fixture(r))}<small>{escape(_short(r['league_name']))} · "
-            f"{escape(r['kickoff'] or '–')} · venue {pct(m['venue_pct'])}{flag}</small></span>"
-            f"<b class='pc{' hi' if hi else ''}'>{pct(m['combined_pct'], 1)}</b></summary>"
-            f"<div class=fxd><div><span>Home team record</span>{pct(m['home_pct'])} · {m['home_gp']} games</div>"
-            f"<div><span>Away team record</span>{pct(m['away_pct'])} · {m['away_gp']} games</div>"
+            f"{escape(r['kickoff'] or '–')}{f' · <b>{place}</b>' if place else ''}</small></span>"
+            f"<b class='pc{' hi' if hi else ''}'>{pct(m['combined_pct'])}</b></summary>"
+            f"<div class=fxd><div class=wide><span>{COUNTS[mk].capitalize()} this season</span>{escape(_records(r, mk, names=True)) or '–'}</div>"
             f"<div><span>League average</span>{pct(m.get('league_pct'))} · {escape(r['league_name'])}</div>"
-            f"<div><span>Venue-split</span>{pct(m['venue_pct'], 1)}</div>{new}"
-            f"<div class=sub>The big % is each team's record pulled towards the league average (less so the "
-            f"more games it has played): short records run hot by chance.</div>{price}{flags}</div></details>")
+            f"<div><span>Form, home and away only</span>{pct(m['venue_pct'])}</div>{new}{price}{flags}</div></details>")
     opts = "".join(f"<option value='{escape(lg)}'>{escape(_short(lg))}</option>" for lg in leagues)
     n_hi = sum(1 for r in rows if r[mk]["combined_pct"] is not None and r[mk]["combined_pct"] >= thr)
-    return (f"<h2>All fixtures <span class=sub>· {len(rows)}</span></h2>"
-            f"<p class=sub style='margin:0'>Covers {escape(scope.describe(cfg, mk))}. Tap a fixture for the detail.</p>"
+    only = scope.describe(cfg, mk)
+    return (f"<h2>Every game, best form first <span class=sub>· {len(rows)}</span></h2>"
+            f"<p class=sub style='margin:0'>{'' if only == 'all fixtures' else f'{escape(only[:1].upper() + only[1:])}. '}Tap a game for the detail.</p>"
             f"<div class=filters data-for={mk}><button class=chip aria-pressed=false data-f=hi>"
             f"{cfg['thresholds'][thr_key]}%+ only · {n_hi}</button>"
             f"<select class=chip data-f=lg aria-label='League'><option value=''>All leagues</option>{opts}</select></div>"
@@ -345,8 +312,9 @@ def _left_out(df, cfg) -> str:
         f"<div class=sub>{x['hits']}/{x['n']}</div></td><td class=n>{100 * x['left_hits'] / x['left_n']:.0f}%"
         f"<div class=sub>{x['left_hits']}/{x['left_n']}</div></td><td class=n>{x['diff']:+.1f}"
         f"<div class=sub>luck ±{x['luck']:.0f}</div></td></tr>" for x in rows)
-    return ("<h2>Picks v games left out</h2><p class=sub style='margin:0'>If a ranking works, its Over 1.5 picks land more "
-            "often than the games it passed over that day. A gap inside the 'luck' range proves nothing either way.</p>"
+    return ("<h2>Picks v games left out</h2><p class=sub style='margin:0'>If form works, the Over 1.5 picks land more "
+            "often than the games left out that day. Picking on the bookmakers' prices instead is scored too, to compare. "
+            "A gap inside the 'luck' range proves nothing either way.</p>"
             "<div class='card scroll'><table><thead><tr><th>Ranking</th><th class=n>Picks</th><th class=n>Left out</th>"
             f"<th class=n>Gap</th></tr></thead><tbody>{body}</tbody></table></div>")
 
@@ -448,10 +416,11 @@ def _info(report):
                f"so a 9-from-9 team in a 75% league shows 84%, not 100%; the pull fades as games build up. "
                f"Combined % = average of the two teams' estimates. Venue-split = the same from the home team's home "
                f"games and the away team's away games. Teams with fewer "
-               f"than {cfg['thresholds']['min_games']} games are flagged ⚑.</p><p class=sub style='margin-bottom:0'>The new "
-               f"ranking, on trial, turns the bookmakers' average over/under 2.5 goals prices into an Over 1.5 chance. Where there "
-               f"are no prices (National League North and South, and early in the week) it uses goals scored and conceded. Both "
-               f"are corrected to match how often such games landed since 2019. Fair price = 1 ÷ that chance.</p></div>")
+               f"than {cfg['thresholds']['min_games']} games are left out.</p><p class=sub style='margin-bottom:0'>The chance of every "
+               f"Over 1.5 pick landing comes from the bookmakers' average over/under 2.5 goals prices. Where there "
+               f"are none (National League North and South, and early in the week) it uses goals scored and conceded. Both "
+               f"are corrected to match how often such games landed since 2019. Form picks the games but runs slightly high, so it "
+               f"isn't used for this.</p></div>")
     return "".join(out)
 
 
@@ -521,7 +490,7 @@ def html(report) -> str:
     secs = []
     for mk in ("o15", "gibh"):
         secs.append(f"<section class=sec id=sec-{mk}>{''.join(banners)}<h2>{MARKET_META[mk][0]}</h2>{_acca(report, mk)}"
-                    f"{_trial(report) if mk == 'o15' else ''}{track_line(hr, mk)}{_fixture_list(report, mk)}</section>")
+                    f"{track_line(hr, mk)}{_fixture_list(report, mk)}</section>")
     secs.append(f"<section class=sec id=sec-results>{betslip.MY_BETS}{RESULTS_START}{report['results_html']}"
                 f"{RESULTS_END}</section>")
     secs.append(f"<section class=sec id=sec-info>{_info(report)}</section>")

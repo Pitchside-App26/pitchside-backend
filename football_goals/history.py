@@ -113,8 +113,8 @@ def rated_at_least(df: pd.DataFrame, cfg: dict, mk: str, min_pct: float) -> dict
 
 def picks_v_left_out(df: pd.DataFrame, cfg: dict) -> list[dict]:
     """Did each ranking's Over 1.5 picks land more often than the games it left out
-    (reserves included)? The original ranking over every date, then, once the
-    trial has results, both rankings over the trial's dates."""
+    (reserves included)? Form over every date, then, once ranking by the bookmakers'
+    prices has results, both over those dates."""
     from .scope import covered
     g = df[(df["status"] == "graded") & df["o15_combined"].notna()].copy()
     if g.empty:
@@ -134,11 +134,11 @@ def picks_v_left_out(df: pd.DataFrame, cfg: dict) -> list[dict]:
                  "luck": 196 * (p * (1 - p) * (1 / len(a) + 1 / len(b))) ** 0.5}]
     dates = lambda tag: set(g.loc[g[tag] == "leg", "report_date"])  # noqa: E731
     trial = dates("new_acca") & dates("acca")
-    out = compare("Original", "acca", dates("acca"))
+    out = compare("Form (the picks)", "acca", dates("acca"))
     if trial:
-        out += compare("New, on trial", "new_acca", trial)
+        out += compare("Bookmakers' prices", "new_acca", trial)
         if trial != dates("acca"):
-            out += compare("Original, same dates", "acca", trial)
+            out += compare("Form, same dates", "acca", trial)
     return out
 
 
