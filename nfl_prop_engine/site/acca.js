@@ -86,6 +86,8 @@
         if (!changed) dropMissing();
         if (changed) {
           for (const k of Object.keys(SLIPS)) slip[k] = Object.assign({ picks: [], out: [], none: "", edited: false }, load(SLIPS[k].store + data.date, {}));
+          // An over 1.5 slip he emptied and left starts again from the report's picks when the app's next opened.
+          if (slip.o15.edited && !slip.o15.picks.length) Object.assign(slip.o15, { out: [], edited: false });
           const kept = load(PRICES, {});
           got = kept.date === data.date ? kept.got : {};
         }
@@ -243,6 +245,7 @@
     function fill15() {
       run(left(), {}, () => {
         own15();
+        if (!slip.o15.picks.length) slip.o15.out = [];   // nothing on it is a fresh start, not 20 games he didn't want
         const s = slip.o15, could = spares().filter(q => !s.picks.includes(q.id) && q.priced && !P.tooShort(q.price)), free = could.filter(q => !s.out.includes(q.id));
         s.picks = s.picks.concat(free.slice(0, Math.max(0, size15() - s.picks.length)).map(q => q.id));
         if (s.picks.length < size15()) note = could.length > free.length ? `That's ${s.picks.length}, without the ones you took off.` : `Only ${s.picks.length} games are priced at 1/10 or longer.`;

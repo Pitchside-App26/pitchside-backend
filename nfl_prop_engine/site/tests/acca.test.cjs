@@ -10,8 +10,8 @@ const NOON = Date.parse(`${DAY}T12:00:00Z`), START = NOON + 5 * 36e5;
 const NAMES = ["Arsenal", "Burnley", "Chelsea", "Derby", "Everton", "Fulham", "Gillingham", "Hull", "Ipswich", "Leeds"];
 const BETS = { H: [1, "4/6", 1], D: [2, "3/1", 1], A: [3, "9/2", 1], "O2.5": [4, "8/11", 1], "U2.5": [5, "1/1", 1], "O3.5": [6, "2/1", 1], "U3.5": [7, "2/5", 1], BY: [8, "4/5", 1], BN: [9, "10/11", 1], "O1.5": [10, "1/5", 1], "U1.5": [11, "7/2", 1] };
 
-async function app({ over15 = [], view = "build", change } = {}) {
-  const store = {}, els = {}, on = {}, said = [];
+async function app({ over15 = [], view = "build", change, kept = {} } = {}) {
+  const store = { ...kept }, els = {}, on = {}, said = [];
   let now = NOON; const real = Date.now;
   Date.now = () => now;
   const element = id => els[id] = els[id] || { id, innerHTML: "", hidden: false, open: false, dataset: {}, elements: {}, addEventListener() {}, showModal() {}, close() {}, closest() { return this; } };
@@ -132,4 +132,19 @@ test("filling up takes the best form left, never a game the report doesn't cover
   await x.tap("making", "o15"); await x.tap("pick", x.id(0, "O1.5")); await x.tap("fill15");
   assert.deepEqual(x.saved("o15"), [2, 3, 5].map(i => x.id(i, "O1.5")));                 // not Burnley (1/12) or Everton (not at 3pm)
   assert.match(x.els.build.innerHTML, /Not a 3pm kick-off/);
+});
+
+test("an over 1.5 slip he's emptied goes back to the report's picks, however he emptied it", async t => {
+  const over15 = [0, 2, 3], ids = x => over15.map(i => x.id(i, "O1.5")), change = day => formed(day, day.games);
+  const x = await app({ over15, change }); t.after(x.end);
+  await x.tap("o15"); for (const id of ids(x)) await x.tap("drop", id);
+  assert.deepEqual(x.saved("o15"), []); assert.match(x.els.slip.innerHTML, /No picks on here yet/);
+  const kept = { ...x.store };
+  await x.tap("fill15"); assert.deepEqual(x.saved("o15"), ids(x));                         // the button
+  const y = await app({ over15, change, kept, view: "over15" }); t.after(y.end);           // or just opening the app again
+  assert.deepEqual(order(y.els.slip.innerHTML.split("Left out")[0].split("Spares")[0]), over15.map(i => NAMES[i]));
+  // One he only took a pick off stays as he left it.
+  await y.tap("drop", ids(y)[1]);
+  const z = await app({ over15, change, kept: { ...y.store }, view: "over15" }); t.after(z.end);
+  assert.deepEqual(order(z.els.slip.innerHTML.split("Left out")[0].split("Spares")[0]), ["Arsenal", "Derby"]);
 });
