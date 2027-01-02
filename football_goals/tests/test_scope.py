@@ -46,7 +46,7 @@ def test_track_record_counts_only_in_scope_fixtures():
 
 def _graded(day, ko, hit, rated=80.0):
     return {"report_date": day, "league": "ENG3", "league_name": "League One", "home": f"H{day}{ko}", "away": "A", "kickoff": ko,
-            "status": "graded", "o15_combined": rated, "o15_league_rate": 75.0, "gibh_combined": 60.0, "gibh_league_rate": 55.0,
+            "status": "graded", "o15_combined": rated, "o15_form": "goals", "o15_league_rate": 75.0, "gibh_combined": 60.0, "gibh_league_rate": 55.0,
             "o15_hit": hit, "gibh_hit": hit, "acca": "", "gibh_acca": "", "new_acca": "", "fthg": 2, "ftag": 0, "hthg": 1, "htag": 0}
 
 

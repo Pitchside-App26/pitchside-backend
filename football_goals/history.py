@@ -12,7 +12,12 @@ KEY = ["report_date", "league", "home", "away"]
 COLUMNS = KEY + ["league_name", "kickoff", "o15_combined", "o15_venue", "o15_league_rate",
                  "gibh_combined", "gibh_venue", "gibh_league_rate", "acca", "gibh_acca", "price", "flags",
                  "o15_new", "o15_new_source", "new_acca",  # the ranking on trial (ranking.py)
+                 "o15_form",  # what o15_combined is: see FORM
                  "status", "fthg", "ftag", "hthg", "htag", "o15_hit", "gibh_hit", "graded_at", "result_source"]
+# o15_combined is the form score. Since 2 January 2027 that comes from goals scored and conceded ("goals"). Before, and
+# blank here, it was how often the teams' games went over 1.5, which ran higher: the two can't share a table.
+FORM = "goals"
+ENOUGH = 30    # results on the new score before the tables move on to it: about one Saturday
 BANDS = [(0, 75, "below 75"), (75, 80, "75-80"), (80, 85, "80-85"), (85, 90, "85-90"), (90, 101, "90+")]
 # GIBH rates run 55-75%, so its picks need their own, lower bands to tell anything apart.
 GIBH_BANDS = [(0, 55, "below 55"), (55, 60, "55-60"), (60, 65, "60-65"), (65, 70, "65-70"), (70, 75, "70-75"),
@@ -31,7 +36,7 @@ def load() -> pd.DataFrame:
         df = pd.DataFrame(columns=COLUMNS)
     # free-text / yes-no columns stay as plain objects so grading can write into them
     for c in ("o15_hit", "gibh_hit", "status", "graded_at", "result_source", "acca", "gibh_acca", "flags", "kickoff",
-              "o15_new_source", "new_acca"):
+              "o15_new_source", "new_acca", "o15_form"):
         df[c] = df[c].astype(object)
     return df
 
@@ -55,6 +60,17 @@ def record_report(rows: list[dict], report_date: str, leagues=None) -> None:
     new = pd.DataFrame([r for r in rows if tuple(str(r[k]) for k in KEY) not in done_keys], columns=COLUMNS)
     new["status"] = "pending"
     save(pd.concat([df[~replace], new], ignore_index=True) if len(df) else new)
+
+
+def on_form(df: pd.DataFrame) -> pd.Series:
+    """Which rows are on the current form score."""
+    return df["o15_form"] == FORM if "o15_form" in df.columns else pd.Series(False, index=df.index)
+
+
+def one_score(df: pd.DataFrame) -> tuple[pd.DataFrame, bool]:
+    """The rows on the current score once there are enough, else the ones before; and whether it's the old one."""
+    now = on_form(df)
+    return (df[now], False) if now.sum() >= ENOUGH or now.all() else (df[~now], True)
 
 
 def band(pct: float, bands=BANDS) -> str:
@@ -89,12 +105,14 @@ def hit_rates(df: pd.DataFrame | None = None, cfg: dict | None = None) -> dict:
             sub = sub[[covered(cfg, mk, lg, ko, d) for lg, ko, d in zip(sub["league_name"], sub["kickoff"], sub["report_date"])]]
         sub[hit] = sub[hit].astype(str).str.lower().isin(["true", "1", "1.0"])
         bands = MARKET_BANDS[mk]
-        sub["band"] = sub[comb].astype(float).map(lambda p: band(p, bands))
+        banded, old = one_score(sub) if mk == "o15" else (sub, False)
+        banded = banded.assign(band=banded[comb].astype(float).map(lambda p: band(p, bands)))
         out["markets"][label] = {"acca": _acca_record(df, mk, tag)}
         out["markets"][label].update({
             "overall": _summ(sub, hit, rate),
             "by_league": {lg: _summ(x, hit, rate) for lg, x in sub.groupby("league_name")},
-            "by_band": {b: _summ(sub[sub["band"] == b], hit, rate) for _, _, b in bands if (sub["band"] == b).any()},
+            "by_band": {b: _summ(banded[banded["band"] == b], hit, rate) for _, _, b in bands if (banded["band"] == b).any()},
+            "old_bands": old,
         })
     return out
 
@@ -105,6 +123,8 @@ def rated_at_least(df: pd.DataFrame, cfg: dict, mk: str, min_pct: float) -> dict
     from .scope import covered
     comb, hit = f"{mk}_combined", f"{mk}_hit"
     g = df[(df["status"] == "graded")].dropna(subset=[comb])
+    if mk == "o15":
+        g = g[on_form(g)]
     g = g[g[comb].astype(float) >= min_pct]
     g = g.loc[[covered(cfg, mk, lg, ko, d) for lg, ko, d in zip(g["league_name"], g["kickoff"], g["report_date"])]] if len(g) else g
     hits = int(g[hit].astype(str).str.lower().isin(["true", "1", "1.0"]).sum())
@@ -133,11 +153,12 @@ def picks_v_left_out(df: pd.DataFrame, cfg: dict) -> list[dict]:
                  "left_hits": int(b.sum()), "left_n": len(b), "diff": 100 * (a.mean() - b.mean()),
                  "luck": 196 * (p * (1 - p) * (1 / len(a) + 1 / len(b))) ** 0.5}]
     dates = lambda tag: set(g.loc[g[tag] == "leg", "report_date"])  # noqa: E731
+    now = set(g.loc[on_form(g), "report_date"])
     trial = dates("new_acca") & dates("acca")
-    out = compare("Form (the picks)", "acca", dates("acca"))
+    out = compare("Form (the picks)", "acca", dates("acca") & now) + compare("Old form score", "acca", dates("acca") - now)
     if trial:
         out += compare("Bookmakers' prices", "new_acca", trial)
-        if trial != dates("acca"):
+        if trial != dates("acca") & now:
             out += compare("Form, same dates", "acca", trial)
     return out
 

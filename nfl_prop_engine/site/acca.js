@@ -321,11 +321,9 @@
       const match = `${q.game.home} v ${q.game.away}`, when = `${q.game.short}${q.game.ko ? ` ${q.game.ko}` : ""}`, one = q.bet === "O1.5";   // the over 1.5s are all the same bet
       const why = q.why || (q.game.cup ? "No form for cup games" : "");
       // Over 1.5s are ranked on form, so that's the figure they show. SpreadEx's own chance isn't: beside a list in another order it only confuses.
-      const form = one && q.game.score ? `<span><b class="form">Form ${Math.round(q.game.score)}%</b> ${esc(records(q.why))}</span>` : one && !q.game.cup ? "<span>Too few games for a form score</span>" : why ? `<span>${esc(why)}</span>` : "";
+      const form = one && q.game.score ? `<span><b class="form">Form ${Math.round(q.game.score)}%</b> ${esc(q.why)}</span>` : one && !q.game.cup ? "<span>Too few games for a form score</span>" : why ? `<span>${esc(why)}</span>` : "";
       return `<li class="pick"><div><b>${esc(one ? match : title(q))}</b><span>${esc(one ? when : `${match}, ${when}`)}</span>${form}${one && q.game.off ? "<span>Not a 3pm kick-off, so it isn't picked for you</span>" : ""}${flags.map(f => `<span class="bad">${f}</span>`).join("")}</div>${buttons}</li>`;
     }
-    // "Carlisle 22 of 24 games, Solihull 23 of 25" -> "22 of 24, 23 of 25", as the teams are named just above it.
-    const records = why => { const n = String(why || "").match(/\d+ of \d+/g) || []; return n.length === 2 ? n.join(", ") : ""; };
     const odds = q => `<div class="price"><b>${q.price ? frac(q.price) : "–"}</b><span>${q.bet !== "O1.5" && q.chance ? `${Math.round(q.chance * 100)}%` : ""}</span></div>`;
     const small = (action, q, pic, name) => `<button class="icon" type="button" data-a="${action}" data-id="${esc(q.id)}" aria-label="${name} ${esc(title(q))}, ${esc(q.game.home)} v ${esc(q.game.away)}">${pic}</button>`;
     const slipGames = list => list.map(q => q.game);
@@ -346,7 +344,7 @@
         out.push(`<div class="card pad">${hero(s, boost(s))}${warn ? `<p class="doubt">${esc(warn)}</p>` : ""}
           <div class="staking"><label for="slip-stake">Stake £</label><input id="slip-stake" inputmode="decimal" autocomplete="off" value="${esc(stake)}"><span id="slip-back"></span></div></div>`);
       }
-      if (kind === "o15") out.push(`<p class="sub lead">${slip.o15.edited ? "Your picks." : `The ${list.length} games with the best form, best first.`} Under each is how many of the home and away teams' league games had 2 or more goals. Price only matters if it's shorter than 1/10, which cancels the boost.</p>`);
+      if (kind === "o15") out.push(`<p class="sub lead">${slip.o15.edited ? "Your picks." : `The ${list.length} games with the best form, best first.`} Under each is the average number of goals in the home and away teams' league games this season. Price only matters if it's shorter than 1/10, which cancels the boost.</p>`);
       out.push(`<ol class="card">${list.map(q => row(q, odds(q) + small("swap", q, SWAP, "Swap") + small("drop", q, CROSS, "Remove"))).join("")}</ol>`);
       if (kind === "six") out.push(`<div class="btns">${button("others", `Different ${word(set.n)}`, "go two alt")}${button("tobuild", "Add a pick", "go two alt")}</div>`);
       else {

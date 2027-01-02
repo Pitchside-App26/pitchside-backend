@@ -28,6 +28,32 @@ def test_goals_model_uses_who_scores_and_who_concedes():
     assert ranking.goals_over15((0, 0, 0), (5, 5, 5), 1.4, 1.2) is None
 
 
+def test_form_is_goals_scored_and_conceded():
+    from football_goals.stats import team_stats
+
+    def side(name, scored, conceded):
+        return [{"home": name, "away": f"{name}{i}", "fthg": scored, "ftag": conceded, "hthg": 0, "htag": 0} for i in range(10)]
+    t = team_stats(side("Open", 3, 2) + side("Shut", 1, 0) + side("Even", 1, 1))
+    f = lambda a, b: ranking.form(t[a], t[b], 1.5, 1.2)["combined_pct"]  # noqa: E731
+    assert f("Open", "Open") > f("Open", "Even") > f("Even", "Even") > f("Shut", "Shut")
+    assert f("Open", "Open") > f("Open", "Even") + 0.01                # "over 1.5" can't tell those two apart: all 20 games went over
+    assert ranking.form(t["Open"], t["Shut"], 1.5, 1.2)["goals"] == [(30, 20, 10), (10, 0, 10)]
+    assert ranking.form(None, t["Shut"], 1.5, 1.2)["combined_pct"] is None
+    # With no price the chance is the form score; with one it's the price's.
+    assert ranking.rate({}, 0.8) == {"pct": 0.8, "source": "goals"} and ranking.rate({}, None) is None
+    assert ranking.rate({"over25": 1.6, "under25": 2.3}, 0.8)["source"] == "market"
+
+
+def test_the_tables_keep_the_two_scores_apart():
+    rows = [{"report_date": "2026-12-19" if i < 40 else "2027-01-09", "league_name": "League One", "kickoff": "15:00", "status": "graded",
+             "o15_combined": 88 if i < 40 else 76, "o15_form": None if i < 40 else "goals", "o15_hit": True, "o15_league_rate": 75,
+             "gibh_combined": 60, "gibh_hit": True, "gibh_league_rate": 55} for i in range(75)]
+    d = pd.DataFrame(rows, columns=history.COLUMNS)
+    few, many = (history.hit_rates(x, run_report.load_config())["markets"]["Over 1.5"] for x in (d.head(50), d))
+    assert few["old_bands"] and set(few["by_band"]) == {"85-90"} and few["overall"]["n"] == 50    # 10 results so far: still the old one's
+    assert not many["old_bands"] and set(many["by_band"]) == {"75-80"} and many["overall"]["n"] == 75
+
+
 def test_calibration_stretches_the_market_and_shrinks_the_goals_model():
     assert ranking.calibrated(0.85, "market") > 0.85 > ranking.calibrated(0.85, "goals")
 
@@ -119,7 +145,7 @@ def test_picks_are_compared_with_the_games_left_out():
 
     def rows(day, hits, tag, ko="15:00"):  # 4 picks then 4 left out
         return [{"report_date": day, "league": "ENG3", "league_name": "League One", "home": f"H{i}", "away": f"A{i}",
-                 "kickoff": ko, "o15_combined": 80, "status": "graded", "o15_hit": h, "acca": "leg" if i < 4 else "",
+                 "kickoff": ko, "o15_combined": 80, "o15_form": "goals", "status": "graded", "o15_hit": h, "acca": "leg" if i < 4 else "",
                  "new_acca": tag if 2 <= i < 6 else ""} for i, h in enumerate(hits)]
     df = pd.DataFrame(rows("2026-12-19", [1, 1, 1, 0, 1, 0, 0, 0], "") + rows("2026-12-29", [1, 1, 0, 0, 1, 1, 0, 0], "leg", "19:45"))
     df["o15_hit"] = df["o15_hit"].astype(bool)
@@ -128,6 +154,9 @@ def test_picks_are_compared_with_the_games_left_out():
     assert (o["hits"], o["n"], o["left_hits"], o["left_n"]) == (5, 8, 3, 8)   # the Tuesday's evening games count
     assert (out["Bookmakers' prices"]["hits"], out["Bookmakers' prices"]["left_hits"]) == (2, 2)
     assert out["Form, same dates"]["n"] == 4 and o["luck"] > 40
+    df.loc[df["report_date"] == "2026-12-19", "o15_form"] = None    # picked on the old score: a line of its own
+    out = {x["label"]: (x["hits"], x["n"]) for x in history.picks_v_left_out(df, cfg)}
+    assert out == {"Form (the picks)": (2, 4), "Old form score": (3, 4), "Bookmakers' prices": (2, 4)}
     assert "Picks v games left out" in render._left_out(df, cfg)
     assert history.picks_v_left_out(df[df["status"] == "x"], cfg) == []
 

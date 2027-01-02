@@ -22,6 +22,7 @@ from .run_report import load_config
 from .sources import football_data
 
 FIRST_SEASON = 2019
+OLD_SHRINK = 15   # league average mixed into the form score used before 2 January 2027, in games
 
 
 def load(first: int = FIRST_SEASON, today: date | None = None) -> pd.DataFrame:
@@ -95,7 +96,7 @@ def main() -> int:
     ap.add_argument("--legs", type=int, default=20)
     args = ap.parse_args()
     cfg = load_config()
-    d = walk_forward(load(args.from_season), cfg["shrink_games"]["over_1_5"], cfg["thresholds"]["min_games"])
+    d = walk_forward(load(args.from_season), OLD_SHRINK, cfg["thresholds"]["min_games"])
     print(f"{len(d)} matches, {100 * d['hit'].mean():.1f}% over 1.5")
     fits = {s: fit(d[s], d["hit"]) for s in ("market", "goals")}
     print("CALIBRATION =", {s: (round(a, 3), round(b, 3)) for s, (a, b) in fits.items()}, "| in use:", ranking.CALIBRATION)
@@ -120,7 +121,7 @@ def main() -> int:
     cap = cfg["ranking_trial"]["max_pct"] / 100 if cfg.get("ranking_trial") else None
     print(f"\nTop {args.legs} each Saturday")
     d["market_cal"] = [ranking.calibrated(p, "market") for p in d["market"]]
-    for label, t in (("original", top(d, "original", args.legs)), ("goals", top(d, "goals", args.legs)),
+    for label, t in (("old form score", top(d, "original", args.legs)), ("form (goals)", top(d, "goals", args.legs)),
                      ("market", top(d, "market", args.legs)),
                      (f"market, under {cap}", top(d, "market_cal", args.legs, cap))):
         m = t.mean()

@@ -106,7 +106,7 @@ test("a game that leaves the day's list comes off, and he's told", async t => {
 });
 
 // Scores run against prices on purpose: Leeds is SpreadEx's likeliest and has the worst form.
-const formed = (day, games) => games.forEach((g, i) => { g.score = 90 - i; g.why = { "O1.5": `${g.home} 2${i} of 24 games, ${g.away} 18 of 25` }; g.at = i === 9 ? "1/10" : i === 1 ? "1/12" : `1/${10 - i}`; });
+const formed = (day, games) => games.forEach((g, i) => { g.score = 90 - i; g.why = { "O1.5": `3.${i} and 2.8 goals a game` }; g.at = i === 9 ? "1/10" : i === 1 ? "1/12" : `1/${10 - i}`; });
 const order = html => NAMES.filter(n => html.includes(`<b>${n} v `)).sort((a, b) => html.indexOf(`<b>${a} v `) - html.indexOf(`<b>${b} v `));
 
 test("over 1.5s are listed by form, not by price, and show the form and not SpreadEx's chance", async t => {
@@ -114,7 +114,7 @@ test("over 1.5s are listed by form, not by price, and show the form and not Spre
   await x.tap("making", "o15");
   const html = x.els.build.innerHTML;
   assert.deepEqual(order(html), NAMES);
-  assert.match(html, /Form 90%<\/b> 20 of 24, 18 of 25/);
+  assert.match(html, /Form 90%<\/b> 3.0 and 2.8 goals a game/);
   assert.ok(!/\d%<\/span>/.test(html), "a price's % is still on show");
 });
 

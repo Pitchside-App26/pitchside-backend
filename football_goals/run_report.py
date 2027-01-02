@@ -316,7 +316,8 @@ def analyse_league(league, on, fd_fixtures, cfg):
     for f in fixtures:
         h, a = stats.get(f["home"]), stats.get(f["away"])
         k = cfg.get("shrink_games") or {}
-        o = fixture_markets(h, a, "o15", t["min_games"], lr.pct("o15"), k.get("over_1_5", 0))
+        o = fixture_markets(h, a, "o15", t["min_games"], lr.pct("o15"))
+        o.update(ranking.form(h, a, home_avg, away_avg))   # picked on goals, not on how often they've gone over
         g = fixture_markets(h, a, "gibh", t["min_games"], lr.pct("gibh"), k.get("gibh", 0))
         flags = list(o["flags"])
         if f.get("note"):
@@ -325,7 +326,7 @@ def analyse_league(league, on, fd_fixtures, cfg):
             flags.append("data check failed - see top")
         rows.append({"league": league.key, "league_name": league.name, "home": f["home"], "away": f["away"],
                      "kickoff": f.get("kickoff") or "", "o15": o, "gibh": g, "flags": flags,
-                     "new": ranking.rate(f, h, a, home_avg, away_avg),
+                     "new": ranking.rate(f, o["combined_pct"]),
                      "build": builder.chances(season, f, t["min_games"], trust_form=not problems), "priceable": bool(league.fd_code),
                      "low_games": bool(o["flags"]), "data_problem": bool(problems)})
     return {
@@ -433,8 +434,8 @@ def acca_chance(a: dict, df, cfg: dict, mk: str) -> dict | None:
     for r in legs:
         model *= r[mk]["combined_pct"]
     out = {"legs": len(legs), "model": model}
-    # Form picks the games but runs a little high. On 4,560 form-picked games since 2019 prices said
-    # 77.8% and 77.1% landed (form said 79.8%), so the odds of the lot landing come from those.
+    # Form picks the games, but prices tell a given game's chance better, so the odds of the lot landing
+    # come from those (form where there are none). On 4,560 form-picked games since 2019: 78.5% said, 78.6% landed.
     if mk == "o15" and all(r.get("new") for r in legs):
         out["priced"] = math.prod(r["new"]["pct"] for r in legs)
     t = history.rated_at_least(df, cfg, mk, a["min_pct"])
@@ -531,7 +532,7 @@ def run(on: date, cfg: dict, repick: bool = False, record: bool = True) -> dict:
             hist_rows.append({
                 "report_date": on.isoformat(), "league": r["league"], "home": r["home"], "away": r["away"],
                 "league_name": r["league_name"], "kickoff": r["kickoff"],
-                "o15_combined": pct("o15", "combined_pct"), "o15_venue": pct("o15", "venue_pct"),
+                "o15_combined": pct("o15", "combined_pct"), "o15_form": history.FORM, "o15_venue": pct("o15", "venue_pct"),
                 "o15_league_rate": round(100 * res["rates"]["o15"], 1),
                 "gibh_combined": pct("gibh", "combined_pct"), "gibh_venue": pct("gibh", "venue_pct"),
                 "gibh_league_rate": round(100 * res["rates"]["gibh"], 1),

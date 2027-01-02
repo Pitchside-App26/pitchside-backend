@@ -1,11 +1,16 @@
-"""Each game's chance of over 1.5 goals, from prices or goals.
+"""How likely each game is to go over 1.5 goals, on form and on price.
 
-The picks are ranked on form: how often each team's games went over 1.5. This
-gives the chance of them all landing, and a second ranking, by price, that is
-scored against form in Results (history.py) but not shown as picks. It starts from the bookmakers' average over/under 2.5 goals prices, which
-football-data.co.uk's fixture list carries from about the day before. Games
-with no price there (all of National League North and South) use a goals model
-instead: each side's scoring and conceding rates against the league's average.
+form() is the score the picks are ranked on: each side's scoring and conceding
+rates against the league's average give the goals to expect, and those give the
+chance of two or more. Until 2 January 2027 it was how often each team's games had
+gone over 1.5. On the same 228 Saturdays since 2019 the top 20 landed 78.6% of the
+time on goals and 77.1% on that (the gap is 1.5 points, give or take 0.9).
+
+rate() is for the chance of every pick landing, and for a second ranking that is scored
+against form in Results (history.py) but not shown as picks. It uses the bookmakers'
+average over/under 2.5 goals prices, which football-data.co.uk's fixture list
+carries from about the day before, and form where there's no price (all of
+National League North and South).
 
 Neither number is right as it stands: the prices understate the best games,
 and the goals model overstates them. CALIBRATION corrects each one, which also
@@ -70,12 +75,21 @@ def calibrated(p: float, source: str) -> float:
     return 1 / (1 + math.exp(-(a + b * math.log(p / (1 - p)))))
 
 
-def rate(fixture: dict, home, away, home_avg: float | None, away_avg: float | None) -> dict | None:
-    """{"pct", "source"} for one fixture: the market if it's priced, else the goals model."""
+def form(home, away, home_avg: float | None, away_avg: float | None) -> dict:
+    """The form score for one fixture, and each side's (scored, conceded, games) behind it."""
+    none = {"combined_pct": None, "venue_pct": None, "goals": None}
+    if home is None or away is None or not home_avg or not away_avg:
+        return none
+    p = goals_over15((home.all.gp, home.gf, home.ga), (away.all.gp, away.gf, away.ga), home_avg, away_avg)
+    if p is None:
+        return none
+    return {"combined_pct": calibrated(p, "goals"), "venue_pct": None,
+            "goals": [(t.gf, t.ga, t.all.gp) for t in (home, away)]}
+
+
+def rate(fixture: dict, form_pct: float | None) -> dict | None:
+    """{"pct", "source"} for one fixture: the market if it's priced, else the form score."""
     p = market_over15(fixture.get("over25"), fixture.get("under25"))
     if p is not None:
         return {"pct": calibrated(p, "market"), "source": "market"}
-    if home is None or away is None or home_avg is None or away_avg is None:
-        return None
-    p = goals_over15((home.all.gp, home.gf, home.ga), (away.all.gp, away.gf, away.ga), home_avg, away_avg)
-    return None if p is None else {"pct": calibrated(p, "goals"), "source": "goals"}
+    return None if form_pct is None else {"pct": form_pct, "source": "goals"}

@@ -11,7 +11,7 @@ from datetime import date
 from html import escape
 from zoneinfo import ZoneInfo
 
-from . import betslip, history, prices, scope, update_button
+from . import betslip, history, prices, ranking, scope, update_button
 
 UK = ZoneInfo("Europe/London")
 MARKETS = (("o15", "Over 1.5 goals", "over_1_5_highlight"), ("gibh", "Goal in both halves", "gibh_highlight"))
@@ -133,7 +133,7 @@ def _key(report, r) -> str:
 
 # ---------------------------------------------------------------- accumulator
 def _records(r, mk, names: bool = False) -> str:
-    """'22 of 24 and 23 of 25 games': the form behind a pick, home team first."""
+    """'22 of 24 and 23 of 25 games': how often a market has landed for them, home team first."""
     m = r[mk]
     if m["home_pct"] is None or m["away_pct"] is None:
         return ""
@@ -141,8 +141,27 @@ def _records(r, mk, names: bool = False) -> str:
     return f"{r['home']} {h} games, {r['away']} {a}" if names else f"{h} and {a} games"
 
 
-# What a game has to have for each market, to say what its form means.
-COUNTS = {"o15": "2 or more goals", "gibh": "a goal in each half"}
+def _behind(r, mk) -> str:
+    """The form behind a game in one line: what its score is worked out from."""
+    if mk != "o15":
+        return _records(r, mk)
+    g = r[mk].get("goals")
+    return " and ".join(f"{(f + a) / n:.1f}" for f, a, n in g) + " goals a game" if g else ""   # as the app's, in builder.reasons
+
+
+def _goals(r) -> str:
+    g = r["o15"].get("goals")
+    return ". ".join(f"{r[s]} score {f / n:.1f} and concede {a / n:.1f}" for s, (f, a, n) in zip(("home", "away"), g)) if g else ""
+
+
+# Per market: what the line under each game is, then how the score is made from it.
+UNDER = {"o15": "the average number of goals in the home and away teams' league games this season",
+         "gibh": "how many of the home and away teams' league games this season had a goal in each half"}
+MADE = {"o15": "Form is the chance of 2 or more goals, worked out from how many goals both teams score and concede in the league this "
+               "season, pulled a little towards their league's average. On Saturdays since 2019 the top 20 landed 79% of "
+               "the time, against 75% for all games.",
+        "gibh": "Form averages the two teams' records, pulled a little towards their league's average."}
+COUNTS = {"o15": "2 or more goals this season", "gibh": "A goal in each half this season"}
 
 
 def _acca(report, mk):
@@ -160,13 +179,12 @@ def _acca(report, mk):
         return (f"<li data-key='{escape(_key(report, r))}' data-role={role} data-fx='{escape(_fixture(r))}' "
                 f"data-lg='{escape(r['league_name'])}' data-pct='{pct(m['combined_pct'], 1)}'><span class=num>{i}</span>"
                 f"<span class=fxn>{escape(_fixture(r))}<small>{escape(r['league_name'])} · "
-                f"{escape(r['kickoff'] or '–')}{price}{tag}</small><small class=rec>{escape(_records(r, mk))}</small></span>"
+                f"{escape(r['kickoff'] or '–')}{price}{tag}</small><small class=rec>{escape(_behind(r, mk))}</small></span>"
                 f"<b class='pc{' hi' if hi else ''}'>{pct(m['combined_pct'])}</b></li>")
     n = len(a["legs"])
     out = [f"<div class='card acca' data-mk={mk} data-date={report['date'].isoformat()} data-title='{escape(title)}'>"
            f"<div class=acc-head><b>{title}</b><span class=sub>{f'{n} games' if n else 'none today'}</span></div>"
-           f"<p class=sub style='margin:.2rem 0 0'>{escape(a['message'])} Under each is how many of the home and away "
-           f"teams' league games this season had {COUNTS[mk]}.</p>"]
+           f"<p class=sub style='margin:.2rem 0 0'>{escape(a['message'])} Under each is {UNDER[mk]}.</p>"]
     ch = a.get("chance")
     if ch:
         odds_of = lambda p: f"1 in {max(1, round(1 / p)):,}" if p > 0 else "nil"  # noqa: E731
@@ -176,8 +194,8 @@ def _acca(report, mk):
                       f"({ch['hits']} of {ch['n']} since {date.fromisoformat(str(ch['since'])).strftime('%-d %B')}).")
         best = ch.get("priced") or ch.get("track")
         out.append(f"<p class='sub chance'><b>Chance all {n} land: about {odds_of(best or ch['model'])}</b></p>"
-                   f"<details class=how><summary>How they're picked</summary><p class=sub>Form averages the two teams' records, pulled a little "
-                   f"towards their league's average. Prices don't count, so a game the bookmakers think is safer can be lower down or left "
+                   f"<details class=how><summary>How they're picked</summary><p class=sub>{MADE[mk]}</p><p class=sub>"
+                   f"Prices don't count, so a game the bookmakers think is safer can be lower down or left "
                    f"out.</p><p class=sub>{record.strip() or 'Too few results yet to say how often games like these land.'}</p></details>")
     if a.get("note"):  # e.g. the bookmaker's boost rule: read before placing
         out.append(f"<div class=note>{escape(a['note'])}</div>")
@@ -220,6 +238,8 @@ def _fixture_list(report, mk):
         price = f"<div><span>Price</span>{p['price']:.2f} ({escape(p['book'])})</div>" if p else ""
         x = r.get("new") if mk == "o15" else None
         new = f"<div><span>Bookmakers' prices say</span>{pct(x['pct'])}</div>" if x and x["source"] == "market" else ""
+        goals = f"<div class=wide><span>Goals a game</span>{escape(_goals(r))}</div>" if mk == "o15" and _goals(r) else ""
+        venue = f"<div><span>Form, home and away only</span>{pct(m['venue_pct'])}</div>" if m["venue_pct"] is not None else ""
         flags = ("<div class=fl><span>Flags</span>" + "".join(f"<span class=tag>{escape(f)}</span>" for f in r["flags"])
                  + "</div>") if r["flags"] else ""
         items.append(
@@ -227,9 +247,9 @@ def _fixture_list(report, mk):
             f"<summary><span class=fxn>{escape(_fixture(r))}<small>{escape(_short(r['league_name']))} · "
             f"{escape(r['kickoff'] or '–')}{f' · <b>{place}</b>' if place else ''}</small></span>"
             f"<b class='pc{' hi' if hi else ''}'>{pct(m['combined_pct'])}</b></summary>"
-            f"<div class=fxd><div class=wide><span>{COUNTS[mk].capitalize()} this season</span>{escape(_records(r, mk, names=True)) or '–'}</div>"
+            f"<div class=fxd>{goals}<div class=wide><span>{COUNTS[mk]}</span>{escape(_records(r, mk, names=True)) or '–'}</div>"
             f"<div><span>League average</span>{pct(m.get('league_pct'))} · {escape(r['league_name'])}</div>"
-            f"<div><span>Form, home and away only</span>{pct(m['venue_pct'])}</div>{new}{price}{flags}</div></details>")
+            f"{venue}{new}{price}{flags}</div></details>")
     opts = "".join(f"<option value='{escape(lg)}'>{escape(_short(lg))}</option>" for lg in leagues)
     n_hi = sum(1 for r in rows if r[mk]["combined_pct"] is not None and r[mk]["combined_pct"] >= thr)
     only = scope.describe(cfg, mk)
@@ -277,7 +297,7 @@ def _track(hit_rates, only: str | None = None):
             out.append("<p class=sub>Accumulator: still waiting for every leg's result before it counts.</p>")
         out.append(f"<p>Every fixture covered: <b>{o['hits']}/{o['n']}</b> ({_p0(o['hit_pct'])}) v league average "
                    f"{_p0(o['league_avg_pct'])}</p>")
-        out.append("<p class=label>By combined-% band</p>" + _rates_table(d["by_band"], "Band"))
+        out.append(f"<p class=label>By form score{' (the old one, up to 1 January)' if d.get('old_bands') else ''}</p>" + _rates_table(d["by_band"], "Form"))
         out.append("<p class=label>By league</p>" + _rates_table(d["by_league"], "League") + "</div>")
     return "".join(out)
 
@@ -407,20 +427,17 @@ def _info(report):
             items.append(f"<li>source file last updated {escape(lm)}</li>")
         out.append(f"<details class=card><summary>{'⚠️ ' if res['problems'] else ''}{escape(res['league'].name)}</summary>"
                    f"<ul>{''.join(items)}</ul></details>")
-    k = cfg.get("shrink_games") or {}
-    out.append(f"<h2>How the numbers work</h2><div class=card><p class=sub style='margin:0'>For each team: Over 1.5 % = "
-               f"league games with 2+ goals ÷ games played. Goal-in-both-halves % = games with at least one goal in each "
-               f"half ÷ games played (second-half goals = full-time total minus half-time total). Each team's record is then "
-               f"pulled towards its league's average by {k.get('over_1_5', 0)} games' worth for Over 1.5 and "
-               f"{k.get('gibh', 0)} for GIBH: (hits + N × league rate) ÷ (games + N). Short records run hot by chance, "
-               f"so a 9-from-9 team in a 75% league shows 84%, not 100%; the pull fades as games build up. "
-               f"Combined % = average of the two teams' estimates. Venue-split = the same from the home team's home "
-               f"games and the away team's away games. Teams with fewer "
-               f"than {cfg['thresholds']['min_games']} games are left out.</p><p class=sub style='margin-bottom:0'>The chance of every "
-               f"Over 1.5 pick landing comes from the bookmakers' average over/under 2.5 goals prices. Where there "
-               f"are none (National League North and South, and early in the week) it uses goals scored and conceded. Both "
-               f"are corrected to match how often such games landed since 2019. Form picks the games but runs slightly high, so it "
-               f"isn't used for this.</p></div>")
+    k = (cfg.get("shrink_games") or {}).get("gibh", 0)
+    out.append(f"<h2>How the numbers work</h2><div class=card><p class=sub style='margin:0'><b>Over 1.5 form</b> is the chance of 2 "
+               f"or more goals. Each team's goals scored and conceded a game are compared with its league's average, with "
+               f"{ranking.GOALS_SHRINK} average games mixed in so a short run doesn't count for too much. One side's scoring against the other's "
+               f"conceding gives the goals to expect, and the chance that follows is corrected to match how often such games "
+               f"landed since 2019.</p><p class=sub><b>GIBH form</b> averages how often each team's games have had a goal in both halves, "
+               f"with {k} games at the league's rate mixed in. 'Home and away only' is the same from the home team's home games and the away team's away games. "
+               f"Teams with fewer than {cfg['thresholds']['min_games']} games are left out.</p>"
+               f"<p class=sub style='margin-bottom:0'><b>The chance of every Over 1.5 pick landing</b> comes from the bookmakers' average "
+               f"over/under 2.5 goals prices, which know more about one day's game than form does, or from form where there are none "
+               f"(National League North and South, and early in the week).</p></div>")
     return "".join(out)
 
 
