@@ -201,7 +201,7 @@ def test_accumulator_markup_is_ready_for_a_checklist():
 
     def row(h, p):
         m = {"combined_pct": p, "venue_pct": p, "home_pct": p, "away_pct": p, "home_gp": 8, "away_gp": 8, "flags": []}
-        return {"home": h, "away": h + " B", "league_name": "League Two", "kickoff": "15:00", "o15": m, "gibh": m,
+        return {"home": h, "away": h + " B", "league_name": "League Two", "kickoff": "15:00", "o15": {**m, "goals": [(38, 41, 20), (24, 34, 20)]}, "gibh": m,
                 "flags": [], "data_problem": False, "low_games": False}
     rows = [row(f"T{i}", 0.9 - i / 1000) for i in range(21)]
     rep = {"date": DAY, "config": cfg, "odds": {"enabled": False}, "o15": rows, "gibh": [],
@@ -211,9 +211,10 @@ def test_accumulator_markup_is_ready_for_a_checklist():
     assert "data-key='2026-10-03|T0|T0 B'" in out
     assert "cancels SpreadEx's boost" in unescape(out)
     # Every game says what it's ranked on, and the list of them all says which ones are in.
-    assert "<span>Form</span>" in out and out.count("7 of 8 and 7 of 8 games") == 21 and "2 or more goals" in out
+    assert "<span>Form</span>" in out and out.count("4.0 and 2.9 goals a game") == 21 and "average number of goals" in out
     rows[5]["low_games"] = True
     every = render._fixture_list(rep, "o15")
+    assert "T0 score 1.9 and concede 2.0. T0 B score 1.2 and concede 1.7" in every and "T0 7 of 8 games, T0 B 7 of 8" in every
     assert "<b>Pick 1</b>" in every and "<b>Pick 20</b>" in every and "<b>Spare 1</b>" in every
 
 

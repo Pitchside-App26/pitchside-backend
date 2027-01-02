@@ -16,12 +16,14 @@ from pathlib import Path
 
 import pandas as pd
 
+from . import history
 from .names import best_match
 
 PATH = Path(__file__).parent / "data" / "placed_legs.csv"
 PRICE_BANDS = [(0, 1.13, "1/8 or shorter"), (1.13, 1.17, "2/15 to 1/6"), (1.17, 1.2, "2/11"),
                (1.2, 99, "1/5 or longer")]
-RATING_BANDS = [(82, 101, "82%+"), (79, 82, "79-82%"), (0, 79, "under 79%")]
+RATING_BANDS = [(80, 101, "80%+"), (78, 80, "78-80%"), (0, 78, "under 78%")]
+OLD_BANDS = [(82, 101, "82%+"), (79, 82, "79-82%"), (0, 79, "under 79%")]   # the form score before 2 January 2027
 
 
 def _over_15(row: dict) -> bool:
@@ -61,7 +63,7 @@ def matched_legs(hist: pd.DataFrame, path: Path | None = None) -> dict:
             continue
         seen.add(key)
         if x["status"] == "graded" and pd.notna(x["o15_combined"]):
-            out["legs"].append({"price": float(r["book_price"]), "rating": float(x["o15_combined"]),
+            out["legs"].append({"price": float(r["book_price"]), "rating": float(x["o15_combined"]), "form": x.get("o15_form") == history.FORM,
                                 "won": str(x["o15_hit"]).lower() in ("true", "1", "1.0")})
         elif x["status"] == "pending":
             out["waiting"] += 1
@@ -98,6 +100,9 @@ def section(hist: pd.DataFrame, path: Path | None = None) -> str:
     note = (f"{len(legs)} priced Over 1.5 legs you've placed, graded" + (f" ({'; '.join(extra)})" if extra else "")
             + ". 'Price says' is the chance the bookmaker's price implies, margin included. If short prices land "
             "more often than high ratings do, rank legs by price. Read nothing into it under about 100 legs.")
+    now = [x for x in legs if x["form"]]
+    old = len(now) < min(history.ENOUGH, len(legs))      # one score at a time: they're on different scales
+    rated = _table([x for x in legs if x["form"] != old], "old form score" if old else "form", OLD_BANDS if old else RATING_BANDS, lambda x: x["rating"])
     return ("<h2>Prices v ratings</h2><p class=sub style='margin:0'>" + escape(note) + "</p>"
             + _table(legs, "price", PRICE_BANDS, lambda x: x["price"])
-            + _table(legs, "rating", RATING_BANDS, lambda x: x["rating"]))
+            + rated)

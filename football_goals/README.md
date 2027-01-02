@@ -32,7 +32,7 @@ afresh (only before you've bet), run the report workflow on GitHub with the
 
 The page works like an app. The bar along the bottom has four sections:
 - **Over 1.5** and **GIBH:** that market's suggested accumulator first, then every fixture as a one-line row. Tap a
-  row for its detail, or use the **77%+ only** (62%+ on GIBH) and **league** filters.
+  row for its detail, or use the **75%+ only** (62%+ on GIBH) and **league** filters.
 - **Results:** last weekend fixture by fixture, plus the running track record.
 - **Info:** postponements, data sources and checks, how the numbers work, the CSV, running the report for another
   date, and the one-tap-update setup.
@@ -123,7 +123,7 @@ All the numbers you might want to change are in one file,
 [`football_goals/config.yaml`](config.yaml).
 
 1. Open the file on GitHub and tap the **pencil** (Edit) icon.
-2. Change a number. For example, set `over_1_5_highlight: 77` to `80`.
+2. Change a number. For example, set `over_1_5_highlight: 75` to `80`.
 3. Tap **Commit changes**.
 
 The next run uses the new value. The settings are:
@@ -133,16 +133,16 @@ The next run uses the new value. The settings are:
 | `markets:` `over_1_5:` `kickoffs` | UK kick-off times the Over 1.5 tab covers (`[]` = all) | `["15:00"]` |
 | `markets:` `gibh:` `kickoffs` | UK kick-off times the GIBH tab covers | `["15:00"]` |
 | `markets:` `gibh:` `exclude_leagues` | Leagues left off the GIBH tab | National League North, South |
-| `over_1_5_highlight` | Over 1.5 combined % at or above this is highlighted | 77 |
+| `over_1_5_highlight` | Over 1.5 form at or above this is highlighted | 75 |
 | `gibh_highlight` | GIBH combined % at or above this is highlighted | 62 |
-| `shrink_games:` `over_1_5` / `gibh` | How hard each team's rate is pulled towards its league average, in games (0 = raw rates) | 15 / 25 |
+| `shrink_games:` `gibh` | How hard each team's GIBH rate is pulled towards its league average, in games (0 = raw rates) | 25 |
 | `min_games` | Teams with fewer league games than this are flagged | 6 |
 | `accumulator:` `max_legs` | Games in the Over 1.5 accumulator (a SpreadEx slip holds 20 at most) | 20 |
 | `accumulator:` `min_legs` | If fewer than that qualify it takes all that do, down to this many; below it there's no accumulator | 16 |
 | `accumulator:` `reserves` | Spares listed under it | 10 |
-| `accumulator:` `fill_reserves_below_line` | If fewer reserves reach the minimum, top the list up with the best fixtures just under it (marked "below 77%") | true |
+| `accumulator:` `fill_reserves_below_line` | If fewer reserves reach the minimum, top the list up with the best fixtures just under it (marked "below 75%") | true |
 | `accumulator:` `note` | Reminder shown on the Over 1.5 accumulator card (`""` hides it) | the SpreadEx boost rule |
-| `accumulator:` `min_combined_pct` | Lowest Over 1.5 combined % allowed in it | 77 |
+| `accumulator:` `min_combined_pct` | Lowest Over 1.5 form allowed in it | 75 |
 | `gibh_accumulator:` `min_legs` / `max_legs` | Size of the goal-in-both-halves accumulator | 6 / 6 |
 | `gibh_accumulator:` `reserves` | Reserves listed under it | 2 |
 | `gibh_accumulator:` `min_combined_pct` | Lowest GIBH combined % allowed in it | 62 |
@@ -157,32 +157,39 @@ Keep the spacing exactly as it is. Only change the number after the colon.
 
 ## How the numbers work
 
-For each team, using this season's league games only:
+Everything uses this season's league games only.
 
-- **Over 1.5 %** = games with 2+ goals ÷ games played
-- **GIBH %** = games with a goal in each half ÷ games played. Second-half goals = full-time total minus half-time total.
-- Home-only and away-only versions are calculated too.
+**Over 1.5 form** is the chance of 2 or more goals, from goals scored and conceded
+(`ranking.py`):
+1. Each team's goals scored and conceded a game, against its league's average, with 20
+   average games mixed in so a short run doesn't count for too much.
+2. The home side's scoring against the away side's conceding, and the other way
+   round, gives the goals to expect.
+3. The chance of 2 or more that follows, corrected to match how often such games
+   have landed since 2019-20.
 
-For each fixture:
+Until 2 January 2027 it was how often each team's games had gone over 1.5, which
+treats a 5-4 and a 1-1 the same. On the same 228 Saturdays, the top 20 landed 78.6% of
+the time on goals and 77.1% on the old score: a gap of 1.5 points, give or take
+0.9. Games on 82%+ landed 85% on goals, while the old score levelled off at about 80%.
+`o15_form` in `history.csv` is `goals` for rows on the new score and blank for the
+old. They run on different scales, so the tables by score never mix them: they stay on
+the old one until 30 results are in on the new.
 
-- **Combined %** = the average of the home team's and the away team's estimate.
-- **Venue-split %** = the same, from the home team's **home** games and the away team's **away** games.
+**GIBH form** = games with a goal in each half ÷ games played, averaged over the two
+teams. Second-half goals = full-time total minus half-time total. Each team's
+record is pulled towards its league's average: (hits + 25 × league rate) ÷
+(games + 25). Without that the top of the list is mostly teams that have run hot
+by chance: from 3 to 17 October, legs rated 78% landed 50%. The fixture detail
+also has the same from the home team's home games and the away team's away games.
 
-Each team's **estimate** is its record pulled towards its league's average:
-(hits + N × league rate) ÷ (games + N), with N = 15 games for Over 1.5 and 25 for
-GIBH. A team that's 9 from 9 in a 75% league shows 84%, not 100%. The pull
-fades as a team's games build up. Without it, the top of the list is mostly
-teams that have run hot by chance: from 3 to 17 October, legs rated 87% landed
-79% (Over 1.5) and legs rated 78% landed 50% (GIBH). With it, the same weeks'
-fixtures land close to their percentage. The fixture detail still shows each
-team's raw record.
 - **Flags**: a team with fewer than 6 games, or a league whose data checks failed.
 
 **The accumulators** work the same way for each market:
-- they take the fixtures at or above the minimum combined %, highest first;
+- they take the fixtures at or above the minimum form score, highest first;
 - they leave out flagged teams and any league whose data check failed;
 - with enough fixtures, they build a fold plus reserves; otherwise they say how many qualified and list them;
-- reserves are in order, so swap in the top one first. If too few reach the minimum, the list is topped up with the best fixtures just under it, each marked "below 77%".
+- reserves are in order, so swap in the top one first. If too few reach the minimum, the list is topped up with the best fixtures just under it, each marked "below 75%".
 
 The Over 1.5 card also shows the SpreadEx boost rule: one leg shorter than
 1/10 cancels the boost for the whole acca.
@@ -197,31 +204,31 @@ this repo or on the public page. The page part is
 `nfl_prop_engine/site/prices.js`, the relay part `relay/spreadex.js`.
 
 The two folds are different sizes:
-- **Over 1.5:** the 20 games with the best form, at 77%+ (16–19 when fewer qualify).
+- **Over 1.5:** the 20 games with the best form, at 75%+ (16–19 when fewer qualify).
 - **Goal in both halves:** a 6-fold at 62%+.
 
 The GIBH fold is smaller on purpose: GIBH legs land far less often, so each
 extra leg costs far more.
 
 **Picked on form, not price.** The Over 1.5 picks are the games with the
-highest form score: how often the two teams' league games this season have gone
-over 1.5, pulled a little towards their league's average. The card, the app and
+highest form score: the chance of 2 or more goals, from how many both teams
+score and concede. The card, the app and
 the list of every game all show that score and run in that order. Price does one
 thing only: the app leaves out a game shorter than 1/10, because it would cancel
 SpreadEx's boost, and says which ones it left out.
 
 **Chance all the picks land.** For Over 1.5 this comes from the bookmakers'
-average over/under 2.5 goals prices, or from goals scored and conceded where there
-are none (National League North and South, and every league early in the week).
-Both are corrected to match how often such games landed since 2019-20. Form isn't
-used for it because it runs a little high: on 4,560 form-picked games on past
-Saturdays form said 79.8%, prices said 77.8% and 77.1% landed. The GIBH card, which
+average over/under 2.5 goals prices, or from form where there are none (National
+League North and South, and every league early in the week). Prices are corrected to
+match how often such games landed since 2019-20. On 4,560 form-picked games on
+past Saturdays they said 78.5% and 78.6% landed. They know more about one day's game than
+form does (injuries, weather, who's rested). The GIBH card, which
 has no prices, goes by how often games rated as highly have landed so far.
 
 **Ranking by price, for comparison.** Each run also notes what it would have
-picked on those same chances, leaving out games at 87% or more (usually
+picked on those prices, leaving out games at 87% or more (usually
 shorter than 1/10). It isn't shown as a set of picks. On 228 past Saturdays its top 20
-landed 80% of the time, against 77% for form (`python -m football_goals.backtest`;
+landed 80% of the time, against 79% for form (`python -m football_goals.backtest`;
 North and South aren't in that data). Form is used all the same, by choice. The settings are under `ranking_trial` in `config.yaml`; `enabled: false` stops it.
 
 **Picks v games left out**, in Results, checks whether form, or ranking by price,
@@ -232,7 +239,7 @@ two on results alone, so the backtest is the better guide.
 **The track record**, in the Results section, shows hit rates:
 - by market
 - by league
-- by band of combined % (below 75, 75–80, 80–85, 85–90, 90+)
+- by form score (below 75, 75–80, 80–85, 85–90, 90+)
 
 Each one is compared with the **league average**: that league's season-to-date
 rate at the time of the report. If a band doesn't beat its league average,

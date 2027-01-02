@@ -162,7 +162,8 @@ def reasons(t: dict, home: str, away: str) -> dict:
     hn, an = sum(h["home"]), sum(a["away"])
     of = lambda k: f"{home} {h[k]} of {h['gp']} games, {away} {a[k]} of {a['gp']}"  # noqa: E731
     un = lambda k: f"{home} {h['gp'] - h[k]} of {h['gp']} games, {away} {a['gp'] - a[k]} of {a['gp']}"  # noqa: E731
-    out = {"O1.5": of("o1.5"), "O2.5": of("o2.5"), "O3.5": of("o3.5"), "U2.5": un("o2.5"), "U3.5": un("o3.5"), "BY": of("btts")}
+    per = lambda c: f"{(c['gf'] + c['ga']) / c['gp']:.1f}"  # noqa: E731
+    out = {"O1.5": f"{per(h)} and {per(a)} goals a game", "O2.5": of("o2.5"), "O3.5": of("o3.5"), "U2.5": un("o2.5"), "U3.5": un("o3.5"), "BY": of("btts")}
     if hn and an:
         out["H"] = f"{home} won {h['home'][0]} of {hn} at home, {away} lost {a['away'][2]} of {an} away"
         out["A"] = f"{away} won {a['away'][0]} of {an} away, {home} lost {h['home'][2]} of {hn} at home"

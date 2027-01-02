@@ -92,4 +92,4 @@ def test_the_app_file_has_no_prices():
     t = builder.tally(season())
     game = builder.chances(t, {"home": "Strong", "away": "Weak", "result_prices": (1.3, 5.0, 9.0), "over25": 1.6, "under25": 2.3}, 6)
     assert set(game) == {"form", "market", "why"} and all(0 < p < 1 for k in ("form", "market") for p in game[k].values())
-    assert game["why"]["O1.5"].startswith("Strong ")
+    assert game["why"]["O1.5"] == "3.2 and 1.5 goals a game"

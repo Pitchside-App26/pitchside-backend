@@ -5,18 +5,17 @@
 # ---------------------------------------------------------------------------
 
 thresholds:
-  over_1_5_highlight: 77        # Over 1.5 combined % at or above this is highlighted (and the "77%+ only" filter)
+  over_1_5_highlight: 75        # Over 1.5 form at or above this is highlighted (and the "75%+ only" filter)
   gibh_highlight: 62            # Goal-in-both-halves combined % at or above this is highlighted
   min_games: 6                  # teams with fewer league games than this get a flag
 
-# How hard each team's rate is pulled towards its league's average, in games.
+# How hard each team's goal-in-both-halves rate is pulled towards its league's average, in games.
 # A team's estimate = (its hits + N x league rate) / (its games + N). Early-season
 # records are short, and ranking 70 noisy figures puts the lucky ones on top, so
-# raw rates overstate the picks (3-17 Oct: Over 1.5 legs said 87%, landed 79%;
-# GIBH legs said 78%, landed 50%). Backtested on those weeks: 15 suits Over 1.5;
-# GIBH calibrated better the harder it was pulled, hence 25. 0 = raw rates.
+# raw rates overstate the picks (3-17 Oct: GIBH legs said 78%, landed 50%). Backtested
+# on those weeks, it calibrated better the harder it was pulled, hence 25. 0 = raw rates.
+# (Over 1.5 form comes from goals scored and conceded instead: see ranking.py.)
 shrink_games:
-  over_1_5: 15
   gibh: 25
 
 markets:                        # which fixtures each tab (table, accumulator, track record) covers
@@ -32,8 +31,8 @@ accumulator:                    # the Over 1.5 accumulator
   max_legs: 20                  # how many games to pick: the most a SpreadEx slip holds, and its biggest boost
   min_legs: 16                  # on a day when fewer than max_legs qualify: as many as do, but no acca below this
   reserves: 10                  # spares listed below the picks (a few picks are usually too short for the boost)
-  min_combined_pct: 77          # a fixture needs at least this Over 1.5 combined % to be considered
-                                # (on the shrunk scale above, 77 lets 20 games + spares fill most Saturdays)
+  min_combined_pct: 75          # a fixture needs at least this form score to be considered: 75% is what the
+                                # average game lands at, and it lets 20 games + spares fill most Saturdays
   require_min_games: true       # leave out fixtures where either team has fewer than min_games
   # If fewer than `reserves` fixtures reach min_combined_pct, top the list up with the
   # best fixtures just under it, marked "below the line". false = never.

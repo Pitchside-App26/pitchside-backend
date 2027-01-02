@@ -252,12 +252,13 @@ def test_acca_chance_uses_the_track_record(tmp_path, monkeypatch):
     legs = [{"o15": {"combined_pct": 0.85}} for _ in range(10)]
     a = {"legs": legs, "min_pct": 77}
     rows = [{"report_date": "2026-10-03", "league_name": "League Two", "kickoff": "15:00", "status": "graded",
-             "o15_combined": 80.0 + i % 5, "o15_hit": i % 5 != 0} for i in range(40)]
+             "o15_combined": 80.0 + i % 5, "o15_form": "goals", "o15_hit": i % 5 != 0} for i in range(40)]
     df = pd.DataFrame(rows, columns=history.COLUMNS)
     ch = run_report.acca_chance(a, df, cfg, "o15")
     assert abs(ch["model"] - 0.85 ** 10) < 1e-12
     assert ch["n"] == 40 and ch["hits"] == 32 and abs(ch["track"] - 0.8 ** 10) < 1e-12
     assert "track" not in run_report.acca_chance(a, df.head(10), cfg, "o15")      # too few results yet
+    assert "track" not in run_report.acca_chance(a, df.assign(o15_form=None), cfg, "o15")   # and the old score's don't count towards it
     assert run_report.acca_chance({"legs": [], "min_pct": 77}, df, cfg, "o15") is None
     assert history.rated_at_least(df.iloc[0:0], cfg, "o15", 77)["n"] == 0
 
