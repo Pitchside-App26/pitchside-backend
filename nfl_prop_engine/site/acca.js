@@ -63,10 +63,10 @@
 
     const ranked = () => data.over15.keys.map(k => find(`${k}#O1.5`)).filter(Boolean);
     const listed = q => data.over15.keys.includes(q.game.key);
-    // Every game's over 1.5, likeliest first: SpreadEx's chance, as the report only rates its own picks.
-    const all15 = () => left().map(g => find(`${g.key}#O1.5`)).sort((a, b) => (b.chance || 0) - (a.chance || 0));
-    const spares = () => ranked().concat(all15().filter(q => !listed(q)));      // the report's come first
-    const size15 = () => data.over15.size || 18;
+    // Every game's over 1.5, best form first, on the score the report ranks them by. Those without one (cups, too few games) go by price, last.
+    const all15 = () => left().map(g => find(`${g.key}#O1.5`)).sort((a, b) => (b.game.score || 0) - (a.game.score || 0) || (b.chance || 0) - (a.chance || 0));
+    const spares = () => ranked().concat(all15().filter(q => !listed(q) && !q.game.off));      // the report's come first, and never one it doesn't cover
+    const size15 = () => data.over15.size || P.MOST;
     function long() {                               // the over 1.5 picks before he's changed any
       const all = ranked().filter(q => !slip.o15.out.includes(q.id));
       return all.length && all.every(q => q.checked) ? B.long(all, data.over15.size) : { picks: all.slice(0, data.over15.size), short: [], gone: [] };
@@ -310,18 +310,23 @@
       if (tracking("o15") || (!data.over15.size && left().length < size15())) return "";
       const list = picks("o15"), all = list.length && list.every(q => q.priced), t = all && B.sums(list), skipped = slip.o15.edited ? 0 : long().short.length;
       if (!list.length) return `<article class="card pad"><h2>Over 1.5 goals</h2><div class="sub">${esc(day())}, no picks yet</div><div class="btns">${button("fill15", `Find ${size15()}`, "go two")}${button("own15", "Build my own", "go two")}</div></article>`;
-      return `<article class="card pad"><div class="names"><div><h2>Over 1.5 goals, ${list.length} game${list.length === 1 ? "" : "s"}</h2><div class="sub">${esc(day())}, ${slip.o15.edited ? "your picks" : "from the goals report"}${skipped ? `. ${skipped} passed over, too short for the boost` : ""}</div></div>
+      return `<article class="card pad"><div class="names"><div><h2>Over 1.5 goals, ${list.length} game${list.length === 1 ? "" : "s"}</h2><div class="sub">${esc(day())}, ${slip.o15.edited ? "your picks" : "picked on form"}${skipped ? `. ${skipped} left out, shorter than 1/10` : ""}</div></div>
         ${all ? `<div class="money"><b>${B.toOne(t.dec)}</b><span class="sub">${oneIn(t.chance)}</span></div>` : ""}</div><div class="btns">${button("o15", "Check and place", "go two")}${button("own15", "Build my own", "go two")}</div></article>`;
     }
     const drawToday = () => put($("offers"), ready() ? sixCard() + longCard() : nothingToday());
 
-    function row(q, buttons) {
+    function row(q, buttons, known) {             // `known`: the list it's in already says it's too short
       const flags = [q.started ? "Kicked off" : q.price && !q.open ? "Suspended on SpreadEx" : !q.price && q.checked ? "Not priced on SpreadEx" : "",
-        q.price && q.open && P.tooShort(q.price) ? "Shorter than 1/10, so it cancels the boost" : "", q.doubt ? "Form doesn't back this price" : ""].filter(Boolean);
+        !known && q.price && q.open && P.tooShort(q.price) ? "Shorter than 1/10, so it cancels the boost" : "", q.doubt ? "Form doesn't back this price" : ""].filter(Boolean);
       const match = `${q.game.home} v ${q.game.away}`, when = `${q.game.short}${q.game.ko ? ` ${q.game.ko}` : ""}`, one = q.bet === "O1.5";   // the over 1.5s are all the same bet
-      return `<li class="pick"><div><b>${esc(one ? match : title(q))}</b><span>${esc(one ? when : `${match}, ${when}`)}</span>${q.why || q.game.cup ? `<span>${esc(q.why || "No form for cup games")}</span>` : ""}${one && data.over15.size && !listed(q) ? "<span>Not one of the report's picks</span>" : ""}${flags.map(f => `<span class="bad">${f}</span>`).join("")}</div>${buttons}</li>`;
+      const why = q.why || (q.game.cup ? "No form for cup games" : "");
+      // Over 1.5s are ranked on form, so that's the figure they show. SpreadEx's own chance isn't: beside a list in another order it only confuses.
+      const form = one && q.game.score ? `<span><b class="form">Form ${Math.round(q.game.score)}%</b> ${esc(records(q.why))}</span>` : one && !q.game.cup ? "<span>Too few games for a form score</span>" : why ? `<span>${esc(why)}</span>` : "";
+      return `<li class="pick"><div><b>${esc(one ? match : title(q))}</b><span>${esc(one ? when : `${match}, ${when}`)}</span>${form}${one && q.game.off ? "<span>Not a 3pm kick-off, so it isn't picked for you</span>" : ""}${flags.map(f => `<span class="bad">${f}</span>`).join("")}</div>${buttons}</li>`;
     }
-    const odds = q => `<div class="price"><b>${q.price ? frac(q.price) : "–"}</b><span>${q.chance ? `${Math.round(q.chance * 100)}%` : ""}</span></div>`;
+    // "Carlisle 22 of 24 games, Solihull 23 of 25" -> "22 of 24, 23 of 25", as the teams are named just above it.
+    const records = why => { const n = String(why || "").match(/\d+ of \d+/g) || []; return n.length === 2 ? n.join(", ") : ""; };
+    const odds = q => `<div class="price"><b>${q.price ? frac(q.price) : "–"}</b><span>${q.bet !== "O1.5" && q.chance ? `${Math.round(q.chance * 100)}%` : ""}</span></div>`;
     const small = (action, q, pic, name) => `<button class="icon" type="button" data-a="${action}" data-id="${esc(q.id)}" aria-label="${name} ${esc(title(q))}, ${esc(q.game.home)} v ${esc(q.game.away)}">${pic}</button>`;
     const slipGames = list => list.map(q => q.game);
     const oldest = list => Math.min(...list.map(q => (got[q.game.key] || { at: 0 }).at));
@@ -330,7 +335,7 @@
       const el = $("slip");
       if (!ready()) return put(el, nothingToday());
       const list = picks(kind);
-      if (!list.length && kind === "o15") return put(el, `${status()}<div class="card pad"><h2>No picks on here yet</h2><p class="sub">Start with the likeliest ${size15()}, or pick your own.</p><div class="btns">${button("fill15", `Find ${size15()}`)}${button("own15", "Pick my own", "go two")}</div></div>`);
+      if (!list.length && kind === "o15") return put(el, `${status()}<div class="card pad"><h2>No picks on here yet</h2><p class="sub">Start with the ${size15()} with the best form, or pick your own.</p><div class="btns">${button("fill15", `Find ${size15()}`)}${button("own15", "Pick my own", "go two")}</div></div>`);
       if (!list.length) return put(el, `${status()}<div class="card pad"><h2>No picks on here yet</h2><p class="sub">Let it find ${word(set.n)} for you, or pick your own.</p><div class="btns">${button("build", `Find ${word(set.n)}`)}${button("tobuild", "Pick my own", "go two")}</div></div>`);
       const bettable = list.every(q => q.priced), s = bettable && B.sums(list), stake = load(SLIPS[kind].stake, "");
       const out = [needPass || problem || note ? status() : ""];
@@ -341,12 +346,15 @@
         out.push(`<div class="card pad">${hero(s, boost(s))}${warn ? `<p class="doubt">${esc(warn)}</p>` : ""}
           <div class="staking"><label for="slip-stake">Stake £</label><input id="slip-stake" inputmode="decimal" autocomplete="off" value="${esc(stake)}"><span id="slip-back"></span></div></div>`);
       }
+      if (kind === "o15") out.push(`<p class="sub lead">${slip.o15.edited ? "Your picks." : `The ${list.length} games with the best form, best first.`} Under each is how many of the home and away teams' league games had 2 or more goals. Price only matters if it's shorter than 1/10, which cancels the boost.</p>`);
       out.push(`<ol class="card">${list.map(q => row(q, odds(q) + small("swap", q, SWAP, "Swap") + small("drop", q, CROSS, "Remove"))).join("")}</ol>`);
       if (kind === "six") out.push(`<div class="btns">${button("others", `Different ${word(set.n)}`, "go two alt")}${button("tobuild", "Add a pick", "go two alt")}</div>`);
       else {
         out.push(`<div class="btns">${button("own15", "Add or change picks", "go two alt")}</div>`);
-        const spare = ranked().filter(q => !list.some(x => x.id === q.id));
-        if (spare.length) out.push(`<h2 class="label">Spares</h2><ol class="card">${spare.map(q => row(q, odds(q) + (q.priced ? small("add", q, PLUS, "Add") : ""))).join("")}</ol>`);
+        const others = ranked().filter(q => !list.some(x => x.id === q.id)), short = others.filter(q => q.priced && P.tooShort(q.price)), spare = others.filter(q => !short.includes(q));
+        const more = (name, qs, known) => { if (qs.length) out.push(`<h2 class="label">${name}</h2><ol class="card">${qs.map(q => row(q, odds(q) + (q.priced ? small("add", q, PLUS, "Add") : ""), known)).join("")}</ol>`); };
+        more("Left out, shorter than 1/10", short, true);
+        more("Spares, best form first", spare);
       }
       if (bettable) out.push(`<p class="sub lead">Prices from ${clock(oldest(list))}. Opening it clears anything already on your SpreadEx slip. If your picks aren't on it, press and hold the button and open it in Chrome instead.</p>`);
       put(el, out.join(""));
@@ -379,7 +387,7 @@
     const row15 = (q, on) => row(q, q.priced ? pickButton(q, on) : odds(q));
     // A game he already has under another bet. Taking this one means losing that one, so it's set apart and says so.
     const swapRow = (q, had) => row({ ...q, why: `You have: ${title(had)}` }, q.priced ? `<button class="odd" type="button" data-a="pick" data-id="${esc(q.id)}" aria-label="Swap ${esc(title(had))} for ${esc(title(q))}, ${esc(q.game.home)} v ${esc(q.game.away)}, ${frac(q.price)}"><b>${frac(q.price)}</b><span>Swap</span></button>` : odds(q));
-    const pickButton = (q, yes) => `<button class="odd" type="button" data-a="pick" data-id="${esc(q.id)}" aria-pressed="${yes}" aria-label="${yes ? "Remove" : "Add"} ${esc(title(q))}, ${esc(q.game.home)} v ${esc(q.game.away)}, ${frac(q.price)}"><b>${frac(q.price)}</b><span>${Math.round(q.chance * 100)}%</span></button>`;
+    const pickButton = (q, yes) => `<button class="odd" type="button" data-a="pick" data-id="${esc(q.id)}" aria-pressed="${yes}" aria-label="${yes ? "Remove" : "Add"} ${esc(title(q))}, ${esc(q.game.home)} v ${esc(q.game.away)}, ${frac(q.price)}"><b>${frac(q.price)}</b><span>${q.bet !== "O1.5" ? `${Math.round(q.chance * 100)}%` : yes ? "On" : "Add"}</span></button>`;
     function drawBuild() {
       const el = $("build");
       if (!ready()) return put(el, nothingToday());
@@ -387,7 +395,7 @@
       const above = !busy && (needPass || problem) ? status() : "";   // a check shows in the bar and what came of it as a toast: a card here would move the list
       if (making === "o15") {
         const on = new Set(picks("o15").map(q => q.id)), list = steady("o15", all15().filter(q => q.price || !q.checked));
-        return put(el, `${which}${above}<div class="names lead"><p class="sub">${esc(day())}, likeliest first. A pick shorter than 1/10 cancels the boost.</p>${on.size ? button("clear15", "Clear", "text") : ""}</div>${list.length ? `<ol class="card">${list.map(q => row15(q, on.has(q.id))).join("")}</ol>` : `<div class="card pad"><p class="sub">SpreadEx hasn't priced any of these yet.</p></div>`}`);
+        return put(el, `${which}${above}<div class="names lead"><p class="sub">${esc(day())}, best form first. The price doesn't change the order, but one shorter than 1/10 cancels the boost.</p>${on.size ? button("clear15", "Clear", "text") : ""}</div>${list.length ? `<ol class="card">${list.map(q => row15(q, on.has(q.id))).join("")}</ol>` : `<div class="card pad"><p class="sub">SpreadEx hasn't priced any of these yet.</p></div>`}`);
       }
       const type = B.TYPES.find(t => t.id === shown) || B.TYPES[0], on = slip.six.picks;
       const others = new Map(picks("six").map(q => [q.game.key, q])), all = steady(type.id, listFor(type)), had = q => (on.includes(q.id) ? null : others.get(q.game.key));

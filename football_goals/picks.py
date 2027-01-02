@@ -11,7 +11,9 @@ from __future__ import annotations
 import json
 from datetime import date, datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
+UK = ZoneInfo("Europe/London")
 DIR = Path(__file__).parent / "data" / "picks"
 PARTS = ("legs", "reserves", "below_line")
 
@@ -83,11 +85,11 @@ def apply(rows, market: str, tag: str, lock_mk: dict, built: dict, locked_at: st
         r[tag] = "reserve"
     for r in out["below_line"]:
         r[tag] = "below_line"
-    when = datetime.fromisoformat(locked_at).strftime("%a %H:%M UTC")
+    when = datetime.fromisoformat(locked_at).astimezone(UK).strftime("%a %H:%M")
     k, n = len(out["legs"]), len(out["reserves"]) + len(out["below_line"])
-    msg = f"{k}-fold with {n} reserve{'s' if n != 1 else ''}, locked as published {when}; later updates refresh the stats, not the picks."
+    msg = f"The {k} games with the best form, then {n} spare{'s' if n != 1 else ''}. Picks locked since {when}."
     if missing:
-        msg += f" No longer on the fixture list (postponed or not loaded): {', '.join(missing)} - swap in a reserve."
+        msg += f" No longer on the fixture list (postponed or not loaded): {', '.join(missing)} - use the next spare."
     if flagged:
         msg += f" Now flagged by a data check: {', '.join(flagged)}."
     return dict(built, legs=out["legs"], reserves=out["reserves"], below_line=out["below_line"],

@@ -80,7 +80,7 @@ SCRIPT_TEMPLATE = """<script>
   document.documentElement.classList.add('js-slip');
 
   [].forEach.call(document.querySelectorAll('.acca[data-mk]'),function(card){
-    var mk=card.dataset.mk, date=card.dataset.date, sk='goals-slip-'+date+'-'+mk+(card.dataset.slot||'');
+    var mk=card.dataset.mk, date=card.dataset.date, sk='goals-slip-'+date+'-'+mk;
     var st=load(sk,{ticked:[],out:[],added:[]});
     var legs=[].slice.call(card.querySelectorAll('li[data-role=leg]'));
     var res=[].slice.call(card.querySelectorAll('li[data-role=reserve],li[data-role=below]'));

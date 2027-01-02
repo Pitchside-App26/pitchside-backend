@@ -92,7 +92,7 @@ def top(d: pd.DataFrame, col: str, n: int, cap: float | None = None) -> pd.Serie
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--from-season", type=int, default=FIRST_SEASON, help="first season's starting year")
-    ap.add_argument("--legs", type=int, default=18)
+    ap.add_argument("--legs", type=int, default=20)
     args = ap.parse_args()
     cfg = load_config()
     d = walk_forward(load(args.from_season), cfg["shrink_games"]["over_1_5"], cfg["thresholds"]["min_games"])

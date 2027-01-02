@@ -91,9 +91,7 @@
     "SCO4",
     "Forfar",
     "Kelty Hearts"
-   ]
-  ],
-  "reserves": [
+   ],
    [
     "SCO3",
     "Montrose",
@@ -103,7 +101,9 @@
     "ENG6S",
     "Hampton & Richmond",
     "Tonbridge Angels"
-   ],
+   ]
+  ],
+  "reserves": [
    [
     "SCO4",
     "Clyde",
@@ -123,6 +123,36 @@
     "ENG5",
     "Boston Utd",
     "Eastleigh"
+   ],
+   [
+    "ENG5",
+    "Worthing",
+    "Kidderminster"
+   ],
+   [
+    "ENG3",
+    "Stockport",
+    "Burton"
+   ],
+   [
+    "SCO1",
+    "Hearts",
+    "Kilmarnock"
+   ],
+   [
+    "SCO1",
+    "Motherwell",
+    "St Johnstone"
+   ],
+   [
+    "ENG6N",
+    "Southport",
+    "Chorley"
+   ],
+   [
+    "ENG3",
+    "Cambridge",
+    "Mansfield"
    ]
   ],
   "below_line": []
@@ -265,9 +295,7 @@
     "ENG6S",
     "Farnham Town",
     "Walton and Hersham"
-   ]
-  ],
-  "reserves": [
+   ],
    [
     "ENG5",
     "Worthing",
@@ -277,7 +305,9 @@
     "ENG6S",
     "Weston Super Mare",
     "Slough Town"
-   ],
+   ]
+  ],
+  "reserves": [
    [
     "SCO4",
     "Annan Athletic",

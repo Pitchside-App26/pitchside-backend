@@ -1,6 +1,7 @@
 """End-to-end run on fake data (no network): report, acca, history, grading."""
 import random
 from datetime import date
+from html import unescape
 
 import pandas as pd
 import pytest
@@ -107,7 +108,7 @@ def test_full_run_and_grade(fake, monkeypatch, tmp_path):
     for sec in ("id=sec-o15", "id=sec-gibh", "id=sec-results", "id=sec-info", "class=bnav"):
         assert sec in html, sec
     assert "GIBH accumulator" in html and "Over 1.5 accumulator" in html
-    assert html.count("SpreadEx acca boost") == 1                                # Over 1.5 card only
+    assert unescape(html).count("cancels SpreadEx's boost") == 1                                # Over 1.5 card only
     assert set(rep["accas"]) == {"o15", "gibh"}
     assert "data-wf='football-goals-report.yml'" in html and "data-wf='football-goals-results.yml'" in html
     assert "github_pat_" in html and "localStorage" in html and "ghp_" not in html
@@ -145,10 +146,10 @@ def test_acca_sizes():
     def row(p):
         return {"o15": {"combined_pct": p, "venue_pct": p, "home_gp": 8, "away_gp": 8},
                 "data_problem": False, "low_games": False}
-    a = run_report.build_acca([row(0.9) for _ in range(25)], cfg, "o15", False)
-    assert (len(a["legs"]), len(a["reserves"]), len(a["below_line"])) == (18, 6, 0)
+    a = run_report.build_acca([row(0.9) for _ in range(35)], cfg, "o15", False)
+    assert (len(a["legs"]), len(a["reserves"]), len(a["below_line"])) == (20, 10, 0)
     a = run_report.build_acca([row(0.9) for _ in range(18)], cfg, "o15", False)
-    assert (len(a["legs"]), len(a["reserves"])) == (16, 2)
+    assert (len(a["legs"]), len(a["reserves"])) == (18, 0) and "Only 18 games qualify, not 20" in a["message"]
     assert "SpreadEx" in a["note"]
     a = run_report.build_acca([row(0.9) for _ in range(5)] + [row(0.5)], cfg, "o15", False)
     assert a["legs"] == [] and len(a["reserves"]) == 5 and "Only 5 fixtures qualify" in a["message"]
@@ -161,13 +162,13 @@ def test_reserves_topped_up_below_the_line():
     def row(p, low=False):
         return {"o15": {"combined_pct": p, "venue_pct": p, "home_gp": 8, "away_gp": 8},
                 "data_problem": False, "low_games": low}
-    rows = [row(0.9) for _ in range(17)] + [row(0.79), row(0.6, low=True), row(0.78), row(0.5), row(0.77), row(0.76), row(0.4)]
+    rows = [row(0.9) for _ in range(21)] + [row(0.79), row(0.6, low=True), row(0.78), row(0.5), row(0.77), row(0.76), row(0.4)]
     a = run_report.build_acca(rows, cfg, "o15", False)
-    assert (len(a["legs"]), len(a["reserves"])) == (16, 1)
-    # 5 more, best first, skipping the team with too few games
-    assert [r["o15"]["combined_pct"] for r in a["below_line"]] == [0.79, 0.78, 0.77, 0.76, 0.5]
+    assert (len(a["legs"]), len(a["reserves"])) == (20, 1)
+    # all there are, best first, skipping the team with too few games
+    assert [r["o15"]["combined_pct"] for r in a["below_line"]] == [0.79, 0.78, 0.77, 0.76, 0.5, 0.4]
     assert all(r["acca"] == "below_line" for r in a["below_line"])
-    assert "plus 5 below the line (under 80%)" in a["message"]
+    assert a["message"] == "The 20 games with the best form, then 7 spares."
     cfg["accumulator"]["fill_reserves_below_line"] = False
     for r in rows:
         r.pop("acca", None)
@@ -202,13 +203,18 @@ def test_accumulator_markup_is_ready_for_a_checklist():
         m = {"combined_pct": p, "venue_pct": p, "home_pct": p, "away_pct": p, "home_gp": 8, "away_gp": 8, "flags": []}
         return {"home": h, "away": h + " B", "league_name": "League Two", "kickoff": "15:00", "o15": m, "gibh": m,
                 "flags": [], "data_problem": False, "low_games": False}
-    rows = [row(f"T{i}", 0.9 - i / 1000) for i in range(17)]
+    rows = [row(f"T{i}", 0.9 - i / 1000) for i in range(21)]
     rep = {"date": DAY, "config": cfg, "odds": {"enabled": False}, "o15": rows, "gibh": [],
            "accas": {"o15": run_report.build_acca(rows, cfg, "o15", False), "gibh": run_report.build_acca([], cfg, "gibh", False)}}
     out = render._acca(rep, "o15")
-    assert out.count("data-role=leg ") == 16 and out.count("data-role=reserve ") == 1
+    assert out.count("data-role=leg ") == 20 and out.count("data-role=reserve ") == 1
     assert "data-key='2026-10-03|T0|T0 B'" in out
-    assert "SpreadEx acca boost" in out
+    assert "cancels SpreadEx's boost" in unescape(out)
+    # Every game says what it's ranked on, and the list of them all says which ones are in.
+    assert "<span>Form</span>" in out and out.count("7 of 8 and 7 of 8 games") == 21 and "2 or more goals" in out
+    rows[5]["low_games"] = True
+    every = render._fixture_list(rep, "o15")
+    assert "<b>Pick 1</b>" in every and "<b>Pick 20</b>" in every and "<b>Spare 1</b>" in every
 
 
 def test_second_run_keeps_the_locked_legs(fake, monkeypatch):
@@ -225,6 +231,6 @@ def test_second_run_keeps_the_locked_legs(fake, monkeypatch):
     again = run_report.run(DAY, cfg)
     assert [(r["home"], r["away"]) for r in again["accas"]["o15"]["legs"]] == legs
     page = render.html(again)
-    assert "locked" in page and "Chance all " in page and "if the percentages are right" in page
+    assert "locked" in page and "Chance all " in page and "Too few results yet" in page
     fresh = run_report.run(DAY, cfg, repick=True)
     assert fresh["accas"]["o15"].get("locked") is None and not fresh["accas"]["o15"]["legs"]

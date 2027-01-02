@@ -4,7 +4,7 @@ from datetime import date
 
 import pytest
 
-from football_goals import builder
+from football_goals import builder, run_report
 
 
 def season(n=60, corners=True):
@@ -78,6 +78,11 @@ def test_the_file_for_the_app(tmp_path):
     assert got["date"] == "2026-07-04" and got["games"][0]["short"] == "L1"
     assert got["games"][0]["start"] == 1783173600000 and got["games"][1]["start"] is None                # 3pm in British summer time
     assert got["over15"] == {"size": 1, "keys": ["2026-07-04|Strong|Weak", "2026-07-04|Spare|Weak", "2026-07-04|Late|Weak"]}
+    # The form each game is ranked on goes too, unless it can't be trusted; a 12:30 on a Saturday is marked as not covered.
+    cfg = run_report.load_config()
+    form = {**row, "o15": {"combined_pct": 0.8954}}
+    games = builder.feed({**report, "config": cfg, "build": [form, {**form, "kickoff": "12:30"}, {**form, "low_games": True}, {**form, "data_problem": True}]}, str)["games"]
+    assert [(g.get("score"), g.get("off")) for g in games] == [(89.5, None), (89.5, 1), (None, None), (None, None)]
     none = builder.feed({**report, "accas": {"o15": {"legs": [], "reserves": [row]}}}, str)              # not enough games for an acca
     assert none["over15"] == {"size": 0, "keys": []}
 

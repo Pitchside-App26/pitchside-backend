@@ -28,9 +28,9 @@ its own address (`#today`, `#build`, `#history`):
   that day.
 - **Build** lists every bet for picking his own, with a bar showing how close the
   picks are to the odds he wants, and fills the rest if asked. A switch at the top
-  does the same for the Over 1.5 acca: every game, likeliest first, up to
-  SpreadEx's 20. **Fill to 18** takes the report's picks first, then the likeliest
-  others, and skips any shorter than 1/10.
+  does the same for the Over 1.5 acca: every game, best form first on the goals
+  report's score (not the price), up to SpreadEx's 20. **Fill to 20** takes the report's
+  picks first, then the best form left at 3pm, and skips any shorter than 1/10.
   Nothing comes off a slip unless he takes it off, and filling up doesn't bring
   back what he removed. A slip takes one bet a game, so games already on it are
   listed apart as swaps (`tests/acca.test.cjs`).

@@ -10,13 +10,14 @@ const NOON = Date.parse(`${DAY}T12:00:00Z`), START = NOON + 5 * 36e5;
 const NAMES = ["Arsenal", "Burnley", "Chelsea", "Derby", "Everton", "Fulham", "Gillingham", "Hull", "Ipswich", "Leeds"];
 const BETS = { H: [1, "4/6", 1], D: [2, "3/1", 1], A: [3, "9/2", 1], "O2.5": [4, "8/11", 1], "U2.5": [5, "1/1", 1], "O3.5": [6, "2/1", 1], "U3.5": [7, "2/5", 1], BY: [8, "4/5", 1], BN: [9, "10/11", 1], "O1.5": [10, "1/5", 1], "U1.5": [11, "7/2", 1] };
 
-async function app({ over15 = [], view = "build" } = {}) {
+async function app({ over15 = [], view = "build", change } = {}) {
   const store = {}, els = {}, on = {}, said = [];
   let now = NOON; const real = Date.now;
   Date.now = () => now;
   const element = id => els[id] = els[id] || { id, innerHTML: "", hidden: false, open: false, dataset: {}, elements: {}, addEventListener() {}, showModal() {}, close() {}, closest() { return this; } };
   const games = NAMES.map(n => ({ key: `${DAY}|${n}|Away ${n}`, home: n, away: `Away ${n}`, league: "Championship", short: "Champ", ko: "", start: START, form: {}, market: {}, why: {} }));
   const day = { date: DAY, games, over15: { size: over15.length, keys: over15.map(i => games[i].key) } };
+  if (change) change(day, games);
   const off = new Set();                               // games SpreadEx has suspended
   globalThis.localStorage = { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
   store["upload-pass-v1"] = "test-pass-123";
@@ -26,8 +27,9 @@ async function app({ over15 = [], view = "build" } = {}) {
   globalThis.fetch = async () => ({ ok: true, json: async () => JSON.parse(JSON.stringify(day)) });
   const P = globalThis.GoalsPrices;
   P.pass = () => "test-pass-123";
+  const at = (i, k, price) => (k === "O1.5" && games[i].at) || price;       // one game's own over 1.5 price
   P.ask = async q => (q.do === "games" ? { games: games.map((g, i) => ({ id: i + 1, home: g.home, away: g.away, start: START })) }
-    : { bets: Object.fromEntries(Object.entries(BETS).map(([k, [code, price]]) => [k, [q.id * 100 + code, price, off.has(q.id - 1) ? 0 : 1]])) });
+    : { bets: Object.fromEntries(Object.entries(BETS).map(([k, [code, price]]) => [k, [q.id * 100 + code, at(q.id - 1, k, price), off.has(q.id - 1) ? 0 : 1]])) });
   delete require.cache[require.resolve("../acca.js")]; require("../acca.js");
   const settle = async () => { for (let i = 0; i < 60; i++) await new Promise(r => setImmediate(r)); };
   const it = globalThis.Accas({ T: globalThis.TrackerCore, esc: s => String(s), money: x => `£${x}`, clock: () => "12:00", dayName: () => "today", toast: t => said.push(t), go: v => { view = v; it.show(v); }, view: () => view });
@@ -101,4 +103,33 @@ test("a game that leaves the day's list comes off, and he's told", async t => {
   await x.reload();
   assert.equal(x.saved("six").length, 4);
   assert.ok(x.said.some(s => /Burnley v Away Burnley has left today's games, so it's off your slip/.test(s)));
+});
+
+// Scores run against prices on purpose: Leeds is SpreadEx's likeliest and has the worst form.
+const formed = (day, games) => games.forEach((g, i) => { g.score = 90 - i; g.why = { "O1.5": `${g.home} 2${i} of 24 games, ${g.away} 18 of 25` }; g.at = i === 9 ? "1/10" : i === 1 ? "1/12" : `1/${10 - i}`; });
+const order = html => NAMES.filter(n => html.includes(`<b>${n} v `)).sort((a, b) => html.indexOf(`<b>${a} v `) - html.indexOf(`<b>${b} v `));
+
+test("over 1.5s are listed by form, not by price, and show the form and not SpreadEx's chance", async t => {
+  const x = await app({ over15: [0, 1, 2, 3], change: formed }); t.after(x.end);
+  await x.tap("making", "o15");
+  const html = x.els.build.innerHTML;
+  assert.deepEqual(order(html), NAMES);
+  assert.match(html, /Form 90%<\/b> 20 of 24, 18 of 25/);
+  assert.ok(!/\d%<\/span>/.test(html), "a price's % is still on show");
+});
+
+test("the slip says which picks were left out for their price", async t => {
+  const x = await app({ over15: [0, 1, 2, 3, 4], change: day => { formed(day, day.games); day.over15.size = 3; } }); t.after(x.end);
+  await x.tap("o15");
+  const html = x.els.slip.innerHTML, [picks, rest] = html.split("Left out, shorter than 1/10"), [short, spare] = rest.split("Spares, best form first");
+  assert.deepEqual(order(picks), ["Arsenal", "Chelsea", "Derby"]);
+  assert.deepEqual(order(short), ["Burnley"]); assert.deepEqual(order(spare), ["Everton"]);
+  assert.match(picks, /The 3 games with the best form/);
+});
+
+test("filling up takes the best form left, never a game the report doesn't cover", async t => {
+  const x = await app({ over15: [0, 2, 3], change: day => { formed(day, day.games); day.over15.size = 3; day.games[4].off = 1; } }); t.after(x.end);
+  await x.tap("making", "o15"); await x.tap("pick", x.id(0, "O1.5")); await x.tap("fill15");
+  assert.deepEqual(x.saved("o15"), [2, 3, 5].map(i => x.id(i, "O1.5")));                 // not Burnley (1/12) or Everton (not at 3pm)
+  assert.match(x.els.build.innerHTML, /Not a 3pm kick-off/);
 });

@@ -32,13 +32,6 @@ def test_calibration_stretches_the_market_and_shrinks_the_goals_model():
     assert ranking.calibrated(0.85, "market") > 0.85 > ranking.calibrated(0.85, "goals")
 
 
-def test_fractions_never_pay_less_than_asked():
-    assert ranking.fraction(1.25) == "1/4" and ranking.fraction(1.24) == "1/4" and ranking.fraction(1.1) == "1/10"
-    assert ranking.fraction(3) == "3.00"
-    vals = [n / d for n, d in ranking.FRACTIONS]
-    assert vals == sorted(vals)
-
-
 def test_fixture_list_carries_prices(monkeypatch):
     csv = ("Div,Date,Time,HomeTeam,AwayTeam,B365>2.5,B365<2.5,Avg>2.5,Avg<2.5\n"
            "E2,26/12/2026,15:00,A,B,1.9,1.9,1.8,2.0\nE2,26/12/2026,15:00,C,D,1.7,2.1,,\nE2,26/12/2026,15:00,E,F,,,,\n")
@@ -61,7 +54,7 @@ def test_trial_matches_the_fold_size_and_skips_short_or_doubtful_games():
     rows += [_row(90, 0.90), _row(91, 0.86, data_problem=True), _row(92, 0.86, low_games=True), _row(93, None)]
     t = run_report.build_trial(rows, cfg, {"legs": [None] * 17})
     assert [r["home"] for r in t["legs"]] == [f"T{i}" for i in range(17)]
-    assert [r["home"] for r in t["reserves"]] == [f"T{i}" for i in range(17, 23)]
+    assert [r["home"] for r in t["reserves"]] == [f"T{i}" for i in range(17, 27)]
     assert [r["home"] for r in t["too_short"]] == ["T90"] and t["ready"]
     assert sum(r.get("new_acca") == "leg" for r in rows) == 17
     assert run_report.build_trial(rows, cfg, {"legs": []}) is None
@@ -101,7 +94,7 @@ def test_trial_locks_only_once_prices_are_in_and_leaves_the_original_alone(fake,
     h = history.load()
     assert (h["new_acca"] == "leg").sum() == len(trial) and h["o15_new"].notna().any()
     page = render.html(third)
-    assert "New ranking, on trial" in page and "Fair " in page and page.count("class='card acca'") == 2
+    assert "on trial" not in page and "Fair " not in page and page.count("class='card acca'") == 2
 
 
 def test_the_report_runs_with_the_trial_switched_off(fake):  # noqa: F811
@@ -109,7 +102,16 @@ def test_the_report_runs_with_the_trial_switched_off(fake):  # noqa: F811
     cfg["ranking_trial"]["enabled"] = False
     rep = run_report.run(DAY, cfg)
     page = render.html(rep)
-    assert rep["trial"] is None and "on trial ·" not in page and "Fair " not in page.split("id=sec-info")[0]
+    assert rep["trial"] is None and "Bookmakers' prices say" not in page
+
+
+def test_the_chance_of_them_all_landing_goes_by_prices_not_form():
+    legs = [{"o15": {"combined_pct": 0.9}, "new": {"pct": 0.8, "source": "market"}} for _ in range(3)]
+    acca, cfg = {"legs": legs, "min_pct": 77}, run_report.load_config()
+    none = history.load().iloc[0:0]
+    assert run_report.acca_chance(acca, none, cfg, "o15")["priced"] == pytest.approx(0.8 ** 3)
+    legs[0]["new"] = None                                           # one without a rating: no guess from the other two
+    assert "priced" not in run_report.acca_chance(acca, none, cfg, "o15")
 
 
 def test_picks_are_compared_with_the_games_left_out():
@@ -122,10 +124,10 @@ def test_picks_are_compared_with_the_games_left_out():
     df = pd.DataFrame(rows("2026-12-19", [1, 1, 1, 0, 1, 0, 0, 0], "") + rows("2026-12-29", [1, 1, 0, 0, 1, 1, 0, 0], "leg", "19:45"))
     df["o15_hit"] = df["o15_hit"].astype(bool)
     out = {x["label"]: x for x in history.picks_v_left_out(df, cfg)}
-    o = out["Original"]
+    o = out["Form (the picks)"]
     assert (o["hits"], o["n"], o["left_hits"], o["left_n"]) == (5, 8, 3, 8)   # the Tuesday's evening games count
-    assert (out["New, on trial"]["hits"], out["New, on trial"]["left_hits"]) == (2, 2)
-    assert out["Original, same dates"]["n"] == 4 and o["luck"] > 40
+    assert (out["Bookmakers' prices"]["hits"], out["Bookmakers' prices"]["left_hits"]) == (2, 2)
+    assert out["Form, same dates"]["n"] == 4 and o["luck"] > 40
     assert "Picks v games left out" in render._left_out(df, cfg)
     assert history.picks_v_left_out(df[df["status"] == "x"], cfg) == []
 

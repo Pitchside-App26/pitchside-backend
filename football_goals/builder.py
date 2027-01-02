@@ -24,6 +24,8 @@ import math
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+from . import scope
+
 UK = ZoneInfo("Europe/London")
 SHRINK = 6              # games' worth of league average in each team's rates
 MIN_LEAGUE_GAMES = 40   # before this a league's averages aren't worth using
@@ -181,7 +183,8 @@ def chances(t: dict, fixture: dict, min_games: int, trust_form: bool = True, cor
 # ---------------------------------------------------------------- the app's file
 def feed(report, short) -> dict:
     """site/today.json: what the app (My bets) needs to build accumulators for this date.
-    `over15` is the report's Over 1.5 accumulator, best first with its reserves after.
+    `over15` is the report's Over 1.5 accumulator, best first with its reserves after. `score` is the form each
+    game is ranked on for it, and `off` marks one it doesn't cover (not a 3pm Saturday kick-off).
     European games (europe.py) are marked `eu`: the app uses them when he asks, or when there's little on here.
     Cup games (cups.py) are marked `cup`: they've no form, and the European cups' are `eu` as well."""
     day = report["date"].isoformat()
@@ -194,11 +197,18 @@ def feed(report, short) -> dict:
 
     def key(r):
         return f"{day}|{r['home']}|{r['away']}"
+
+    def rated(r):  # the form score the Over 1.5 picks are ranked by, and whether a game is one they can come from
+        m = r.get("o15")
+        if not m or m["combined_pct"] is None or r.get("low_games") or r.get("data_problem"):
+            return {}
+        out = not scope.in_scope(report["config"], "o15", r["league_name"], r["kickoff"])
+        return {"score": round(100 * m["combined_pct"], 1), **({"off": 1} if out else {})}
     acca = report["accas"]["o15"]
     ranked = acca["legs"] + acca["reserves"] + (acca.get("below_line") or []) if acca["legs"] else []
     return {"date": day, "games": [
         {"key": key(r), "home": r["home"], "away": r["away"], "league": r["league_name"],
-         "short": short(r["league_name"]), "ko": r["kickoff"], "start": kickoff(r), **r.get("marks", {}), **r["build"]}
+         "short": short(r["league_name"]), "ko": r["kickoff"], "start": kickoff(r), **r.get("marks", {}), **rated(r), **r["build"]}
         for part in ("build", "cups", "europe") for r in report.get(part) or []],
         "over15": {"size": len(acca["legs"]), "keys": [key(r) for r in ranked]}}
 

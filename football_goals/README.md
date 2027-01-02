@@ -87,7 +87,7 @@ site" in the browser menu if the button is missing.
 Each accumulator card works as a checklist while you place the bet:
 
 - **Tap the circle** next to a leg once it's on the bookmaker's slip. The bar under the card counts them, e.g.
-  "16-fold · 12 of 16 ticked".
+  "20-fold · 12 of 20 ticked".
 - **✕ (can't get this):** the leg is crossed out and the next reserve comes in. Use this when a leg is too short
   for a boost or not offered. **↺** puts it back.
 - **+ on a reserve:** adds it as an extra leg, e.g. playing an 8-fold from a 6-fold. **−** takes it off again.
@@ -137,8 +137,9 @@ The next run uses the new value. The settings are:
 | `gibh_highlight` | GIBH combined % at or above this is highlighted | 62 |
 | `shrink_games:` `over_1_5` / `gibh` | How hard each team's rate is pulled towards its league average, in games (0 = raw rates) | 15 / 25 |
 | `min_games` | Teams with fewer league games than this are flagged | 6 |
-| `accumulator:` `min_legs` / `max_legs` | Size of the Over 1.5 accumulator | 16 / 18 |
-| `accumulator:` `reserves` | Reserves listed under it | 6 |
+| `accumulator:` `max_legs` | Games in the Over 1.5 accumulator (a SpreadEx slip holds 20 at most) | 20 |
+| `accumulator:` `min_legs` | If fewer than that qualify it takes all that do, down to this many; below it there's no accumulator | 16 |
+| `accumulator:` `reserves` | Spares listed under it | 10 |
 | `accumulator:` `fill_reserves_below_line` | If fewer reserves reach the minimum, top the list up with the best fixtures just under it (marked "below 77%") | true |
 | `accumulator:` `note` | Reminder shown on the Over 1.5 accumulator card (`""` hides it) | the SpreadEx boost rule |
 | `accumulator:` `min_combined_pct` | Lowest Over 1.5 combined % allowed in it | 77 |
@@ -196,44 +197,37 @@ this repo or on the public page. The page part is
 `nfl_prop_engine/site/prices.js`, the relay part `relay/spreadex.js`.
 
 The two folds are different sizes:
-- **Over 1.5:** 16–18 legs at 77%+.
+- **Over 1.5:** the 20 games with the best form, at 77%+ (16–19 when fewer qualify).
 - **Goal in both halves:** a 6-fold at 62%+.
 
 The GIBH fold is smaller on purpose: GIBH legs land far less often, so each
 extra leg costs far more.
 
-**The new ranking, on trial.** Under the Over 1.5 card, a folded card shows a
-second set of picks, ranked differently:
-- by the bookmakers' average over/under 2.5 goals prices, turned into an Over
-  1.5 chance. They come free in the fixture list we already download, from
-  about the day before;
-- by goals scored and conceded where there are no prices: always for National
-  League North and South, and for every league early in the week.
+**Picked on form, not price.** The Over 1.5 picks are the games with the
+highest form score: how often the two teams' league games this season have gone
+over 1.5, pulled a little towards their league's average. The card, the app and
+the list of every game all show that score and run in that order. Price does one
+thing only: the app leaves out a game shorter than 1/10, because it would cancel
+SpreadEx's boost, and says which ones it left out.
 
-Both are corrected to match how often such games really landed since 2019-20.
-On 230 past Saturdays, the top 18 landed 80% of the time, against 77% for the
-original ranking (`python -m football_goals.backtest`). North and South aren't in that data.
+**Chance all the picks land.** For Over 1.5 this comes from the bookmakers'
+average over/under 2.5 goals prices, or from goals scored and conceded where there
+are none (National League North and South, and every league early in the week).
+Both are corrected to match how often such games landed since 2019-20. Form isn't
+used for it because it runs a little high: on 4,560 form-picked games on past
+Saturdays form said 79.8%, prices said 77.8% and 77.1% landed. The GIBH card, which
+has no prices, goes by how often games rated as highly have landed so far.
 
-It picks as many legs as the original, from the same games. Games at 87% or
-more are left out and named: SpreadEx would probably price them shorter
-than 1/10. Its picks lock once most prices are in. The original picks,
-their lock and the GIBH card are unaffected. The settings are under
-`ranking_trial` in `config.yaml`; `enabled: false` hides it.
+**Ranking by price, for comparison.** Each run also notes what it would have
+picked on those same chances, leaving out games at 87% or more (usually
+shorter than 1/10). It isn't shown as a set of picks. On 228 past Saturdays its top 20
+landed 80% of the time, against 77% for form (`python -m football_goals.backtest`;
+North and South aren't in that data). Form is used all the same, by choice. The settings are under `ranking_trial` in `config.yaml`; `enabled: false` stops it.
 
-**Fair price.** Each Over 1.5 leg shows the price that would match its chance,
-and the price below which it's too short (94% of fair; SpreadEx usually pays
-about 96%). Legs with only goals behind them show a rough fair price and no cut-off.
-
-**Picks v games left out**, in Results, checks whether either ranking beats the
-games it passed over. The "luck" figure is how big a gap chance alone could easily
-produce. At 18 legs a week it takes more than a season to separate the two
-rankings on results alone, so the backtest is the better guide to which is best.
-
-**Chance all legs land.** Each card shows the realistic odds of the whole fold
-landing, worked out from how often fixtures rated that highly have actually
-landed so far (e.g. 79% for Over 1.5 at 77%+: an 18-fold is then about 1 in 75).
-It also shows what the percentages alone would say. Until 30 such fixtures
-have been graded, it shows only the percentages' figure.
+**Picks v games left out**, in Results, checks whether form, or ranking by price,
+beats the games it passed over. The "luck" figure is how big a gap chance alone could
+easily produce. At 20 picks a week it takes more than a season to separate the
+two on results alone, so the backtest is the better guide.
 
 **The track record**, in the Results section, shows hit rates:
 - by market
