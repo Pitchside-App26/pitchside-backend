@@ -1,11 +1,11 @@
 {
- "locked_at": "2027-01-01T22:17+00:00",
+ "locked_at": "2027-01-02T11:27+00:00",
  "o15": {
   "legs": [
    [
-    "ENG5",
-    "Fylde",
-    "Boreham Wood"
+    "SCO1",
+    "Hearts",
+    "Kilmarnock"
    ],
    [
     "ENG5",
@@ -13,69 +13,14 @@
     "Solihull"
    ],
    [
-    "ENG5",
-    "Halifax",
-    "Southend"
-   ],
-   [
-    "SCO4",
-    "Stirling",
-    "Dumbarton"
-   ],
-   [
-    "ENG1",
-    "Brentford",
-    "Crystal Palace"
-   ],
-   [
-    "ENG5",
-    "Sutton",
-    "Harrogate"
-   ],
-   [
-    "ENG3",
-    "Plymouth",
-    "Luton"
-   ],
-   [
-    "ENG6S",
-    "Torquay United",
-    "Farnborough"
-   ],
-   [
-    "ENG5",
-    "Altrincham",
-    "Yeovil"
-   ],
-   [
-    "ENG5",
-    "Tamworth",
-    "Gateshead"
-   ],
-   [
-    "ENG5",
-    "Woking",
-    "Scunthorpe"
-   ],
-   [
-    "ENG6S",
-    "Billericay",
-    "Folkestone Invicta"
-   ],
-   [
-    "ENG6S",
-    "Farnham Town",
-    "Walton and Hersham"
-   ],
-   [
     "SCO4",
     "Annan Athletic",
     "Spartans"
    ],
    [
-    "ENG6S",
-    "Braintree Town",
-    "Ebbsfleet United"
+    "ENG5",
+    "Fylde",
+    "Boreham Wood"
    ],
    [
     "ENG6S",
@@ -88,26 +33,111 @@
     "Elgin"
    ],
    [
-    "SCO4",
-    "Forfar",
-    "Kelty Hearts"
+    "ENG5",
+    "Woking",
+    "Scunthorpe"
    ],
    [
-    "SCO3",
-    "Montrose",
-    "Cove Rangers"
+    "SCO4",
+    "Clyde",
+    "Stranraer"
+   ],
+   [
+    "ENG5",
+    "Halifax",
+    "Southend"
+   ],
+   [
+    "SCO4",
+    "Stirling",
+    "Dumbarton"
+   ],
+   [
+    "ENG6S",
+    "Braintree Town",
+    "Ebbsfleet United"
+   ],
+   [
+    "ENG5",
+    "Tamworth",
+    "Gateshead"
+   ],
+   [
+    "ENG1",
+    "Brentford",
+    "Crystal Palace"
+   ],
+   [
+    "ENG6S",
+    "Farnham Town",
+    "Walton and Hersham"
+   ],
+   [
+    "ENG6S",
+    "Weston Super Mare",
+    "Slough Town"
    ],
    [
     "ENG6S",
     "Hampton & Richmond",
     "Tonbridge Angels"
+   ],
+   [
+    "ENG6S",
+    "Billericay",
+    "Folkestone Invicta"
+   ],
+   [
+    "ENG5",
+    "Altrincham",
+    "Yeovil"
+   ],
+   [
+    "SCO3",
+    "Peterhead",
+    "Ross County"
+   ],
+   [
+    "ENG3",
+    "Plymouth",
+    "Luton"
    ]
   ],
   "reserves": [
    [
+    "ENG3",
+    "Stockport",
+    "Burton"
+   ],
+   [
+    "ENG6S",
+    "Torquay United",
+    "Farnborough"
+   ],
+   [
+    "ENG5",
+    "Worthing",
+    "Kidderminster"
+   ],
+   [
+    "ENG1",
+    "Liverpool",
+    "Coventry"
+   ],
+   [
     "SCO4",
-    "Clyde",
-    "Stranraer"
+    "Forfar",
+    "Kelty Hearts"
+   ],
+   [
+    "ENG6N",
+    "Morecambe",
+    "Hebburn Town"
+   ],
+   [
+    "SCO3",
+    "Queen of Sth",
+    "Alloa"
    ],
    [
     "ENG1",
@@ -116,43 +146,13 @@
    ],
    [
     "ENG6N",
-    "Buxton",
-    "Darlington"
+    "Bedford Town",
+    "Brackley Town"
    ],
    [
-    "ENG5",
-    "Boston Utd",
-    "Eastleigh"
-   ],
-   [
-    "ENG5",
-    "Worthing",
-    "Kidderminster"
-   ],
-   [
-    "ENG3",
-    "Stockport",
-    "Burton"
-   ],
-   [
-    "SCO1",
-    "Hearts",
-    "Kilmarnock"
-   ],
-   [
-    "SCO1",
-    "Motherwell",
-    "St Johnstone"
-   ],
-   [
-    "ENG6N",
-    "Southport",
-    "Chorley"
-   ],
-   [
-    "ENG3",
-    "Cambridge",
-    "Mansfield"
+    "ENG6S",
+    "AFC Totton",
+    "Truro City"
    ]
   ],
   "below_line": []
@@ -243,13 +243,13 @@
    ],
    [
     "SCO4",
-    "Stirling",
-    "Dumbarton"
+    "Clyde",
+    "Stranraer"
    ],
    [
     "SCO4",
-    "Clyde",
-    "Stranraer"
+    "Stirling",
+    "Dumbarton"
    ],
    [
     "ENG1",
@@ -265,16 +265,6 @@
     "ENG6S",
     "Chesham United",
     "Dorking Wanderers"
-   ],
-   [
-    "ENG6N",
-    "Buxton",
-    "Darlington"
-   ],
-   [
-    "ENG6N",
-    "South Shields",
-    "Radcliffe"
    ],
    [
     "SCO3",
@@ -305,9 +295,7 @@
     "ENG6S",
     "Weston Super Mare",
     "Slough Town"
-   ]
-  ],
-  "reserves": [
+   ],
    [
     "SCO4",
     "Annan Athletic",
@@ -317,7 +305,9 @@
     "ENG6S",
     "Hampton & Richmond",
     "Tonbridge Angels"
-   ],
+   ]
+  ],
+  "reserves": [
    [
     "ENG5",
     "Altrincham",
@@ -327,9 +317,49 @@
     "ENG5",
     "Boston Utd",
     "Eastleigh"
+   ],
+   [
+    "ENG6S",
+    "Billericay",
+    "Folkestone Invicta"
+   ],
+   [
+    "ENG6S",
+    "Torquay United",
+    "Farnborough"
+   ],
+   [
+    "ENG6N",
+    "Morecambe",
+    "Hebburn Town"
+   ],
+   [
+    "ENG6N",
+    "Bedford Town",
+    "Brackley Town"
+   ],
+   [
+    "SCO4",
+    "Forfar",
+    "Kelty Hearts"
+   ],
+   [
+    "ENG6S",
+    "AFC Totton",
+    "Truro City"
+   ],
+   [
+    "SCO2",
+    "Stenhousemuir",
+    "Partick"
+   ],
+   [
+    "SCO1",
+    "Falkirk",
+    "Hibernian"
    ]
   ],
   "below_line": [],
-  "locked_at": "2027-01-01T22:17+00:00"
+  "locked_at": "2027-01-02T11:27+00:00"
  }
 }
